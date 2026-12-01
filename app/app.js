@@ -168,8 +168,8 @@
   // `paths` keeps, per section, the deepest screen last gone *into* - walking back out with Back
   // doesn't erase it. Exercises in progress aren't kept: one reopens on the screen it was started from.
   const PLACE_KEY = "deus.place";
-  const SECTIONS = ["verbs", "grammar", "vocab", "wk", "rm"];   // separate courses add theirs (DEUS.course)
-  const KEPT_VIEWS = ["verbs", "part", "grammar", "topic", "vocab", "wk", "wkLevel", "wkLesson", "rm", "rmLevel", "rmExam", "rmList"];
+  const SECTIONS = ["verbs", "grammar", "vocab", "wk", "rm", "spr"];   // separate courses add theirs (DEUS.course)
+  const KEPT_VIEWS = ["verbs", "part", "grammar", "topic", "vocab", "wk", "wkLevel", "wkLesson", "rm", "rmLevel", "rmExam", "rmList", "spr"];
   const cloud = IN_TELEGRAM && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
   let place = { open: [], paths: {}, topic: null };
   let placeTimer = 0;
@@ -227,7 +227,7 @@
       case "verbs": case "grammar": return true;
       case "part": return me.verbs.parts.some((part) => part.part === p.part);
       case "topic": return me.grammar.topics.some((topic) => topic.id === p.id);
-      case "vocab": case "wk": return Boolean(me.student);
+      case "vocab": case "wk": case "spr": return Boolean(me.student);
       case "rm": case "rmLevel": case "rmExam": case "rmList": return true;   // the exam phrases are open to everyone
       case "wkLevel": return Boolean(lesson());
       case "wkLesson": return Boolean(lesson() && lesson().lessons.some((item) => item.n === p.lesson && item.open));
@@ -269,6 +269,7 @@
     if (!stack.length) return null;
     const views = stack.map((entry) => entry.view);
     if (views.includes("stats")) return "stats";
+    if (views.includes("fb")) return "feedback";
     if (views.includes("about")) return "profile";
     if (views.includes("typing")) return "typing";
     if (stack.some((entry) => entry.view === "deck" && entry.params.kind === "supertest")) return "supertest";
@@ -282,6 +283,7 @@
     if (["grammar", "topic", "round"].includes(first.view)) return "grammar";
     if (["vocab", "words"].includes(first.view)) return "vocab";
     if (first.view.startsWith("wk")) return "wk";
+    if (first.view === "spr") return "spr";   // the phrases and the Booster opened while preparing count here too
     if (first.view.startsWith("rm")) return "rm";
     if (first.view === "wb") return "wb";
     const course = COURSES.find((item) => first.view in item.views);
@@ -367,13 +369,17 @@
   function swap(name, params) { stack.pop(); go(name, params); }
   function title(text) { $("title").textContent = text; }
 
+  // The streak at the top: 🧊 while today has no exercise yet, 🔥 once it has. A tap explains it.
   function drawStreak() {
     const node = $("streak");
     const progress = state.me && state.me.progress;
     node.hidden = !progress || !progress.streak;
     if (progress) {
-      node.textContent = `🔥 ${progress.streak}`;
-      node.classList.toggle("today", Boolean(progress.practised_today));
+      const lit = Boolean(progress.practised_today);
+      node.textContent = `${lit ? "🔥" : "🧊"} ${progress.streak}`;
+      node.classList.toggle("today", lit);
+      node.classList.toggle("cold", !lit);
+      node.title = node.ariaLabel = t("fire_title");
     }
   }
 
@@ -410,6 +416,7 @@
     if (handler) handler(node.dataset, node);
   });
   $("back").addEventListener("click", back);
+  $("streak").addEventListener("click", () => { if (state.me && current() && current().view !== "fire") { haptic("tap"); go("fire"); } });
   // Typing an answer: the phone's keyboard takes half the screen, so while an input in an exercise
   // has the focus the card shrinks to its text (CSS #view.session.kb) and stays above the keyboard.
   view.addEventListener("focusin", (event) => {
@@ -510,12 +517,12 @@
     const game = state.me.progress.game;
     if (game) Object.assign(game, { today: reward.today, xp_week: reward.xp_week, xp_total: reward.xp_total, shields: reward.shields, ahead: reward.ahead });
     const lines = [];
-    if (reward.shield_used) lines.push(t("rw_shield_used"));
+    if (reward.shield_used) lines.push(esc(t("rw_spark_used")));
     if (reward.goal_reached_now) lines.push(`<b>${esc(reward.streak > 1 ? t("rw_goal", { n: reward.streak }) : t("rw_goal_first"))}</b>`);
     else if (reward.today === 2) lines.push(esc(t("rw_two")));
     else if (reward.today >= 5) lines.push(`<b>${esc(t("rw_many", { n: reward.today }))}</b>`);
     else if (reward.today > 2) lines.push(esc(t("rw_more", { n: reward.today })));
-    if (reward.shield_won) lines.push(esc(t("rw_shield_won")));
+    if (reward.shield_won) lines.push(esc(t("rw_spark_won", { n: reward.shields, m: (game && game.spark_max) || 5 })));
     lines.push(esc(reward.ahead != null && reward.ahead >= 50 ? t("rw_ahead", { p: reward.ahead }) : t("rw_climb")));
     const stone = before ? milestone(before) : null;
     box.innerHTML = `
@@ -586,14 +593,22 @@
     const game = me.progress.game || { today: 0, goal: 1, xp_week: 0, shields: 0 };
     const reached = game.today >= game.goal;
     const streak = me.progress.streak;
-    return `<section class="goal ${reached ? "done" : ""}">
-        <div class="goal-flame">${reached ? "🔥" : "⏳"}<b>${streak}</b></div>
+    const missed = !reached && streak ? me.progress.missed || 0 : 0;   // days the sparks will cover
+    return `<section class="goal ${reached ? "done" : ""}" data-act="fire">
+        <div class="goal-flame">${reached ? "🔥" : "🧊"}<b>${streak}</b></div>
         <div class="goal-text">
           <b>${esc(reached ? t("goal_done", { n: game.today }) : streak ? t("goal_todo", { n: streak }) : t("goal_new"))}</b>
-          <small>${esc(t("goal_week", { xp: game.xp_week }))}${game.ahead != null && game.ahead >= 50 ? ` · ${esc(t("goal_ahead", { p: game.ahead }))}` : ""}${game.shields ? ` · 🛡 ${game.shields}` : ""}</small>
+          ${missed ? `<small class="goal-more">${esc(t("goal_spark", { n: missed }))}</small>` : ""}
+          <small>${esc(t("goal_week", { xp: game.xp_week }))}${game.ahead != null && game.ahead >= 50 ? ` · ${esc(t("goal_ahead", { p: game.ahead }))}` : ""}${game.shields ? ` · ✨ ${game.shields}` : ""}</small>
           ${reached ? `<small class="goal-more">${esc(t("goal_more"))}</small>` : ""}
         </div>
       </section>`;
+  }
+
+  // Once, after sparks came: a line on the home screen that leads to how the streak works.
+  const FIRE_SEEN_KEY = "deus.fire.seen";
+  function fireNews() {
+    try { return !localStorage.getItem(FIRE_SEEN_KEY); } catch (e) { return false; }
   }
 
   // ------------------------------------------------------------------ views
@@ -633,6 +648,7 @@
         <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}</h1>
       </section>
       ${goalCard(me)}
+      ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
       ${pathCard(me)}
       <section class="tiles">
         ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
@@ -644,9 +660,14 @@
         ${tile("sophie", "💬", t("sophie"), t("sophie_sub"))}
         ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}
         ${forStudents(true)}`}
+        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen)}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
-      </section>`;
+      </section>
+      <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
     handlers = {
+      spr: () => go("spr"),
+      fire: () => go("fire"),
+      fb: () => go("fb", { from: "home" }),
       verbs: () => enter("verbs"),
       grammar: () => enter("grammar"),
       vocab: () => enter("vocab"),
@@ -1400,12 +1421,12 @@
     return "";
   }
   $("flag").addEventListener("click", () => {
-    if (flagWord && handlers.flag) handlers.flag({ entry: flagWord.entry }, $("flag"));
+    if (flagWord && handlers.flag) handlers.flag({ entry: flagWord.entry, lesson: flagWord.lesson }, $("flag"));
   });
   const wkFlagHandler = (level, lesson) => async (data, node) => {
     node.disabled = true;
     try {
-      const result = await api("wk_flag", { level, lesson, entry: data.entry });
+      const result = await api("wk_flag", { level, lesson: data.lesson || lesson, entry: data.entry });
       toast(t(result.sent ? "wk_flag_sent" : "wk_flag_limit"));
     } catch (error) {
       node.disabled = false;
@@ -1442,10 +1463,15 @@
         ${info.lessons.map((lesson) => row(lesson.open ? "lesson" : "locked", { n: lesson.n }, `${info.label} · ${lesson.label}`, t("wk_words", { n: lesson.words }),
           lesson.open ? "" : `<span class="pill">🔒</span>`, lesson.passed ? { text: "✓", cls: "ok" } : { text: String(lesson.n), cls: lesson.open ? "gold" : "" })).join("")}
       </div>
+      ${info.final ? `<div class="list">${row(info.final.open ? "final" : "finalLocked", {}, t("wk_s_final"), t("wk_d_final", { n: info.final.size }),
+        info.final.best != null ? `<span class="pill ${info.final.best >= state.me.wortkiste.pass ? "ok" : ""}">${info.final.best}%</span>` : info.final.open ? "" : `<span class="pill">🔒</span>`,
+        { text: "🏁", cls: info.final.open ? "gold" : "" })}</div>` : ""}
       ${info.lessons.some((lesson) => !lesson.open) ? `<button class="btn ghost" data-act="place">${esc(t("wk_further"))}</button>` : ""}`;
     handlers = {
       lesson: (data) => go("wkLesson", { level, lesson: Number(data.n) }),
       locked: () => toast(t("wk_locked")),
+      final: () => go("wkStep", { level, lesson: 0, step: "final" }),
+      finalLocked: () => toast(t("wk_final_locked")),
       place: () => go("wkPlace", { level }),
     };
   };
@@ -1551,6 +1577,14 @@
     return words.map((word) => ({ prompt: word.tr, sub: t("wk_q_word"), answer: word.head, after: word.ex, word, options: wkOptions(word.head, heads, 4) }));
   }
 
+  // The level's final test: one question per word, of a kind that word allows, picked at random.
+  function wkFinalItems(words, german) {
+    const builders = german ? [wkGapItems, wkKolItems, wkPrepItems, wkTypeItems, wkMeaningItems] : [wkMeaningItems, wkWordItems, wkArticleItems, wkTypeItems];
+    const kinds = new Map(words.map((word) => [word, []]));
+    for (const build of builders) for (const item of build(words)) if (kinds.has(item.word)) kinds.get(item.word).push(item);
+    return shuffle(words.map((word) => wkPick(kinds.get(word), 1)[0]).filter(Boolean));
+  }
+
   // Typed answers: case and ä/ae don't matter; one slip in a longer word is forgiven and shown.
   const wkNorm = (text) => text.trim().toLowerCase().replace(/\s+/g, " ").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
   function wkDistance(a, b) {
@@ -1577,10 +1611,12 @@
     return { ok: right.length >= 6 && wkDistance(typed, right) === 1, typo: true };
   }
 
+  // step "final": the level's final test (lesson 0) - new words from all its lessons every time.
   VIEWS.wkStep = ({ level, lesson, step }, entry) => {
     const info = wkLevel(level);
-    title(`${t(`wk_s_${step}`)} · L${lesson}`);
-    loading(entry, () => wkWords(level, lesson), (words) => {
+    const final = step === "final";
+    title(final ? `${t("wk_s_final")} · ${info.label}` : `${t(`wk_s_${step}`)} · L${lesson}`);
+    loading(entry, () => (final ? api("wk_final", { level }).then((answer) => answer.words) : wkWords(level, lesson)), (words) => {
       const flag = wkFlagHandler(level, lesson);
 
       const finish = async (right, total, mistakes) => {
@@ -1594,9 +1630,10 @@
         doneScreen({
           emoji: learn ? "🎉" : passed ? "🏆" : "💪",
           headline: learn ? t("wk_cards_done") : `${percent}%`,
-          lines: learn ? [t(step === "rev" ? "wk_rev_next" : "wk_cards_next")] : [t("wk_right_of", { right, total }), t(passed ? "wk_passed" : "wk_not_yet", { n: pass })],
+          lines: learn ? [t(step === "rev" ? "wk_rev_next" : "wk_cards_next")]
+            : [t("wk_right_of", { right, total }), final ? t(passed ? "wk_final_passed" : "wk_final_not_yet", { level: info.label, n: pass }) : t(passed ? "wk_passed" : "wk_not_yet", { n: pass })],
           review: mistakes ? mistakeReview(mistakes) : "",
-          buttons: [
+          buttons: final ? [{ act: "again", label: t("wk_final_again") }, { act: "back", label: t("wk_to_level") }] : [
             ...(passed && next ? [{ act: "next", label: t("wk_next_lesson") }] : []),
             { act: "again", label: t("again") },
             { act: "back", label: t("wk_to_lesson") },
@@ -1604,7 +1641,7 @@
         });
         handlers = { again: show, back, next: () => { stack.pop(); swap("wkLesson", { level, lesson: next }); } };
         const before = levelShares();
-        const result = await saveResult("wk_result", { level, lesson, step, right, total });
+        const result = await saveResult(final ? "wk_final_result" : "wk_result", final ? { level, right, total } : { level, lesson, step, right, total });
         if (!result) return;
         state.me.wortkiste.levels = result.levels;
         state.me.progress = result.progress;
@@ -1686,7 +1723,7 @@
         const mistakes = [];   // first-try misses, for the review after the test
 
         const draw = () => {
-          if (!queue.length) return finish(right, total, step === "test" ? mistakes : null);
+          if (!queue.length) return finish(right, total, step === "test" || step === "final" ? mistakes : null);
           const item = queue[0];
           const state2 = answered ? (answered.ok ? "right" : "wrong") : "";
           // A typed answer opens the phone's keyboard: the compact layout keeps the card in sight.
@@ -1800,6 +1837,7 @@
       else if (step === "prep") questions(wkPick(wkPrepItems(words), WK_ROUND), true);
       else if (step === "gaps") questions(wkPick(wkGapItems(words), WK_ROUND), true);
       else if (step === "blitz") blitz();
+      else if (final) questions(wkFinalItems(words, info.german), false);
       else if (info.german) questions(shuffle([...wkPick(wkKolItems(words), 3), ...wkPick(wkPrepItems(words), 3), ...wkPick(wkGapItems(words), 4), ...wkPick(wkLinkItems(words), 2), ...wkPick(wkArticleItems(words), 2), ...wkPick(wkTypeItems(words), 3), ...wkPick(wkMeaningItems(words), 6)].slice(0, 15)), false);
       else questions(shuffle([...wkPick(wkMeaningItems(words), 4), ...wkPick(wkArticleItems(words), 4), ...wkPick(wkLinkItems(words), 3), ...wkPick(wkTypeItems(words), 4)]), false);
     });
@@ -2002,7 +2040,7 @@
   };
 
   // ---- statistics, for the teacher (src/usage.py report)
-  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats" };
+  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats", spr: "uf_spr", sprechen: "uf_spr", feedback: "fb" };
 
   function featureName(key) {
     const [source, name] = key.split(":");
@@ -2011,12 +2049,14 @@
   }
 
   VIEWS.stats = (params, entry) => {
-    const days = params.days || 7;
+    const days = params.days || 7, who = params.who || "all";
     title(t("stats"));
-    loading(entry, () => api("stats", { days }), (data) => {
+    loading(entry, () => api("stats", { days, who }), (data) => {
       const minutes = (seconds) => Math.round(seconds / 60);
       const amount = (uses, seconds) => `×${uses}${seconds ? ` · ${t("stats_min", { n: minutes(seconds) })}` : ""}`;
-      const features = Object.entries(data.features).sort((a, b) => b[1].seconds - a[1].seconds || b[1].uses - a[1].uses);
+      const sum = data.summary;
+      const byUse = (a, b) => b[1].people - a[1].people || b[1].seconds - a[1].seconds || b[1].uses - a[1].uses;
+      const features = Object.entries(data.features).sort(byUse);
       const person = (p) => {
         const lines = Object.entries(p.totals).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0])
           .map(([key, [uses, seconds]]) => `<li><span>${esc(featureName(key))}</span><em>${esc(amount(uses, seconds))}</em></li>`).join("");
@@ -2026,21 +2066,287 @@
           `🔥 ${p.streak}`, `${p.xp_total} XP`,
           p.last_seen ? t("stats_seen", { d: new Date(p.last_seen * 1000).toLocaleDateString() }) : "",
         ].filter(Boolean).join(" · ");
-        return `<details class="person"><summary><b>${esc(p.name || p.id)}${p.student ? " 🎓" : ""}</b><small>${esc(t("stats_person", { d: p.days.length, m: minutes(p.seconds), n: p.uses }))}</small></summary>
+        return `<details class="person"><summary><b>${esc(p.name || p.id)}${p.student ? " 🎓" : ""}</b><small>${esc(t("stats_person", { d: p.days.length, o: p.opens, m: minutes(p.seconds), n: p.uses }))}</small></summary>
           <p class="fine">${esc(facts)}</p><ul class="usage">${lines}</ul></details>`;
       };
-      const box = (value, label) => `<div class="stat"><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
+      const box = (value, label, sub) => `<div class="stat"><b>${esc(value)}</b><small>${esc(label)}</small>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+      const perDay = sum.person_days ? Math.round(sum.seconds / 60 / sum.person_days) : 0;
+      const peak = Math.max(1, ...data.daily.map((day) => day.students + day.guests));
+      const daily = `<div class="chart">${data.daily.map((day) => `<i title="${esc(day.day)}: ${day.students + day.guests}"><span class="s" style="height:${(100 * day.students) / peak}%"></span><span class="g" style="height:${(100 * day.guests) / peak}%"></span></i>`).join("")}</div>
+        <div class="chart-axis"><span>${esc(data.daily[0].day.slice(5))}</span><span>${esc(t("stats_peak", { n: peak }))}</span><span>${esc(data.daily[data.daily.length - 1].day.slice(5))}</span></div>`;
+      const hourPeak = Math.max(1, ...data.hours);
+      const hours = `<div class="chart">${data.hours.map((n, hour) => `<i title="${hour}:00 · ${n}"><span class="s" style="height:${(100 * n) / hourPeak}%"></span></i>`).join("")}</div>
+        <div class="chart-axis">${[0, 6, 12, 18, 23].map((hour) => `<span>${hour}:00</span>`).join("")}</div>`;
       view.innerHTML = `
         <div class="chips wide">${[1, 7, 30, 90].map((n) => `<button class="chip ${n === days ? "on" : ""}" data-act="days" data-n="${n}">${esc(n === 1 ? t("stats_today") : t("stats_days", { n }))}</button>`).join("")}</div>
-        <section class="stats">${box(data.people.length, t("stats_people"))}${box(minutes(data.people.reduce((sum, p) => sum + p.seconds, 0)), t("stats_minutes"))}</section>
+        <div class="chips wide">${["all", "students", "guests"].map((w) => `<button class="chip ${w === who ? "on" : ""}" data-act="who" data-w="${w}">${esc(t(`stats_${w}`))}</button>`).join("")}</div>
+        <section class="stats">
+          ${box(sum.people, t("stats_people"), t("stats_split", { s: sum.students, g: sum.guests }))}
+          ${box(sum.opens, t("stats_opens"))}
+          ${box(minutes(sum.seconds), t("stats_minutes"))}
+          ${box(perDay, t("stats_avg"))}
+        </section>
+        ${days > 1 ? `<h3 class="section">${esc(t("stats_daily"))}</h3>${daily}
+          <p class="fine"><span class="key s"></span>${esc(t("stats_students"))} <span class="key g"></span>${esc(t("stats_guests"))}</p>` : ""}
+        <h3 class="section">${esc(t("stats_hours"))}</h3>
+        ${hours}
         <h3 class="section">${esc(t("stats_features"))}</h3>
         <ul class="usage panel">${features.map(([key, f]) => `<li><span>${esc(featureName(key))}</span><em>${esc(t("stats_feature", { p: f.people }))} · ${esc(amount(f.uses, f.seconds))}</em></li>`).join("") || `<li>${esc(t("stats_none"))}</li>`}</ul>
         <h3 class="section">${esc(t("stats_people_list"))}</h3>
         <div class="people">${data.people.map(person).join("") || `<p class="fine">${esc(t("stats_none"))}</p>`}</div>
         <p class="fine">${esc(t("stats_note"))}</p>`;
-      handlers = { days: (data) => swap("stats", { days: Number(data.n) }) };
+      handlers = { days: (d) => swap("stats", { days: Number(d.n), who }), who: (d) => swap("stats", { days, who: d.w }) };
     });
   };
+
+  // ---- огоньки and sparks (gamify.py): how the streak works. Opened from the 🔥/🧊 at the top,
+  // the goal card and, once, the news line on the home screen.
+  VIEWS.fire = () => {
+    const progress = state.me.progress;
+    const game = progress.game || { shields: 0 };
+    const every = game.spark_every || 7, max = game.spark_max || 5, sparks = game.shields || 0;
+    const lit = Boolean(progress.practised_today);
+    title(t("fire_title"));
+    view.innerHTML = `
+      <section class="fire-now">
+        <div class="fire-big">${lit ? "🔥" : "🧊"}<b>${progress.streak}</b></div>
+        <p>${esc(lit ? t("fire_lit") : progress.streak ? t("fire_cold") : t("fire_none"))}</p>
+        <div class="sparks">${Array.from({ length: max }, (_, i) => `<span class="${i < sparks ? "on" : ""}">✨</span>`).join("")}</div>
+        <small>${esc(sparks >= max ? t("fire_sparks_full", { m: max }) : t("fire_sparks_next", { s: sparks, m: max, n: every - (progress.streak % every) }))}</small>
+      </section>
+      <div class="intro-blocks">
+        ${[["🔥", "fire_how_1"], ["🧊", "fire_how_2"], ["✨", "fire_how_3"], ["💔", "fire_how_4"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`${key}_t`))}</b><p>${esc(t(key, { every, max }))}</p></div></div>`).join("")}
+      </div>
+      <button class="btn" data-act="ok">${esc(t("fire_ok"))}</button>`;
+    handlers = { ok: back };
+    try { localStorage.setItem(FIRE_SEEN_KEY, "1"); } catch (e) { /* private mode */ }
+  };
+
+  // ---- feedback: a bug, something unclear, an idea - from anyone, straight to the teacher
+  // (miniapp._feedback -> report_flow.from_app; the answer comes in the chat)
+  const FB_KINDS = ["bug", "unclear", "idea", "other"];
+
+  VIEWS.fb = (params, entry) => {
+    title(t("fb"));
+    entry.kind = entry.kind || "bug";
+    view.innerHTML = `
+      <p class="lead">${esc(t("fb_intro"))}</p>
+      <div class="chips wide">${FB_KINDS.map((kind) => `<button class="chip ${entry.kind === kind ? "on" : ""}" data-act="kind" data-kind="${kind}">${esc(t(`fb_kind_${kind}`))}</button>`).join("")}</div>
+      <textarea class="fb-text" id="fbText" maxlength="2000" placeholder="${esc(t("fb_placeholder"))}">${esc(entry.text || "")}</textarea>
+      <button class="btn" data-act="send">${esc(t("fb_send"))}</button>`;
+    const box = $("fbText");
+    box.addEventListener("input", () => { entry.text = box.value; });
+    handlers = {
+      kind: (d) => { entry.kind = d.kind; haptic("tap"); show(); },
+      send: async (d, node) => {
+        const text = box.value.trim();
+        if (!text) { box.focus(); return; }
+        node.disabled = true;
+        try {
+          const result = await api("feedback", { kind: entry.kind, text, screen: params.from || "" });
+          entry.text = "";
+          haptic("success");
+          toast(t(result.sent ? "fb_thanks" : "fb_limit"));
+          if (current() === entry) back();
+        } catch (error) {
+          node.disabled = false;
+          toast(t("err_net"));
+        }
+      },
+    };
+  };
+
+  // ---- DEUS Sprechen (src/sprechen.py), for students: a random exam topic, time to prepare with
+  // the PrüfungsPhrasen and the Booster at hand, then the talk as a voice message in Sophie's chat
+  // and her feedback there. All times are the bot's: `skew` turns this phone's clock into the bot's.
+  const SPR_EXAMS = { b1: "Goethe-Zertifikat B1 · Sprechen Teil 2", b2: "Goethe-Zertifikat B2 · Sprechen Teil 1" };
+  const SPR_SCORES = [["inhalt", "Inhalt"], ["grammatik", "Grammatik"], ["wortschatz", "Wortschatz"], ["kohaerenz", "Kohärenz"], ["aussprache", "Aussprache"]];
+  const SPR_LEVEL_KEY = "deus.spr.level";
+  const mmss = (seconds) => { const s = Math.max(0, Math.ceil(seconds)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+  function confirmThen(text, then) {
+    if (IN_TELEGRAM && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) tg.showConfirm(text, (ok) => { if (ok) then(); });
+    else if (window.confirm(text)) then();
+  }
+
+  const sprAttempt = (attempt) => {
+    const scores = attempt.scores || {};
+    return `<div class="spr-attempt">
+      <div class="spr-attempt-top"><b>${esc(attempt.topic || "")}</b>${scores.gesamt != null ? `<em>${scores.gesamt}%</em>` : ""}</div>
+      <small>${esc(String(attempt.level || "").toUpperCase())} · ${esc(new Date(attempt.at * 1000).toLocaleDateString())}</small>
+      <div class="spr-scores">${SPR_SCORES.filter(([key]) => scores[key] != null).map(([key, label]) => `<span>${esc(label)} ${scores[key]}%</span>`).join("")}</div>
+      ${attempt.focus ? `<small>🎯 ${esc(attempt.focus)}</small>` : ""}
+    </div>`;
+  };
+
+  // Locked (a paid function, access.has_sprechen): what it gives, and a message to the teacher.
+  function sprLocked() {
+    view.innerHTML = `<section class="spr-promo">
+        <p class="kicker">💎 ${esc(t("spr_paid"))}</p>
+        <h2>${esc(t("spr_promo_title"))}</h2>
+      </section>
+      <div class="intro-blocks">
+        ${[["🎲", "spr_promo_1"], ["🎯", "spr_promo_2"], ["📈", "spr_promo_3"], ["💬", "spr_promo_4"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(t(key))}</p></div></div>`).join("")}
+      </div>
+      <button class="btn" data-act="get">💎 ${esc(t("spr_get"))}</button>`;
+    handlers = {
+      get: () => {
+        const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(t("spr_msg"))}`;
+        if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
+      },
+    };
+  }
+
+  // What Sophie reminds the student of before a talk (speaking_memory.reminder): their focus from
+  // the last feedback, about how many talks it takes, and the mistakes that keep coming back.
+  function sprReminder(reminder, compact) {
+    if (!reminder || !(reminder.focus || reminder.frequent.length)) return "";
+    return `<section class="spr-focus">
+        <p class="kicker">🎯 ${esc(t(compact ? "spr_focus_now" : "spr_focus_title"))}</p>
+        ${reminder.focus ? `<b>${esc(reminder.focus)}</b>` : ""}
+        ${reminder.focus && reminder.practice ? `<small>${esc(t("spr_practice", { n: reminder.practice }))}</small>` : ""}
+        ${reminder.frequent.length ? `<small>${esc(t("spr_frequent"))} ${esc(reminder.frequent.join(" · "))}</small>` : ""}
+      </section>`;
+  }
+
+  VIEWS.spr = (params, entry) => {
+    title("DEUS Sprechen");
+    if (!state.me.sprechen) { sprLocked(); return; }
+    loading(entry, () => api("spr_state"), (data) => sprDraw(entry, data));
+  };
+
+  function sprDraw(entry, data) {
+    clearInterval(entry.timer);
+    const skew = data.now - Date.now() / 1000;
+    const now = () => Date.now() / 1000 + skew;
+    const redraw = (fresh) => { if (current() === entry) sprDraw(entry, fresh); };
+    const call = async (action, body, node) => {
+      if (node) node.disabled = true;
+      try {
+        redraw(await api(action, body));
+        return true;
+      } catch (error) {
+        if (node) node.disabled = false;
+        toast(t(error.status === 429 ? "spr_none_left" : "err_net"));
+        if (error.status === 409 || error.status === 429) api("spr_state").then(redraw).catch(() => {});
+        return false;
+      }
+    };
+    // The clock keeps running while the PrüfungsPhrasen or the Booster are open on top of this screen.
+    const tick = (until, onEnd) => {
+      entry.timer = setInterval(() => {
+        if (!stack.includes(entry)) return clearInterval(entry.timer);
+        const left = until - now();
+        if (current() === entry) {
+          const clock = $("sprClock");
+          if (clock) clock.textContent = mmss(left);
+          const meter = $("sprMeter");
+          if (meter) meter.style.width = `${Math.max(0, Math.min(100, (100 * left) / data.prep))}%`;
+        }
+        if (left <= 0) { clearInterval(entry.timer); onEnd(); }
+      }, 1000);
+    };
+    const session = data.session;
+
+    // No attempt going on: how it works, the level, the last talks.
+    if (!session) {
+      let saved = null;
+      try { saved = localStorage.getItem(SPR_LEVEL_KEY); } catch (e) { /* private mode */ }
+      const about = state.me.about || {};
+      const level = [entry.level, saved, about.level, about.target].find((code) => code === "b1" || code === "b2") || "b1";
+      view.innerHTML = `
+        ${sprReminder(data.reminder, false)}
+        <div class="intro-blocks">
+          ${[["🎲", t("spr_step1")], ["⏳", t("spr_step2", { n: data.prep / 60 })], ["🎙", t("spr_step3", { n: data.record / 60 })], ["📊", t("spr_step4")]]
+            .map(([icon, text]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(text)}</p></div></div>`).join("")}
+        </div>
+        <h3 class="section">${esc(t("spr_level_q"))}</h3>
+        <div class="list">${["b1", "b2"].map((code) => row("level", { code }, code.toUpperCase(), SPR_EXAMS[code], level === code ? `<span class="pill ok">✓</span>` : "", { text: code.toUpperCase(), cls: level === code ? "gold" : "" })).join("")}</div>
+        <button class="btn" data-act="start" ${data.left ? "" : "disabled"}>🎲 ${esc(t("spr_start"))}</button>
+        <p class="fine center-text">${esc(data.left ? t("spr_left", { n: data.left, m: data.per_day }) : t("spr_none_left"))}</p>
+        ${data.history.length ? `<h3 class="section">${esc(t("spr_history"))}</h3><div class="spr-history">${data.history.map(sprAttempt).join("")}</div>` : ""}`;
+      handlers = {
+        level: (d) => {
+          entry.level = d.code;
+          try { localStorage.setItem(SPR_LEVEL_KEY, d.code); } catch (e) { /* private mode */ }
+          haptic("tap");
+          sprDraw(entry, data);
+        },
+        start: (d, node) => call("spr_start", { level }, node).then((ok) => { if (ok) haptic("success"); }),
+      };
+      return;
+    }
+
+    const topic = session.topic;
+    const card = `<section class="spr-card">
+        <p class="kicker">${esc(session.info.exam)} · ${esc(session.info.part)}</p>
+        <h2>${esc(topic.title)}</h2>
+        <ol class="spr-points">${topic.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ol>
+        <p class="fine">${esc(t("spr_minutes_talk", { n: session.info.minutes }))}</p>
+      </section>`;
+    const cancel = () => confirmThen(t("spr_cancel_q"), () => call("spr_cancel"));
+    const toChat = () => openChat();
+
+    // Preparing: the clock runs down to the talk; at zero the talk starts by itself.
+    if (session.stage === "prep") {
+      const ready = async (node) => {
+        if (await call("spr_ready", {}, node)) { haptic("success"); toChat(); }
+      };
+      if (session.prep_end - now() <= 0) {   // came back after the preparation time: the talk starts now
+        view.innerHTML = `${card}<div class="spr-clock rec"><small>${esc(t("spr_prep_over"))}</small></div>
+          <button class="btn" data-act="ready">🎙 ${esc(t("spr_ready"))}</button>`;
+        handlers = { ready: (d, node) => ready(node) };
+        call("spr_ready");
+        return;
+      }
+      view.innerHTML = `${card}
+        ${sprReminder(data.reminder, true)}
+        <div class="spr-clock"><small>⏳ ${esc(t("spr_prep"))}</small><b id="sprClock">${mmss(session.prep_end - now())}</b>
+          <span class="meter"><i id="sprMeter" style="width:${Math.max(0, (100 * (session.prep_end - now())) / data.prep)}%"></i></span></div>
+        <div class="actions two">
+          <button class="btn ghost" data-act="rm">📝 ${esc(t("rm"))}</button>
+          <button class="btn ghost" data-act="booster">🧠 Booster</button>
+        </div>
+        <button class="btn" data-act="ready">🎙 ${esc(t("spr_ready"))}</button>
+        <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
+      handlers = {
+        rm: () => go("rmList", { level: session.level, exam: "goethe", skill: "sprechen" }),
+        booster: () => go("vocab"),
+        ready: (d, node) => ready(node),
+        cancel,
+      };
+      tick(session.prep_end, () => {
+        haptic("warning");
+        toast(t("spr_prep_over"));
+        call("spr_ready");
+      });
+      return;
+    }
+
+    // The talk is in: Sophie is listening, the feedback comes in the chat.
+    if (session.sent) {
+      view.innerHTML = `${card}
+        <div class="panel center-text"><div class="done-emoji">🎧</div><p>${esc(t("spr_sent"))}</p></div>
+        <button class="btn" data-act="chat">${esc(t("spr_open_chat"))}</button>`;
+      handlers = { chat: toChat };
+      return;
+    }
+
+    // Recording: Sophie waits for the voice message in the chat until the deadline.
+    if (session.deadline - now() <= 0) {
+      view.innerHTML = `<div class="panel center-text"><div class="done-emoji">⌛</div><p>${esc(t("spr_time_up_app"))}</p></div>
+        <button class="btn" data-act="again">${esc(t("spr_new_topic"))}</button>`;
+      handlers = { again: (d, node) => call("spr_cancel", {}, node) };
+      return;
+    }
+    view.innerHTML = `${card}
+      <div class="spr-clock rec"><small>🎙 ${esc(t("spr_rec_title"))}</small><b id="sprClock">${mmss(session.deadline - now())}</b></div>
+      <p class="lead center-text">${esc(t("spr_rec_text"))}</p>
+      <button class="btn" data-act="chat">${esc(t("spr_open_chat"))}</button>
+      <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
+    handlers = { chat: toChat, cancel };
+    tick(session.deadline, () => api("spr_state").then(redraw).catch(() => redraw({ ...data, now: now() })));
+  }
 
   // ---- school
   VIEWS.school = () => {
@@ -2063,6 +2369,7 @@
         ${row("site", { path: "/results/" }, t("results"), t("results_sub"))}
         ${row("channel", {}, t("channel"), `@${CFG.channel}`)}
         ${row("chat", {}, t("ask"), t("ask_sub"))}
+        ${row("fb", {}, t("fb"), t("fb_sub"))}
         ${state.me.teacher ? "" : row("about", {}, t("about_title"), [state.me.name, state.me.about && state.me.about.target ? `${levelLabel(state.me.about.level || "never")} → ${levelLabel(state.me.about.target)}` : ""].filter(Boolean).join(" · "))}
         ${state.me.teacher ? row("stats", {}, `📊 ${t("stats")}`, t("stats_sub")) : ""}
       </div>
@@ -2075,6 +2382,7 @@
       site: (data) => openSite(data.path),
       channel: () => { const link = `https://t.me/${CFG.channel}`; if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank"); },
       chat: () => openChat(),
+      fb: () => go("fb", { from: "school" }),
       about: () => go("about"),
       stats: () => go("stats"),
       lang: async (data) => {
@@ -2132,7 +2440,7 @@
     view.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
     const saved = readPlace(); // read while the bot answers
     try {
-      state.me = await api("start");
+      state.me = await api("start", { open: true });
     } catch (error) {
       view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" id="again">${esc(t("retry"))}</button></div>`;
       $("again").addEventListener("click", start);

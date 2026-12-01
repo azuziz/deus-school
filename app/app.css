@@ -13,6 +13,7 @@
   --green: #2f8f5b;
   --green-soft: #d9efe2;
   --blue: #2f6fb5;
+  --ice-soft: #e2eefa;
   --accent: #16181d;
   --on-accent: #fffdf8;
   --radius: 18px;
@@ -32,6 +33,7 @@
   --green: #55b884;
   --green-soft: #17322a;
   --blue: #6ea5e0;
+  --ice-soft: #172638;
   --accent: #f1eee6;
   --on-accent: #121317;
   --shadow: none;
@@ -69,6 +71,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; text-align: i
 #title { flex: 1; min-width: 0; font: 700 15px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #streak { padding: 5px 11px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
 #streak.today { background: var(--gold-soft); color: var(--ink); }
+#streak.cold { background: var(--ice-soft); color: var(--blue); }
 
 /* ---- page */
 #view { flex: 1; padding: 6px 16px calc(28px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 16px; }
@@ -416,3 +419,62 @@ form.typing { gap: 10px; }
 .badge-medal b { font-size: 11px; }
 .badge-medal.won { opacity: 1; background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px var(--gold); }
 .bonus-intro { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: var(--gold-soft); color: var(--ink); font-weight: 700; line-height: 1.4; }
+
+/* DEUS Sprechen: the topic, the clock, the last talks */
+.spr-card { display: grid; gap: 10px; padding: 18px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.spr-card .kicker { margin: 0; color: var(--gold); }
+.spr-card h2 { font-size: 20px; }
+.spr-points { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 1.4; }
+.spr-clock { display: grid; gap: 6px; justify-items: center; padding: 14px 16px; border-radius: var(--radius); background: var(--gold-soft); }
+.spr-clock small { color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
+.spr-clock b { font: 700 40px/1 Unbounded, Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+.spr-clock .meter { width: 100%; }
+.spr-clock.rec { background: var(--red-soft); }
+.link-btn { align-self: center; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: underline; }
+.spr-history { display: grid; gap: 8px; }
+.spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.spr-attempt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.spr-attempt-top em { font-style: normal; font-weight: 800; color: var(--gold); }
+.spr-attempt small { color: var(--muted); font-size: 12px; }
+.spr-scores { display: flex; flex-wrap: wrap; gap: 6px; }
+.spr-scores span { padding: 2px 8px; border-radius: 99px; background: var(--bg-alt); color: var(--muted); font-size: 12px; font-weight: 700; }
+
+/* Feedback */
+.fb-link { align-self: center; margin-top: 4px; padding: 10px 14px; font-size: 14px; color: var(--muted); text-align: center; }
+.fb-text { width: 100%; min-height: 150px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-size: 16px; color: inherit; resize: vertical; outline: none; }
+.fb-text:focus { border-color: var(--ink); }
+.fb-text::placeholder { color: var(--muted); opacity: .7; }
+
+/* Statistics: bars per day and per hour */
+.chart { display: flex; align-items: stretch; gap: 2px; height: 96px; padding: 10px 12px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.chart i { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; }
+.chart span { display: block; width: 100%; }
+.chart span:last-child { border-radius: 3px 3px 0 0; }
+.chart .s { background: var(--gold); }
+.chart .g { background: var(--blue); opacity: .55; }
+.chart-axis { display: flex; justify-content: space-between; gap: 8px; padding: 2px 12px 0; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 5px 0 10px; vertical-align: -1px; }
+.key:first-child { margin-left: 0; }
+.key.s { background: var(--gold); }
+.key.g { background: var(--blue); opacity: .55; }
+
+/* The streak: 🔥 / 🧊, the sparks, how it works */
+.goal { cursor: pointer; }
+.news { padding: 12px 14px; border-radius: var(--radius); background: var(--gold-soft); font-weight: 700; font-size: 14px; text-align: left; }
+.fire-now { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 18px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.fire-big { display: flex; align-items: baseline; gap: 8px; font-size: 44px; line-height: 1; }
+.fire-big b { font: 700 34px/1 Unbounded, Manrope, sans-serif; }
+.fire-now p { color: var(--muted); max-width: 32ch; }
+.sparks { display: flex; gap: 6px; font-size: 22px; }
+.sparks span { filter: grayscale(1); opacity: .3; }
+.sparks span.on { filter: none; opacity: 1; }
+.fire-now small { color: var(--muted); font-size: 13px; }
+
+/* DEUS Sprechen: the paid lock and Sophie's reminder */
+.spr-promo { display: grid; gap: 8px; padding: 20px 18px; border-radius: 24px; background: var(--accent); color: var(--on-accent); }
+.spr-promo .kicker { margin: 0; color: var(--gold); }
+.spr-promo h2 { font-size: 21px; }
+.spr-focus { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--radius); background: var(--gold-soft); }
+.spr-focus .kicker { margin: 0; }
+.spr-focus b { line-height: 1.35; }
+.spr-focus small { color: var(--muted); font-size: 13px; }
