@@ -538,9 +538,6 @@ details[open] .spr-more::after { content: " ▴"; }
 .cal { display: grid; gap: 10px; padding: 14px 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .cal-head { display: flex; justify-content: space-between; align-items: baseline; }
 .cal-head small { color: var(--muted); font-weight: 700; }
-.cal-title { display: flex; align-items: center; gap: 6px; }
-.cal-nav { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--bg-alt); color: var(--ink); font: 700 18px/1 Manrope, sans-serif; cursor: pointer; }
-.cal-nav:disabled { opacity: .3; cursor: default; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
 .cal-wd { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
 .cal-day { display: grid; place-items: center; width: 100%; min-width: 0; aspect-ratio: 1; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -570,3 +567,22 @@ details[open] .spr-more::after { content: " ▴"; }
 
 /* Guests climb: a locked level chip */
 .chip.locked { color: var(--muted); background: var(--bg-alt); border-style: dashed; }
+
+/* Home: the level card (tap: back into the lesson); Progress: the route of levels to the goal */
+.hl { display: grid; gap: 8px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); cursor: pointer; }
+.hl:active { transform: scale(.99); }
+.hl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hl-top .kicker { margin: 0; }
+.hl-top em { font-style: normal; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hl-name { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hl-name b { font: 700 28px/1.05 Unbounded, Manrope, sans-serif; }
+.hl-name .chev { color: var(--muted); flex: none; }
+.hl small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.route { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.route .kicker { margin: 0; }
+.route-row { display: flex; align-items: center; gap: 6px; }
+.route-step { flex: none; padding: 8px 10px; border-radius: 12px; font: 700 14px/1 Unbounded, Manrope, sans-serif; background: var(--bg-alt); color: var(--muted); white-space: nowrap; }
+.route-step.passed { background: var(--green-soft); color: var(--green); }
+.route-step.passed s { text-decoration-thickness: 2px; }
+.route-step.here { background: var(--gold); color: #16181d; }
+.route-line { flex: 1; min-width: 4px; height: 2px; border-radius: 2px; background: var(--line); }

@@ -31,23 +31,10 @@ window.DEUS = {
   // A score can have a 4th value: the text to show instead of "got/max" (used for TestDaF levels).
   // months = preparation time; country (a code from the list below) is shown after the name;
   // next = a later exam/level, shown as "+ exam: level after n months" (months counted from the start);
-  // from = the level they started at, shown as "From A1 to C1: n months" instead of "Preparation".
+  // from = the level they started at, shown as "From A1 to C1: n months" instead of "Preparation";
+  // via = a level reached on the way, shown as "B2 after n months" (months counted from the start).
+  // Order: mixed, the highest levels towards the end; the first two are also on the home page.
   results: [
-    {
-      name: "Nastya K.",
-      exam: "TestDaF",
-      level: "C1",
-      from: "A1",
-      months: 8,
-      scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 5, 5, "TDN 5"], ["Schreiben", 5, 5, "TDN 5"], ["Sprechen", 4, 5, "TDN 4"]],
-    },
-    {
-      name: "Dinara A.",
-      exam: "TestDaF",
-      level: "C1",
-      months: 6,
-      scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 4, 5, "TDN 4"], ["Schreiben", 4, 5, "TDN 4"], ["Sprechen", 4, 5, "TDN 4"]],
-    },
     {
       name: "Parisa M.",
       exam: "Goethe-Zertifikat",
@@ -55,6 +42,13 @@ window.DEUS = {
       months: 4,
       scores: [["Lesen", 83, 100], ["Hören", 70, 100], ["Schreiben", 63, 100], ["Sprechen", 87, 100]],
       next: { exam: "TestDaF Sprechen TDN 5", level: "C1", months: 7 },
+    },
+    {
+      name: "Saidabrorkhon S.",
+      exam: "Goethe-Zertifikat",
+      level: "B1",
+      months: 3,
+      scores: [["Lesen", 70, 100], ["Hören", 80, 100], ["Schreiben", 85, 100], ["Sprechen", 83, 100]],
     },
     {
       name: "Narmina Y.",
@@ -65,19 +59,28 @@ window.DEUS = {
       scores: [["Schriftlich", 179, 225], ["Mündlich", 64, 75], ["Summe", 243, 300]],
     },
     {
-      name: "Saidabrorkhon S.",
-      exam: "Goethe-Zertifikat",
-      level: "B1",
-      months: 3,
-      scores: [["Lesen", 70, 100], ["Hören", 80, 100], ["Schreiben", 85, 100], ["Sprechen", 83, 100]],
-    },
-    {
       name: "Kholniso K.",
       exam: "Goethe-Zertifikat",
       level: "A1",
       months: 2,
       grade: "Gut",
       scores: [["Hören", 14.94, 25], ["Lesen", 24.9, 25], ["Schreiben", 24.9, 25], ["Sprechen", 21.58, 25], ["Gesamt", 86, 100]],
+    },
+    {
+      name: "Dinara A.",
+      exam: "TestDaF",
+      level: "C1",
+      months: 6,
+      scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 4, 5, "TDN 4"], ["Schreiben", 4, 5, "TDN 4"], ["Sprechen", 4, 5, "TDN 4"]],
+    },
+    {
+      name: "Nastya K.",
+      exam: "TestDaF",
+      level: "C1",
+      from: "A1",
+      months: 8,
+      via: { level: "B2", months: 3 },
+      scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 5, 5, "TDN 5"], ["Schreiben", 5, 5, "TDN 5"], ["Sprechen", 4, 5, "TDN 4"]],
     },
   ],
 

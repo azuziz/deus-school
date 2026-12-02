@@ -142,8 +142,10 @@
       })
       .join("");
     const extra = r.next ? `<div class="extra">${esc(t("results.next", { exam: r.next.exam, level: r.next.level, n: dec(r.next.months) }))}</div>` : "";
+    const via = r.via ? t("results.via", { level: r.via.level, n: dec(r.via.months) }) : "";   // a level on the way, before the time to the end
     const who = [r.name, r.country && t("country." + r.country)].filter(Boolean).join(" · ");
-    const months = r.months ? `<span class="months">${esc(r.from ? t("results.fromTo", { from: r.from, level: r.level, n: dec(r.months) }) : t("results.months", { n: dec(r.months) }))}</span>` : "";
+    const time = r.months ? (r.from ? t("results.fromTo", { from: r.from, level: r.level, n: dec(r.months) }) : t("results.months", { n: dec(r.months) })) : "";
+    const months = via || time ? `<span class="months">${esc([via, time].filter(Boolean).join(" · "))}</span>` : "";
     const grade = r.grade ? `<span class="grade">${esc(r.grade)}</span>` : "";
     return `<article class="res">
       <div class="res-top"><span class="lvl">${esc(r.level)}</span><div><div class="exam">${esc(r.exam)}</div><div class="who">${esc(who)}</div></div>${grade}</div>
@@ -152,13 +154,14 @@
   }
 
   const isIntl = (r) => Boolean(r.country) && r.country !== "uz";   // shown on /international/ too
-  // The last card among the certificates: "yours could be next" - a C1 with your name still to come.
+  // The last card among the certificates: "the next one is yours" - a C1 with your name still to come.
   function yourCard() {
-    const rows = [["Lesen", 92], ["Hören", 88], ["Schreiben", 85], ["Sprechen", 95]]
-      .map(([label, pct]) => `<div class="row"><span>${esc(label)}</span><span class="bar"><i style="width:${pct}%"></i></span><b>?</b></div>`).join("");
+    const rows = [["Lesen", 90], ["Hören", 95], ["Schreiben", 90], ["Sprechen", 95]]
+      .map(([label, pct]) => `<div class="row"><span>${esc(label)}</span><span class="bar"><i style="width:${pct}%"></i></span><b>${pct}/100</b></div>`).join("");
     return `<article class="res res-you">
-      <div class="res-top"><span class="lvl">C1</span><div><div class="exam">Goethe-Zertifikat C1</div><div class="who">${esc(t("you.who"))}</div></div><span class="grade">✨ ${esc(t("you.badge"))}</span></div>
+      <div class="res-top"><span class="lvl">C1</span><div><div class="exam">Goethe-Zertifikat C1</div><div class="who">${esc(t("you.who"))}</div></div><span class="grade">${esc(t("you.badge"))}</span></div>
       <div class="scores">${rows}</div>
+      <span class="months">${esc(t("results.months", { n: dec(9) }))}</span>
       <p class="you-text">${esc(t("you.text"))}</p>
       <a class="btn primary" href="${esc(D.links.bot)}" target="_blank" rel="noopener">${esc(t("cta.trial"))}</a>
     </article>`;

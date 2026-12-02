@@ -635,7 +635,6 @@
           <b>${esc(reached ? t("goal_done", { n: game.today }) : streak ? t("goal_todo", { n: streak }) : t("goal_new"))}</b>
           ${missed ? `<small class="goal-more">${esc(t("goal_spark", { n: missed }))}</small>` : ""}
           <small>${esc(t("goal_week", { xp: game.xp_week }))}${game.ahead != null && game.ahead >= 50 ? ` · ${esc(t("goal_ahead", { p: game.ahead }))}` : ""}${game.shields ? ` · ✨ ${game.shields}` : ""}</small>
-          ${reached ? `<small class="goal-more">${esc(t("goal_more"))}</small>` : ""}
         </div>
       </section>`;
   }
@@ -674,10 +673,9 @@
       const total = lad.levels.reduce((sum, level) => sum + level.rounds.length, 0);
       return tile(act, LADDER[game].icon, LADDER[game].name(), `${lad.current.level.toUpperCase()} · ${sub}`, done, total);
     };
-    const forStudents = (locked) => `
-        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, locked ? 0 : me.vocab.topics.length, locked)}
-        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons, locked)}
-        ${locked ? tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true) : tile("rm", "📝", t("rm"), t("rm_sub"))}`;
+    // The teacher's order, two by two: Wortkiste and Wörterbuch, Verbs and the Booster, PrüfungsPhrasen
+    // and DEUS Sprechen. Then DEUS Bonus for students, the open extras for guests.
+    const locked = !me.student;
     view.innerHTML = `
       <section class="hello">
         <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}</h1>
@@ -685,24 +683,27 @@
       ${goalCard(me)}
       ${me.trial ? `<section class="trial"><b>🎁 ${esc(t("trial_title"))}</b><small>${esc(t("trial_left", { n: Math.max(1, Math.ceil((me.trial.until - Date.now() / 1000) / 86400)) }))}</small></section>` : ""}
       ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
-      ${pathCard(me)}
+      ${homeLevelCard(me)}
       <section class="tiles">
-        ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
-        ${me.student ? tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub")) : tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length)}
+        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons, locked)}
         ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
-        ${me.student ? forStudents(false) : `
+        ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
+        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, locked ? 0 : me.vocab.topics.length, locked)}
+        ${locked ? tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true) : tile("rm", "📝", t("rm"), t("rm_sub"))}
+        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}
+        ${me.student ? tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub")) : `
+        ${tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length)}
         ${ladderTile("articles", "art", "der · die · das")}
         ${ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv")}
         ${tile("sophie", "💬", t("sophie"), t("sophie_sub"))}
-        ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}
-        ${forStudents(true)}`}
-        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}
+        ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}`}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
       <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
     handlers = {
       spr: () => go("spr"),
       fire: () => go("fire"),
+      level: (data) => (data.guest ? go("grammar", { level: data.guest }) : resumeLevel()),
       fb: () => go("fb", { from: "home" }),
       verbs: () => enter("verbs"),
       grammar: () => enter("grammar"),
@@ -1450,7 +1451,7 @@
   };
 
   // ---- Wortkiste: the course vocabulary, lesson by lesson (students only; the bot decides)
-  const WK_STEPS = ["cards", "rev", "kol", "prep", "gaps", "links", "articles", "typing", "blitz", "test"];
+  const WK_STEPS = ["cards", "links", "rev", "kol", "prep", "gaps", "articles", "blitz", "typing", "test"];   // the order of a lesson (wortkiste.STEPS)
   const WK_LEARN = ["cards", "rev"];   // for learning, not a check (wortkiste.LEARNING_STEPS): no score
   const WK_ICON = { cards: "🃏", rev: "🔄", articles: "🎯", links: "🔗", kol: "🤝", prep: "🧩", gaps: "✏️", typing: "✍️", blitz: "⚡", test: "🏁" };
   const WK_ROUND = 12;      // questions in the links and typing rounds
@@ -1571,20 +1572,48 @@
     };
   };
 
+  // A lesson's tasks go one after another, in WK_STEPS order; the next lesson comes once all of them are
+  // done - the lesson test aside (it is last and not needed to move on). A task is done once it has a
+  // result. The first task, half of them and all of them each get their own compliment.
+  const wkTasks = (mine) => WK_STEPS.filter((step) => step !== "test" && mine.steps.includes(step));
+  function wkCheer(done, total) {
+    if (!total || !done) return "";
+    if (done >= total) return t("wk_cheer_all");
+    if (done * 2 >= total) return t("wk_cheer_half");
+    return done === 1 ? t("wk_cheer_first") : "";
+  }
+
   VIEWS.wkLesson = ({ level, lesson }) => {
     const info = wkLevel(level), mine = wkLessonInfo(level, lesson), pass = state.me.wortkiste.pass;
     title(`${info.label} · ${mine.label}`);
+    const tasks = wkTasks(mine);
+    const done = tasks.filter((step) => mine.best[step] != null);
+    const nextTask = tasks.find((step) => mine.best[step] == null);
+    const numbers = info.lessons.map((item) => item.n);
+    const nextLesson = info.lessons.find((item) => item.n === numbers[numbers.indexOf(lesson) + 1]);
+    const cheer = wkCheer(done.length, tasks.length);
     view.innerHTML = `
-      <p class="lead">${esc(t(mine.passed ? "wk_lesson_passed" : "wk_rule", { n: pass }))}</p>
+      <section class="level-line">
+        <div><b>${esc(t("wk_tasks_title"))}</b><em>${done.length}/${tasks.length}</em></div>
+        ${bar(done.length, tasks.length, true)}
+        <small>${esc(cheer || t("wk_order_note"))}</small>
+      </section>
       <div class="list">
         ${WK_STEPS.filter((step) => mine.steps.includes(step)).map((step) => {
           const best = mine.best[step];
           const learn = WK_LEARN.includes(step);
           const pill = best == null ? "" : `<span class="pill ${!learn && best >= pass ? "ok" : ""}">${learn ? "✓" : `${best}%`}</span>`;
-          return row("step", { step }, t(`wk_s_${step}`), t(info.german && step === "typing" ? "wk_d_typing_de" : `wk_d_${step}`), pill, { text: WK_ICON[step] });
+          return row("step", { step }, t(`wk_s_${step}`), t(info.german && step === "typing" ? "wk_d_typing_de" : `wk_d_${step}`), pill,
+            { text: WK_ICON[step], cls: step === nextTask ? "gold" : best != null ? "ok" : "" });
         }).join("")}
-      </div>`;
-    handlers = { step: (data) => go("wkStep", { level, lesson, step: data.step }) };
+      </div>
+      ${nextTask ? `<button class="btn" data-act="step" data-step="${nextTask}">▶ ${esc(t("wk_next_task", { task: t(`wk_s_${nextTask}`) }))}</button>`
+        : nextLesson && nextLesson.open ? `<button class="btn" data-act="nextLesson">${esc(t("wk_next_lesson"))} · ${esc(nextLesson.label)}</button>`
+        : nextLesson ? `<p class="fine center-text">${esc(t("wk_next_locked", { n: pass }))}</p>` : ""}`;
+    handlers = {
+      step: (data) => go("wkStep", { level, lesson, step: data.step }),
+      nextLesson: () => swap("wkLesson", { level, lesson: nextLesson.n }),
+    };
   };
 
   // ---- Wortkiste: what the questions are made of
@@ -1714,21 +1743,39 @@
         const passed = !learn && percent >= pass;
         const numbers = info.lessons.map((item) => item.n);
         const next = numbers[numbers.indexOf(lesson) + 1];
-        haptic(passed || learn ? "success" : "error");
+        // The lesson's tasks in order (this one is done now): the button leads to the next task, and to
+        // the next lesson only once every task is done - the lesson test aside.
+        const mine = final ? null : wkLessonInfo(level, lesson);
+        const tasks = mine ? wkTasks(mine) : [];
+        const done = tasks.filter((item) => item === step || mine.best[item] != null);
+        const nextTask = tasks.slice(tasks.indexOf(step) + 1).find((item) => !done.includes(item)) || tasks.find((item) => !done.includes(item));
+        const nextOpen = Boolean(next) && (passed || wkLessonInfo(level, next).open);   // a lesson opens at PASS % in any task
+        const testLeft = Boolean(mine) && step !== "test" && mine.steps.includes("test") && mine.best.test == null;
+        const cheer = wkCheer(done.length, tasks.length);
+        const allDone = tasks.length > 0 && !nextTask;
+        haptic(passed || learn || allDone ? "success" : "error");
         doneScreen({
-          emoji: learn ? "🎉" : passed ? "🏆" : "💪",
+          emoji: allDone ? "🏆" : learn ? "🎉" : passed ? "🏆" : "💪",
           headline: learn ? t("wk_cards_done") : `${percent}%`,
-          lines: learn ? [t(step === "rev" ? "wk_rev_next" : "wk_cards_next")]
-            : [t("wk_right_of", { right, total }), point ? t(passed ? "wk_mix_passed" : "wk_final_not_yet", { n: pass })
-              : final ? t(passed ? "wk_final_passed" : "wk_final_not_yet", { level: info.label, n: pass }) : t(passed ? "wk_passed" : "wk_not_yet", { n: pass })],
+          lines: final ? [t("wk_right_of", { right, total }), point ? t(passed ? "wk_mix_passed" : "wk_final_not_yet", { n: pass })
+            : t(passed ? "wk_final_passed" : "wk_final_not_yet", { level: info.label, n: pass })]
+            : [...(learn ? [] : [t("wk_right_of", { right, total })]), ...(cheer ? [cheer] : []), t("wk_tasks_done", { done: done.length, n: tasks.length }),
+              ...(allDone && next && !nextOpen ? [t("wk_next_locked", { n: pass })] : [])],
           review: mistakes ? mistakeReview(mistakes) : "",
           buttons: final ? [{ act: "again", label: t("wk_final_again") }, { act: "back", label: t("wk_to_level") }] : [
-            ...(passed && next ? [{ act: "next", label: t("wk_next_lesson") }] : []),
+            ...(nextTask ? [{ act: "nextTask", label: t("wk_next_task", { task: t(`wk_s_${nextTask}`) }) }] : nextOpen ? [{ act: "next", label: t("wk_next_lesson") }] : []),
+            ...(allDone && testLeft ? [{ act: "test", label: t("wk_s_test") }] : []),
             { act: "again", label: t("again") },
             { act: "back", label: t("wk_to_lesson") },
           ],
         });
-        handlers = { again: show, back, next: () => { stack.pop(); swap("wkLesson", { level, lesson: next }); } };
+        handlers = {
+          again: show,
+          back,
+          next: () => { stack.pop(); swap("wkLesson", { level, lesson: next }); },
+          nextTask: () => swap("wkStep", { level, lesson, step: nextTask }),
+          test: () => swap("wkStep", { level, lesson, step: "test" }),
+        };
         const before = levelShares();
         const result = await saveResult(point ? "wk_mix_result" : final ? "wk_final_result" : "wk_result",
           point ? { level, mix, right, total } : final ? { level, right, total } : { level, lesson, step, right, total });
@@ -1933,17 +1980,96 @@
     });
   };
 
+  // ---- home: the level the student is in, and about how many days to the next one at their pace.
+  // A tap goes back into the Wortkiste where they left it - their lesson.
+  function homeLevelCard(me) {
+    const path = me.progress.path;
+    if (!path) return guestLevelCard(me);
+    const sub = path.passed >= path.lessons ? t("hl_done", { level: path.label })
+      : path.days_left != null ? (path.next ? t("hl_days", { n: path.days_left, level: path.next }) : t("hl_days_last", { n: path.days_left, level: path.label }))
+      : t("hl_no_pace");
+    return levelButton(t("lv_kicker"), path.label, path.passed, path.lessons, sub, {});
+  }
+
+  // Guests after the trial week: their grammar level, the way they climb (grammarOpen).
+  function guestLevelCard(me) {
+    const level = grammarOpen(me).slice(-1)[0];
+    if (!level) return "";
+    const passed = grammarPassed(me, level);
+    const next = me.grammar.levels[me.grammar.levels.indexOf(level) + 1];
+    const needed = Math.max(0, Math.ceil((passed.total * GUEST_PASS) / 100) - passed.done);
+    return levelButton(t("gl_kicker"), `${t("grammar")} ${level}`, passed.done, passed.total,
+      next ? t("gl_next_locked", { n: needed, level: next }) : t("gl_passed_note", { n: GUEST_PASS }), { guest: level });
+  }
+
+  const levelButton = (kicker, name, done, total, sub, data) => `<button class="hl" type="button" data-act="level"${data.guest ? ` data-guest="${esc(data.guest)}"` : ""}>
+      <span class="hl-top"><span class="kicker">${esc(kicker)}</span><em>${done}/${total}</em></span>
+      <span class="hl-name"><b>${esc(name)}</b><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      ${bar(done, total, true)}
+      <small>${esc(sub)}</small>
+    </button>`;
+
+  /** The lesson the student is in: the last one they worked in while it has tasks left, else the one
+   *  after it (if open). Without any result yet, the last open lesson (where they placed themselves). */
+  function currentLesson(path) {
+    const level = path && wkLevel(path.id);
+    const open = level ? level.lessons.filter((lesson) => lesson.open) : [];
+    if (!open.length) return null;
+    const worked = open.filter((lesson) => Object.keys(lesson.best || {}).length);
+    const last = worked.length ? worked[worked.length - 1] : open[open.length - 1];
+    if (wkTasks(last).some((step) => last.best[step] == null)) return last;
+    const after = level.lessons[level.lessons.indexOf(last) + 1];
+    return after && after.open ? after : last;
+  }
+
+  /** Where "continue" leads: the Wortkiste lesson of their level the student was in last (the app
+   *  remembers it), else their current lesson. */
+  function resumeLesson(path) {
+    const level = path && wkLevel(path.id);
+    if (!level) return null;
+    const kept = keptPath(place.paths.wk).filter((entry) => entry.view === "wkLesson" && entry.params.level === path.id).pop();
+    const last = kept && level.lessons.find((lesson) => lesson.n === kept.params.lesson && lesson.open);
+    return last || currentLesson(path);
+  }
+
+  /** Back into the Wortkiste at that lesson; Back leads up through the level and the Wortkiste. */
+  function resumeLevel() {
+    const path = state.me.progress.path;
+    if (!path) return go("wk");
+    const lesson = resumeLesson(path);
+    if (!lesson) return go("wkLevel", { level: path.id });
+    stack.push({ view: "wk", params: {} }, { view: "wkLevel", params: { level: path.id } }, { view: "wkLesson", params: { level: path.id, lesson: lesson.n } });
+    render(true);
+  }
+
+  /** The way to the goal as levels (Progress tab): the ones behind crossed out, the current one marked,
+   *  up to the level the student wants to reach. */
+  function routeCard(me) {
+    const levels = ["a1", "a2", "b1", "b2", "c1"];
+    const path = me.progress.path;
+    const now = path ? path.id.slice(0, 2) : String(grammarOpen(me).slice(-1)[0] || "").toLowerCase();
+    if (!levels.includes(now)) return "";
+    const target = levels.includes((me.about || {}).target) ? me.about.target : "c1";
+    const last = Math.max(levels.indexOf(target), levels.indexOf(now));
+    return `<section class="route">
+        <p class="kicker">${esc(t("route_title", { target: target.toUpperCase() }))}</p>
+        <div class="route-row">${levels.slice(0, last + 1).map((code, i) => {
+          const where = i < levels.indexOf(now) ? "passed" : code === now ? "here" : "ahead";
+          return `<span class="route-step ${where}">${where === "passed" ? `<s>${code.toUpperCase()}</s> ✓` : code.toUpperCase()}</span>`;
+        }).join(`<i class="route-line" aria-hidden="true"></i>`)}</div>
+      </section>`;
+  }
+
   // ---- progress: the level screen (level_path.py) - the DEUS level with its Wortkiste lessons and
   // the pace through it, this week in numbers, the month's streak calendar, this week's top 5.
   const PACE_ICON = { turbo: "🚀", golden: "✨", sloth: "🦥", stop: "🧊" };
 
   function levelCard(me) {
     const path = me.progress.path;
-    if (!path) return pathCard(me);   // guests after the trial week: the way to their goal
+    if (!path) return guestLevelCard(me);   // guests after the trial week: their grammar level
     const pace = path.pace;
     const week = path.week;
-    const level = wkLevel(path.id);
-    const lesson = level && path.next_lesson ? level.lessons.find((item) => item.n === path.next_lesson) : null;
+    const lesson = resumeLesson(path);
     const weekLine = week.passed < week.golden ? t("lv_week_golden", { done: week.passed, n: week.golden })
       : week.passed < week.turbo ? t("lv_week_turbo", { done: week.passed, n: week.turbo }) : t("lv_week_top", { done: week.passed });
     const weekGoal = week.passed < week.golden ? week.golden : week.turbo;
@@ -1961,12 +2087,9 @@
       </section>`;
   }
 
-  /** The month as a calendar: 🔥 days with an exercise, ✨ days a spark covered (gamify.calendar).
-   *  ‹ › switch to the month before and back. */
-  let calendarBack = false;
-  function calendarCard(current) {
-    if (!current) return "";
-    const month = calendarBack && current.previous ? current.previous : current;
+  /** This month as a calendar: 🔥 days with an exercise, ✨ days a spark covered (gamify.calendar). */
+  function calendarCard(month) {
+    if (!month) return "";
     const [year, number] = month.month.split("-").map(Number);
     const locale = state.lang === "uz" ? "uz-Latn" : state.lang;
     let name = "";
@@ -1976,15 +2099,11 @@
     });
     const cells = [...Array(month.first_weekday)].map(() => `<span class="cal-day empty"></span>`);
     for (let day = 1; day <= month.days; day += 1) {
-      const kind = month.fire.includes(day) ? "fire" : month.spark.includes(day) ? "spark" : month.today && day > month.today ? "later" : "";
+      const kind = month.fire.includes(day) ? "fire" : month.spark.includes(day) ? "spark" : day > month.today ? "later" : "";
       cells.push(`<span class="cal-day ${kind} ${day === month.today ? "today" : ""}">${kind === "fire" ? "🔥" : kind === "spark" ? "✨" : day}</span>`);
     }
-    const arrow = (act, label, on) => `<button class="cal-nav" type="button" data-act="${act}" aria-label="${label}" ${on ? "" : "disabled"}>${label}</button>`;
     return `<section class="cal">
-        <div class="cal-head">
-          <div class="cal-title">${arrow("calBack", "‹", !calendarBack && current.previous)}<b>${esc(name.charAt(0).toUpperCase() + name.slice(1))}</b>${arrow("calNow", "›", calendarBack)}</div>
-          <small>🔥 ${month.fire.length}${month.spark.length ? ` · ✨ ${month.spark.length}` : ""}</small>
-        </div>
+        <div class="cal-head"><b>${esc(name.charAt(0).toUpperCase() + name.slice(1))}</b><small>🔥 ${month.fire.length}${month.spark.length ? ` · ✨ ${month.spark.length}` : ""}</small></div>
         <div class="cal-grid">${weekdays.map((day) => `<span class="cal-wd">${esc(day)}</span>`).join("")}${cells.join("")}</div>
       </section>`;
   }
@@ -2008,6 +2127,7 @@
     const stat = (value, label, cls) => `<div class="stat ${cls || ""}"><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
     const level = p.level_check || p.level;
     view.innerHTML = `
+      ${routeCard(me)}
       ${levelCard(me)}
       <h3 class="section">${esc(t("pr_week"))}</h3>
       <section class="stats">
@@ -2043,10 +2163,9 @@
     handlers = {
       mistakes: () => go("deck", { kind: "mistakes" }),
       chat: () => openChat(),
-      continue: () => { const path = p.path; if (path && path.next_lesson) go("wkLesson", { level: path.id, lesson: path.next_lesson }); },
+      continue: resumeLevel,
+      level: (data) => go("grammar", { level: data.guest }),
       about: () => go("about"),
-      calBack: () => { calendarBack = true; haptic("tap"); show(); },
-      calNow: () => { calendarBack = false; haptic("tap"); show(); },
     };
   };
 
@@ -2125,33 +2244,6 @@
   // changeable in the School tab. The goal drives the path card on the home screen; a student's
   // level opens the Wortkiste levels below it.
   const CEFR = ["a1", "a2", "b1", "b2", "c1"];
-
-  /** How far along the way from the student's level to their goal: grammar topics and (students)
-   *  Wortkiste lessons of those levels, done of all. */
-  function goalPath(me) {
-    const about = me.about || {};
-    const to = CEFR.indexOf(about.target);
-    if (to < 0) return null;
-    const from = Math.min(to, Math.max(0, CEFR.indexOf(about.level)));
-    const inRange = (code) => { const i = CEFR.indexOf(String(code || "").slice(0, 2).toLowerCase()); return i >= from && i <= to; };
-    let done = 0, total = 0;
-    for (const topic of me.grammar.topics) if (inRange(topic.level)) { total += 1; if (me.grammar.done[topic.id]) done += 1; }
-    if (me.student) for (const level of me.wortkiste.levels) {
-      if (level.ready && inRange(level.id)) for (const lesson of level.lessons) { total += 1; if (lesson.passed) done += 1; }
-    }
-    return total ? { done, total, target: about.target } : null;
-  }
-
-  function pathCard(me) {
-    const path = goalPath(me);
-    if (!path) return "";
-    const percent = Math.floor((100 * path.done) / path.total);
-    return `<section class="path">
-        <div class="path-top"><b>🎯 ${esc(t("path_title", { target: levelLabel(path.target) }))}</b><em>${percent}%</em></div>
-        ${bar(path.done, path.total, true)}
-        <small>${esc(t(path.done >= path.total ? "path_done" : percent >= 75 ? "path_s75" : percent >= 50 ? "path_s50" : percent >= 25 ? "path_s25" : "path_s0"))}</small>
-      </section>`;
-  }
 
   VIEWS.about = (params, entry) => {
     const me = state.me;
