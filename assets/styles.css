@@ -129,11 +129,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .chat-head b { display: block; font-size: 15px; }
 .chat-head small { color: var(--muted); font-size: 12px; }
-.ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #229ed9; color: #fff; font: 700 16px Unbounded, sans-serif; }
+.ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; object-fit: cover; flex: none; background: #229ed9; color: #fff; font: 700 16px Unbounded, sans-serif; }
 .chat-body { padding: 18px; background: var(--bg-alt); }
 .msg { background: var(--card); border-radius: 14px 14px 14px 4px; padding: 12px 14px; font-size: 14px; max-width: 92%; }
 .kb { display: grid; gap: 6px; margin-top: 10px; }
-.kb span { text-align: center; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--card) 60%, transparent); border: 1px solid var(--line); }
+.kb a { display: block; text-align: center; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 600; color: inherit; text-decoration: none; background: color-mix(in srgb, var(--card) 60%, transparent); border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+.kb a:hover, .kb a:focus-visible { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--card)); }
 
 /* sections */
 .sec { padding: 72px 0; }
@@ -260,12 +261,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .chat .dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes blink { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
 .chat.typing .dots { display: flex; }
-.chat.typing .msg, .chat.typing .kb span { display: none; }
+.chat.typing .msg, .chat.typing .kb a { display: none; }
 .chat .msg { animation: pop .4s ease both; }
-.chat .kb span { animation: pop .4s ease both; }
-.chat .kb span:nth-child(1) { animation-delay: .25s; }
-.chat .kb span:nth-child(2) { animation-delay: .4s; }
-.chat .kb span:nth-child(3) { animation-delay: .55s; }
+.chat .kb a { animation: pop .4s ease both; }
+.chat .kb a:nth-child(1) { animation-delay: .25s; }
+.chat .kb a:nth-child(2) { animation-delay: .4s; }
+.chat .kb a:nth-child(3) { animation-delay: .55s; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 
 /* scroll reveal (classes are added by app.js, so without JS nothing is hidden) */

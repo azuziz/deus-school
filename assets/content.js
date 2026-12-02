@@ -5,6 +5,10 @@
 window.DEUS = {
   links: {
     bot: "https://t.me/attemptobot?start=site",
+    // the buttons of Sophie's message on the home page: the bot opens right there (handler.START_INTENTS)
+    botTrial: "https://t.me/attemptobot?start=trial",
+    botPractice: "https://t.me/attemptobot?start=practice",
+    botInfo: "https://t.me/attemptobot?start=info",
     app: "https://t.me/attemptobot?startapp", // opens the DEUS Lernen app inside Telegram
     clubVote: "https://t.me/attemptobot?startapp=club", // the app's Sprachclub topics (vote or suggest)
     clubCloud: "https://mw2c5sew2c.execute-api.ap-south-1.amazonaws.com/Prod/app/club_cloud", // the topics, public, read-only

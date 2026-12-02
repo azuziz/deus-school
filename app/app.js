@@ -673,30 +673,35 @@
       const total = lad.levels.reduce((sum, level) => sum + level.rounds.length, 0);
       return tile(act, LADDER[game].icon, LADDER[game].name(), `${lad.current.level.toUpperCase()} · ${sub}`, done, total);
     };
-    // The teacher's order, two by two: Wortkiste and Wörterbuch, Verbs and the Booster, PrüfungsPhrasen
-    // and DEUS Sprechen. Then DEUS Bonus for students, the open extras for guests.
-    const locked = !me.student;
+    // Students: the teacher's order, two by two - Wortkiste and Wörterbuch, Verbs and the Booster,
+    // PrüfungsPhrasen and DEUS Sprechen, then DEUS Bonus. Guests: their own exercises first, then the
+    // students' sections, which they see with a lock.
     view.innerHTML = `
       <section class="hello">
         <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}</h1>
       </section>
       ${goalCard(me)}
-      ${me.trial ? `<section class="trial"><b>🎁 ${esc(t("trial_title"))}</b><small>${esc(t("trial_left", { n: Math.max(1, Math.ceil((me.trial.until - Date.now() / 1000) / 86400)) }))}</small></section>` : ""}
       ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
       ${homeLevelCard(me)}
-      <section class="tiles">
-        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons, locked)}
+      <section class="tiles">${me.student ? `
+        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons)}
         ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
         ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
-        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, locked ? 0 : me.vocab.topics.length, locked)}
-        ${locked ? tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true) : tile("rm", "📝", t("rm"), t("rm_sub"))}
+        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, me.vocab.topics.length)}
+        ${tile("rm", "📝", t("rm"), t("rm_sub"))}
         ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}
-        ${me.student ? tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub")) : `
+        ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : `
+        ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
         ${tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length)}
+        ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
         ${ladderTile("articles", "art", "der · die · das")}
         ${ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv")}
         ${tile("sophie", "💬", t("sophie"), t("sophie_sub"))}
-        ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}`}
+        ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}
+        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, true)}
+        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true)}
+        ${tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true)}
+        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}`}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
       <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
@@ -2249,7 +2254,7 @@
     const me = state.me;
     const about = me.about || {};
     // DEUS students say which level of the course they are in (a Wortkiste level), guests their German level.
-    const enrolled = me.student && !me.trial;
+    const enrolled = me.student;
     const answers = entry.answers || (entry.answers = { name: about.name || me.name || "", level: about.level, deus: about.deus_level, target: about.target, hide: Boolean(about.hide_name), step: 0 });
     const cefrOf = (deus) => (deus ? deus.slice(0, 2) : null);
     title(t("about_title"));
@@ -2555,7 +2560,11 @@
     const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(t("spr_msg"))}`;
     if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
   };
-  const premium = () => state.me.premium || { eur: 25, stars: 0, som: 0, card: false };
+  const premium = () => state.me.premium || { eur: 25, stars: 0, som: 0, card: false, offer: null };
+  // The launch offer (payments.offer): the regular price crossed out, and the places left (a true number).
+  const offerLine = (p) => (p.offer ? `<p class="offer">${esc(t("premium_offer", { places: p.offer.places, left: p.offer.left }))}</p>` : "");
+  const priceLine = (p) => (p.offer ? `<p class="premium-price"><s>${esc(String(p.offer.was))} €</s> ${esc(t("premium_offer_line", { eur: p.eur, was: p.offer.was }))}</p>`
+    : `<p class="premium-price">${esc(t("premium_price_line", { eur: p.eur }))}</p>`);
   const somText = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   function sprLocked(entry) {
@@ -2566,7 +2575,8 @@
       <div class="intro-blocks">
         ${[["🗓", "spr_promo_1"], ["🎯", "spr_promo_2"], ["📈", "spr_promo_3"], ["🔥", "spr_promo_4"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(t(key))}</p></div></div>`).join("")}
       </div>
-      <p class="premium-price">${esc(t("premium_price_line", { eur: premium().eur }))}</p>
+      ${priceLine(premium())}
+      ${offerLine(premium())}
       <button class="btn" data-act="get">💎 ${esc(t("spr_get"))}</button>`;
     handlers = { get: () => go("premiumPay") };
   }
@@ -2576,7 +2586,7 @@
   VIEWS.premiumPay = (params, entry) => {
     title("Premium");
     const p = premium();
-    view.innerHTML = `<p class="lead">${esc(t("premium_how"))}</p>
+    view.innerHTML = `${offerLine(p)}<p class="lead">${esc(t("premium_how"))}</p>
       <div class="list">
         ${p.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: p.stars })) : ""}
         ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(p.som)} ${t("premium_som")}*`) : ""}
@@ -2811,11 +2821,11 @@
     title("DEUS");
     // The motto for everyone - big for students, who have no trial-lesson offer under it.
     view.innerHTML = `
-      <section class="motto ${state.me.student && !state.me.trial ? "big" : ""}">
+      <section class="motto ${state.me.student ? "big" : ""}">
         <p class="kicker">DEUS</p>
         <h2>${esc(t("motto_title"))}</h2>
       </section>
-      ${state.me.student && !state.me.trial ? "" : `<section class="promo">
+      ${state.me.student ? "" : `<section class="promo">
         <p class="kicker">DEUS digital school</p>
         <h2>${esc(t("promo_title"))}</h2>
         <p>${esc(t("promo_text"))}</p>
@@ -2832,7 +2842,7 @@
         ${state.me.teacher ? row("stats", {}, `📊 ${t("stats")}`, t("stats_sub")) : ""}
       </div>
       <div class="list">${row("settings", {}, `⚙️ ${t("settings")}`, t("settings_sub"))}</div>
-      ${state.me.student && !state.me.trial ? `<p class="badge">🎓 ${esc(t("student_badge"))}</p>` : ""}`;
+      ${state.me.student ? `<p class="badge">🎓 ${esc(t("student_badge"))}</p>` : ""}`;
     handlers = {
       trial: () => openChat("trial"),
       site: (data) => openSite(data.path),
