@@ -225,7 +225,7 @@
     const lesson = () => { const level = wkLevel(p.level); return me.student && level && level.ready ? level : null; };
     switch (entry && entry.view) {
       case "verbs": case "grammar": return true;
-      case "part": return me.verbs.parts.some((part) => part.part === p.part);
+      case "part": return me.verbs.parts.some((part) => part.part === p.part) && verbOpen(me, p.part);
       case "topic": return me.grammar.topics.some((topic) => topic.id === p.id);
       case "vocab": case "wk": case "spr": return Boolean(me.student);
       case "rm": case "rmLevel": case "rmExam": case "rmList": return true;   // the exam phrases are open to everyone
@@ -510,6 +510,31 @@
   }
 
   /** Fill the reward box of the done screen that is showing now (if the student is still on it). */
+  // Guests climb level by level (students and the trial week have everything): grammar up to their
+  // own level, and the next one once GUEST_PASS of the topics of the last open level have a result of
+  // GUEST_PASS % or more; a verb level once the one before is learned. Nothing opened ever closes:
+  // what is open is worked out from results, and results only grow.
+  const GUEST_PASS = 80;
+  const grammarPassed = (me, level) => {
+    const topics = me.grammar.topics.filter((topic) => topic.level === level);
+    return { done: topics.filter((topic) => (me.grammar.done[topic.id] || {}).best >= GUEST_PASS).length, total: topics.length };
+  };
+  function grammarOpen(me) {
+    const levels = me.grammar.levels;
+    if (me.student) return levels;
+    const own = String((me.progress && (me.progress.level_check || me.progress.level)) || "").toUpperCase();
+    let top = Math.max(0, levels.indexOf(own));
+    while (top < levels.length - 1) {
+      const { done, total } = grammarPassed(me, levels[top]);
+      if (!total || done * 100 < total * GUEST_PASS) break;
+      top += 1;
+    }
+    return levels.slice(0, top + 1);
+  }
+  const verbOpen = (me, part) => me.student || part === 1 || me.verbs.learned.includes(part) || me.verbs.learned.includes(part - 1);
+  const openKeys = (me) => [...grammarOpen(me).map((level) => `grammar:${level}`), ...me.verbs.parts.filter((part) => verbOpen(me, part.part)).map((part) => `verbs:${part.part}`)];
+  let openBefore = null;   // what was open when the last result came in
+
   function showReward(reward, before, key) {
     const box = $("reward");
     if (!box || !reward) return;
@@ -524,6 +549,15 @@
     else if (reward.today >= 5) lines.push(`<b>${esc(t("rw_many", { n: reward.today }))}</b>`);
     else if (reward.today > 2) lines.push(esc(t("rw_more", { n: reward.today })));
     if (reward.shield_won) lines.push(esc(t("rw_spark_won", { n: reward.shields, m: (game && game.spark_max) || 5 })));
+    // A new level that this result opened (guests), and a word of praise for a good result.
+    const open = openKeys(state.me);
+    const opened = openBefore ? open.filter((item) => !openBefore.includes(item)) : [];
+    openBefore = open;
+    for (const item of opened) {
+      const [kind, id] = item.split(":");
+      lines.unshift(`<b>${esc(t("rw_opened", { level: kind === "grammar" ? `${t("grammar")} ${id}` : `${t("verbs")} · ${t("level")} ${id}` }))}</b>`);
+    }
+    if (reward.xp > 10) lines.push(esc(t(`rw_praise_${1 + Math.floor(Math.random() * 5)}`)));   // 80 % or more (gamify.points)
     lines.push(esc(reward.ahead != null && reward.ahead >= 50 ? t("rw_ahead", { p: reward.ahead }) : t("rw_climb")));
     const stone = before ? milestone(before) : null;
     box.innerHTML = `
@@ -694,15 +728,21 @@
       <p class="lead">${esc(t("verbs_intro", { n: total }))}</p>
       <div class="list">
         ${verbs.mistakes.length ? row("mistakes", {}, t("mistakes"), t("mistakes_sub"), `<span class="pill red">${verbs.mistakes.length}</span>`, { text: "!", cls: "red" }) : ""}
-        ${row("supertest", {}, "Supertest", t("supertest_sub", { n: verbs.supertest }), "", { text: "★", cls: "gold" })}
+        ${state.me.student || verbs.parts.every((part) => verbs.learned.includes(part.part))
+          ? row("supertest", {}, "Supertest", t("supertest_sub", { n: verbs.supertest }), "", { text: "★", cls: "gold" })
+          : row("supertestLocked", {}, "Supertest", t("supertest_sub", { n: verbs.supertest }), `<span class="pill">🔒</span>`, { text: "★" })}
       </div>
       <h3 class="section">${esc(t("levels"))}</h3>
       <div class="list">
-        ${verbs.parts.map((part) => row("part", { part: part.part }, `${t("level")} ${part.part}`, `${part.first} – ${part.last}`,
-          `<span class="count">${part.count}</span>`, verbs.learned.includes(part.part) ? { text: "✓", cls: "ok" } : { text: String(part.part) })).join("")}
+        ${verbs.parts.map((part) => verbOpen(state.me, part.part)
+          ? row("part", { part: part.part }, `${t("level")} ${part.part}`, `${part.first} – ${part.last}`,
+            `<span class="count">${part.count}</span>`, verbs.learned.includes(part.part) ? { text: "✓", cls: "ok" } : { text: String(part.part), cls: "gold" })
+          : row("partLocked", { part: part.part }, `${t("level")} ${part.part}`, `${part.first} – ${part.last}`, `<span class="pill">🔒</span>`, { text: String(part.part) })).join("")}
       </div>`;
     handlers = {
       part: (data) => go("part", { part: Number(data.part) }),
+      partLocked: (data) => toast(t("vl_locked", { n: Number(data.part) - 1 })),
+      supertestLocked: () => toast(t("vl_super_locked", { n: verbs.parts.length })),
       supertest: () => go("deck", { kind: "supertest" }),
       mistakes: () => go("deck", { kind: "mistakes" }),
     };
@@ -987,11 +1027,23 @@
     title(t("grammar"));
     const known = (state.me.progress.level_check || state.me.progress.level || "").toUpperCase();
     // The level last looked at is part of the place the app remembers; the first time it's the student's own.
-    if (!grammar.levels.includes(params.level)) params.level = grammar.levels.includes(known) ? known : grammar.levels[0];
+    const open = grammarOpen(state.me);
+    if (!open.includes(params.level)) params.level = open.includes(known) ? known : open[open.length - 1];
     const draw = () => {
       const topics = grammar.topics.filter((topic) => topic.level === params.level);
+      const passed = grammarPassed(state.me, params.level);
+      const index = grammar.levels.indexOf(params.level);
+      const next = grammar.levels[index + 1];
+      const needed = Math.ceil((passed.total * GUEST_PASS) / 100);
       view.innerHTML = `
-        <div class="chips">${grammar.levels.map((level) => `<button class="chip ${level === params.level ? "on" : ""}" data-act="level" data-level="${level}">${level}</button>`).join("")}</div>
+        <div class="chips">${grammar.levels.map((level) => open.includes(level)
+          ? `<button class="chip ${level === params.level ? "on" : ""}" data-act="level" data-level="${level}">${level}</button>`
+          : `<button class="chip locked" data-act="lockedLevel" data-level="${level}">🔒 ${level}</button>`).join("")}</div>
+        <section class="level-line">
+          <div><b>${esc(t("gl_level", { level: params.level }))}</b><em>${passed.done}/${passed.total}</em></div>
+          ${bar(passed.done, passed.total, true)}
+          <small>${esc(state.me.student || !next ? t("gl_passed_note", { n: GUEST_PASS }) : open.includes(next) ? t("gl_next_open", { level: next }) : t("gl_next_locked", { n: Math.max(0, needed - passed.done), level: next }))}</small>
+        </section>
         <div class="list">
           ${topics.map((topic) => {
             const done = grammar.done[topic.id];
@@ -1001,6 +1053,10 @@
     };
     handlers = {
       level: (data) => { params.level = data.level; haptic("tap"); draw(); notePlace(true); },
+      lockedLevel: (data) => {
+        const before = grammar.levels[grammar.levels.indexOf(data.level) - 1];
+        toast(t("gl_locked", { level: before, n: GUEST_PASS }));
+      },
       topic: (data) => go("topic", { id: data.id }),
     };
     draw();
@@ -2380,8 +2436,12 @@
       </section>`;
   }
 
+  // The first talk explains itself: a bubble on each step says what to tap and what comes next. They
+  // are gone once the first feedback is in - from then on the student knows the way.
+  const sprHint = (on, key, way) => (on ? `<div class="hint ${way || "down"}" role="note">${esc(t(key))}</div>` : "");
+
   // This week of the course: how many talks are done, the month's focus, the topics to tap.
-  function sprWeek(data) {
+  function sprWeek(data, hint) {
     const p = data.program;
     const daysLeft = p.week_ends ? Math.max(1, Math.ceil((p.week_ends - data.now) / 86400)) : 0;
     const done = p.done >= p.target;
@@ -2392,6 +2452,7 @@
         ${bar(p.done, p.target, true)}
         <small>🎯 ${esc(t("spr_month", { n: p.month }))}: ${esc(t(`spr_mfocus_${p.month}`))}</small>
       </section>
+      ${hint || ""}
       <div class="list">${p.topics.map((item, i) => row("topic", { id: item.id }, item.title, t(item.level === "b1" ? "spr_kind_b1" : "spr_kind_b2"),
         "", { text: item.done ? "✓" : String(i + 1), cls: item.done ? "ok" : "gold" })).join("")}</div>
       ${p.finished ? `<p class="fine center-text">${esc(t("spr_finished", { n: p.weeks }))}</p>` : ""}`;
@@ -2553,10 +2614,12 @@
             .map(([icon, text]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(text)}</p></div></div>`).join("")}
         </div>`;
       const fresh = data.history[0] && data.now - data.history[0].at < 3600;   // the feedback that just came: open
+      const firstDone = data.history.length === 1 && fresh;
       view.innerHTML = `
         ${howTo}
+        ${sprHint(firstDone, "spr_hint_after")}
         ${sprReminder(data.reminder, false)}
-        ${sprWeek(data)}
+        ${sprWeek(data, sprHint(!data.history.length, "spr_hint_topic"))}
         ${sprProgress(data)}
         ${data.left ? "" : `<p class="fine center-text">${esc(t("spr_none_left"))}</p>`}
         ${data.history.length ? `<h3 class="section">${esc(t("spr_history"))}</h3><div class="spr-history">${data.history.map((attempt, i) => sprAttempt(attempt, i === 0 && fresh)).join("")}</div>` : ""}`;
@@ -2570,6 +2633,7 @@
     }
 
     const topic = session.topic;
+    const first = !data.history.length;   // the first talk: the bubbles explain each step
     const card = `<section class="spr-card">
         <p class="kicker">${esc(session.info.exam)} · ${esc(session.info.part)}</p>
         <h2>${esc(topic.title)}</h2>
@@ -2595,10 +2659,12 @@
         ${sprReminder(data.reminder, true)}
         <div class="spr-clock"><small>⏳ ${esc(t("spr_prep"))}</small><b id="sprClock">${mmss(session.prep_end - now())}</b>
           <span class="meter"><i id="sprMeter" style="width:${Math.max(0, (100 * (session.prep_end - now())) / data.prep)}%"></i></span></div>
+        ${sprHint(first, "spr_hint_prep")}
         <div class="actions two">
           <button class="btn ghost" data-act="rm">📝 ${esc(t("rm"))}</button>
           <button class="btn ghost" data-act="booster">🧠 Booster</button>
         </div>
+        ${sprHint(first, "spr_hint_begin")}
         <button class="btn" data-act="ready">🎙 ${esc(t("spr_begin"))}</button>
         <p class="fine center-text">${esc(t("spr_begin_note", { n: data.record / 60 }))}</p>
         <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
@@ -2621,6 +2687,7 @@
     if (session.sent) {
       view.innerHTML = `${card}
         <div class="panel center-text"><div class="done-emoji">🎧</div><p>${esc(t("spr_sent"))}</p></div>
+        ${sprHint(first, "spr_hint_sent", "up")}
         <button class="btn" data-act="chat">${esc(t("spr_open_chat"))}</button>`;
       handlers = { chat: toChat };
       entry.timer = setInterval(() => {
@@ -2640,6 +2707,7 @@
     view.innerHTML = `${card}
       <div class="spr-clock rec"><small>🎙 ${esc(t("spr_rec_title"))}</small><b id="sprClock">${mmss(session.deadline - now())}</b></div>
       <p class="lead center-text">${esc(t("spr_rec_text"))}</p>
+      ${sprHint(first, "spr_hint_record")}
       <button class="btn" data-act="chat">${esc(t("spr_open_chat"))}</button>
       <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
     handlers = { chat: toChat, cancel };
@@ -2695,6 +2763,12 @@
       <h3 class="section">${esc(t("set_design"))}</h3>
       ${segment("theme", [["auto", t("theme_auto")], ["light", t("theme_light")], ["dark", t("theme_dark")]], themeChoice)}
       <p class="fine">${esc(t("theme_note"))}</p>
+      ${canFullscreen ? `<div class="list">
+        <button class="row" type="button" data-act="full">
+          <span class="row-text"><b>⛶ ${esc(t("fs_row"))}</b><small>${esc(t("fs_note"))}</small></span>
+          <span class="switch ${fullChoice === "on" ? "on" : ""}" role="switch" aria-checked="${fullChoice === "on"}"><i></i></span>
+        </button>
+      </div>` : ""}
       <h3 class="section">${esc(t("language"))}</h3>
       ${segment("lang", me.languages.map((code) => [code, t(`lang_${code}`)]), state.lang)}
       <p class="fine">${esc(t("language_note"))}</p>
@@ -2706,10 +2780,14 @@
         </button>
         ${row("notify", {}, t("notify_row"), "")}
       </div>
+      <h3 class="section">${esc(t("set_app"))}</h3>
+      <div class="list">
+        ${row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
+        ${row("share", {}, `📤 ${t("share_row")}`, "")}
+      </div>
       <h3 class="section">${esc(t("set_support"))}</h3>
       <div class="list">
         ${row("fb", {}, `💬 ${t("support_row")}`, t("fb_sub"))}
-        ${row("share", {}, `📤 ${t("share_row")}`, "")}
       </div>`;
     handlers = {
       theme: (d) => { setTheme(d.code); haptic("tap"); show(); },
@@ -2741,12 +2819,44 @@
         show();
       },
       notify: () => go("notify"),
+      home: () => go("homescreen"),
+      full: () => { setFullscreen(fullChoice === "on" ? "off" : "on"); haptic("tap"); show(); },
       fb: () => go("fb", { from: "settings" }),
       share: () => {
         const link = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${CFG.bot}?startapp`)}&text=${encodeURIComponent(t("share_text"))}`;
         if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
       },
     };
+  };
+
+  // An icon on the phone's home screen that opens the app (Telegram's addToHomeScreen, Bot API 8.0).
+  // On Android Telegram asks where to put it; on an iPhone it opens Safari, where Share → «На экран
+  // «Домой»» does it - the steps and a short video show that.
+  VIEWS.homescreen = (params, entry) => {
+    title(t("hs_row"));
+    const platform = IN_TELEGRAM ? tg.platform : "";
+    const android = platform === "android", phone = android || platform === "ios";
+    const can = IN_TELEGRAM && typeof tg.addToHomeScreen === "function" && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0");
+    const draw = (status) => {
+      view.innerHTML = `
+        <p class="lead">${esc(t("hs_lead"))}</p>
+        ${status === "added" ? `<div class="panel center-text"><div class="done-emoji">✅</div><p>${esc(t("hs_added"))}</p></div>` : ""}
+        ${android ? `<p>${esc(t("hs_android"))}</p>` : `
+          <ol class="hs-steps">${["hs_ios_1", "hs_ios_2", "hs_ios_3"].map((key) => `<li>${esc(t(key))}</li>`).join("")}</ol>
+          <video class="hs-video" src="media/homescreen_ios.mp4" controls playsinline muted preload="metadata"></video>`}
+        ${status !== "added" ? `<button class="btn" data-act="add">📲 ${esc(t("hs_add"))}</button>` : ""}
+        ${phone ? "" : `<p class="fine">${esc(t("hs_phone_only"))}</p>`}`;
+      handlers = {
+        add: () => {
+          if (!can) { toast(t(phone ? "hs_update" : "hs_phone_only")); return; }
+          try { tg.addToHomeScreen(); } catch (e) { toast(t("hs_update")); }
+        },
+      };
+    };
+    draw(null);
+    if (can && typeof tg.checkHomeScreenStatus === "function") {
+      try { tg.checkHomeScreenStatus((status) => { if (current() === entry) draw(status); }); } catch (e) { /* older clients */ }
+    }
   };
 
   // What Sophie sends to the chat, in one list - the app itself sends nothing.
@@ -2766,6 +2876,29 @@
     state.lang = LANGS.includes(code) ? code : "en";
     document.documentElement.lang = state.lang;
     for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
+  }
+
+  // Full screen, on phones: the app takes the whole screen without Telegram's header. Telegram's own
+  // buttons then float over the top; the bar keeps clear of them (--tg-content-safe-area-inset-top).
+  const FULL_KEY = "deus_fullscreen";
+  const canFullscreen = IN_TELEGRAM && ["ios", "android"].includes(tg.platform) && typeof tg.requestFullscreen === "function"
+    && Boolean(tg.isVersionAtLeast) && tg.isVersionAtLeast("8.0");
+  let fullChoice = "on";
+  try { if (localStorage.getItem(FULL_KEY) === "off") fullChoice = "off"; } catch (e) { /* private mode */ }
+
+  function applyFullscreen() {
+    if (!canFullscreen) return;
+    try {
+      if (fullChoice === "on" && !tg.isFullscreen) tg.requestFullscreen();
+      else if (fullChoice === "off" && tg.isFullscreen) tg.exitFullscreen();
+    } catch (e) { /* older clients */ }
+  }
+
+  function setFullscreen(code) {
+    fullChoice = code === "off" ? "off" : "on";
+    try { localStorage.setItem(FULL_KEY, fullChoice); } catch (e) { /* private mode */ }
+    try { if (cloud) cloud.setItem(FULL_KEY, fullChoice, () => {}); } catch (e) { /* older clients */ }
+    applyFullscreen();
   }
 
   const THEME_KEY = "deus_theme";
@@ -2794,12 +2927,14 @@
     const guess = ((IN_TELEGRAM && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "en").slice(0, 2);
     setLanguage(guess);
     applyTheme();
-    try {   // the choice made on another phone
+    try {   // the choices made on another phone
       if (cloud) cloud.getItem(THEME_KEY, (error, value) => { if (!error && THEMES.includes(value) && value !== themeChoice) { themeChoice = value; applyTheme(); } });
+      if (cloud && canFullscreen) cloud.getItem(FULL_KEY, (error, value) => { if (!error && (value === "on" || value === "off") && value !== fullChoice) { fullChoice = value; applyFullscreen(); } });
     } catch (e) { /* older clients */ }
     if (IN_TELEGRAM) {
       tg.ready();
       tg.expand();
+      applyFullscreen();
       tg.onEvent("themeChanged", applyTheme);
       if (tg.BackButton) tg.BackButton.onClick(back);
     }
@@ -2816,6 +2951,7 @@
     const saved = readPlace(); // read while the bot answers
     try {
       state.me = await api("start", { open: true });
+      openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
       view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" id="again">${esc(t("retry"))}</button></div>`;
       $("again").addEventListener("click", start);

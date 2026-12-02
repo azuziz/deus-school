@@ -64,6 +64,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; text-align: i
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; gap: 8px;
   min-height: 52px; padding: 8px 16px;
+  padding-top: calc(8px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
   background: var(--bg);
 }
 #back { width: 36px; height: 36px; margin-left: -8px; border-radius: 12px; display: grid; place-items: center; }
@@ -553,3 +554,19 @@ details[open] .spr-more::after { content: " ▴"; }
 .trial small { color: var(--muted); font-size: 13px; }
 .opt-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .opt-check input { flex: none; width: 20px; height: 20px; accent-color: var(--gold); font-size: inherit; }
+
+/* Add to home screen: the steps and the iPhone video */
+.hs-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.hs-video { width: 100%; max-width: 300px; justify-self: center; align-self: center; border-radius: 22px; border: 1px solid var(--line); background: #000; }
+
+/* A hint bubble on the first DEUS Sprechen talk: dark, with a small arrow to what it explains */
+.hint { position: relative; padding: 12px 14px; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: var(--shadow); animation: hint-in .35s ease both; }
+.hint::after { content: ""; position: absolute; left: 28px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
+.hint.down { margin-bottom: 2px; }
+.hint.down::after { bottom: -6px; }
+.hint.up { margin-top: 2px; }
+.hint.up::after { top: -6px; }
+@keyframes hint-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Guests climb: a locked level chip */
+.chip.locked { color: var(--muted); background: var(--bg-alt); border-style: dashed; }
