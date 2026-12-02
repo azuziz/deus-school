@@ -5,17 +5,18 @@
   const PAGE = document.body.dataset.page || "home";
   const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // The menu: five pages and two small groups, so the bar stays short. A group opens on hover or
+  // tap on a computer; in the phone menu its pages are listed under its name.
   const NAV = [
     ["kurse", "/kurse/"],
-    ["stk", "/studienkolleg/"],
-    ["ausbildung", "/ausbildung/"],
-    ["visum", "/visum/"],
+    ["germany", [["stk", "/studienkolleg/"], ["ausbildung", "/ausbildung/"], ["visum", "/visum/"]]],
     ["results", "/results/"],
-    ["lernen", "/lernen/"],
-    ["sophie", "/sophie/"],
-    ["international", "/international/"],
     ["club", "/speaking-club/"],
+    ["lernen", "/lernen/"],
+    ["more", [["sophie", "/sophie/"], ["international", "/international/"]]],
   ];
+  const PAGES = NAV.flatMap(([k, v]) => (Array.isArray(v) ? v : [[k, v]]));
+  const LANG_NAMES = { en: "English", ru: "Русский", uz: "O'zbekcha", de: "Deutsch" };
 
   let lang = "en";
 
@@ -53,12 +54,21 @@
   function shell() {
     const top = document.createElement("header");
     top.className = "top";
+    const link = ([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""} data-i18n="nav.${k}"></a>`;
+    const group = (k, items) => `<div class="nav-group${items.some(([key]) => key === PAGE) ? " current" : ""}">
+        <button class="nav-drop" type="button" aria-expanded="false"><span data-i18n="nav.${k}"></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">${items.map(link).join("")}</div>
+      </div>`;
     top.innerHTML = `<div class="wrap top-in">
       <a class="logo" href="/"><span class="flag"><i></i><i></i><i></i></span><span>DEUS <small>digital school</small></span></a>
-      <nav class="nav" id="nav">${NAV.map(([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""} data-i18n="nav.${k}"></a>`).join("")}
+      <nav class="nav" id="nav">${NAV.map(([k, v]) => (Array.isArray(v) ? group(k, v) : link([k, v]))).join("")}
         <a class="btn primary nav-cta" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
       </nav>
-      <div class="langs" role="group" aria-label="Language">${LANGS.map((l) => `<button data-lang="${l}">${l.toUpperCase()}</button>`).join("")}</div>
+      <div class="lang-pick">
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-now"></span></button>
+        <div class="lang-menu" role="menu">${LANGS.map((l) => `<button type="button" role="menuitem" data-lang="${l}">${LANG_NAMES[l]}</button>`).join("")}</div>
+      </div>
+      <a class="btn primary top-cta" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trialShort"></a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     </div>`;
     document.body.prepend(top);
@@ -69,7 +79,7 @@
       <div class="foot-grid">
         <div><a class="logo" href="/"><span class="flag"><i></i><i></i><i></i></span><span>DEUS <small>digital school</small></span></a>
           <p class="foot-tag" data-i18n="foot.tag"></p></div>
-        <div class="foot-links">${NAV.map(([k, href]) => `<a href="${href}" data-i18n="nav.${k}"></a>`).join("")}</div>
+        <div class="foot-links">${PAGES.map(([k, href]) => `<a href="${href}" data-i18n="nav.${k}"></a>`).join("")}</div>
         <div class="foot-links">
           <a data-link="bot" target="_blank" rel="noopener">Sophie · @attemptobot</a>
           <a data-link="channel" target="_blank" rel="noopener" data-i18n="foot.channel"></a>
@@ -86,6 +96,22 @@
       burger.setAttribute("aria-expanded", open);
     });
     top.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+
+    // The two little menus (a group, the language): a tap opens one, a tap anywhere else or Esc closes it.
+    const closeAll = (except) => top.querySelectorAll(".nav-group.open, .lang-pick.open").forEach((box) => {
+      if (box === except) return;
+      box.classList.remove("open");
+      box.querySelector("[aria-expanded]").setAttribute("aria-expanded", "false");
+    });
+    top.querySelectorAll(".nav-drop, .lang-btn").forEach((button) => button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const box = button.parentElement;
+      closeAll(box);
+      button.setAttribute("aria-expanded", String(box.classList.toggle("open")));
+    }));
+    document.addEventListener("click", () => closeAll());
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeAll(); });
+    top.querySelectorAll(".lang-menu button").forEach((button) => button.addEventListener("click", () => closeAll()));
   }
 
   // ---------- cards ----------
@@ -117,7 +143,7 @@
       .join("");
     const extra = r.next ? `<div class="extra">${esc(t("results.next", { exam: r.next.exam, level: r.next.level, n: dec(r.next.months) }))}</div>` : "";
     const who = [r.name, r.country && t("country." + r.country)].filter(Boolean).join(" · ");
-    const months = r.months ? `<span class="months">${esc(t("results.months", { n: dec(r.months) }))}</span>` : "";
+    const months = r.months ? `<span class="months">${esc(r.from ? t("results.fromTo", { from: r.from, level: r.level, n: dec(r.months) }) : t("results.months", { n: dec(r.months) }))}</span>` : "";
     const grade = r.grade ? `<span class="grade">${esc(r.grade)}</span>` : "";
     return `<article class="res">
       <div class="res-top"><span class="lvl">${esc(r.level)}</span><div><div class="exam">${esc(r.exam)}</div><div class="who">${esc(who)}</div></div>${grade}</div>
@@ -246,7 +272,27 @@
     clubSessions: () => D.clubSessions.map(clubSession).join(""),
     clubUpcoming: () => D.clubUpcoming.map(clubUpcoming).join(""),
     countries: () => D.countries.map((c) => `<li>${esc(t("country." + c))}</li>`).join(""),
+    clubCloud,
   };
+
+  // The Sprachclub topics from the bot (club.py), fetched once per visit: the more votes, the bigger.
+  let clubCloudData = null;
+  function clubCloud() {
+    if (!clubCloudData) return "";
+    const ideas = clubCloudData.ideas || [];
+    if (!ideas.length) return `<p class="sec-lead">${esc(t("club.ideas.empty"))}</p>`;
+    const max = Math.max(1, ...ideas.map((idea) => idea.votes));
+    return ideas.map((idea) => `<span class="word" style="font-size:${16 + Math.round((26 * idea.votes) / max)}px">${esc(idea.text)}${idea.votes ? `<sup>${idea.votes}</sup>` : ""}</span>`).join("");
+  }
+  if (document.querySelector('[data-render="clubCloud"]')) {
+    fetch(D.links.clubCloud, { method: "POST", headers: { "Content-Type": "text/plain" }, body: "{}" })
+      .then((response) => response.json())
+      .catch(() => ({ ideas: [] }))
+      .then((data) => {
+        clubCloudData = data;
+        document.querySelectorAll('[data-render="clubCloud"]').forEach((el) => (el.innerHTML = clubCloud()));
+      });
+  }
   D.experience.countries = D.countries.length;
   const SIZE = { intlReviews: D.reviews.filter(isIntl).length, results: D.results.length, resultsTeaser: D.results.length, intlResults: D.intlResults.length, reviews: D.reviews.length, clubUpcoming: D.clubUpcoming.length };
 
@@ -256,6 +302,7 @@
     document.documentElement.lang = l;
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n, { rate: num(D.eurRate), seats: D.visa.seats })));
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
+    document.querySelectorAll(".lang-now").forEach((el) => (el.textContent = l.toUpperCase()));
     document.querySelectorAll("[data-link]").forEach((a) => (a.href = D.links[a.dataset.link]));
     document.querySelectorAll("[data-val]").forEach((el) => (el.textContent = D.experience[el.dataset.val]));
     document.querySelectorAll("[data-render]").forEach((el) => {

@@ -6,6 +6,8 @@ window.DEUS = {
   links: {
     bot: "https://t.me/attemptobot?start=site",
     app: "https://t.me/attemptobot?startapp", // opens the DEUS Lernen app inside Telegram
+    clubVote: "https://t.me/attemptobot?startapp=club", // the app's Sprachclub topics (vote or suggest)
+    clubCloud: "https://mw2c5sew2c.execute-api.ap-south-1.amazonaws.com/Prod/app/club_cloud", // the topics, public, read-only
     channel: "https://t.me/deutschesbuch",
     teacher: "https://t.me/azuziz",
   },
@@ -28,8 +30,17 @@ window.DEUS = {
   // Student results - add only with the student's permission.
   // A score can have a 4th value: the text to show instead of "got/max" (used for TestDaF levels).
   // months = preparation time; country (a code from the list below) is shown after the name;
-  // next = a later exam/level, shown as "+ exam: level after n months" (months counted from the start).
+  // next = a later exam/level, shown as "+ exam: level after n months" (months counted from the start);
+  // from = the level they started at, shown as "From A1 to C1: n months" instead of "Preparation".
   results: [
+    {
+      name: "Nastya K.",
+      exam: "TestDaF",
+      level: "C1",
+      from: "A1",
+      months: 8,
+      scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 5, 5, "TDN 5"], ["Schreiben", 5, 5, "TDN 5"], ["Sprechen", 4, 5, "TDN 4"]],
+    },
     {
       name: "Dinara A.",
       exam: "TestDaF",

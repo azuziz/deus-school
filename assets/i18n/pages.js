@@ -87,6 +87,10 @@ Object.assign(window.T, {
   "club.f4.t": { en: "On Sundays", ru: "По воскресеньям", uz: "Yakshanba kunlari", de: "Sonntags" },
   "club.f4.d": { en: "The time and topic of each session are announced in the channel.", ru: "Время и тема каждой встречи объявляются в канале.", uz: "Har bir uchrashuv vaqti va mavzusi kanalda e'lon qilinadi.", de: "Uhrzeit und Thema jeder Runde werden im Kanal angekündigt." },
   "club.upcoming": { en: "Upcoming sessions", ru: "Ближайшие встречи", uz: "Yaqindagi uchrashuvlar", de: "Die nächsten Runden" },
+  "club.ideas.title": { en: "Topics from you", ru: "Темы от вас", uz: "Siz taklif qilgan mavzular", de: "Themen von euch" },
+  "club.ideas.text": { en: "The bigger the word, the more votes. Every week each of you has 3 votes and one topic of your own; topics stay up for at least a month.", ru: "Чем больше слово, тем больше голосов. Каждую неделю у каждого — 3 голоса и одна своя тема; темы остаются минимум на месяц.", uz: "So'z qanchalik katta bo'lsa, ovozlar shunchalik ko'p. Har hafta har biringizda 3 ta ovoz va bitta o'z mavzuingiz bor; mavzular kamida bir oy turadi.", de: "Je größer das Wort, desto mehr Stimmen. Jede Woche habt ihr 3 Stimmen und ein eigenes Thema; Themen bleiben mindestens einen Monat." },
+  "club.ideas.cta": { en: "Suggest or vote in Telegram", ru: "Предложить или проголосовать в Telegram", uz: "Telegram'da taklif qilish yoki ovoz berish", de: "In Telegram vorschlagen oder abstimmen" },
+  "club.ideas.empty": { en: "No topics yet this week – be the first to suggest one.", ru: "На этой неделе тем пока нет — предложите первую.", uz: "Bu hafta hali mavzular yo'q — birinchisini taklif qiling.", de: "Diese Woche noch keine Themen – schlagt das erste vor." },
   "club.mystery": { en: "Mystery guest", ru: "Таинственный гость", uz: "Sirli mehmon", de: "Überraschungsgast" },
   "club.mystery.d": { en: "Lives in Germany", ru: "Живёт в Германии", uz: "Germaniyada yashaydi", de: "Lebt in Deutschland" },
   "club.allLevels": {
