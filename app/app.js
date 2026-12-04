@@ -19,6 +19,7 @@
   const stack = [];
   let handlers = {};
   let keys = null;   // a keyboard handler for the current view (laptop), cleared on every render
+  let leaving = null; // what the current view does when another one is drawn (a course saves a half-done round)
 
   // ------------------------------------------------------------------ helpers
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -168,6 +169,7 @@
   // `paths` keeps, per section, the deepest screen last gone *into* - walking back out with Back
   // doesn't erase it. Exercises in progress aren't kept: one reopens on the screen it was started from.
   const PLACE_KEY = "deus.place";
+  const DOORS = ["bonus", "courses"];   // folders on the home screen: what counts is the section inside
   const SECTIONS = ["verbs", "grammar", "vocab", "wk", "rm", "spr"];   // separate courses add theirs (DEUS.course)
   const KEPT_VIEWS = ["verbs", "part", "grammar", "topic", "vocab", "wk", "wkLevel", "wkLesson", "rm", "rmLevel", "rmExam", "rmList", "spr"];
   const cloud = IN_TELEGRAM && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
@@ -210,7 +212,7 @@
     if (!stack.length || stack[0].view !== "home") return; // the other tabs don't move the place
     const below = [];
     for (const entry of stack.slice(1)) {
-      if (entry.view === "bonus") continue;   // a doorway: the section inside is what is kept
+      if (DOORS.includes(entry.view)) continue;   // a doorway: the section inside is what is kept
       if (!KEPT_VIEWS.includes(entry.view)) break;
       below.push({ view: entry.view, params: entry.params });
     }
@@ -274,8 +276,8 @@
     if (views.includes("about")) return "profile";
     if (views.includes("typing")) return "typing";
     if (stack.some((entry) => entry.view === "deck" && entry.params.kind === "supertest")) return "supertest";
-    const first = stack.slice(1).find((entry) => entry.view !== "bonus") || stack[1];
-    if (first && first.view === "bonus") return "bonus";
+    const first = stack.slice(1).find((entry) => !DOORS.includes(entry.view)) || stack[1];
+    if (first && DOORS.includes(first.view)) return first.view;
     if (!first) return views[0];   // home, progress, school
     if (first.view === "deck") return "verbs";
     if (first.view === "quiz") return first.params.kind;   // articles, prepositions
@@ -343,6 +345,11 @@
 
   function render(forward) {
     const entry = current();
+    if (leaving) {
+      const last = leaving;
+      leaving = null;
+      try { last(); } catch (e) { /* never in the way of the next screen */ }
+    }
     handlers = {};
     keys = null;
     view.className = "";
@@ -589,11 +596,12 @@
       <button class="btn" data-act="lock-trial">${esc(t("lock_trial"))}</button>
     </div>`;
   }
-  // "I'm a student": a chat with the teacher, with the request already typed in.
-  function askForAccess() {
-    const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(t("lock_msg"))}`;
+  // A chat with the teacher, with the request already typed in ("I'm a student", a paid course).
+  function writeTeacher(text) {
+    const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(text)}`;
     if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
   }
+  const askForAccess = () => writeTeacher(t("lock_msg"));
   const lockHandlers = { "lock-trial": () => openChat("trial"), "lock-write": askForAccess };
 
   function doneScreen({ emoji, headline, lines, buttons, review }) {
@@ -674,8 +682,22 @@
       return tile(act, LADDER[game].icon, LADDER[game].name(), `${lad.current.level.toUpperCase()} · ${sub}`, done, total);
     };
     // Students: the teacher's order, two by two - Wortkiste and Wörterbuch, Verbs and the Booster,
-    // PrüfungsPhrasen and DEUS Sprechen, then DEUS Bonus. Guests: their own exercises first, then the
-    // students' sections, which they see with a lock.
+    // PrüfungsPhrasen and Digital Courses, then DEUS Bonus. Guests: their own exercises first, then the
+    // students' sections, which they see with a lock - in an order that follows what they use (tileUsed).
+    const guestTile = {
+      verbs: () => tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length),
+      grammar: () => tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length),
+      wb: () => tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub")),
+      articles: () => ladderTile("articles", "art", "der · die · das"),
+      prepositions: () => ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv"),
+      sophie: () => tile("sophie", "💬", t("sophie"), t("sophie_sub")),
+      rm: () => tile("rm", "🗣", "Redemittel", t("rm_sub")),
+      courses: () => tile("courses", "🎓", t("dc_name"), t("dc_sub")),
+      vocab: () => tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, true),
+      wk: () => tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true),
+      rmTease: () => tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true),
+    };
+    const used = (id, open) => () => { if (!me.student) tileUsed(id); open(); };
     view.innerHTML = `
       <section class="hello">
         <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}</h1>
@@ -689,39 +711,103 @@
         ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
         ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, me.vocab.topics.length)}
         ${tile("rm", "📝", t("rm"), t("rm_sub"))}
-        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}
-        ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : `
-        ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
-        ${tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length)}
-        ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
-        ${ladderTile("articles", "art", "der · die · das")}
-        ${ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv")}
-        ${tile("sophie", "💬", t("sophie"), t("sophie_sub"))}
-        ${tile("rm", "🗣", "Redemittel", t("rm_sub"))}
-        ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, true)}
-        ${tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true)}
-        ${tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true)}
-        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen, "💎")}`}
+        ${tile("courses", "🎓", t("dc_name"), t("dc_sub"))}
+        ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : tileOrder(GUEST_TILES).map((id) => guestTile[id]()).join("")}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
       <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
     handlers = {
       spr: () => go("spr"),
+      courses: used("courses", () => go("courses")),
       fire: () => go("fire"),
       level: (data) => (data.guest ? go("grammar", { level: data.guest }) : resumeLevel()),
       fb: () => go("fb", { from: "home" }),
-      verbs: () => enter("verbs"),
-      grammar: () => enter("grammar"),
+      verbs: used("verbs", () => enter("verbs")),
+      grammar: used("grammar", () => enter("grammar")),
       vocab: () => enter("vocab"),
       wk: () => enter("wk"),
-      rm: () => enter("rm"),
+      rm: used("rm", () => enter("rm")),
       rmTease: () => go("rmTease"),
-      wb: () => go("wb"),
+      wb: used("wb", () => go("wb")),
       bonus: () => go("bonus"),
-      articles: () => openLadder("art"),
-      prepositions: () => openLadder("praep"),
-      sophie: () => openChat(),
+      articles: used("articles", () => openLadder("art")),
+      prepositions: used("prepositions", () => openLadder("praep")),
+      sophie: used("sophie", () => openChat()),
       ...Object.fromEntries(COURSES.map((course) => [course.id, () => enter(course.id)])),
+    };
+  };
+
+  // ---- the guests' tiles: the open ones first, then the students' sections with a lock. Their order
+  // follows what the guest really uses: a tile opened 3 times in a row moves up to the 3rd place, 10
+  // times in a row to the 1st (and stays there until another one climbs past it). Kept on the phone
+  // and in Telegram's cloud storage, like the place. The students' order is the teacher's and fixed.
+  const GUEST_TILES = ["verbs", "grammar", "wb", "articles", "prepositions", "sophie", "rm", "courses", "vocab", "wk", "rmTease"];
+  const TILE_KEY = "deus.tiles";
+  let tiles = { order: [], last: null, run: 0 };
+  let tilesTimer = 0;
+
+  function parseTiles(text) {
+    try {
+      const saved = JSON.parse(text);
+      if (saved && Array.isArray(saved.order)) return { order: saved.order.filter((id) => typeof id === "string"), last: typeof saved.last === "string" ? saved.last : null, run: Number(saved.run) || 0 };
+    } catch (e) { /* not ours */ }
+    return null;
+  }
+
+  function readTiles() {
+    let local = null;
+    try { local = parseTiles(localStorage.getItem(TILE_KEY)); } catch (e) { /* private mode */ }
+    if (local || !cloud) return Promise.resolve(local);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), 800);
+      try {
+        cloud.getItem(TILE_KEY, (error, value) => { clearTimeout(timer); resolve(error ? null : parseTiles(value)); });
+      } catch (e) { clearTimeout(timer); resolve(null); }
+    });
+  }
+
+  /** The saved order, with tiles that are new since then at their usual place. */
+  function tileOrder(defaults) {
+    const order = tiles.order.filter((id) => defaults.includes(id));
+    defaults.forEach((id, i) => { if (!order.includes(id)) order.splice(Math.min(i, order.length), 0, id); });
+    return order;
+  }
+
+  function tileUsed(id) {
+    tiles.run = tiles.last === id ? tiles.run + 1 : 1;
+    tiles.last = id;
+    const order = tileOrder(GUEST_TILES), at = order.indexOf(id);
+    const to = tiles.run >= 10 ? 0 : tiles.run >= 3 ? 2 : at;
+    if (at > to) {
+      order.splice(at, 1);
+      order.splice(to, 0, id);
+    }
+    tiles.order = order;
+    const text = JSON.stringify(tiles);
+    try { localStorage.setItem(TILE_KEY, text); } catch (e) { /* private mode */ }
+    clearTimeout(tilesTimer);
+    if (cloud) tilesTimer = setTimeout(() => { try { cloud.setItem(TILE_KEY, text, () => {}); } catch (e) { /* older clients */ } }, 1500);
+  }
+
+  // ---- Digital Courses: paid courses of their own, the same folder for guests and students - DEUS
+  // Sprechen (Premium), DEUS Leben in Deutschland (lid/lid.js; 🔒 until the teacher opens it on the
+  // student card, access.has_lid) and DEUS 50+, which is still to come. A closed course shows what it
+  // is and how to get it.
+  VIEWS.courses = () => {
+    const me = state.me;
+    title(t("dc_name"));
+    const lid = COURSES.some((course) => course.id === "lid");
+    const lidOpen = Boolean(me.lid && me.lid.open);
+    view.innerHTML = `
+      <div class="list">
+        ${row("spr", {}, "DEUS Sprechen", t("spr_sub"), me.sprechen ? "" : `<span class="pill">💎</span>`, { text: "🎙" })}
+        ${lid ? row("lid", {}, "DEUS Leben in Deutschland", lidOpen && me.lid.land ? t("lid_learned", { n: me.lid.learned, total: me.lid.total }) : t("dc_lid_sub"), lidOpen ? "" : `<span class="pill">🔒</span>`, { text: "🇩🇪" }) : ""}
+        ${row("soon50", {}, "DEUS 50+", t("dc_50_sub"), `<span class="pill">${esc(t("dc_soon"))}</span>`, { text: "🌿" })}
+      </div>`;
+    handlers = {
+      spr: () => go("spr"),
+      lid: () => enter("lid"),
+      soon50: () => { haptic("tap"); toast(t("dc_50_toast")); },
     };
   };
 
@@ -2335,11 +2421,11 @@
   };
 
   // ---- statistics, for the teacher (src/usage.py report)
-  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats", spr: "uf_spr", sprechen: "uf_spr", feedback: "fb", club: "ctopics" };
+  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats", spr: "uf_spr", sprechen: "uf_spr", feedback: "fb", club: "ctopics", courses: "dc_name" };
 
   function featureName(key) {
     const [source, name] = key.split(":");
-    const label = OWN_LABEL[name] ? t(OWN_LABEL[name]) : name === "wk" ? "Wortkiste" : name === "fa" ? "Farsi" : t(`uf_${name}`);
+    const label = OWN_LABEL[name] ? t(OWN_LABEL[name]) : name === "wk" ? "Wortkiste" : name === "fa" ? "Farsi" : name === "lid" ? "Leben in Deutschland" : t(`uf_${name}`);
     return `${source === "chat" ? "💬" : "📱"} ${label}`;
   }
 
@@ -2556,10 +2642,7 @@
   }
 
   // Locked - Premium (access.has_sprechen): what it gives in three lines, the price, the way in.
-  const writeToTeacher = () => {
-    const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(t("spr_msg"))}`;
-    if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
-  };
+  const writeToTeacher = () => writeTeacher(t("spr_msg"));
   const premium = () => state.me.premium || { eur: 25, stars: 0, som: 0, card: false, offer: null };
   // The launch offer (payments.offer): the regular price crossed out, and the places left (a true number).
   const offerLine = (p) => (p.offer ? `<p class="offer">${esc(t("premium_offer", { places: p.offer.places, left: p.offer.left }))}</p>` : "");
@@ -3051,6 +3134,7 @@
     }
     view.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
     const saved = readPlace(); // read while the bot answers
+    const savedTiles = readTiles();
     try {
       state.me = await api("start", { open: true });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
@@ -3062,12 +3146,14 @@
     setLanguage(state.me.language);
     await loadCourses(state.me);
     place = (await saved) || place;
+    tiles = (await savedTiles) || tiles;
     // Straight back to the screen the app was closed on; Back leads up to the home screen from there.
     stack.length = 0;
     // The first start: three short questions (name, level, goal) before anything else.
     const opened = IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;   // t.me/<bot>?startapp=club
     if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
     else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
+    else if (opened === "lid" && COURSES.some((course) => course.id === "lid")) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
     else stack.push({ view: "home", params: {} }, ...keptPath(place.open));
     show();
     // Results that couldn't be sent last time (no connection) go now; the screens catch up after.
@@ -3076,11 +3162,11 @@
   }
 
   // ---------------------------------------------------------- separate courses
-  // A course kept in its own folder (farsi/) is loaded only for those whose start answer has its key,
-  // and plugs in with DEUS.course({ id, views, kept, placeOk, tile }). It gets the shared helpers
-  // in DEUS.core and nothing else; app.js knows only the file name.
-  const COURSE_FILES = { farsi: "farsi/farsi" };
-  const COURSE_VERSION = 2;
+  // A course kept in its own folder is loaded only for those whose start answer has its key, and
+  // plugs in with DEUS.course({ id, views, kept, placeOk, tile }). It gets the shared helpers in
+  // DEUS.core and nothing else; app.js knows only the file name and its version (raise it when the
+  // course's files change). DEUS Leben in Deutschland (lid/) is in every start answer.
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 1] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -3091,20 +3177,21 @@
     },
     core: {
       state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, swap, title, row, bar,
-      show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult,
+      show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher,
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
+      onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
     },
   };
 
   function loadCourses(me) {
-    return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, file]) => new Promise((resolve) => {
+    return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${COURSE_VERSION}`;
+      style.href = `${file}.css?v=${version}`;
       document.head.appendChild(style);
       const script = document.createElement("script");
-      script.src = `${file}.js?v=${COURSE_VERSION}`;
+      script.src = `${file}.js?v=${version}`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
