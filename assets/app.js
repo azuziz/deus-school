@@ -86,7 +86,7 @@
           <a data-link="teacher" target="_blank" rel="noopener" data-i18n="footer.teacher"></a>
         </div>
       </div>
-      <div class="foot-bottom">© ${new Date().getFullYear()} DEUS digital school · deus-school.com</div>
+      <div class="foot-bottom"><span>© ${new Date().getFullYear()} DEUS digital school · deus-school.com</span><span data-i18n="country.uz"></span></div>
     </div>`;
     document.body.append(foot);
 
