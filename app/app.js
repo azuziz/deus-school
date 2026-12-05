@@ -68,6 +68,7 @@
     if (!response.ok) {
       const error = new Error(data.error || `HTTP ${response.status}`);
       error.status = response.status;
+      error.data = data;   // why the bot refused (e.g. the class schedule's {error: "busy", name, at, end})
       throw error;
     }
     return data;
@@ -373,6 +374,13 @@
 
   function go(name, params) { stack.push({ view: name, params: params || {} }); render(true); }
   function back() { if (stack.length > 1) { stack.pop(); show(); } }
+  /** Back to the screen `name` further up (after a change made a few screens deep); one back without it. */
+  function backTo(name) {
+    const at = stack.map((entry) => entry.view).lastIndexOf(name);
+    if (at < 0) { back(); return; }
+    stack.length = at + 1;
+    show();
+  }
   function tab(name) { stack.length = 0; go(name); }
   function swap(name, params) { stack.pop(); go(name, params); }
   function title(text) { $("title").textContent = text; }
@@ -705,6 +713,7 @@
       ${goalCard(me)}
       ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
       ${homeLevelCard(me)}
+      ${COURSES.map((course) => (course.card ? course.card(me) : "")).join("")}
       <section class="tiles">${me.student ? `
         ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons)}
         ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
@@ -2422,7 +2431,7 @@
   };
 
   // ---- statistics, for the teacher (src/usage.py report)
-  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats", spr: "uf_spr", sprechen: "uf_spr", feedback: "fb", club: "ctopics", courses: "dc_name" };
+  const OWN_LABEL = { bonus: "bonus", wb: "wb", rm: "rm", verbs: "verbs", grammar: "grammar", vocab: "vocab", booster: "vocab", articles: "articles", prepositions: "prepositions", stats: "stats", spr: "uf_spr", sprechen: "uf_spr", feedback: "fb", club: "ctopics", courses: "dc_name", classes: "cl_title" };
 
   function featureName(key) {
     const [source, name] = key.split(":");
@@ -3151,10 +3160,13 @@
     // Straight back to the screen the app was closed on; Back leads up to the home screen from there.
     stack.length = 0;
     // The first start: three short questions (name, level, goal) before anything else.
-    const opened = IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;   // t.me/<bot>?startapp=club
+    // Where to open: t.me/<bot>?startapp=club, or a bot button's own address (…/app/?open=classes).
+    const opened = (IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null) || new URLSearchParams(location.search).get("open");
+    const course = COURSES.find((item) => item.id === opened && item.views[opened]);
     if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
     else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
-    else if (opened === "lid" && COURSES.some((course) => course.id === "lid")) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
+    else if (opened === "lid" && course) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
+    else if (course) stack.push({ view: "home", params: {} }, { view: course.id, params: {} });
     else stack.push({ view: "home", params: {} }, ...keptPath(place.open));
     show();
     // Results that couldn't be sent last time (no connection) go now; the screens catch up after.
@@ -3164,10 +3176,12 @@
 
   // ---------------------------------------------------------- separate courses
   // A course kept in its own folder is loaded only for those whose start answer has its key, and
-  // plugs in with DEUS.course({ id, views, kept, placeOk, tile }). It gets the shared helpers in
-  // DEUS.core and nothing else; app.js knows only the file name and its version (raise it when the
-  // course's files change). DEUS Leben in Deutschland (lid/) is in every start answer.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3] };
+  // plugs in with DEUS.course({ id, views, kept, placeOk, tile, card? }) - `card(me)` is drawn on the
+  // home screen above the tiles. It gets the shared helpers in DEUS.core and nothing else; app.js knows
+  // only the file name and its version (raise it when the course's files change). DEUS Leben in
+  // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
+  // DEUS students (a «Скоро» card until they are in a class).
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3], classes: ["classes/classes", 1] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -3177,8 +3191,8 @@
       KEPT_VIEWS.push(...spec.kept);
     },
     core: {
-      state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, swap, title, row, bar,
-      show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher,
+      state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, backTo, swap, title, row, bar,
+      show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher, confirmThen,
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
       onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
