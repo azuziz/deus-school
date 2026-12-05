@@ -3167,7 +3167,7 @@
   // plugs in with DEUS.course({ id, views, kept, placeOk, tile }). It gets the shared helpers in
   // DEUS.core and nothing else; app.js knows only the file name and its version (raise it when the
   // course's files change). DEUS Leben in Deutschland (lid/) is in every start answer.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 2] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {

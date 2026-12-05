@@ -389,20 +389,26 @@
         C.on({ back });
         return;
       }
-      let index = 0, picked = null;
-      const results = [], mistakes = [], flagged = new Set();
+      // index: the question the round has reached; at: the one on screen. With ↩ (like a Wortkiste
+      // card) the student looks back at the questions already answered - their answer and the right
+      // one; an answer stays as it was given.
+      let index = 0, at = 0;
+      const picks = [], results = [], mistakes = [], flagged = new Set();
 
       const draw = () => {
-        const q = data.byN[list[index]];
+        const q = data.byN[list[at]];
+        const picked = picks[at] === undefined ? null : picks[at];
         const answered = picked !== null;
+        const done = index + (picks[index] === undefined ? 0 : 1);
         headerFlag(answered ? t("lid_flag") : null, flagged.has(q.n));
         view.className = "session lid";
         view.innerHTML = `
-          <div class="session-top">${bar(index + (answered ? 1 : 0), list.length)}<em>${index + 1}/${list.length}</em></div>
+          <div class="session-top"><button class="undo" type="button" data-act="prev" ${at ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, list.length)}<em>${at + 1}/${list.length}</em></div>
           ${questionHtml(q, { picked, reveal: answered })}
-          ${answered ? `<div class="session-bottom"><button class="btn" data-act="next">${esc(t(index + 1 < list.length ? "next" : "lid_finish"))}</button></div>` : ""}`;
-        if (answered) view.querySelector(".session-bottom").scrollIntoView({ block: "nearest" });
+          ${answered ? `<div class="session-bottom"><button class="btn" data-act="next">${esc(t(at + 1 < list.length ? "next" : "lid_finish"))}</button></div>` : ""}`;
+        if (answered && at === index) view.querySelector(".session-bottom").scrollIntoView({ block: "nearest" });
       };
+      const look = (to) => { at = to; draw(); window.scrollTo(0, 0); };
 
       // Back in the middle of a round: what was answered is kept (no points - the round isn't done).
       C.onLeave(() => {
@@ -440,10 +446,11 @@
       };
 
       C.on({
-        ...questionHandlers(() => list[index], draw),
+        ...questionHandlers(() => list[at], draw),
         pick: (dataset) => {
-          if (picked !== null) return;
-          picked = Number(dataset.i);
+          if (at !== index || picks[index] !== undefined) return;   // a question looked back at stays as answered
+          const picked = Number(dataset.i);
+          picks[index] = picked;
           const n = list[index], ok = picked === data.key[n];
           results.push([n, ok]);
           if (!ok) mistakes.push({ n, given: picked });
@@ -451,17 +458,19 @@
           draw();
         },
         next: () => {
+          if (at < index) { look(at + 1); return; }   // forward again through the questions looked back at
           index += 1;
-          picked = null;
+          at = index;
           if (index < list.length) draw(); else finish();
         },
+        prev: () => { if (at) { haptic("tap"); look(at - 1); } },
         // the 🚩 in the header: something is wrong with this question - to the teacher, with the
         // answer given and the translation open or not (the bot checks it first: flag_check.py)
         flag: async (dataset, node) => {
-          const n = list[index];
+          const n = list[at], given = picks[at] === undefined ? null : picks[at];
           node.disabled = true;
           try {
-            const result = await api("lid_flag", { n, given: picked, tr: trShown() ? trLanguage() : null });
+            const result = await api("lid_flag", { n, given, tr: trShown() ? trLanguage() : null });
             if (result.sent) flagged.add(n);
             toast(t(result.sent ? "lid_flag_sent" : "wk_flag_limit"));
           } catch (error) {
@@ -470,7 +479,13 @@
           }
         },
       });
-      C.onKeys(choiceKeys);
+      C.onKeys((event) => {
+        if (event.key === "ArrowLeft") { if (at) { event.preventDefault(); look(at - 1); } }
+        else if (event.key === "ArrowRight") {
+          const node = view.querySelector('[data-act="next"]');
+          if (node) { event.preventDefault(); node.click(); }
+        } else choiceKeys(event);
+      });
       draw();
     });
   };
