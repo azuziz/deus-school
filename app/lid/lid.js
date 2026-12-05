@@ -203,6 +203,10 @@
     };
   }
 
+  /** The 🚩 in the header (app.js), shown once a practice question is answered; null hides it. An
+   *  app.js from before it (an old copy on the phone) has no DEUS.core.flag: then there is no flag. */
+  const headerFlag = (label, sent) => { if (C.flag) C.flag(label, sent); };
+
   /** The questions a student got wrong, for the end of a round. */
   function review(mistakes) {
     if (!mistakes.length) return "";
@@ -386,11 +390,12 @@
         return;
       }
       let index = 0, picked = null;
-      const results = [], mistakes = [];
+      const results = [], mistakes = [], flagged = new Set();
 
       const draw = () => {
         const q = data.byN[list[index]];
         const answered = picked !== null;
+        headerFlag(answered ? t("lid_flag") : null, flagged.has(q.n));
         view.className = "session lid";
         view.innerHTML = `
           <div class="session-top">${bar(index + (answered ? 1 : 0), list.length)}<em>${index + 1}/${list.length}</em></div>
@@ -408,6 +413,7 @@
 
       const finish = async () => {
         C.onLeave(null);
+        headerFlag(null);
         applyLocal(results);
         const right = results.filter(([, ok]) => ok).length;
         const nextBlock = params.kind === "block" && (params.b + 1) * BLOCK < GENERAL ? { kind: "block", b: params.b + 1 } : null;
@@ -448,6 +454,20 @@
           index += 1;
           picked = null;
           if (index < list.length) draw(); else finish();
+        },
+        // the 🚩 in the header: something is wrong with this question - to the teacher, with the
+        // answer given and the translation open or not (the bot checks it first: flag_check.py)
+        flag: async (dataset, node) => {
+          const n = list[index];
+          node.disabled = true;
+          try {
+            const result = await api("lid_flag", { n, given: picked, tr: trShown() ? trLanguage() : null });
+            if (result.sent) flagged.add(n);
+            toast(t(result.sent ? "lid_flag_sent" : "wk_flag_limit"));
+          } catch (error) {
+            node.disabled = false;
+            toast(t("err_net"));
+          }
         },
       });
       C.onKeys(choiceKeys);

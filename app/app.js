@@ -1560,14 +1560,15 @@
 
   // The "something is wrong with this word" flag sits in the header next to the streak, so the
   // progress row never changes width when a card is turned. wkFlag(word) shows it for that word,
-  // wkFlag(null) hides it; every new screen hides it (render).
+  // wkFlag(null) hides it; every new screen hides it (render). A course shows it with
+  // DEUS.core.flag(label) - DEUS Leben in Deutschland for a question.
   let flagWord = null;
-  function wkFlag(word) {
+  function wkFlag(word, label) {
     flagWord = word;
     const node = $("flag");
     node.hidden = !word;
     node.disabled = false;
-    node.title = node.ariaLabel = t("wk_flag");
+    node.title = node.ariaLabel = label || t("wk_flag");
     return "";
   }
   $("flag").addEventListener("click", () => {
@@ -3166,7 +3167,7 @@
   // plugs in with DEUS.course({ id, views, kept, placeOk, tile }). It gets the shared helpers in
   // DEUS.core and nothing else; app.js knows only the file name and its version (raise it when the
   // course's files change). DEUS Leben in Deutschland (lid/) is in every start answer.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 1] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 2] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -3181,6 +3182,9 @@
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
       onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
+      // the 🚩 in the header: shown with its label (null hides it), `sent` when this one was reported;
+      // a tap calls the screen's "flag" button
+      flag: (label, sent) => { wkFlag(label ? {} : null, label); $("flag").disabled = Boolean(label && sent); },
     },
   };
 

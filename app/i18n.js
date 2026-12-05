@@ -579,6 +579,8 @@ window.DEUS_I18N = {
   lid_translate: ["Translation", "Übersetzung", "Перевод", "Tarjima"],
   lid_word_tip: ["Tap an underlined word to see what it means.", "Tippe auf ein unterstrichenes Wort, um zu sehen, was es bedeutet.", "Нажми на подчёркнутое слово, чтобы увидеть перевод.", "Tarjimasini ko'rish uchun tagiga chizilgan so'zga bosing."],
   lid_save_on: ["Saved ☆", "Gespeichert ☆", "Сохранено ☆", "Saqlandi ☆"],
+  lid_flag: ["Report a problem with this question", "Problem mit dieser Frage melden", "Сообщить об ошибке в этом вопросе", "Bu savoldagi xato haqida xabar berish"],
+  lid_flag_sent: ["Thank you! We'll check this question.", "Danke! Wir prüfen diese Frage.", "Спасибо! Мы проверим этот вопрос.", "Rahmat! Bu savolni tekshiramiz."],
   lid_finish: ["Finish", "Fertig", "Завершить", "Yakunlash"],
   lid_all_right: ["All right. Excellent!", "Alles richtig. Ausgezeichnet!", "Всё верно. Отлично!", "Hammasi to'g'ri. A'lo!"],
   lid_some_wrong: ["The mistakes wait for you under «Recent mistakes».", "Die Fehler warten unter „Letzte Fehler“ auf dich.", "Ошибки ждут тебя в «Недавних ошибках».", "Xatolar «So'nggi xatolar» bo'limida sizni kutmoqda."],
