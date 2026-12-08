@@ -73,6 +73,12 @@ Object.assign(window.T, {
   "course.one": { en: "1 student", ru: "1 ученик", uz: "1 talaba", de: "1 Person" },
   "course.schedule": { en: "{n}× a week, {m} min", ru: "{n} раза в неделю по {m} мин", uz: "Haftasiga {n} marta, {m} daqiqadan", de: "{n}× pro Woche, je {m} Min." },
   "course.lessons": { en: "{n} lessons a month", ru: "{n} уроков в месяц", uz: "Oyiga {n} ta dars", de: "{n} Stunden im Monat" },
+  "course.fixedNote": {
+    en: "Prices are fixed in so'm. We review them once every 6 months.",
+    ru: "Цены зафиксированы в сумах. Мы пересматриваем их раз в 6 месяцев.",
+    uz: "Narxlar so'mda belgilangan. Ularni 6 oyda bir marta qayta ko'rib chiqamiz.",
+    de: "Die Preise sind in So'm festgelegt. Wir prüfen sie alle 6 Monate.",
+  },
   "course.rateNote": {
     en: "* The so'm amount follows the euro rate: the average Central Bank of Uzbekistan rate of the last 6 months (≈ {rate} so'm per euro), rounded up to 10 000. The price in euro stays the same.",
     ru: "* Сумма в сумах зависит от курса евро: средний курс ЦБ Узбекистана за последние 6 месяцев (≈ {rate} сум за евро), округлено вверх до 10 000. Цена в евро не меняется.",

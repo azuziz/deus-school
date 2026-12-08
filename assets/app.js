@@ -47,7 +47,16 @@
   const dec = (n) => (lang === "en" ? String(n) : String(n).replace(".", ","));
   const som = (n) => `${num(n)} ${t("cur.som")}`;
   const eur = (n) => (lang === "en" ? `€${num(n)}` : `${num(n)} €`);
-  const toSom = (e) => Math.ceil((e * D.eurRate) / 10000) * 10000;   // up to the next 10 000; see course.rateNote (*)
+  // Visitors from Uzbekistan pay the fixed so'm price, everyone else the euro price (see content.js, courses).
+  const IN_UZ = (() => {
+    const forced = new URLSearchParams(location.search).get("region");
+    if (forced) return forced === "uz";
+    try {
+      return ["Asia/Tashkent", "Asia/Samarkand"].includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    } catch (e) {
+      return false;
+    }
+  })();
   const toEur = (s) => Math.round(s / D.eurRate / 5) * 5;
 
   // ---------- shared header and footer ----------
@@ -122,8 +131,7 @@
       <div class="tier-head"><span class="tier-step">${i + 1}</span><span class="tier-kind">${esc(t(`course.${c.id}.kind`))}</span></div>
       <h3 class="tier-name">${esc(t(`course.${c.id}.name`))}</h3>
       <p class="tier-sub">${esc(t(`course.${c.id}.sub`))}</p>
-      <div class="amount"><b>${eur(c.eur)}</b> <span>${esc(t(c.id === "privat" ? "course.perMonth" : "course.perPersonMonth"))}</span></div>
-      <div class="uzs">≈ ${som(toSom(c.eur))}*</div>
+      <div class="amount"><b>${IN_UZ ? num(c.uzs) : eur(c.eur)}</b> <span>${IN_UZ ? esc(t("cur.som")) + " " : ""}${esc(t(c.id === "privat" ? "course.perMonth" : "course.perPersonMonth"))}</span></div>
       <ul>
         <li>${esc(size)}</li>
         <li>${esc(t("course.schedule", { n: c.perWeek, m: c.minutes }))}</li>
@@ -263,7 +271,18 @@
     return `<li><div><b>${esc(t(`club.topic.${s.topic}`))}</b>${guest}</div></li>`;
   }
 
+  // FAQ on the Courses page (texts in i18n/faq.js); visitors from Uzbekistan get a ".uz" answer where there is one
+  const FAQ = ["lessons", "books", "method", "free", "level", "time", "price", "refund", "germany", "switch"];
+  function faqItem(id) {
+    const key = IN_UZ && T[`faq.${id}.a.uz`] ? `faq.${id}.a.uz` : `faq.${id}.a`;
+    const prices = {};
+    D.courses.forEach((c) => (prices[c.id] = IN_UZ ? som(c.uzs) : eur(c.eur)));
+    const answer = t(key, prices).split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("");
+    return `<details class="faq-item"><summary>${esc(t(`faq.${id}.q`))}</summary>${answer}</details>`;
+  }
+
   const RENDER = {
+    faq: () => FAQ.map(faqItem).join(""),
     courses: () => D.courses.map(courseCard).join(""),
     results: () => D.results.map(resultCard).join("") + yourCard(),
     resultsTeaser: () => D.results.slice(0, 2).map(resultCard).join("") + yourCard(),
@@ -386,6 +405,11 @@
   })();
 
   shell();
+  // the note under the prices: fixed so'm prices in Uzbekistan, none for euro
+  document.querySelectorAll('[data-i18n="course.rateNote"]').forEach((el) => {
+    if (IN_UZ) el.dataset.i18n = "course.fixedNote";
+    else el.remove();
+  });
   document.querySelectorAll("[data-lang]").forEach((b) =>
     b.addEventListener("click", () => {
       try { localStorage.setItem("deus-lang", b.dataset.lang); } catch (e) {}

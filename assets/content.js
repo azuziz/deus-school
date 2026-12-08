@@ -19,16 +19,20 @@ window.DEUS = {
   // Numbers shown under the headline.
   experience: { teachingYears: 10, germanyYears: 5 },
 
-  // So'm prices are worked out from euro: eur x eurRate, rounded UP to the next 10 000 and marked * (the euro price is the price).
   // eurRate = average Central Bank of Uzbekistan rate, 16.04-15.10.2026 (weekly values, 13 206 - 14 363).
+  // Used for the visa page's euro hints.
   eurRate: 13790,
 
   // The three course formats, from the biggest group to one-on-one.
   // eur = price per person for one month (12 lessons). Names are in i18n/common.js (course.<id>.*).
+  // Visitors from Uzbekistan (time zone Asia/Tashkent or Asia/Samarkand) see only the fixed so'm price (uzs),
+  // everyone else only the euro price. Test with ?region=uz or ?region=intl.
+  // uzs is fixed for 6 months. Next review: 2027-06. New uzs = eur x the average of the highest 10% of the
+  // daily Central Bank rates of the last 2 months, rounded UP to the next 10 000.
   courses: [
-    { id: "klasse", eur: 100, minutes: 100, perWeek: 3, lessons: 12, size: [7, 10] },
-    { id: "privatgruppe", eur: 160, minutes: 90, perWeek: 3, lessons: 12, size: [3, 6] },
-    { id: "privat", eur: 250, minutes: 60, perWeek: 3, lessons: 12, size: [1, 1] },
+    { id: "klasse", eur: 100, uzs: 1380000, minutes: 100, perWeek: 3, lessons: 12, size: [7, 10] },
+    { id: "privatgruppe", eur: 160, uzs: 2210000, minutes: 90, perWeek: 3, lessons: 12, size: [3, 6] },
+    { id: "privat", eur: 250, uzs: 3450000, minutes: 60, perWeek: 3, lessons: 12, size: [1, 1] },
   ],
 
   // Student results - add only with the student's permission.
