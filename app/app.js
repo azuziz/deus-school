@@ -316,6 +316,39 @@
     if (section) usageAdd(section, 1, 0);
   }
 
+  // ---- the event log (events.py): every screen shown, with the one before it - how people find things.
+  // It goes along with the usage report. Ids and levels only, never anything typed.
+  const EVENT_COURSES = ["lid", "classes"];   // the separate courses that count in DEUS's numbers
+  const EVENT_PARAMS = ["level", "lesson", "n", "id", "kind", "part", "game", "round", "topic"];
+  const evQueue = [];
+  let evLast = { sign: "", view: "" };
+
+  function noteView(entry, forward) {
+    const course = COURSES.find((item) => entry.view in item.views);
+    if (course && !EVENT_COURSES.includes(course.id)) return;
+    const p = { v: entry.view };
+    for (const key of EVENT_PARAMS) {
+      const value = (entry.params || {})[key];
+      if (Number.isFinite(value) || (typeof value === "string" && /^[A-Za-z0-9_:.#+-]{1,40}$/.test(value))) p[key] = value;
+    }
+    const sign = JSON.stringify(p);
+    if (sign === evLast.sign) return;   // the same screen drawn again with new data: not a new visit
+    if (evLast.view) {
+      p.from = evLast.view;
+      if (!forward) p.back = true;
+    }
+    evLast = { sign, view: entry.view };
+    evQueue.push({ e: "view", p, at: Date.now() });
+    if (evQueue.length > 60) evQueue.shift();
+  }
+
+  /** Where the app was opened from, for the event log: a bot button's ?src=, a t.me link's start parameter, or direct. */
+  function openSource() {
+    const param = IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
+    const src = new URLSearchParams(location.search).get("src") || (param ? `link_${param}` : "direct");
+    return String(src).toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 24) || "direct";
+  }
+
   function usageSend(leaving) {
     if (!state.me) return;
     usageTick();
@@ -325,12 +358,14 @@
       if (uses || seconds) sections[key] = [uses, seconds];
     }
     usage.pending = {};
-    if (!Object.keys(sections).length) return;
+    const ev = evQueue.splice(0);
+    if (!Object.keys(sections).length && !ev.length) return;
+    const report = ev.length ? { sections, ev } : { sections };
     if (leaving && navigator.sendBeacon) {
-      const body = JSON.stringify({ initData: IN_TELEGRAM ? tg.initData : "", sections });
+      const body = JSON.stringify({ initData: IN_TELEGRAM ? tg.initData : "", ...report });
       if (navigator.sendBeacon(API + "usage", new Blob([body], { type: "text/plain" }))) return;
     }
-    api("usage", { sections }).catch(() => {});
+    api("usage", report).catch(() => { evQueue.unshift(...ev.slice(-30)); });
   }
 
   for (const name of ["pointerdown", "keydown", "scroll"]) {
@@ -372,6 +407,7 @@
     drawStreak();
     notePlace(forward);
     usageNote();
+    noteView(entry, forward);
   }
 
   function go(name, params) { stack.push({ view: name, params: params || {} }); render(true); }
@@ -1519,7 +1555,10 @@
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
     view.innerHTML = `
       ${vocabIntro()}
-      ${last ? `<div class="list">${row("topic", { id: last.id }, last.name, t("vocab_continue"), `<span class="count">${last.pos}/${last.total}</span>`, { text: "▶", cls: "gold" })}</div>` : ""}
+      <div class="list">
+        ${last ? row("topic", { id: last.id }, last.name, t("vocab_continue"), `<span class="count">${last.pos}/${last.total}</span>`, { text: "▶", cls: "gold" }) : ""}
+        ${row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" })}
+      </div>
       <form class="search" data-form><input type="search" placeholder="${esc(t("vocab_search"))}" value="${esc(entry.query || "")}" autocapitalize="off" autocorrect="off" enterkeyhint="search"></form>
       <div class="list" id="topics"></div>`;
     const input = view.querySelector("input");
@@ -1549,7 +1588,7 @@
       if (!list.querySelector(".row")) timer = setTimeout(search, 450);
     });
     view.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); input.blur(); search(); });
-    handlers = { topic: (data) => go("words", { id: data.id }) };
+    handlers = { topic: (data) => go("words", { id: data.id }), stars: () => go("stars") };
     draw();
     if (entry.query && !list.querySelector(".row")) search();
   };
@@ -1572,7 +1611,8 @@
       view.innerHTML = `
         <div class="session-top">${bar(result.pos, result.total)}<em>${result.pos}/${result.total}</em></div>
         <div class="words">
-          ${result.entries.map((word) => `<div class="word k-${esc(word.kind)}">
+          ${result.entries.map((word, i) => `<div class="word k-${esc(word.kind)}">
+            <button type="button" class="star" data-act="star" data-i="${i}" aria-label="☆">☆</button>
             <span class="tag">${esc(KIND[word.kind] || "")}</span>
             <b>${esc(word.head)}</b>
             <p>${esc(word.example)}</p>
@@ -1580,7 +1620,16 @@
         </div>
         ${finished ? `<p class="note center-text">${esc(t("vocab_done", { n: result.total }))}</p>` : ""}
         <div class="sticky"><button class="btn" data-act="more">${esc(t(finished ? "vocab_again" : "vocab_more", { n: state.me.vocab.set }))}</button></div>`;
-      handlers = { more: () => { haptic("tap"); show(); } };
+      handlers = {
+        more: () => { haptic("tap"); show(); },
+        star: (d, node) => toggleStar(result.entries[Number(d.i)], node),
+      };
+      loadStars().then((stars) => {   // the stars already given
+        if (current() !== entry) return;
+        view.querySelectorAll('[data-act="star"]').forEach((node) => {
+          if (stars.has(result.entries[Number(node.dataset.i)].head)) { node.classList.add("on"); node.textContent = "★"; }
+        });
+      }).catch(() => {});
     });
   };
 
@@ -2688,6 +2737,99 @@
   const SPR_PHRASES = { b1: "Teil 2", b2: "Teil 1" };   // the presentation parts of the exam phrases
   const mmss = (seconds) => { const s = Math.max(0, Math.ceil(seconds)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
+  // The talk recorded right here: the microphone through Web Audio, 16 kHz mono, encoded to mp3 as
+  // it comes (lamejs, loaded when the preparation starts) - about 1 MB for 4 minutes, which the bot
+  // sends to the student's chat and on to the grading (sprechen.take_audio). The same code on
+  // Android and iPhone, where MediaRecorder would give different formats.
+  const LAME_URL = "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";
+  const REC_RATE = 16000;
+  let lameLoading = null;
+  const loadLame = () => {
+    if (window.lamejs) return Promise.resolve();
+    if (!lameLoading) {
+      lameLoading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = LAME_URL;
+        script.onload = () => (window.lamejs ? resolve() : reject(new Error("lamejs")));
+        script.onerror = () => { lameLoading = null; reject(new Error("lamejs")); };
+        document.head.appendChild(script);
+      });
+    }
+    return lameLoading;
+  };
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const canRecord = () => Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && AudioCtx);
+
+  /** A recorder. prime() inside the tap (iPhone lets sound start only there), then start(). */
+  function makeRecorder() {
+    const rec = { ctx: null, stream: null, node: null, source: null, encoder: null, chunks: [], samples: 0, level: 0, phase: 0, on: false };
+    rec.prime = () => {
+      if (!rec.ctx && AudioCtx) {
+        rec.ctx = new AudioCtx();
+        if (rec.ctx.resume) rec.ctx.resume().catch(() => {});
+      }
+    };
+    rec.start = async () => {
+      rec.prime();
+      await loadLame();
+      rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (rec.ctx.state === "suspended" && rec.ctx.resume) await rec.ctx.resume().catch(() => {});
+      rec.encoder = new window.lamejs.Mp3Encoder(1, REC_RATE, 32);
+      rec.source = rec.ctx.createMediaStreamSource(rec.stream);
+      rec.node = rec.ctx.createScriptProcessor(4096, 1, 1);
+      const ratio = rec.ctx.sampleRate / REC_RATE;
+      rec.node.onaudioprocess = (event) => {
+        if (!rec.on) return;
+        const input = event.inputBuffer.getChannelData(0);
+        const out = new Int16Array(Math.ceil((input.length - rec.phase) / ratio) + 1);
+        let n = 0, t = rec.phase, peak = 0;
+        while (t < input.length) {   // averaging each window: a plain low-pass on the way down to 16 kHz
+          const from = Math.floor(t), to = Math.max(from + 1, Math.min(input.length, Math.floor(t + ratio)));
+          let sum = 0;
+          for (let k = from; k < to; k++) sum += input[k];
+          const value = Math.max(-1, Math.min(1, sum / (to - from)));
+          peak = Math.max(peak, Math.abs(value));
+          out[n++] = value < 0 ? value * 0x8000 : value * 0x7fff;
+          t += ratio;
+        }
+        rec.phase = t - input.length;
+        rec.samples += n;
+        rec.level = rec.level * 0.6 + peak * 0.4;
+        const mp3 = rec.encoder.encodeBuffer(out.subarray(0, n));
+        if (mp3.length) rec.chunks.push(new Uint8Array(mp3));
+      };
+      rec.source.connect(rec.node);
+      rec.node.connect(rec.ctx.destination);   // silent: nothing is written to the output
+      rec.on = true;
+      rec.began = Date.now();
+    };
+    rec.seconds = () => rec.samples / REC_RATE;
+    rec.release = () => {
+      rec.on = false;
+      try { if (rec.node) rec.node.disconnect(); if (rec.source) rec.source.disconnect(); } catch (error) { /* gone already */ }
+      if (rec.stream) rec.stream.getTracks().forEach((track) => track.stop());
+      if (rec.ctx && rec.ctx.close) rec.ctx.close().catch(() => {});
+      rec.stream = null;
+    };
+    /** Stops and gives {b64, seconds} of the take. */
+    rec.stop = () => {
+      const seconds = Math.round(rec.seconds());
+      rec.release();
+      if (rec.encoder) {
+        const tail = rec.encoder.flush();
+        if (tail.length) rec.chunks.push(new Uint8Array(tail));
+      }
+      const size = rec.chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const bytes = new Uint8Array(size);
+      let at = 0;
+      for (const chunk of rec.chunks) { bytes.set(chunk, at); at += chunk.length; }
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return { b64: btoa(binary), seconds, size };
+    };
+    return rec;
+  }
+
   function confirmThen(text, then) {
     if (IN_TELEGRAM && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) tg.showConfirm(text, (ok) => { if (ok) then(); });
     else if (window.confirm(text)) then();
@@ -2931,14 +3073,20 @@
 
     // Preparing: the clock runs down to the talk; at zero the talk starts by itself.
     if (session.stage === "prep") {
+      if (canRecord()) loadLame().catch(() => {});   // ready by the time the talk starts
+      // "I'm starting" starts the recording at once (the same tap opens the microphone); without a
+      // microphone in this app the talk goes to the chat as before.
       const ready = async (node) => {
-        if (await call("spr_ready", {}, node)) { haptic("success"); toChat(); }
+        const app = canRecord();
+        if (app) { entry.rec = makeRecorder(); entry.rec.prime(); entry.recGo = true; }
+        if (await call("spr_ready", { app }, node)) { haptic("success"); if (!app) toChat(); }
+        else if (entry.rec) { entry.rec.release(); entry.rec = null; }
       };
       if (session.prep_end - now() <= 0) {   // came back after the preparation time: the talk starts now
         view.innerHTML = `${card}<div class="spr-clock rec"><small>${esc(t("spr_prep_over"))}</small></div>
           <button class="btn" data-act="ready">🎙 ${esc(t("spr_begin"))}</button>`;
         handlers = { ready: (d, node) => ready(node) };
-        call("spr_ready");
+        call("spr_ready", { app: canRecord() });
         return;
       }
       view.innerHTML = `${card}
@@ -2946,24 +3094,28 @@
         <div class="spr-clock"><small>⏳ ${esc(t("spr_prep"))}</small><b id="sprClock">${mmss(session.prep_end - now())}</b>
           <span class="meter"><i id="sprMeter" style="width:${Math.max(0, (100 * (session.prep_end - now())) / data.prep)}%"></i></span></div>
         ${sprHint(first, "spr_hint_prep")}
+        ${sprMine(session.phrases, true)}
         <div class="actions two">
-          <button class="btn ghost" data-act="rm">📝 ${esc(t("rm"))}</button>
           <button class="btn ghost" data-act="booster">🧠 Booster</button>
+          <button class="btn ghost" data-act="stars">⭐ ${esc(t("stars"))}</button>
         </div>
+        <button class="link-btn" type="button" data-act="rm">📝 ${esc(t("spr_all_phrases"))}</button>
         ${sprHint(first, "spr_hint_begin")}
         <button class="btn" data-act="ready">🎙 ${esc(t("spr_begin"))}</button>
-        <p class="fine center-text">${esc(t("spr_begin_note", { n: data.record / 60 }))}</p>
+        <p class="fine center-text">${esc(t(canRecord() ? (session.strict ? "spr_begin_strict" : "spr_begin_app") : "spr_begin_note", { n: data.record / 60, m: mmss(session.info.allowed) }))}</p>
         <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
       handlers = {
+        mine: () => go("sprPhrases", { level: session.level }),
         rm: () => go("rmList", { level: session.level, exam: "goethe", skill: "sprechen", only: SPR_PHRASES[session.level] }),
         booster: () => go("vocab"),
+        stars: () => go("stars"),
         ready: (d, node) => ready(node),
         cancel,
       };
       tick(session.prep_end, () => {
         haptic("warning");
         toast(t("spr_prep_over"));
-        call("spr_ready");
+        call("spr_ready", { app: canRecord() });
       });
       return;
     }
@@ -2983,6 +3135,12 @@
       return;
     }
 
+    // Recording in the app: the clock in front of the student.
+    if (session.via === "app" && session.deadline - now() > 0) {
+      sprRecorder(entry, data, session, card, now, redraw, call, cancel);
+      return;
+    }
+
     // Recording: Sophie waits for the voice message in the chat until the deadline.
     if (session.deadline - now() <= 0) {
       view.innerHTML = `<div class="panel center-text"><div class="done-emoji">⌛</div><p>${esc(t("spr_time_up_app"))}</p></div>
@@ -2999,6 +3157,274 @@
     handlers = { chat: toChat, cancel };
     tick(session.deadline, () => api("spr_state").then(redraw).catch(() => redraw({ ...data, now: now() })));
   }
+
+  // The student's own phrases for the talk (sprechen_phrases.py): the same list every time, until
+  // they change it. `edit` adds the way to the picker.
+  function sprMine(phrases, edit) {
+    const list = phrases || [];
+    if (!list.length) {
+      return edit ? `<section class="spr-mine empty-mine"><p>${esc(t("spr_mine_none"))}</p>
+          <button class="btn ghost" data-act="mine">📝 ${esc(t("spr_mine_pick"))}</button></section>` : "";
+    }
+    return `<details class="spr-mine" open><summary><b>📝 ${esc(t("spr_mine_title"))}</b><span class="count">${list.length}</span></summary>
+        <ul>${list.map((phrase) => `<li>${esc(phrase)}</li>`).join("")}</ul>
+        ${edit ? `<button class="link-btn" type="button" data-act="mine">✏️ ${esc(t("spr_mine_edit"))}</button>` : ""}
+      </details>`;
+  }
+
+  // The talk recorded in the app. The clock counts up in big digits, the allowed time under it; past
+  // it the clock turns pale red - a reminder, nothing more - and from the STRICT_FROM-th talk on the
+  // recording stops right there and goes to Sophie, as in the exam. The recorder lives on the screen's
+  // entry, so a redraw (or the phrases opened on top) doesn't lose the take; leaving the screen ends it.
+  function sprRecorder(entry, data, session, card, now, redraw, call, cancel) {
+    const allowed = session.info.allowed;
+    const stopAt = session.strict ? allowed : allowed + session.overtime;
+    let rec = entry.rec;
+    const draw = () => {
+      rec = entry.rec;
+      const on = Boolean(rec && rec.on);
+      const sending = Boolean(entry.recSending);
+      const take = entry.recTake;
+      const elapsed = on ? (Date.now() - rec.began) / 1000 : 0;
+      const status = entry.recError ? t("spr_rec_nomic") : sending ? t("spr_rec_sending") : take ? t("spr_rec_send_fail")
+        : on ? t(session.strict ? "spr_rec_on_strict" : "spr_rec_on", { m: mmss(allowed) })
+        : t(session.strict ? "spr_rec_strict" : "spr_rec_free", { n: session.info.minutes, m: mmss(allowed) });
+      view.innerHTML = `
+        <div class="spr-rec ${elapsed > allowed ? "over" : ""} ${on ? "on" : ""}" id="sprRec">
+          <small>${on ? "🔴" : "🎙"} ${esc(session.topic.title)}</small>
+          <b id="sprClock">${mmss(elapsed)}</b>
+          <span class="spr-rec-of">/ ${mmss(allowed)}</span>
+          ${on ? `<span class="spr-level"><i id="sprLevel"></i></span>` : ""}
+          <p id="sprRecNote">${esc(status)}</p>
+        </div>
+        ${entry.recError ? `<button class="btn" data-act="chat">${esc(t("spr_rec_to_chat"))}</button>`
+          : sending ? "" : take ? `<button class="btn" data-act="resend">${esc(t("spr_rec_resend"))}</button>`
+          : on ? `<button class="btn bad" data-act="stop">■ ${esc(t("spr_rec_stop"))}</button>`
+          : `<button class="btn" data-act="go">● ${esc(t("spr_rec_start"))}</button>`}
+        ${sprMine(session.phrases, false)}
+        ${card}
+        ${sprReminder(data.reminder, true)}
+        ${on || sending || take || entry.recError ? "" : `<button class="link-btn" type="button" data-act="chat">${esc(t("spr_rec_in_chat"))}</button>`}
+        ${sending ? "" : `<button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`}`;
+    };
+    const fail = () => {
+      if (entry.rec) entry.rec.release();
+      entry.rec = null;
+      entry.recError = true;
+      haptic("error");
+      if (current() === entry) draw();
+    };
+    const begin = async () => {
+      entry.recGo = false;
+      entry.recError = false;
+      if (!entry.rec) { entry.rec = makeRecorder(); entry.rec.prime(); }
+      try {
+        await entry.rec.start();
+      } catch (error) {
+        fail();
+        return;
+      }
+      haptic("success");
+      if (current() === entry) draw();
+    };
+    const send = async () => {
+      if (!entry.recTake) {
+        if (!entry.rec || !entry.rec.on) return;
+        entry.recTake = entry.rec.stop();
+        entry.rec = null;
+      }
+      if (!entry.recTake.seconds) { entry.recTake = null; fail(); return; }   // nothing came from the microphone
+      entry.recSending = true;
+      if (current() === entry) draw();
+      try {
+        const fresh = await api("spr_audio", { audio: entry.recTake.b64, duration: entry.recTake.seconds });
+        entry.recTake = null;
+        entry.recSending = false;
+        haptic("success");
+        redraw(fresh);
+      } catch (error) {
+        entry.recSending = false;
+        if ([409, 410, 413].includes(error.status)) {   // already in, too late, or not usable: the bot's state decides
+          entry.recTake = null;
+          toast(t(error.status === 410 ? "spr_time_up_app" : "err_net"));
+          api("spr_state").then(redraw).catch(() => {});
+          return;
+        }
+        toast(t("err_net"));
+        if (current() === entry) draw();   // the take stays here: "send again"
+      }
+    };
+    draw();
+    handlers = {
+      go: () => begin(),
+      stop: () => confirmThen(t("spr_rec_stop_q"), send),
+      resend: () => send(),
+      chat: async (d, node) => {
+        if (entry.rec) entry.rec.release();
+        entry.rec = null;
+        if (await call("spr_to_chat", {}, node)) openChat();
+      },
+      cancel: () => confirmThen(t("spr_cancel_q"), () => {
+        if (entry.rec) entry.rec.release();
+        entry.rec = null;
+        entry.recTake = null;
+        call("spr_cancel");
+      }),
+    };
+    if (entry.recGo) begin();
+    clearInterval(entry.timer);
+    entry.timer = setInterval(() => {
+      if (!stack.includes(entry)) {   // left the screen: the microphone goes off
+        clearInterval(entry.timer);
+        if (entry.rec) entry.rec.release();
+        entry.rec = null;
+        return;
+      }
+      const live = entry.rec;
+      if (!live || !live.on) return;
+      const elapsed = (Date.now() - live.began) / 1000;
+      if (current() === entry) {
+        const clock = $("sprClock");
+        if (clock) clock.textContent = mmss(elapsed);
+        const box = $("sprRec");
+        if (box && elapsed > allowed && !box.classList.contains("over")) {
+          box.classList.add("over");
+          const note = $("sprRecNote");
+          if (note) note.textContent = t(session.strict ? "spr_rec_on_strict" : "spr_rec_over", { m: mmss(allowed) });
+          haptic("warning");
+        }
+        const level = $("sprLevel");
+        if (level) level.style.width = `${Math.min(100, Math.round(live.level * 140))}%`;
+      }
+      if (elapsed >= stopAt || now() >= session.deadline - 10) {
+        if (session.strict && elapsed >= stopAt) toast(t("spr_rec_stopped"));
+        send();
+      }
+    }, 250);
+  }
+
+  // The phrase picker: the sections of the talk, at most per_section phrases each; Sophie's view of
+  // the list on top, with her suggestions to take in one tap.
+  VIEWS.sprPhrases = ({ level }, entry) => {
+    title(t("spr_mine_title"));
+    loading(entry, () => api("spr_phrases", { level }), (data) => sprPhrasesDraw(entry, data));
+  };
+
+  function sprPhrasesDraw(entry, data) {
+    const picked = new Set(entry.picked || data.chosen);
+    entry.picked = [...picked];
+    const changed = () => entry.picked.join("\n") !== data.chosen.join("\n");
+    const save = async (body, node) => {
+      if (node) node.disabled = true;
+      try {
+        const fresh = await api("spr_phrases_save", { level: data.level, ...body });
+        entry.picked = null;
+        haptic("success");
+        if (current() === entry) sprPhrasesDraw(entry, fresh);
+      } catch (error) {
+        if (node) node.disabled = false;
+        toast(t("err_save"));
+      }
+    };
+    const checkBox = () => {
+      if (!data.chosen.length) return "";
+      if (!data.check) return `<section class="spr-check" id="sprCheck"><p class="fine">⏳ ${esc(t("spr_check_wait"))}</p></section>`;
+      const check = data.check;
+      return `<section class="spr-check" id="sprCheck">
+          <p class="kicker">👩‍🏫 Sophie</p>
+          <p>${esc(check.note)}</p>
+          ${check.suggest.map((item, i) => `<div class="spr-suggest">
+              ${item.replace ? `<s>${esc(item.replace)}</s>` : ""}
+              <b>${esc(item.with)}</b>
+              ${item.why ? `<small>${esc(item.why)}</small>` : ""}
+              <button class="btn ghost" data-act="take" data-i="${i}">${esc(t(item.replace ? "spr_check_swap" : "spr_check_add"))}</button>
+            </div>`).join("")}
+        </section>`;
+    };
+    view.innerHTML = `
+      <p class="lead">${esc(t("spr_mine_intro", { n: data.per_section }))}</p>
+      ${changed() ? "" : checkBox()}
+      ${data.pool.map((section) => {
+        const count = section.phrases.filter((phrase) => picked.has(phrase)).length;
+        return `<h3 class="section">${esc(section.title)} <span class="count">${count}/${data.per_section}</span></h3>
+          <div class="spr-pick">${section.phrases.map((phrase) => `<button type="button" class="spr-phrase ${picked.has(phrase) ? "on" : ""}"
+              data-act="phr" data-p="${esc(phrase)}" data-s="${esc(section.id)}">${picked.has(phrase) ? "✓ " : ""}${esc(phrase)}</button>`).join("")}</div>`;
+      }).join("")}
+      <div class="sticky"><button class="btn" data-act="save" ${changed() ? "" : "disabled"}>${esc(t(changed() ? "spr_mine_save" : "spr_mine_saved"))}</button></div>`;
+    handlers = {
+      phr: (d) => {
+        const section = data.pool.find((item) => item.id === d.s);
+        const set = new Set(entry.picked);
+        if (set.has(d.p)) set.delete(d.p);
+        else {
+          if (section.phrases.filter((phrase) => set.has(phrase)).length >= data.per_section) { toast(t("spr_mine_full", { n: data.per_section })); return; }
+          set.add(d.p);
+        }
+        entry.picked = [...set];
+        haptic("tap");
+        sprPhrasesDraw(entry, data);
+      },
+      save: (d, node) => save({ phrases: entry.picked }, node),
+      take: (d, node) => {
+        const item = data.check.suggest[Number(d.i)];
+        if (item) save({ with: item.with, replace: item.replace }, node);
+      },
+    };
+    if (data.chosen.length && !data.check && !changed() && !entry.checking) {   // Sophie looks at a new list once
+      entry.checking = true;
+      api("spr_phrases_check", { level: data.level }).then((result) => {
+        entry.checking = false;
+        if (current() !== entry) return;
+        if (result.check) sprPhrasesDraw(entry, { ...data, check: result.check });
+        else { const box = $("sprCheck"); if (box) box.remove(); }
+      }).catch(() => { entry.checking = false; const box = $("sprCheck"); if (box) box.remove(); });
+    }
+  }
+
+  // ---- starred Booster words (sprechen_phrases.star): the student's own page to find them again
+  let starred = null;   // head -> true, loaded once
+  async function loadStars() {
+    if (!starred) {
+      const result = await api("stars");
+      starred = new Map(result.stars.map((item) => [item.head, item]));
+    }
+    return starred;
+  }
+  async function toggleStar(word, node) {
+    const stars = await loadStars().catch(() => null);
+    if (!stars) { toast(t("err_net")); return; }
+    const on = !stars.has(word.head);
+    if (node) { node.classList.toggle("on", on); node.textContent = on ? "★" : "☆"; }
+    haptic("tap");
+    try {
+      const result = await api("star", { ...word, on });
+      starred = new Map(result.stars.map((item) => [item.head, item]));
+      if (on) toast(t("star_saved"));
+    } catch (error) {
+      if (node) { node.classList.toggle("on", !on); node.textContent = !on ? "★" : "☆"; }
+      toast(t("err_save"));
+    }
+  }
+
+  VIEWS.stars = (params, entry) => {
+    title(`⭐ ${t("stars")}`);
+    loading(entry, () => api("stars"), (result) => {
+      starred = new Map(result.stars.map((item) => [item.head, item]));
+      view.innerHTML = result.stars.length
+        ? `<p class="lead">${esc(t("stars_intro"))}</p>
+          <div class="words">${result.stars.map((word, i) => `<div class="word k-${esc(word.kind)}">
+              <button type="button" class="star on" data-act="unstar" data-i="${i}" aria-label="★">★</button>
+              <span class="tag">${esc(KIND[word.kind] || "")}</span>
+              <b>${esc(word.head)}</b>
+              <p>${esc(word.example)}</p>
+            </div>`).join("")}</div>`
+        : `<div class="empty"><p>${esc(t("stars_none"))}</p></div><button class="btn" data-act="booster">🧠 Booster</button>`;
+      handlers = {
+        unstar: (d, node) => toggleStar(result.stars[Number(d.i)], node),
+        booster: () => go("vocab"),
+      };
+    });
+  };
 
   // ---- school
   VIEWS.school = () => {
@@ -3237,7 +3663,7 @@
     const saved = readPlace(); // read while the bot answers
     const savedTiles = readTiles();
     try {
-      state.me = await api("start", { open: true });
+      state.me = await api("start", { open: true, src: openSource() });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
       view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" id="again">${esc(t("retry"))}</button></div>`;
