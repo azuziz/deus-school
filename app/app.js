@@ -20,6 +20,7 @@
   let handlers = {};
   let keys = null;   // a keyboard handler for the current view (laptop), cleared on every render
   let leaving = null; // what the current view does when another one is drawn (a course saves a half-done round)
+  let swipe = null;   // what a sideways swipe does on the current view ({prev, next}), cleared on every render
 
   // ------------------------------------------------------------------ helpers
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -353,6 +354,7 @@
     }
     handlers = {};
     keys = null;
+    swipe = null;
     view.className = "";
     if (flagWord) wkFlag(null);
     VIEWS[entry.view](entry.params || {}, entry);
@@ -373,6 +375,38 @@
   }
 
   function go(name, params) { stack.push({ view: name, params: params || {} }); render(true); }
+
+  // ---- a sideways swipe, where a screen allows it (the Wortkiste lessons): the page follows the finger a
+  // little, and a clear sideways pull brings the one before (pulled to the right) or after (to the left).
+  // Up and down stays a scroll; the screen edges are left to the phone.
+  let drag = null;
+  view.addEventListener("touchstart", (event) => {
+    const point = event.touches[0];
+    drag = swipe && event.touches.length === 1 && point.clientX > 24 && point.clientX < window.innerWidth - 24
+      ? { x: point.clientX, y: point.clientY, side: false } : null;
+  }, { passive: true });
+  view.addEventListener("touchmove", (event) => {
+    if (!drag) return;
+    const dx = event.touches[0].clientX - drag.x, dy = event.touches[0].clientY - drag.y;
+    if (!drag.side) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }   // a scroll
+      drag.side = Math.abs(dx) > 12;
+    }
+    if (drag.side) view.style.transform = `translateX(${dx * 0.35}px)`;
+  }, { passive: true });
+  function dragEnd(event) {
+    const was = drag;
+    drag = null;
+    if (!was || !was.side) return;
+    const point = (event.changedTouches && event.changedTouches[0]) || { clientX: was.x };
+    const dx = point.clientX - was.x;
+    view.style.transition = "transform .18s ease";
+    view.style.transform = "";
+    setTimeout(() => { view.style.transition = ""; }, 200);
+    if (swipe && event.type === "touchend" && Math.abs(dx) > 70) (dx < 0 ? swipe.next : swipe.prev)();
+  }
+  view.addEventListener("touchend", dragEnd, { passive: true });
+  view.addEventListener("touchcancel", dragEnd, { passive: true });
   function back() { if (stack.length > 1) { stack.pop(); show(); } }
   /** Back to the screen `name` further up (after a change made a few screens deep); one back without it. */
   function backTo(name) {
@@ -1601,19 +1635,14 @@
       handlers = { ...lockHandlers };
       return;
     }
-    // The levels after the student's DEUS level wait until it is done - unless there is progress in
-    // them already (nothing that was open is ever closed again).
     const path = state.me.progress.path;
-    const ids = state.me.wortkiste.levels.map((level) => level.id);
-    const waiting = (level) => Boolean(path) && ids.indexOf(level.id) > ids.indexOf(path.id)
-      && !level.lessons.some((lesson) => lesson.passed || (lesson.open && lesson.n !== level.lessons[0].n));
     view.innerHTML = `
       <p class="lead">${esc(t("wk_intro"))}</p>
       <div class="list">
         ${state.me.wortkiste.levels.map((level) => {
           const done = level.lessons.filter((lesson) => lesson.passed).length;
           if (!level.ready) return row("soon", {}, level.label, t("wk_soon"), "", { text: level.label.slice(0, 2) });
-          if (waiting(level)) return row("waits", {}, level.label, t("wk_lessons", { n: level.lessons.length }), `<span class="pill">🔒</span>`, { text: level.label.slice(0, 2) });
+          if (wkWaits(level)) return row("waits", {}, level.label, t("wk_lessons", { n: level.lessons.length }), `<span class="pill">🔒</span>`, { text: level.label.slice(0, 2) });
           return row("level", { id: level.id }, level.label, t("wk_lessons", { n: level.lessons.length }), `<span class="count">${done}/${level.lessons.length}</span>`,
             { text: level.label.slice(0, 2), cls: done === level.lessons.length ? "ok" : level.id === (path && path.id) ? "gold" : "" });
         }).join("")}
@@ -1684,6 +1713,47 @@
     return done === 1 ? t("wk_cheer_first") : "";
   }
 
+  /** The levels after the student's DEUS level wait until it is done - unless there is progress in them
+   *  already (nothing that was open is ever closed again). */
+  function wkWaits(level) {
+    const path = state.me.progress.path;
+    const ids = state.me.wortkiste.levels.map((item) => item.id);
+    return Boolean(path) && ids.indexOf(level.id) > ids.indexOf(path.id)
+      && !level.lessons.some((lesson) => lesson.passed || (lesson.open && lesson.n !== level.lessons[0].n));
+  }
+
+  /** The lesson before (dir -1) or after (1) this one, on across the levels: {level, n, short, open, waits};
+   *  null at either end and next to a level that isn't ready. */
+  function wkNeighbor(levelId, n, dir) {
+    const levels = state.me.wortkiste.levels;
+    let at = levels.findIndex((item) => item.id === levelId);
+    let i = levels[at].lessons.findIndex((item) => item.n === n) + dir;
+    while (i < 0 || i >= levels[at].lessons.length) {
+      at += dir;
+      if (at < 0 || at >= levels.length || !levels[at].ready || !levels[at].lessons.length) return null;
+      i = dir > 0 ? 0 : levels[at].lessons.length - 1;
+    }
+    const level = levels[at], lesson = level.lessons[i], waits = wkWaits(level);
+    return { level: level.id, n: lesson.n, short: level.id === levelId ? lesson.label : `${level.label} · ${lesson.label}`, open: lesson.open && !waits, waits };
+  }
+
+  /** To the lesson before or after (the arrows, a swipe). A locked one stays shut and says why. Into another
+   *  level, the level screen under the lesson follows, so Back leads to the lesson's own level. */
+  function wkGoLesson(target, dir) {
+    if (!target) return;
+    if (!target.open) {
+      haptic("warning");
+      const path = state.me.progress.path;
+      toast(target.waits && path ? t("wk_level_waits", { level: path.label }) : dir > 0 ? t("wk_next_locked", { n: state.me.wortkiste.pass }) : t("wk_locked"));
+      return;
+    }
+    haptic("tap");
+    const below = stack[stack.length - 2];
+    if (below && below.view === "wkLevel" && below.params.level !== target.level) below.params = { level: target.level };
+    swap("wkLesson", { level: target.level, lesson: target.n });
+    view.classList.add(dir > 0 ? "slide-next" : "slide-prev");
+  }
+
   VIEWS.wkLesson = ({ level, lesson }) => {
     const info = wkLevel(level), mine = wkLessonInfo(level, lesson), pass = state.me.wortkiste.pass;
     title(`${info.label} · ${mine.label}`);
@@ -1693,7 +1763,15 @@
     const numbers = info.lessons.map((item) => item.n);
     const nextLesson = info.lessons.find((item) => item.n === numbers[numbers.indexOf(lesson) + 1]);
     const cheer = wkCheer(done.length, tasks.length);
+    const before = wkNeighbor(level, lesson, -1), after = wkNeighbor(level, lesson, 1);
+    const arrow = (to, act, dir) => (to ? `<button class="wk-arrow ${dir} ${to.open ? "" : "locked"}" type="button" data-act="${act}">
+        ${dir === "prev" ? "‹ " : ""}${to.open ? "" : "🔒 "}${esc(to.short)}${dir === "next" ? " ›" : ""}</button>` : "<span></span>");
+    // on top: the other lessons either side, then where to go on from here - the rest under it
     view.innerHTML = `
+      ${before || after ? `<div class="wk-switch">${arrow(before, "prevLesson", "prev")}${arrow(after, "nextArrow", "next")}</div>` : ""}
+      ${nextTask ? `<button class="btn" data-act="step" data-step="${nextTask}">▶ ${esc(t("wk_next_task", { task: t(`wk_s_${nextTask}`) }))}</button>`
+        : nextLesson && nextLesson.open ? `<button class="btn" data-act="nextLesson">${esc(t("wk_next_lesson"))} · ${esc(nextLesson.label)}</button>`
+        : nextLesson ? `<p class="fine center-text">${esc(t("wk_next_locked", { n: pass }))}</p>` : ""}
       <section class="level-line">
         <div><b>${esc(t("wk_tasks_title"))}</b><em>${done.length}/${tasks.length}</em></div>
         ${bar(done.length, tasks.length, true)}
@@ -1707,13 +1785,17 @@
           return row("step", { step }, t(`wk_s_${step}`), t(info.german && step === "typing" ? "wk_d_typing_de" : `wk_d_${step}`), pill,
             { text: WK_ICON[step], cls: step === nextTask ? "gold" : best != null ? "ok" : "" });
         }).join("")}
-      </div>
-      ${nextTask ? `<button class="btn" data-act="step" data-step="${nextTask}">▶ ${esc(t("wk_next_task", { task: t(`wk_s_${nextTask}`) }))}</button>`
-        : nextLesson && nextLesson.open ? `<button class="btn" data-act="nextLesson">${esc(t("wk_next_lesson"))} · ${esc(nextLesson.label)}</button>`
-        : nextLesson ? `<p class="fine center-text">${esc(t("wk_next_locked", { n: pass }))}</p>` : ""}`;
+      </div>`;
     handlers = {
       step: (data) => go("wkStep", { level, lesson, step: data.step }),
-      nextLesson: () => swap("wkLesson", { level, lesson: nextLesson.n }),
+      nextLesson: () => wkGoLesson({ level, n: nextLesson.n, open: true }, 1),
+      prevLesson: () => wkGoLesson(before, -1),
+      nextArrow: () => wkGoLesson(after, 1),
+    };
+    swipe = { prev: () => wkGoLesson(before, -1), next: () => wkGoLesson(after, 1) };
+    keys = (event) => {   // a laptop: the arrow keys
+      if (event.key === "ArrowLeft") wkGoLesson(before, -1);
+      else if (event.key === "ArrowRight") wkGoLesson(after, 1);
     };
   };
 
@@ -3190,7 +3272,7 @@
   // only the file name and its version (raise it when the course's files change). DEUS Leben in
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class).
-  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3], classes: ["classes/classes", 2] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 4], classes: ["classes/classes", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {

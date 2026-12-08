@@ -14,7 +14,7 @@
   const D = window.DEUS, C = D.core;
   const { state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, swap, title, row, bar, doneScreen, showReward, drawStreak, choiceKeys, saveResult } = C;
 
-  const DATA = 1;            // the version of the files in lid/: raise it whenever they change
+  const DATA = 2;            // the version of the files in lid/: raise it whenever they change
   const ROUND = 10;          // questions in a practice round
   const BLOCK = 20;          // questions per block in "All questions"
   const GENERAL = 300;       // the general questions; then 10 per Bundesland, in this order (lid.LANDS)
@@ -125,7 +125,8 @@
       view.appendChild(pop);
     }
     const lang = trLanguage(), other = lang === "ru" ? "en" : "ru";
-    pop.innerHTML = `<b>${esc(word.de)}</b><span>${esc(word[lang])}</span><small>${other.toUpperCase()}: ${esc(word[other])}</small>`;
+    // a separable verb with its dot (aus·suchen): "show"; "de" is the word as the text has it
+    pop.innerHTML = `<b>${esc(word.show || word.de)}</b><span>${esc(word[lang])}</span><small>${other.toUpperCase()}: ${esc(word[other])}</small>`;
     const box = node.getBoundingClientRect(), frame = view.getBoundingClientRect();
     pop.hidden = false;
     pop.style.top = `${box.bottom - frame.top + 6}px`;

@@ -594,3 +594,12 @@ details[open] .spr-more::after { content: " ▴"; }
 /* Premium's launch offer: the regular price crossed out, the places left */
 .premium-price s { color: var(--muted); font-weight: 600; margin-right: 2px; }
 .offer { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 800; font-size: 14px; line-height: 1.4; }
+
+/* Wortkiste lesson: the lessons either side on top (arrows; a sideways swipe does the same) */
+.wk-switch { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wk-arrow { min-height: 36px; max-width: 49%; padding: 6px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-arrow.locked { color: var(--muted); }
+.slide-next { animation: slide-next .22s ease-out; }
+.slide-prev { animation: slide-prev .22s ease-out; }
+@keyframes slide-next { from { transform: translateX(36px); opacity: .35; } to { transform: none; opacity: 1; } }
+@keyframes slide-prev { from { transform: translateX(-36px); opacity: .35; } to { transform: none; opacity: 1; } }

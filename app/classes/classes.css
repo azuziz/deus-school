@@ -161,3 +161,15 @@ input.cl-hhmm.bad { border-color: var(--red); background: var(--red-soft); }
 .cl-home-hol { color: var(--ink) !important; font-weight: 600; }
 .cl-hol-row { display: flex; align-items: center; gap: 10px; }
 .cl-hol-row .row-text { flex: 1; }
+
+/* the hours taught (the teacher's week and month) */
+.cl-taught { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.cl-taught .kicker { margin: 0 0 2px; }
+.cl-taught b { font-size: 15px; }
+.cl-taught small { color: var(--muted); font-size: 13.5px; }
+.cl-taught-by summary { cursor: pointer; font-weight: 700; font-size: 14px; padding-top: 6px; }
+.cl-taught-by[open] summary { margin-bottom: 4px; }
+.cl-taught-row { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.cl-taught-row > span { font-weight: 800; }
+.cl-taught-row b { font-size: 14px; font-weight: 600; }
+.cl-taught-by .fine { margin: 6px 0 0; }

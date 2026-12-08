@@ -143,6 +143,40 @@
   const holRange = (one) => (one.from === one.to ? dayShort(one.from) : `${dayShort(one.from)} – ${dayShort(one.to)}`);
   const holLine = (one, withRange) => `<p class="cl-hol">🏖 ${esc(holLabel(one))}${withRange ? ` · ${esc(holRange(one))}` : ""}</p>`;
 
+  // ---- the hours taught (the teacher's week and month): every class that took place counts, whoever came,
+  // a moved one at its new time. Not: one postponed without a new time, a cancelled one, the old place of a
+  // moved one (the "ghost"), a holiday's (they aren't in the list).
+  const counts = (item) => !item.ghost && item.st !== "post" && item.st !== "off";
+  const hm = (min) => (min < 60 ? t("cl_min", { n: min }) : min % 60 ? t("cl_hm", { h: Math.floor(min / 60), m: min % 60 }) : t("cl_h", { h: min / 60 }));
+  function taught(items) {
+    const sum = { held: 0, heldN: 0, ahead: 0, aheadN: 0 };
+    for (const item of items.filter(counts)) {
+      if (over(item)) { sum.held += item.min; sum.heldN += 1; } else { sum.ahead += item.min; sum.aheadN += 1; }
+    }
+    return sum;
+  }
+  const taughtLines = (sum) => `${sum.heldN ? `<b>${esc(t("cl_held", { time: hm(sum.held), n: sum.heldN }))}</b>` : ""}
+    ${sum.aheadN ? `<small>${esc(t("cl_ahead", { time: hm(sum.ahead), n: sum.aheadN }))}</small>` : ""}`;
+  /** A week's or a month's hours: held so far and still planned; a month also each class's share. */
+  function taughtCard(heading, items, byClass) {
+    const sum = taught(items);
+    if (!sum.heldN && !sum.aheadN) return "";
+    let parts = "";
+    if (byClass) {
+      const groups = new Map();
+      for (const item of items.filter(counts)) {
+        if (!groups.has(item.cls)) groups.set(item.cls, { name: item.name, items: [] });
+        groups.get(item.cls).items.push(item);
+      }
+      const rows = [...groups.values()].map((group) => ({ name: group.name, sum: taught(group.items) }))
+        .sort((a, b) => b.sum.held - a.sum.held || b.sum.ahead - a.sum.ahead || a.name.localeCompare(b.name));
+      parts = `<details class="cl-taught-by"><summary>${esc(t("cl_taught_by"))}</summary>
+        ${rows.map((row) => `<div class="cl-taught-row"><span>${esc(row.name)}</span>${taughtLines(row.sum)}</div>`).join("")}
+        <p class="fine">${esc(t("cl_taught_note"))}</p></details>`;
+    }
+    return `<section class="cl-taught"><span class="kicker">⏱ ${esc(heading)}</span>${taughtLines(sum)}${parts}</section>`;
+  }
+
   // ---- times are typed (02:20), not picked on a clock
   /** A box for a time: digits on the phone's number pad, the colon comes by itself (1530 → 15:30). */
   const timeBox = (value, attrs) => `<input class="cl-hhmm" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:30" value="${esc(value || "")}" ${attrs}>`;
@@ -466,12 +500,14 @@
       const monday = mondayOf(entry.anchor);
       label = weekLabel(monday);
       inRange = today >= monday && today <= addDays(monday, 6);
-      body = weekDays(entry, data);
+      body = taughtCard(t("cl_taught_week"), data.items, false) + weekDays(entry, data);
     } else {
       const first = monthStart(entry.anchor), second = addMonths(first, 1);
       label = `${monthTitle(first)} – ${monthTitle(second)}`;
       inRange = today >= first && today <= monthEnd(second);
-      body = `${monthGrid(first, data, null)}${monthGrid(second, data, null)}<p class="fine">${esc(t("cl_month_hint"))}</p>`;
+      const inMonth = (start) => data.items.filter((item) => item.day.slice(0, 7) === start.slice(0, 7));
+      body = `${monthGrid(first, data, null)}${taughtCard(monthTitle(first), inMonth(first), true)}
+        ${monthGrid(second, data, null)}${taughtCard(monthTitle(second), inMonth(second), true)}<p class="fine">${esc(t("cl_month_hint"))}</p>`;
     }
     const hours = [0, 1, 2, 3, 4, 5, 6].filter((wd) => data.hours[String(wd)]);
     view.innerHTML = `

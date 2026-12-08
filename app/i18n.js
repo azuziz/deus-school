@@ -691,6 +691,14 @@ window.DEUS_I18N = {
 
   cl_new_time: ["New time", "Neue Zeit", "Новое время", "Yangi vaqt"],
   cl_min: ["{n} min", "{n} Min.", "{n} мин", "{n} daq."],
+  cl_h: ["{h} h", "{h} Std.", "{h} ч", "{h} soat"],
+  cl_hm: ["{h} h {m} min", "{h} Std. {m} Min.", "{h} ч {m} мин", "{h} soat {m} daq."],
+  // the hours taught, on the teacher's week and month
+  cl_taught_week: ["Hours in the week", "Stunden der Woche", "Часы за неделю", "Hafta soatlari"],
+  cl_held: ["Held: {time} · classes: {n}", "Gehalten: {time} · Termine: {n}", "Проведено: {time} · уроков: {n}", "O'tkazildi: {time} · darslar: {n}"],
+  cl_ahead: ["Still planned: {time} · classes: {n}", "Noch geplant: {time} · Termine: {n}", "Ещё по плану: {time} · уроков: {n}", "Yana rejada: {time} · darslar: {n}"],
+  cl_taught_by: ["By student and group", "Nach Person und Gruppe", "По ученикам и группам", "O'quvchilar va guruhlar bo'yicha"],
+  cl_taught_note: ["Every class that took place counts, whoever came; a moved class at its new time. Not counted: postponed without a new time, cancelled, days off.", "Jede Stunde, die stattfand, zählt – egal, wer da war; eine verschobene zum neuen Termin. Nicht gezählt: verschoben ohne neuen Termin, abgesagt, freie Tage.", "Считается каждый проведённый урок, кто бы ни пришёл; перенесённый — в новое время. Не считаются: перенос без нового времени, отменённые, выходные.", "Har bir o'tkazilgan dars hisoblanadi, kim kelganidan qat'i nazar; ko'chirilgani — yangi vaqtida. Hisoblanmaydi: yangi vaqtsiz ko'chirilgan, bekor qilingan, dam olish kunlari."],
   cl_was: ["was {when}", "war {when}", "было: {when}", "avval: {when}"],
   cl_no_offers: ["No free time in the next three weeks – choose another time below.", "In den nächsten drei Wochen keine freie Zeit – wähle unten eine andere Zeit.", "В ближайшие три недели свободного времени нет — выбери другое время ниже.", "Keyingi uch haftada bo'sh vaqt yo'q — quyida boshqa vaqtni tanlang."],
   cl_other_time: ["Another time", "Andere Zeit", "Другое время", "Boshqa vaqt"],
