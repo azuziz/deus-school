@@ -8,7 +8,8 @@
    wait for a new time; moving, postponing and cancelling a class, attendance; the classes themselves
    and the working hours. A student: their own classes in their own time (asked once: Uzbekistan or
    Germany), the week or this month and the next; a tap on a class shows it, and a private class can
-   be asked to be postponed, with a reason (at least 24 hours before, once a month). */
+   be asked to be postponed, with a reason (at least 24 hours before, once a month). Holidays (one day or
+   several, set by the teacher) take the classes off those days on both sides. Times are typed (02:20). */
 (() => {
   "use strict";
 
@@ -136,6 +137,44 @@
   const faded = (item) => item.ghost || item.st === "off" || item.st === "post";
   const over = (item) => (item.t + item.min * 60) * 1000 < Date.now();   // it took place (or would have)
 
+  // ---- holidays (one day or several): no classes on them, for the teacher and the students
+  const holidayOf = (day, list) => (list || []).find((one) => one.from <= day && day <= one.to) || null;
+  const holLabel = (one) => t(one.from === one.to ? "cl_day_off" : "cl_hol_many");
+  const holRange = (one) => (one.from === one.to ? dayShort(one.from) : `${dayShort(one.from)} – ${dayShort(one.to)}`);
+  const holLine = (one, withRange) => `<p class="cl-hol">🏖 ${esc(holLabel(one))}${withRange ? ` · ${esc(holRange(one))}` : ""}</p>`;
+
+  // ---- times are typed (02:20), not picked on a clock
+  /** A box for a time: digits on the phone's number pad, the colon comes by itself (1530 → 15:30). */
+  const timeBox = (value, attrs) => `<input class="cl-hhmm" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="09:30" value="${esc(value || "")}" ${attrs}>`;
+  /** What the box shows while typing. The colon comes by itself: after one digit when no two-digit hour
+   *  can start so (930 → 9:30, 245 → 2:45), else after two (1530 → 15:30, 0220 → 02:20); one typed by
+   *  hand stays where it was typed (1:50). */
+  function asTyped(raw) {
+    const sep = raw.search(/[:.]/);
+    if (sep > 0) return `${raw.slice(0, sep).replace(/\D/g, "").slice(0, 2)}:${raw.slice(sep + 1).replace(/\D/g, "").slice(0, 2)}`;
+    const d = raw.replace(/\D/g, "").slice(0, 4);
+    const h = d.length > 1 && (d[0] > "2" || (d[0] === "2" && d[1] > "3")) ? 1 : 2;
+    return d.length > h ? `${d.slice(0, h)}:${d.slice(h, h + 2)}` : d;
+  }
+  /** "HH:MM" from what was typed, or null: 9 → 09:00, 930 or 9:30 → 09:30, 1530 → 15:30. Half a minute
+   *  ("15:3": 15:03 or 15:30?) is not guessed. */
+  function readTime(raw) {
+    const parts = asTyped(String(raw || "").trim()).match(/^(\d{1,2})(?::(\d{2}))?$/);
+    if (!parts) return null;
+    const h = Number(parts[1]), m = Number(parts[2] || 0);
+    return h < 24 && m < 60 ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}` : null;
+  }
+  /** A time box formats itself while typing; on leaving it the time is tidied (09:30) or marked wrong. */
+  function wireTime(box, store) {
+    box.addEventListener("input", () => { box.value = asTyped(box.value); box.classList.remove("bad"); store(box.value); });
+    box.addEventListener("change", () => {
+      const value = readTime(box.value);
+      if (value) box.value = value;
+      box.classList.toggle("bad", !value && box.value !== "");
+      store(value || box.value);
+    });
+  }
+
   function statusText(item) {
     if (item.ghost) return item.to ? t("cl_st_ghost", { when: `${dayShort(item.to.day)} ${item.to.at}` }) : "";
     if (item.st === "req") return t("cl_st_req");
@@ -185,7 +224,7 @@
       const items = data.items.filter((item) => item.day === day);
       const count = items.filter(taking).length;
       const asked = items.some((item) => item.st === "req");
-      cells.push(`<button type="button" class="cl-cell ${count ? "has" : ""} ${day === data.today ? "today" : ""} ${day === pick ? "on" : ""} ${day < data.today ? "past" : ""}" data-act="pick" data-day="${day}">
+      cells.push(`<button type="button" class="cl-cell ${count ? "has" : ""} ${holidayOf(day, data.holidays) ? "hol" : ""} ${day === data.today ? "today" : ""} ${day === pick ? "on" : ""} ${day < data.today ? "past" : ""}" data-act="pick" data-day="${day}">
         <span>${n}</span>${count ? (teacher() ? `<em>${count}</em>` : "<i></i>") : ""}${asked && teacher() ? `<s></s>` : ""}</button>`);
     }
     return `<section class="cal cl-month"><div class="cal-head"><b>${esc(monthTitle(first))}</b></div>
@@ -273,18 +312,21 @@
       body = `${nav(weekLabel(entry.anchor), entry.anchor > lo, addDays(entry.anchor, 7) <= hi, !days.includes(today))}
         <div class="cl-strip">${days.map((day) => {
           const has = data.items.some((item) => item.day === day && !faded(item));
-          return `<span class="cl-strip-day ${day === today ? "today" : ""} ${has ? "has" : ""}"><small>${esc(wdName(weekdayOf(day), "narrow"))}</small><b>${Number(day.slice(8))}</b></span>`;
+          return `<span class="cl-strip-day ${day === today ? "today" : ""} ${has ? "has" : ""} ${holidayOf(day, data.holidays) ? "hol" : ""}"><small>${esc(wdName(weekdayOf(day), "narrow"))}</small><b>${Number(day.slice(8))}</b></span>`;
         }).join("")}</div>
+        ${(data.holidays || []).map((one) => holLine(one, true)).join("")}
         ${data.items.length ? days.filter((day) => data.items.some((item) => item.day === day)).map((day) => `<h3 class="section">${esc(dayLong(day))}</h3>
           <div class="list">${data.items.filter((item) => item.day === day).map((item) => itemRow(item)).join("")}</div>`).join("")
-        : `<p class="fine center-text">${esc(t("cl_none_week"))}</p>`}`;
+        : (data.holidays || []).length ? "" : `<p class="fine center-text">${esc(t("cl_none_week"))}</p>`}`;
     } else {
       const second = addMonths(entry.anchor, 1);
       if (!entry.pick || entry.pick < entry.anchor || entry.pick > monthEnd(second)) entry.pick = today >= entry.anchor && today <= monthEnd(second) ? today : entry.anchor;
       // The classes of the day picked, right under its month.
       const picked = data.items.filter((item) => item.day === entry.pick);
+      const pickedHol = holidayOf(entry.pick, data.holidays);
       const list = `<h3 class="section" id="clPicked">${esc(dayLong(entry.pick))}</h3>
-        ${picked.length ? `<div class="list" id="clPickedList">${picked.map((item) => itemRow(item)).join("")}</div>` : `<p class="fine" id="clPickedList">${esc(t("cl_none_day"))}</p>`}`;
+        ${picked.length ? `<div class="list" id="clPickedList">${picked.map((item) => itemRow(item)).join("")}</div>`
+          : pickedHol ? `<div id="clPickedList">${holLine(pickedHol, true)}</div>` : `<p class="fine" id="clPickedList">${esc(t("cl_none_day"))}</p>`}`;
       const inFirst = entry.pick <= monthEnd(entry.anchor);
       body = `${nav(`${monthTitle(entry.anchor)} – ${monthTitle(second)}`, entry.anchor > lo, monthEnd(addMonths(entry.anchor, 2)) <= hi, false)}
         ${monthGrid(entry.anchor, data, entry.pick)}${inFirst ? list : ""}${monthGrid(second, data, entry.pick)}${inFirst ? "" : list}`;
@@ -377,11 +419,13 @@
       const day = addDays(monday, i);
       const items = data.items.filter((item) => item.day === day);
       const free = data.free[day] || [];
+      const hol = holidayOf(day, data.holidays);
       return `<section class="cl-day ${day === data.today ? "today" : ""} ${day < data.today ? "past" : ""}">
         <button class="cl-day-head" type="button" data-act="openday" data-day="${day}"><b>${esc(dayLong(day))}</b>${day === data.today ? `<span class="pill ok">${esc(t("cl_today"))}</span>` : ""}</button>
+        ${hol ? holLine(hol) : ""}
         ${items.length ? `<div class="list">${items.map((item) => itemRow(item)).join("")}</div>` : ""}
         ${free.length && day >= data.today ? `<div class="cl-free"><small>${esc(t("cl_free"))}</small>${freeChips(day, free)}</div>` : ""}
-        ${!items.length && !free.length ? `<p class="fine">${esc(t("cl_none_day"))}</p>` : ""}
+        ${!items.length && !free.length && !hol ? `<p class="fine">${esc(t("cl_none_day"))}</p>` : ""}
       </section>`;
     }).join("");
   }
@@ -389,6 +433,8 @@
   /** One day as a timeline: an hour is HOUR_PX high, the classes and the free time at their place. */
   const HOUR_PX = 64;
   function dayTimeline(day, data) {
+    const hol = holidayOf(day, data.holidays);
+    if (hol) return holLine(hol, true);
     const items = data.items.filter((item) => item.day === day && !item.ghost && toMin(item.end) > toMin(item.at));
     const away = data.items.filter((item) => item.day === day && item.ghost);
     const hours = data.hours[String(weekdayOf(day))] || ["08:00", "20:00"];
@@ -443,6 +489,7 @@
       <div class="list">
         ${row("classes", {}, `👥 ${t("cl_classes")}`, t("cl_classes_sub", { n: data.classes.filter((cls) => cls.active).length }))}
         ${row("hours", {}, `🕘 ${t("cl_hours")}`, hours.length ? hours.map((wd) => wdName(wd)).join(", ") : t("cl_day_off"))}
+        ${row("holidays", {}, `🏖 ${t("cl_holidays")}`, (data.holiday_list || []).length ? data.holiday_list.slice(0, 2).map(holRange).join(", ") : t("cl_holidays_none"))}
       </div>`;
     const step = (n) => {
       haptic("tap");
@@ -461,6 +508,7 @@
       gap: (d) => go("clGap", { day: d.day, from: d.from, to: d.to }),
       classes: () => go("clClasses"),
       hours: () => go("clHours"),
+      holidays: () => go("clHolidays"),
     });
   }
 
@@ -552,21 +600,22 @@
             ${offer.at}${offer.their && offer.their !== offer.at ? `<small>${flag} ${offer.their}</small>` : ""}</button>`).join("")}</div></section>`
         : `<p class="fine">${esc(t("cl_no_offers"))}</p>`}
       <details class="cl-other" ${entry.other ? "open" : ""}><summary>${esc(t("cl_other_time"))}</summary>
-        <div class="cl-other-row"><input type="date" id="clDate" min="${esc(data.window[0])}" max="${esc(addDays(data.window[1], -1))}"><input type="time" id="clTime" step="300"></div>
+        <div class="cl-other-row"><input type="date" id="clDate" min="${esc(data.window[0])}" max="${esc(addDays(data.window[1], -1))}">${timeBox("", 'id="clTime"')}</div>
         <button class="btn" type="button" data-act="other">${esc(t("cl_move_here"))}</button>
       </details>`;
     const on = view.querySelector(".cl-days .chip.on");
     if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     view.querySelector(".cl-other").addEventListener("toggle", (event) => { entry.other = event.target.open; });
+    wireTime($("clTime"), () => {});
     const moveTo = (day, at, node) => confirmThen(t("cl_confirm_move", { when: `${dayShort(day)} ${at}` }),
       () => change("cl_move", { occ: id, to: `${day}T${at}` }, node, () => backTo("classes")));
     C.on({
       day: (d) => { haptic("tap"); entry.day = d.day; drawMove(entry, id, data); },
       pick: (d, node) => moveTo(d.day, d.at, node),
       other: (d, node) => {
-        const day = $("clDate").value, at = $("clTime").value;
-        if (!day || !at) { toast(t("cl_err_when")); return; }
-        moveTo(day, at.slice(0, 5), node);
+        const day = $("clDate").value, typed = $("clTime").value, at = readTime(typed);
+        if (!day || !at) { toast(t(day && typed ? "cl_err_time" : "cl_err_when")); return; }
+        moveTo(day, at, node);
       },
     });
   }
@@ -652,7 +701,7 @@
     };
     const slotRow = (slot, i) => `<div class="cl-slot-row">
         <select data-i="${i}" data-f="wd">${[0, 1, 2, 3, 4, 5, 6].map((wd) => `<option value="${wd}" ${slot.wd === wd ? "selected" : ""}>${esc(wdName(wd))}</option>`).join("")}</select>
-        <input type="time" step="300" value="${esc(slot.at)}" data-i="${i}" data-f="at">
+        ${timeBox(slot.at, `data-i="${i}" data-t="at"`)}
         <select data-i="${i}" data-f="min">${DURATIONS.map((n) => `<option value="${n}" ${slot.min === n ? "selected" : ""}>${esc(t("cl_min", { n }))}</option>`).join("")}</select>
         ${d.slots.length > 1 ? `<button class="cl-x" type="button" data-act="unslot" data-i="${i}" aria-label="✕">✕</button>` : ""}
       </div>`;
@@ -672,12 +721,10 @@
           <label class="cl-field"><span>${esc(t("cl_end_q"))}</span><input type="date" id="clLast" value="${esc(today)}"></label>
           <button class="btn bad" type="button" data-act="endok">${esc(t("cl_end"))}</button></section>`
         : `<button class="btn ghost" type="button" data-act="end">${esc(t("cl_end"))}</button>`) : ""}`;
-    for (const node of view.querySelectorAll("[data-f]")) {
-      node.addEventListener("change", () => {
-        const slot = d.slots[Number(node.dataset.i)];
-        slot[node.dataset.f] = node.dataset.f === "at" ? node.value.slice(0, 5) : Number(node.value);
-      });
+    for (const node of view.querySelectorAll("[data-f]")) {   // the day and the length
+      node.addEventListener("change", () => { d.slots[Number(node.dataset.i)][node.dataset.f] = Number(node.value); });
     }
+    for (const node of view.querySelectorAll("[data-t]")) wireTime(node, (value) => { d.slots[Number(node.dataset.i)].at = value; });
     const nameBox = $("clName"), fromBox = $("clFrom"), search = $("clSearch");
     if (nameBox) nameBox.addEventListener("input", () => { d.name = nameBox.value; });
     fromBox.addEventListener("change", () => { d.from = fromBox.value || today; });
@@ -705,6 +752,14 @@
       save: (x, node) => {
         if (!d.students.length) { toast(t("cl_err_students")); return; }
         if (d.kind === "group" && !d.name.trim()) { toast(t("cl_err_name")); return; }
+        const wrong = d.slots.findIndex((slot) => !readTime(slot.at));
+        if (wrong >= 0) {
+          const box = view.querySelector(`[data-t][data-i="${wrong}"]`);
+          if (box) { box.classList.add("bad"); box.focus(); }
+          toast(t("cl_err_time"));
+          return;
+        }
+        d.slots.forEach((slot) => { slot.at = readTime(slot.at); });
         change("cl_class", { class: { ...d, id: params.id || undefined } }, node, () => { last = null; entry.draft = null; back(); });
       },
       end: () => { entry.ending = true; show(); },
@@ -727,16 +782,67 @@
           const value = hours[String(wd)];
           return `<div class="row static cl-hours-row"><b>${esc(wdName(wd, "long"))}</b>
             <button class="cl-switch" type="button" data-act="toggle" data-wd="${wd}" role="switch" aria-checked="${Boolean(value)}" aria-label="${esc(t("cl_work"))}"><span class="switch ${value ? "on" : ""}"><i></i></span></button>
-            ${value ? `<span class="cl-hours-pair"><input type="time" step="900" value="${value[0]}" data-wd="${wd}" data-k="0"><span>–</span><input type="time" step="900" value="${value[1]}" data-wd="${wd}" data-k="1"></span>`
+            ${value ? `<span class="cl-hours-pair">${timeBox(value[0], `data-wd="${wd}" data-k="0"`)}<span>–</span>${timeBox(value[1], `data-wd="${wd}" data-k="1"`)}</span>`
               : `<span class="fine cl-hours-pair">${esc(t("cl_day_off"))}</span>`}</div>`;
         }).join("")}</div>
         <button class="btn" type="button" data-act="save">${esc(t("cl_save"))}</button>`;
-      for (const node of view.querySelectorAll("[data-k]")) {
-        node.addEventListener("change", () => { hours[node.dataset.wd][Number(node.dataset.k)] = node.value.slice(0, 5); });
-      }
+      for (const node of view.querySelectorAll("[data-k]")) wireTime(node, (value) => { hours[node.dataset.wd][Number(node.dataset.k)] = value; });
       C.on({
         toggle: (d) => { hours[d.wd] = hours[d.wd] ? null : ["08:00", "20:00"]; haptic("tap"); show(); },
-        save: (d, node) => change("cl_hours", { hours }, node, () => { last = null; entry.hours = null; back(); }),
+        save: (d, node) => {
+          const clean = {};
+          for (const [wd, value] of Object.entries(hours)) {
+            const pair = value ? value.map(readTime) : null;
+            if (pair && (!pair[0] || !pair[1] || pair[0] >= pair[1])) {
+              const box = view.querySelector(`[data-wd="${wd}"][data-k="${pair[0] ? 1 : 0}"]`);
+              if (box) { box.classList.add("bad"); box.focus(); }
+              toast(t(pair[0] && pair[1] ? "cl_err_hours" : "cl_err_time"));
+              return;
+            }
+            clean[wd] = pair;
+          }
+          change("cl_hours", { hours: clean }, node, () => { last = null; entry.hours = null; back(); });
+        },
+      });
+    });
+  };
+
+  // ---- holidays: one day or several; their classes leave the schedule (the students' too), and the
+  // students who had one then get a message. Taken away, the classes are back.
+  VIEWS.clHolidays = (params, entry) => {
+    title(t("cl_holidays"));
+    loading(entry, teacherData, (data) => {
+      const today = data.today;
+      const draft = entry.hol || (entry.hol = { from: today, to: today });
+      const list = data.holiday_list || [];
+      const days = (one) => Math.round((Date.parse(one.to) - Date.parse(one.from)) / 86400000) + 1;
+      view.innerHTML = `<p class="lead">${esc(t("cl_hol_note"))}</p>
+        ${list.length ? `<div class="list">${list.map((one) => `<div class="row static cl-hol-row">
+            <span class="row-text"><b>🏖 ${esc(holRange(one))}</b><small>${esc(holLabel(one))} · ${esc(t("cl_hol_days", { n: days(one) }))}</small></span>
+            <button class="cl-x" type="button" data-act="del" data-from="${esc(one.from)}" aria-label="✕">✕</button>
+          </div>`).join("")}</div>` : `<p class="fine center-text">${esc(t("cl_holidays_none"))}</p>`}
+        <h3 class="section">${esc(t("cl_hol_add"))}</h3>
+        <label class="cl-field"><span>${esc(t("cl_hol_from"))}</span><input type="date" id="clHolFrom" min="${esc(today)}" value="${esc(draft.from)}"></label>
+        <label class="cl-field"><span>${esc(t("cl_hol_to"))}</span><input type="date" id="clHolTo" min="${esc(draft.from)}" value="${esc(draft.to)}"></label>
+        <button class="btn" type="button" data-act="add">${esc(t("cl_hol_add_btn"))}</button>`;
+      const fromBox = $("clHolFrom"), toBox = $("clHolTo");
+      fromBox.addEventListener("change", () => {
+        draft.from = fromBox.value || today;
+        if (draft.to < draft.from) { draft.to = draft.from; toBox.value = draft.to; }   // one day unless more is chosen
+        toBox.min = draft.from;
+      });
+      toBox.addEventListener("change", () => { draft.to = toBox.value || draft.from; });
+      C.on({
+        add: (d, node) => {
+          if (!draft.from || !draft.to || draft.to < draft.from || draft.to < today) { toast(t("cl_err_holiday_dates")); return; }
+          const one = { from: draft.from, to: draft.to };
+          confirmThen(t("cl_hol_confirm", { dates: holRange(one) }),
+            () => change("cl_holiday", one, node, () => { last = null; entry.hol = null; show(); }));
+        },
+        del: (d, node) => {
+          const one = list.find((item) => item.from === d.from);
+          if (one) confirmThen(t("cl_hol_del_confirm", { dates: holRange(one) }), () => change("cl_holiday_del", { from: one.from }, node, () => { last = null; show(); }));
+        },
       });
     });
   };
@@ -775,7 +881,8 @@
     }
     return `<button class="cl-home" type="button" data-act="classes">
       <span class="cl-home-icon">📅</span>
-      <span class="cl-home-text"><span class="kicker">${esc(t(info.place && next ? "cl_next" : "cl_title"))}</span><b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+      <span class="cl-home-text"><span class="kicker">${esc(t(info.place && next ? "cl_next" : "cl_title"))}</span><b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}
+        ${info.place && info.holiday ? `<small class="cl-home-hol">🏖 ${esc(holLabel(info.holiday))} · ${esc(holRange(info.holiday))}</small>` : ""}</span>
     </button>`;
   }
 

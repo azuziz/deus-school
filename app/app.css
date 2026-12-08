@@ -547,6 +547,11 @@ details[open] .spr-more::after { content: " ▴"; }
 .cal-day.today { box-shadow: inset 0 0 0 2px var(--gold); color: var(--ink); }
 .top-row.me { background: var(--gold-soft); }
 .top-row { min-height: 50px; }
+.crowns { font-weight: 700; white-space: nowrap; }
+/* last week's number 1 above the top list */
+.crown-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: var(--radius); background: var(--gold-soft); border: 1px solid var(--gold); }
+.crown-card .row-text { flex: 1; min-width: 0; }
+.crown-icon { font-size: 26px; line-height: 1; }
 .opt-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .opt-check input { flex: none; width: 20px; height: 20px; accent-color: var(--gold); font-size: inherit; }
 
@@ -578,12 +583,13 @@ details[open] .spr-more::after { content: " ▴"; }
 .hl small { color: var(--muted); font-size: 13px; line-height: 1.35; }
 .route { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .route .kicker { margin: 0; }
-.route-row { display: flex; align-items: center; gap: 6px; }
+.route-row { position: relative; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.route-row::-webkit-scrollbar { display: none; }
 .route-step { flex: none; padding: 8px 10px; border-radius: 12px; font: 700 14px/1 Unbounded, Manrope, sans-serif; background: var(--bg-alt); color: var(--muted); white-space: nowrap; }
 .route-step.passed { background: var(--green-soft); color: var(--green); }
 .route-step.passed s { text-decoration-thickness: 2px; }
 .route-step.here { background: var(--gold); color: #16181d; }
-.route-line { flex: 1; min-width: 4px; height: 2px; border-radius: 2px; background: var(--line); }
+.route-line { flex: 1 0 12px; height: 2px; border-radius: 2px; background: var(--line); }
 
 /* Premium's launch offer: the regular price crossed out, the places left */
 .premium-price s { color: var(--muted); font-weight: 600; margin-right: 2px; }

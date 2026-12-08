@@ -708,7 +708,7 @@
     const used = (id, open) => () => { if (!me.student) tileUsed(id); open(); };
     view.innerHTML = `
       <section class="hello">
-        <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}</h1>
+        <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}${me.progress.crown && me.progress.crown.me ? " 👑" : ""}</h1>
       </section>
       ${goalCard(me)}
       ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
@@ -2209,16 +2209,21 @@
       </section>`;
   }
 
-  /** This week's best five by points, first names (or hidden); the student's own row stands out. */
-  function topCard(top) {
+  /** This week's best five by points, first names (or hidden); the student's own row stands out. Above
+   *  them last week's number 1 with the crown (gamify.crown), next to each name the crowns won so far. */
+  function topCard(top, crown) {
     if (!top) return "";
+    const names = crown ? crown.names.map((name) => name || t("top_hidden")).join(", ") : "";
     return `<h3 class="section">${esc(t("top_title"))}</h3>
+      ${crown ? `<div class="crown-card ${crown.me ? "me" : ""}"><span class="crown-icon" aria-hidden="true">👑</span>
+          <span class="row-text"><b>${esc(crown.me ? t("crown_me") : t("crown_last", { names }))}</b></span>
+          <span class="pill">${crown.xp} XP</span></div>` : ""}
       ${top.length ? `<div class="list">${top.map((row, i) => `<div class="row top-row ${row.me ? "me" : ""}">
           <span class="mark ${i === 0 ? "gold" : ""}">${i + 1}</span>
-          <span class="row-text"><b>${esc(row.name || t("top_hidden"))}${row.me ? ` · ${esc(t("top_you"))}` : ""}</b></span>
+          <span class="row-text"><b>${esc(row.name || t("top_hidden"))}${row.me ? ` · ${esc(t("top_you"))}` : ""}${row.crowns ? ` <span class="crowns">👑${row.crowns > 1 ? `×${row.crowns}` : ""}</span>` : ""}</b></span>
           <span class="row-right"><span class="pill ${row.me ? "ok" : ""}">${row.xp} XP</span></span>
         </div>`).join("")}</div>` : `<p class="fine">${esc(t("top_empty"))}</p>`}
-      <p class="fine">${esc(t("top_note"))}</p>`;
+      <p class="fine">${esc(t("top_note"))} ${esc(t("crown_note"))}</p>`;
   }
 
   VIEWS.progress = () => {
@@ -2227,8 +2232,11 @@
     const words = me.vocab.topics.reduce((sum, topic) => sum + topic.pos, 0);
     const stat = (value, label, cls) => `<div class="stat ${cls || ""}"><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
     const level = p.level_check || p.level;
+    // the order: the way to the goal, this week's top, the streak calendar, the DEUS level, this week in numbers
     view.innerHTML = `
       ${routeCard(me)}
+      ${topCard(p.top, p.crown)}
+      ${calendarCard(p.calendar)}
       ${levelCard(me)}
       <h3 class="section">${esc(t("pr_week"))}</h3>
       <section class="stats">
@@ -2240,12 +2248,11 @@
         ${stat(game.today || 0, t("pr_today"))}
       </section>
       ${game.boost ? `<p class="boost">⚡ ${esc(t("pr_boost", { n: game.boost.tasks, p: game.boost.ahead }))}</p>` : ""}
-      ${calendarCard(p.calendar)}
-      ${topCard(p.top)}
       ${badgesPanel(me)}
       <h3 class="section">${esc(t("pr_all_time"))}</h3>
       <section class="stats small">
         ${stat(game.xp_total || 0, t("st_xp_total"))}
+        ${p.crowns ? stat(`👑 ${p.crowns}`, t("st_crowns"), "gold") : ""}
         ${stat(p.decks, t("st_decks"))}
         ${stat(`${me.verbs.learned.length}/${me.verbs.parts.length}`, t("st_levels"))}
         ${stat(Object.keys(me.grammar.done).length, t("st_grammar"))}
@@ -2261,6 +2268,8 @@
         ${me.verbs.mistakes.length ? `<button class="btn" data-act="mistakes">${esc(t("mistakes"))}</button>` : ""}
         <button class="btn ghost" data-act="chat">${esc(t("open_chat"))}</button>
       </div>`;
+    const here = view.querySelector(".route-row .here");   // a long way (A1 to C1) scrolls: the current level in view
+    if (here) here.parentElement.scrollLeft = Math.max(0, here.offsetLeft - (here.parentElement.clientWidth - here.offsetWidth) / 2);
     handlers = {
       mistakes: () => go("deck", { kind: "mistakes" }),
       chat: () => openChat(),
@@ -3181,7 +3190,7 @@
   // only the file name and its version (raise it when the course's files change). DEUS Leben in
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class).
-  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3], classes: ["classes/classes", 1] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 2], lid: ["lid/lid", 3], classes: ["classes/classes", 2] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {

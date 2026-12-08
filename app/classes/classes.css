@@ -147,3 +147,17 @@
 .cl-hours-pair { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; }
 .cl-hours-pair input { width: 104px; padding: 8px 8px; }
 .chip.small { padding: 6px 12px; font-size: 13px; }
+
+/* typed times (02:20) */
+.cl-hhmm { text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+input.cl-hhmm.bad { border-color: var(--red); background: var(--red-soft); }
+.cl-hours-pair .cl-hhmm { width: 84px; }
+
+/* holidays */
+.cl-hol { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); font-weight: 700; font-size: 14px; }
+.cl-cell.hol { background: var(--gold-soft); color: var(--ink); }
+.cl-cell.hol.on { background: var(--accent); color: var(--on-accent); }
+.cl-strip-day.hol { background: var(--gold-soft); color: var(--ink); }
+.cl-home-hol { color: var(--ink) !important; font-weight: 600; }
+.cl-hol-row { display: flex; align-items: center; gap: 10px; }
+.cl-hol-row .row-text { flex: 1; }
