@@ -870,8 +870,9 @@
 
   // ---- Digital Courses: paid courses of their own, the same folder for guests and students - DEUS
   // Sprechen (Premium), DEUS Leben in Deutschland (lid/lid.js; 🔒 until the teacher opens it on the
-  // student card, access.has_lid) and DEUS 50+, which is still to come. A closed course shows what it
-  // is and how to get it.
+  // student card, access.has_lid) and DEUS Familie (German for the students' parents), closed for
+  // everyone until it is built: a tap only says it is coming. A closed course shows what it is and
+  // how to get it.
   VIEWS.courses = () => {
     const me = state.me;
     title(t("dc_name"));
@@ -881,12 +882,12 @@
       <div class="list">
         ${row("spr", {}, "DEUS Sprechen", t("spr_sub"), me.sprechen ? "" : `<span class="pill">💎</span>`, { text: "🎙" })}
         ${lid ? row("lid", {}, "DEUS Leben in Deutschland", lidOpen && me.lid.land ? t("lid_learned", { n: me.lid.learned, total: me.lid.total }) : t("dc_lid_sub"), lidOpen ? "" : `<span class="pill">🔒</span>`, { text: "🇩🇪" }) : ""}
-        ${row("soon50", {}, "DEUS 50+", t("dc_50_sub"), `<span class="pill">${esc(t("dc_soon"))}</span>`, { text: "🌿" })}
+        ${row("familie", {}, "DEUS Familie", t("dc_fam_sub"), `<span class="pill">${esc(t("dc_soon"))}</span>`, { text: "👪" })}
       </div>`;
     handlers = {
       spr: () => go("spr"),
       lid: () => enter("lid"),
-      soon50: () => { haptic("tap"); toast(t("dc_50_toast")); },
+      familie: () => { haptic("tap"); toast(t("dc_fam_toast")); },
     };
   };
 
