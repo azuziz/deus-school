@@ -27,25 +27,99 @@
   const faUnit = (n) => state.me.farsi.units.find((item) => item.n === n);
   const fa = (text, on) => (on ? `<span class="fa" dir="rtl">${esc(text)}</span>` : esc(text));
 
+  // A unit's first task not done yet, in the book's order (the unit test is last), and the unit to go on
+  // with: the first one whose test isn't passed.
+  const firstOpen = (unit) => { const open = unit.steps.find((step) => step.best == null); return open ? open.id : null; };
+  const doneCount = (unit) => unit.steps.filter((step) => step.best != null).length;
+  const currentUnit = () => state.me.farsi.units.find((unit) => !unit.passed) || null;
+  // Compliments on a unit's progress line, as on the Wortkiste lessons: the first task, half, all.
+  const cheer = (done, total) => (done >= total ? "Every task done - well done!" : done * 2 >= total ? "Halfway there, keep going!"
+    : done === 1 ? "Good start!" : `Tasks in the book's order. ${state.me.farsi.pass}% in the unit test ticks the unit off.`);
+  const progressLine = (label, done, total, note) => `<section class="level-line">
+      <div><b>${esc(label)}</b><em>${done}/${total}</em></div>${bar(done, total, true)}${note ? `<small>${esc(note)}</small>` : ""}
+    </section>`;
+
+  // A sideways swipe on a unit's screen brings the unit before (pulled to the right) or after (to the
+  // left), as on the Wortkiste lessons: the box follows the finger a little, up and down stays a scroll,
+  // the screen edges are left to the phone. app.js keeps its own swipe to its screens, so this one lives
+  // on the unit's box and goes with it when the screen is redrawn.
+  const swipeOn = (box, prev, next) => {
+    let drag = null;
+    box.addEventListener("touchstart", (event) => {
+      const point = event.touches[0];
+      drag = event.touches.length === 1 && point.clientX > 24 && point.clientX < window.innerWidth - 24 ? { x: point.clientX, y: point.clientY, side: false } : null;
+    }, { passive: true });
+    box.addEventListener("touchmove", (event) => {
+      if (!drag) return;
+      const dx = event.touches[0].clientX - drag.x, dy = event.touches[0].clientY - drag.y;
+      if (!drag.side) {
+        if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }
+        drag.side = Math.abs(dx) > 12;
+      }
+      if (drag.side) box.style.transform = `translateX(${dx * 0.35}px)`;
+    }, { passive: true });
+    const end = (event) => {
+      const was = drag;
+      drag = null;
+      if (!was || !was.side) return;
+      const dx = ((event.changedTouches && event.changedTouches[0]) || { clientX: was.x }).clientX - was.x;
+      box.style.transition = "transform .18s ease";
+      box.style.transform = "";
+      if (event.type === "touchend" && Math.abs(dx) > 70) (dx < 0 ? next : prev)();
+    };
+    box.addEventListener("touchend", end, { passive: true });
+    box.addEventListener("touchcancel", end, { passive: true });
+  };
+
   VIEWS.fa = () => {
     title("Farsi");
-    view.innerHTML = `<div class="list">${state.me.farsi.units.map((unit) => {
-      const done = unit.steps.filter((step) => step.best != null).length;
-      return row("unit", { n: unit.n }, `${unit.n} · ${unit.en}`, unit.title, `<span class="count">${done}/${unit.steps.length}</span>`,
-        unit.passed ? { text: "✓", cls: "ok" } : { text: String(unit.n) });
-    }).join("")}</div>`;
-    on({ unit: (data) => go("faUnit", { n: Number(data.n) }) });
+    const units = state.me.farsi.units, now = currentUnit(), task = now && firstOpen(now);
+    view.innerHTML = `
+      ${now ? `<button class="btn" data-act="continue">▶ ${task ? `${esc(FA_STEPS[task][1])} · unit ${now.n}` : `Unit ${now.n} · ${esc(now.en)}`}</button>` : ""}
+      ${progressLine("Units passed", units.filter((unit) => unit.passed).length, units.length, "")}
+      <div class="list">${units.map((unit) => row("unit", { n: unit.n }, `${unit.n} · ${unit.en}`, unit.title,
+        `<span class="count">${doneCount(unit)}/${unit.steps.length}</span>`,
+        unit.passed ? { text: "✓", cls: "ok" } : { text: String(unit.n), cls: unit === now ? "gold" : "" })).join("")}</div>`;
+    on({
+      unit: (data) => go("faUnit", { n: Number(data.n) }),
+      continue: () => { go("faUnit", { n: now.n }); if (task) go("faStep", { n: now.n, step: task }); },
+    });
   };
 
   VIEWS.faUnit = ({ n }) => {
-    const unit = faUnit(n);
+    const unit = faUnit(n), units = state.me.farsi.units;
     title(`${n} · ${unit.en}`);
-    view.innerHTML = `<div class="list">${unit.steps.map((step) => {
-      const [icon, name, sub] = FA_STEPS[step.id];
-      const right = step.best == null ? "" : `<span class="pill ${step.id === "test" && step.best < state.me.farsi.pass ? "red" : "ok"}">${["notes", "letters", "cards"].includes(step.id) ? "✓" : `${step.best}%`}</span>`;
-      return row("step", { step: step.id }, name, sub, right, { text: icon });
-    }).join("")}</div>`;
-    on({ step: (data) => go("faStep", { n, step: data.step }) });
+    const before = faUnit(n - 1), after = faUnit(n + 1), task = firstOpen(unit), done = doneCount(unit);
+    const toUnit = (target, dir) => {
+      if (!target) return;
+      haptic("tap");
+      swap("faUnit", { n: target.n });
+      view.classList.add(dir > 0 ? "slide-next" : "slide-prev");
+    };
+    const arrow = (to, act, dir) => (to ? `<button class="wk-arrow ${dir}" type="button" data-act="${act}">${dir === "prev" ? "‹ " : ""}${to.n} · ${esc(to.en)}${dir === "next" ? " ›" : ""}</button>` : "<span></span>");
+    // on top: the units either side, then where to go on from here - the unit's tasks under it
+    view.innerHTML = `<div class="fa-unit">
+      <div class="wk-switch">${arrow(before, "prevUnit", "prev")}${arrow(after, "nextUnit", "next")}</div>
+      ${task ? `<button class="btn" data-act="step" data-step="${task}">▶ Next: ${esc(FA_STEPS[task][1])}</button>`
+        : after ? `<button class="btn" data-act="nextUnit">Next unit · ${after.n} ${esc(after.en)}</button>` : ""}
+      ${progressLine("Tasks", done, unit.steps.length, cheer(done, unit.steps.length))}
+      <div class="list">${unit.steps.map((step) => {
+        const [icon, name, sub] = FA_STEPS[step.id];
+        const right = step.best == null ? "" : `<span class="pill ${step.id === "test" && step.best < state.me.farsi.pass ? "red" : "ok"}">${["notes", "letters", "cards"].includes(step.id) ? "✓" : `${step.best}%`}</span>`;
+        return row("step", { step: step.id }, name, sub, right, { text: icon, cls: step.id === task ? "gold" : step.best != null ? "ok" : "" });
+      }).join("")}</div>
+    </div>`;
+    on({
+      step: (data) => go("faStep", { n, step: data.step }),
+      prevUnit: () => toUnit(before, -1),
+      nextUnit: () => toUnit(after, 1),
+    });
+    swipeOn(view.querySelector(".fa-unit"), () => toUnit(before, -1), () => toUnit(after, 1));
+    onKeys((event) => {   // a laptop: the arrow keys
+      if (event.key === "ArrowLeft") toUnit(before, -1);
+      else if (event.key === "ArrowRight") toUnit(after, 1);
+      else if (event.key === "Enter" || event.key === " ") { const main = view.querySelector(".fa-unit > .btn"); if (main) { event.preventDefault(); main.click(); } }
+    });
   };
 
   VIEWS.faStep = ({ n, step }, entry) => {
@@ -86,6 +160,10 @@
       const missed = [];   // { item, given } for every wrong answer, listed on the done screen
       const snapshot = () => ({ queue: queue.slice(), done, right, seen: new Set(seen), answered, open, placed: placed.slice(), missed: missed.length });
 
+      // The English of a sentence item's right answer (units 7 on), shown once it is answered - not when
+      // the English was the question already.
+      const english = (item) => (item.tr && item.tr !== item.q ? item.tr : "");
+      const englishLine = (item) => (answered && english(item) ? `<span class="card-ex fa-en">${esc(english(item))}</span>` : "");
       // The right answer of an item in plain words, and how to show a given answer.
       const answerOf = (item) => (item.t === "flip" ? item.back.filter(([text]) => text).map(([text, on]) => fa(text, on)).join(" · ")
         : fa(item.a, item.t !== "choice" || item.ofa));
@@ -98,6 +176,7 @@
             ${given ? `<span class="fa-missed-no" dir="auto">✗ ${givenOf(item, given)}</span>` : ""}
             <span class="fa-missed-ok" dir="auto">✓ ${answerOf(item)}</span>
             ${item.after ? `<small dir="auto">${esc(item.after)}</small>` : ""}
+            ${english(item) ? `<small>${esc(english(item))}</small>` : ""}
           </li>`);
         const heading = !payload.scored ? `To look at again (${rows.length})` : rows.length === 1 ? "Your mistake" : `Your ${rows.length} mistakes`;
         return rows.length ? `<div class="fa-missed"><h3>${heading}</h3><ol>${rows.join("")}</ol></div>` : "";
@@ -108,13 +187,18 @@
         const passed = percent >= state.me.farsi.pass;
         const next = nextStep();
         haptic(passed ? "success" : "error");
+        // the unit's line grows with this task (the saved result comes a moment later)
+        const unit = faUnit(n), steps = unit.steps.length;
+        const doneNow = unit.steps.filter((item) => item.best != null || item.id === step).length;
+        const review = progressLine(`Unit ${n} · tasks`, doneNow, steps, cheer(doneNow, steps)) + missedList();
         doneScreen({
           emoji: !payload.scored ? "🎉" : passed ? "🏆" : "💪",
           headline: payload.scored ? `${percent}%` : "Done",
           lines: payload.scored ? [`${right} / ${total}`] : [],
           buttons: [...(next ? [{ act: "next", label: `Next: ${FA_STEPS[next][1]}` }] : []), { act: "again", label: t("again") }, { act: "back", label: "Back to the unit" }],
+          review,
         });
-        view.querySelector("#reward").insertAdjacentHTML("beforebegin", missedList());
+        if (!view.querySelector(".level-line")) view.querySelector("#reward").insertAdjacentHTML("beforebegin", review);   // an older app.js
         on({ again: show, back, next: () => swap("faStep", { n, step: next }) });
         save(payload.scored ? right : 1, payload.scored ? total : 1);
       };
@@ -153,7 +237,7 @@
         if (!queue.length) return finish();
         const item = queue[0];
         const mood = answered ? (answered.ok ? "right" : "wrong") : "";
-        const top = `<div class="session-top"><button class="undo" type="button" data-act="prev" ${history.length ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, total)}<em>${Math.min(done + 1, total)}/${total}</em></div>`;
+        const top = `<div class="session-top"><button class="undo" type="button" data-act="prev" ${history.length ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, total)}</div>`;
         const next = `<button class="btn" data-act="next">${esc(t("next"))}</button>`;
         view.className = "session";
         if (item.t === "flip") {
@@ -174,6 +258,7 @@
               <span class="card-hint">${esc(item.sub)}</span>
               <span class="card-word ${item.q.length > 30 ? "long" : ""}">${fa(item.q, item.qfa)}</span>
               ${answered && item.after ? `<span class="card-ex" dir="auto">${esc(item.after)}</span>` : ""}
+              ${englishLine(item)}
             </div>
             <div class="session-bottom">
               <div class="choices ${item.opts.length === 2 || item.opts.some((o) => o.length > 14) ? "col" : "n4"}">
@@ -190,6 +275,7 @@
               ${item.q ? `<span class="card-ex" dir="auto">${fa(item.q, item.qfa)}</span>` : ""}
               <span class="card-word fa-built ${item.sep ? "long" : ""}" dir="rtl">${esc(built) || "…"}</span>
               ${answered && !answered.ok ? `<span class="card-tr fa" dir="rtl">${esc(item.a)}</span>` : ""}
+              ${englishLine(item)}
             </div>
             <div class="session-bottom">
               <div class="fa-tiles" dir="rtl">${item.tiles.map((tile, i) => `<button class="btn choice fa" data-act="tile" data-i="${i}" ${placed.includes(i) || answered ? "disabled" : ""}>${esc(tile)}</button>`).join("")}</div>
