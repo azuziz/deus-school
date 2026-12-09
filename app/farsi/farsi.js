@@ -9,6 +9,8 @@
     state, view, esc, t, haptic, toast, api, loading, go, back, swap, title, row, bar,
     show, doneScreen, showReward, drawStreak, on, onKeys, choiceKeys, ROUND_GAP_BAD, saveResult,
   } = window.DEUS.core;
+  // the 🚩 in the header (an app.js from before it, still on a phone, has none: then there is no flag)
+  const headerFlag = (label, sent) => { if (window.DEUS.core.flag) window.DEUS.core.flag(label, sent); };
   const VIEWS = {};
 
   const FA_STEPS = {
@@ -23,6 +25,7 @@
     affix: ["🧬", "Word building", "Stem + suffix → new word"], fill: ["✏️", "Fill the verb", "The book's gap sentences"],
     rewrite: ["📝", "Rewrite", "Join, transform, report: write it"], text: ["📰", "Reading", "Questions on the text"],
     book: ["📚", "Book exercises", "Think, turn over, compare"], test: ["🏁", "Unit test", "A mix of everything"],
+    mistakes: ["🔁", "My mistakes", "The tasks you got wrong, until they are right"],
   };
   const faUnit = (n) => state.me.farsi.units.find((item) => item.n === n);
   const fa = (text, on) => (on ? `<span class="fa" dir="rtl">${esc(text)}</span>` : esc(text));
@@ -77,11 +80,14 @@
     view.innerHTML = `
       ${now ? `<button class="btn" data-act="continue">▶ ${task ? `${esc(FA_STEPS[task][1])} · unit ${now.n}` : `Unit ${now.n} · ${esc(now.en)}`}</button>` : ""}
       ${progressLine("Units passed", units.filter((unit) => unit.passed).length, units.length, "")}
+      ${state.me.farsi.mistakes ? `<div class="list">${row("mistakes", {}, FA_STEPS.mistakes[1], FA_STEPS.mistakes[2],
+        `<span class="count">${state.me.farsi.mistakes}</span>`, { text: FA_STEPS.mistakes[0], cls: "gold" })}</div>` : ""}
       <div class="list">${units.map((unit) => row("unit", { n: unit.n }, `${unit.n} · ${unit.en}`, unit.title,
         `<span class="count">${doneCount(unit)}/${unit.steps.length}</span>`,
         unit.passed ? { text: "✓", cls: "ok" } : { text: String(unit.n), cls: unit === now ? "gold" : "" })).join("")}</div>`;
     on({
       unit: (data) => go("faUnit", { n: Number(data.n) }),
+      mistakes: () => go("faStep", { n: 0, step: "mistakes" }),
       continue: () => { go("faUnit", { n: now.n }); if (task) go("faStep", { n: now.n, step: task }); },
     });
   };
@@ -123,16 +129,21 @@
   };
 
   VIEWS.faStep = ({ n, step }, entry) => {
-    title(`${FA_STEPS[step][1]} · ${n}`);
-    const save = async (right, total) => {
-      const result = await saveResult("fa_result", { unit: n, step, right, total });
+    const review = step === "mistakes";   // a My mistakes round: no unit
+    title(review ? FA_STEPS.mistakes[1] : `${FA_STEPS[step][1]} · ${n}`);
+    // missed: the items answered wrong (they go to My mistakes); fixed: in a My mistakes round, the
+    // ones right at once (they leave it)
+    const save = async (right, total, missed, fixed) => {
+      const result = await saveResult("fa_result", { unit: n, step, right, total, missed, fixed });
       if (!result) return;
       state.me.farsi.units = result.units;
+      if (result.mistakes != null) state.me.farsi.mistakes = result.mistakes;
       if (result.progress) { state.me.progress = result.progress; drawStreak(); }
       showReward(result.reward);
     };
     // The next step of this unit that has not been done yet: first those after this one, then earlier ones.
     const nextStep = () => {
+      if (review) return null;
       const steps = faUnit(n).steps, at = steps.findIndex((item) => item.id === step);
       const open = [...steps.slice(at + 1), ...steps.slice(0, at)].find((item) => item.best == null);
       return open && open.id;
@@ -152,6 +163,8 @@
       const queue = payload.items.slice();
       const total = queue.length;
       let seen = new Set();
+      const firstTry = new Set();   // the items right at the first try
+      const flagged = new Set();    // the items reported with the 🚩
       let done = 0, right = 0, answered = null, open = false, placed = [];
       // "↩ Back" (or ←) steps back through the items already answered, newest first: an answered
       // item comes back as it was left (your pick and the right one marked), a card comes back
@@ -187,27 +200,30 @@
         const passed = percent >= state.me.farsi.pass;
         const next = nextStep();
         haptic(passed ? "success" : "error");
+        headerFlag(null);
         // the unit's line grows with this task (the saved result comes a moment later)
-        const unit = faUnit(n), steps = unit.steps.length;
-        const doneNow = unit.steps.filter((item) => item.best != null || item.id === step).length;
-        const review = progressLine(`Unit ${n} · tasks`, doneNow, steps, cheer(doneNow, steps)) + missedList();
+        const unit = faUnit(n), steps = unit ? unit.steps.length : 0;
+        const doneNow = unit ? unit.steps.filter((item) => item.best != null || item.id === step).length : 0;
+        const below = (unit ? progressLine(`Unit ${n} · tasks`, doneNow, steps, cheer(doneNow, steps)) : "") + missedList();
         doneScreen({
           emoji: !payload.scored ? "🎉" : passed ? "🏆" : "💪",
           headline: payload.scored ? `${percent}%` : "Done",
           lines: payload.scored ? [`${right} / ${total}`] : [],
           buttons: [...(next ? [{ act: "next", label: `Next: ${FA_STEPS[next][1]}` }] : []), { act: "again", label: t("again") }, { act: "back", label: "Back to the unit" }],
-          review,
+          review: below,
         });
-        if (!view.querySelector(".level-line")) view.querySelector("#reward").insertAdjacentHTML("beforebegin", review);   // an older app.js
+        if (!view.querySelector(".fa-missed, .level-line") && below) view.querySelector("#reward").insertAdjacentHTML("beforebegin", below);   // an older app.js
         on({ again: show, back, next: () => swap("faStep", { n, step: next }) });
-        save(payload.scored ? right : 1, payload.scored ? total : 1);
+        const wrong = [...new Set(missed.map(({ item }) => item))];
+        save(payload.scored ? right : 1, payload.scored ? total : 1, payload.scored ? wrong : [],
+          review ? payload.items.filter((item) => firstTry.has(item)).map((item) => item.k) : []);
       };
 
       const settle = (ok, given) => {
         if (answered) return;
         const item = queue[0];
         answered = { ok, given };
-        if (ok && !seen.has(item)) right += 1;
+        if (ok && !seen.has(item)) { right += 1; firstTry.add(item); }
         if (!ok) missed.push({ item, given });
         seen.add(item);
         haptic(ok ? "success" : "error");
@@ -240,6 +256,7 @@
         const top = `<div class="session-top"><button class="undo" type="button" data-act="prev" ${history.length ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, total)}</div>`;
         const next = `<button class="btn" data-act="next">${esc(t("next"))}</button>`;
         view.className = "session";
+        headerFlag(answered || (item.t === "flip" && open) ? "Something wrong with this task?" : null, flagged.has(item));
         if (item.t === "flip") {
           view.innerHTML = `${top}
             <div class="card wk ${open ? "open static" : ""}" data-act="reveal">
@@ -298,13 +315,27 @@
         rate: (data) => {
           remember();   // a card comes back turned over, before it was rated
           answered = { ok: data.r === "good" };
-          if (answered.ok && !seen.has(queue[0])) right += 1;
+          if (answered.ok && !seen.has(queue[0])) { right += 1; firstTry.add(queue[0]); }
           if (!answered.ok) missed.push({ item: queue[0], given: "" });
           seen.add(queue[0]);
           haptic("tap");
           move();
         },
         pick: (data) => settle(data.v === queue[0].a, data.v),
+        // 🚩 "something is wrong with this task": the item as shown and the answer given go to the
+        // teacher, checked by a model first (src/farsi/flag.py)
+        flag: async () => {
+          const item = queue[0];
+          if (!item || flagged.has(item)) return;
+          try {
+            const result = await api("fa_flag", { unit: n, step, item, given: (answered && answered.given) || "" });
+            if (result.sent) flagged.add(item);
+            toast(result.sent ? "Sent to the teacher - thank you!" : t("wk_flag_limit"));
+            headerFlag("Something wrong with this task?", flagged.has(item));
+          } catch (error) {
+            toast(t("err_net"));
+          }
+        },
         tile: (data) => { placed.push(Number(data.i)); haptic("tap"); draw(); },
         undo: () => { placed.pop(); draw(); },
         check: () => { const built = placed.map((i) => queue[0].tiles[i]).join(queue[0].sep); settle(built === queue[0].a, built); },
