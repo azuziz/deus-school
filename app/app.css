@@ -431,6 +431,36 @@ form.typing { gap: 10px; }
 .spr-clock b { font: 700 40px/1 Unbounded, Manrope, sans-serif; font-variant-numeric: tabular-nums; }
 .spr-clock .meter { width: 100%; }
 .spr-clock.rec { background: var(--red-soft); }
+/* The talk recorded in the app: the clock big and first; past the allowed time it turns pale red. */
+.spr-rec { position: sticky; top: 8px; z-index: 2; display: grid; gap: 4px; justify-items: center; padding: 18px 16px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: background .6s, border-color .6s; }
+.spr-rec.on { background: var(--gold-soft); border-color: transparent; }
+.spr-rec.over { background: var(--red-soft); border-color: transparent; }
+.spr-rec small { color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
+.spr-rec b { font: 700 56px/1 Unbounded, Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+.spr-rec .spr-rec-of { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.spr-rec p { margin: 4px 0 0; text-align: center; font-size: 14px; line-height: 1.4; }
+.spr-level { width: 60%; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.spr-level i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+.spr-mine { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.spr-mine summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.spr-mine summary::-webkit-details-marker { display: none; }
+.spr-mine ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 15px; line-height: 1.35; }
+.spr-mine.empty-mine p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.spr-mine .link-btn { justify-self: start; padding-left: 0; }
+.spr-pick { display: grid; gap: 8px; }
+.spr-phrase { text-align: left; padding: 11px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 15px; line-height: 1.35; color: inherit; overflow-wrap: anywhere; }
+.spr-phrase.on { background: var(--green-soft); border-color: var(--green); font-weight: 700; }
+.spr-check { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--radius); background: var(--gold-soft); }
+.spr-check .kicker, .spr-check p { margin: 0; line-height: 1.4; }
+.spr-suggest { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--card); }
+.spr-suggest s { color: var(--red); font-size: 14px; }
+.spr-suggest small { color: var(--muted); }
+.spr-suggest .btn { justify-self: start; padding: 8px 14px; font-size: 14px; }
+/* A star on a Booster word: kept on the student's own page. */
+.word { position: relative; }
+.word .star { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--muted); background: transparent; }
+.word .star.on { color: var(--gold); }
+.word .tag { margin-right: 40px; }
 .link-btn { align-self: center; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .spr-history { display: grid; gap: 8px; }
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
