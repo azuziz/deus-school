@@ -578,10 +578,18 @@ details[open] .spr-more::after { content: " ▴"; }
 .top-row.me { background: var(--gold-soft); }
 .top-row { min-height: 50px; }
 .crowns { font-weight: 700; white-space: nowrap; }
-/* last week's number 1 above the top list */
-.crown-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: var(--radius); background: var(--gold-soft); border: 1px solid var(--gold); }
-.crown-card .row-text { flex: 1; min-width: 0; }
-.crown-icon { font-size: 26px; line-height: 1; }
+/* last week's medals above the top list */
+.medals { display: grid; gap: 2px; padding: 12px 14px; margin-bottom: 8px; border-radius: var(--radius); background: var(--gold-soft); border: 1px solid var(--gold); }
+.medals .kicker { margin: 0 0 4px; }
+.medal-me { display: grid; gap: 2px; margin: 0 0 6px; }
+.medal-me small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.medal-row { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 8px; margin: 0 -8px; border-radius: 12px; }
+.medal-row.me { background: var(--card); }
+.medal-icon { flex: none; width: 28px; font-size: 24px; line-height: 1; text-align: center; }
+.medals .pill { flex: none; background: var(--card); }
+.medal-row.me .pill { background: var(--bg-alt); }
+.pill.gold { background: var(--gold-soft); color: var(--gold); }
+.medals .pill.gold { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--gold); }
 .opt-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
 .opt-check input { flex: none; width: 20px; height: 20px; accent-color: var(--gold); font-size: inherit; }
 

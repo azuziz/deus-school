@@ -778,7 +778,7 @@
     const used = (id, open) => () => { if (!me.student) tileUsed(id); open(); };
     view.innerHTML = `
       <section class="hello">
-        <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}${me.progress.crown && me.progress.crown.me ? " 👑" : ""}</h1>
+        <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}${myMedal(me.progress)}</h1>
       </section>
       ${goalCard(me)}
       ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
@@ -2340,21 +2340,44 @@
       </section>`;
   }
 
+  const MEDAL_ICONS = ["🥇", "🥈", "🥉"];   // places 1, 2, 3 (gamify.MEDALS)
+
+  /** Next to the greeting, the week after: the student's medal of last week, and 👑 when it made a crown. */
+  function myMedal(p) {
+    const mine = p.medals && p.medals.rows.find((row) => row.me);
+    return mine ? ` ${MEDAL_ICONS[mine.place - 1]}${mine.run === p.medals.crown_run ? "👑" : ""}` : "";
+  }
+
+  /** Last week's medals (gamify.medals): one row per learner, the gold with its weeks in a row at number 1
+   *  towards a crown (👑 1/3, 2/3, +1 when it made one); the student's own medal said on top. */
+  function medalsCard(medals) {
+    if (!medals) return "";
+    const mine = medals.rows.find((row) => row.me);
+    const crowned = mine && mine.run === medals.crown_run;
+    return `<div class="medals">
+        <p class="kicker">${esc(t("medals_title"))}</p>
+        ${mine ? `<p class="medal-me"><b>${esc(crowned ? t("medal_crown_me") : t(`medal_me_${mine.place}`))}</b>${mine.run && !crowned ? `<small>${esc(t("medal_run_me", { n: mine.run, of: medals.crown_run }))}</small>` : ""}</p>` : ""}
+        ${medals.rows.map((row) => `<div class="medal-row ${row.me ? "me" : ""}">
+          <span class="medal-icon" aria-hidden="true">${MEDAL_ICONS[row.place - 1]}</span>
+          <span class="row-text"><b>${esc(row.name || t("top_hidden"))}${row.me ? ` · ${esc(t("top_you"))}` : ""}</b></span>
+          ${row.run ? `<span class="pill gold">👑 ${row.run === medals.crown_run ? "+1" : `${row.run}/${medals.crown_run}`}</span>` : ""}
+          <span class="pill">${row.xp} XP</span>
+        </div>`).join("")}
+      </div>`;
+  }
+
   /** This week's best five by points, first names (or hidden); the student's own row stands out. Above
-   *  them last week's number 1 with the crown (gamify.crown), next to each name the crowns won so far. */
-  function topCard(top, crown) {
+   *  them last week's medals, next to each name the crowns won so far. */
+  function topCard(top, medals) {
     if (!top) return "";
-    const names = crown ? crown.names.map((name) => name || t("top_hidden")).join(", ") : "";
     return `<h3 class="section">${esc(t("top_title"))}</h3>
-      ${crown ? `<div class="crown-card ${crown.me ? "me" : ""}"><span class="crown-icon" aria-hidden="true">👑</span>
-          <span class="row-text"><b>${esc(crown.me ? t("crown_me") : t("crown_last", { names }))}</b></span>
-          <span class="pill">${crown.xp} XP</span></div>` : ""}
+      ${medalsCard(medals)}
       ${top.length ? `<div class="list">${top.map((row, i) => `<div class="row top-row ${row.me ? "me" : ""}">
           <span class="mark ${i === 0 ? "gold" : ""}">${i + 1}</span>
           <span class="row-text"><b>${esc(row.name || t("top_hidden"))}${row.me ? ` · ${esc(t("top_you"))}` : ""}${row.crowns ? ` <span class="crowns">👑${row.crowns > 1 ? `×${row.crowns}` : ""}</span>` : ""}</b></span>
           <span class="row-right"><span class="pill ${row.me ? "ok" : ""}">${row.xp} XP</span></span>
         </div>`).join("")}</div>` : `<p class="fine">${esc(t("top_empty"))}</p>`}
-      <p class="fine">${esc(t("top_note"))} ${esc(t("crown_note"))}</p>`;
+      <p class="fine">${esc(t("top_note"))} ${esc(t("medals_note"))}</p>`;
   }
 
   VIEWS.progress = () => {
@@ -2363,10 +2386,11 @@
     const words = me.vocab.topics.reduce((sum, topic) => sum + topic.pos, 0);
     const stat = (value, label, cls) => `<div class="stat ${cls || ""}"><b>${esc(value)}</b><small>${esc(label)}</small></div>`;
     const level = p.level_check || p.level;
+    const medals = ["gold", "silver", "bronze"].map((kind, i) => ((p.medal_count || {})[kind] ? `${MEDAL_ICONS[i]}${p.medal_count[kind]}` : "")).filter(Boolean).join(" ");
     // the order: the way to the goal, this week's top, the streak calendar, the DEUS level, this week in numbers
     view.innerHTML = `
       ${routeCard(me)}
-      ${topCard(p.top, p.crown)}
+      ${topCard(p.top, p.medals)}
       ${calendarCard(p.calendar)}
       ${levelCard(me)}
       <h3 class="section">${esc(t("pr_week"))}</h3>
@@ -2383,6 +2407,7 @@
       <h3 class="section">${esc(t("pr_all_time"))}</h3>
       <section class="stats small">
         ${stat(game.xp_total || 0, t("st_xp_total"))}
+        ${medals ? stat(medals, t("st_medals"), "gold") : ""}
         ${p.crowns ? stat(`👑 ${p.crowns}`, t("st_crowns"), "gold") : ""}
         ${stat(p.decks, t("st_decks"))}
         ${stat(`${me.verbs.learned.length}/${me.verbs.parts.length}`, t("st_levels"))}
@@ -3581,7 +3606,7 @@
   VIEWS.notify = () => {
     title(t("notify_row"));
     view.innerHTML = `<p class="lead">${esc(t("notify_lead"))}</p>
-      <div class="intro-blocks">${["notify_1", "notify_2", "notify_3", "notify_4", "notify_5", "notify_6"].map((key) => {
+      <div class="intro-blocks">${["notify_1", ...(state.me.student ? ["notify_back"] : []), "notify_2", "notify_3", "notify_4", "notify_5", "notify_6"].map((key) => {
         const [icon, ...text] = t(key).split(" ");
         return `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(text.join(" "))}</p></div></div>`;
       }).join("")}</div>
