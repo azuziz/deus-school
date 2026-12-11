@@ -377,7 +377,6 @@
         document.querySelectorAll('[data-render="clubCloud"]').forEach((el) => (el.innerHTML = clubCloud()));
       });
   }
-  D.experience.countries = D.countries.length;
   const SIZE = { intlReviews: D.reviews.filter(isIntl).length, results: D.results.length, resultsTeaser: D.results.length, intlResults: D.intlResults.length, reviews: D.reviews.length, clubUpcoming: D.clubUpcoming.length };
 
   // ---------- render everything for one language ----------
