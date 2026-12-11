@@ -26,7 +26,7 @@ Object.assign(window.T, {
   "lang.de": { en: "German", ru: "немецкого", uz: "Nemis", de: "Deutschen" },
   "lang.ru": { en: "Russian", ru: "русского", uz: "Rus", de: "Russischen" },
 
-  "stat.teach": { en: "years of teaching", ru: "лет преподавания", uz: "yillik o'qituvchilik tajribasi", de: "Jahre Unterrichtserfahrung" },
+  "stat.teach": { en: "years of teaching", ru: "лет преподавания", uz: "yillik o'qituvchilik tajribasi", de: "Jahre Unterrichts\u00ADerfahrung" },
   "stat.de": { en: "years of experience in Germany", ru: "лет опыта в Германии", uz: "yil Germaniyadagi tajriba", de: "Jahre Erfahrung in Deutschland" },
   "stat.countries": { en: "countries our students come from", ru: "стран, откуда наши студенты", uz: "mamlakatdan kelgan talabalar", de: "Länder, aus denen unsere Lernenden kommen" },
 

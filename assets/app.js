@@ -281,8 +281,58 @@
     return `<details class="faq-item"><summary>${esc(t(`faq.${id}.q`))}</summary>${answer}</details>`;
   }
 
+  // "3 months", "3 месяца", "8 месяцев", "2,5 месяца"
+  function monthsWord(n) {
+    if (lang === "ru") {
+      if (n % 1) return "месяца";
+      const a = n % 10, b = n % 100;
+      return a === 1 && b !== 11 ? "месяц" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "месяца" : "месяцев";
+    }
+    if (lang === "uz") return "oy";
+    if (lang === "de") return n === 1 ? "Monat" : "Monate";
+    return n === 1 ? "month" : "months";
+  }
+
+  // The results shown on the Courses page (featured: true in content.js), as big numbers and as cards
+  const featured = () => D.results.filter((r) => r.featured);
+  function proofStat(r) {
+    const quote = r.quote ? r.quote[lang] || r.quote.en : "";
+    return `<div class="pstat"><b>${esc(dec(r.months))}</b><span class="unit">${esc(monthsWord(r.months))}</span>
+      <p>${esc(t("story.p.fromTo", { from: r.from, level: r.level }))} · ${esc(r.exam)}</p>${quote
+        ? `<blockquote class="pquote"><q>${esc(quote)}</q><cite>${esc(r.name)}</cite></blockquote>` : ""}</div>`;
+  }
+
+  // "How long will it take you?" on the Courses page. Every level has two halves (A1.1, A1.2 ...) and at
+  // an average pace a half takes 3/4 to 1 month: A1 to B1 is then 5–6 months and A1 to B2 6–8, the
+  // school's own averages, certificate included. Under it the fastest real result on the same route
+  // (results with "from" in content.js; an A1 certificate always starts at A1).
+  const PACE = ["A1", "A2", "B1", "B2", "C1"];
+  const pace = { start: "A1", goal: "B1" };
+  function paceView() {
+    const s = PACE.indexOf(pace.start), g = PACE.indexOf(pace.goal);
+    const halves = 2 * (g - s + 1);
+    const low = Math.ceil(halves * 0.75);
+    const span = low === halves ? String(halves) : `${low}–${halves}`;
+    const buttons = (kind, levels) => levels.map((lv) => {
+      const off = kind === "goal" && PACE.indexOf(lv) < s;
+      const zero = kind === "start" && lv === "A1" ? `<small>${esc(t("story.pace.zero"))}</small>` : "";
+      return `<button type="button" data-pace="${kind}" data-lv="${lv}" aria-pressed="${pace[kind] === lv}"${off ? " disabled" : ""}>${lv}${zero}</button>`;
+    }).join("");
+    const best = D.results.filter((r) => r.months && r.level === pace.goal && (r.from || (r.level === "A1" ? "A1" : "")) === pace.start)
+      .sort((a, b) => a.months - b.months)[0];
+    const example = best
+      ? `<p class="pace-ex">${esc(t("story.pace.example", { name: best.name, months: `${dec(best.months)} ${monthsWord(best.months)}` }))}</p>` : "";
+    return `<div class="pace-row"><span>${esc(t("story.pace.start"))}</span><div class="seg">${buttons("start", PACE.slice(0, 4))}</div></div>
+      <div class="pace-row"><span>${esc(t("story.pace.goal"))}</span><div class="seg">${buttons("goal", PACE)}</div></div>
+      <div class="pace-out" aria-live="polite"><b>${esc(span)}</b><span class="unit">${esc(monthsWord(halves))}</span>
+        <p>${esc(t("story.pace.note"))}</p>${example}</div>`;
+  }
+
   const RENDER = {
     faq: () => FAQ.map(faqItem).join(""),
+    featuredResults: () => featured().map(resultCard).join(""),
+    proofStats: () => featured().filter((r) => r.from && r.months).map(proofStat).join(""),
+    pace: paceView,
     courses: () => D.courses.map(courseCard).join(""),
     results: () => D.results.map(resultCard).join("") + yourCard(),
     resultsTeaser: () => D.results.slice(0, 2).map(resultCard).join("") + yourCard(),
@@ -296,6 +346,18 @@
     countries: () => D.countries.map((c) => `<li>${esc(t("country." + c))}</li>`).join(""),
     clubCloud,
   };
+
+  // a tap in the pace picker: the goal can't be below the start
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-pace]");
+    if (!button || button.disabled) return;
+    pace[button.dataset.pace] = button.dataset.lv;
+    if (PACE.indexOf(pace.goal) < PACE.indexOf(pace.start)) pace.goal = pace.start;
+    const box = button.closest('[data-render="pace"]');
+    box.innerHTML = paceView();
+    const again = box.querySelector(`[data-pace="${button.dataset.pace}"][data-lv="${button.dataset.lv}"]`);
+    if (again) again.focus({ preventScroll: true });
+  });
 
   // The Sprachclub topics from the bot (club.py), fetched once per visit: the more votes, the bigger.
   let clubCloudData = null;
@@ -338,6 +400,7 @@
     const title = document.body.dataset.title;
     document.title = title ? `${t(title)} · DEUS digital school` : "DEUS digital school";
     motion.mark();
+    document.dispatchEvent(new CustomEvent("deus:render", { detail: { lang: l } }));   // page scripts (kurse.js) follow the language
   }
 
   // ---------- motion: optional decoration; without JS or with reduced motion the page is static ----------

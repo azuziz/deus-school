@@ -51,10 +51,10 @@ Object.assign(window.T, {
 
   "faq.time.q": { en: "How long does it take to learn German from zero?", ru: "Сколько времени нужно, чтобы выучить немецкий с нуля?", uz: "Nemis tilini noldan o'rganish uchun qancha vaqt kerak?", de: "Wie lange dauert es, Deutsch von null zu lernen?" },
   "faq.time.a": {
-    en: "At the usual pace, about 1 month per level. Our students can always finish faster if they want to: A1 in 2 months, A1 to B2 in 3 months, A1 to C1 in 8 months are real results of our students.",
-    ru: "В обычном темпе — примерно 1 месяц на уровень. Но наши студенты всегда могут пройти быстрее, если хотят: A1 за 2 месяца, с A1 до B2 за 3 месяца, с A1 до C1 за 8 месяцев — это реальные результаты наших студентов.",
-    uz: "Odatiy sur'atda har bir daraja taxminan 1 oy. Lekin o'quvchilarimiz xohlasa, har doim tezroq tugatishi mumkin: 2 oyda A1, 3 oyda A1 dan B2 gacha, 8 oyda A1 dan C1 gacha — bular o'quvchilarimizning haqiqiy natijalari.",
-    de: "Im normalen Tempo etwa 1 Monat pro Niveau. Unsere Lernenden können aber immer schneller fertig werden, wenn sie wollen: A1 in 2 Monaten, von A1 bis B2 in 3 Monaten, von A1 bis C1 in 8 Monaten sind echte Ergebnisse unserer Lernenden.",
+    en: "At the usual pace, A1 to B1 takes 5–6 months and A1 to B2 6–8 months, certificate included. Our students can always finish faster if they want to: A1 in 2 months, A1 to B2 in 3 months, A1 to C1 in 8 months are real results of our students.",
+    ru: "В обычном темпе от A1 до B1 уходит 5–6 месяцев, от A1 до B2 — 6–8 месяцев, включая сертификат. Но наши студенты всегда могут пройти быстрее, если хотят: A1 за 2 месяца, с A1 до B2 за 3 месяца, с A1 до C1 за 8 месяцев — это реальные результаты наших студентов.",
+    uz: "Odatiy sur'atda sertifikat bilan birga A1 dan B1 gacha 5–6 oy, A1 dan B2 gacha 6–8 oy ketadi. Lekin o'quvchilarimiz xohlasa, har doim tezroq tugatishi mumkin: 2 oyda A1, 3 oyda A1 dan B2 gacha, 8 oyda A1 dan C1 gacha — bular o'quvchilarimizning haqiqiy natijalari.",
+    de: "Im normalen Tempo dauert es von A1 bis B1 5–6 Monate und von A1 bis B2 6–8 Monate, mit Zertifikat. Unsere Lernenden können aber immer schneller fertig werden, wenn sie wollen: A1 in 2 Monaten, von A1 bis B2 in 3 Monaten, von A1 bis C1 in 8 Monaten sind echte Ergebnisse unserer Lernenden.",
   },
 
   "faq.price.q": { en: "How much does it cost?", ru: "Сколько это стоит?", uz: "Narxi qancha?", de: "Was kostet es?" },

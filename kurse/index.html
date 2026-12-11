@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Courses · DEUS digital school</title>
-<meta name="description" content="Klasse, Privatgruppe or Privat: German courses online, 3 lessons a week, 12 a month. Prices in euro and so'm.">
+<meta name="description" content="German courses A1–C1 online: one clear program, grammar and words in the DEUS Lernen app, a teacher in Germany, and real certificates to show for it.">
 <link rel="canonical" href="https://deus-school.com/kurse/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deus-school.com/kurse/">
 <meta property="og:title" content="Courses · DEUS digital school">
-<meta property="og:description" content="Klasse, Privatgruppe or Privat: German courses online, 3 lessons a week, 12 a month. Prices in euro and so'm.">
+<meta property="og:description" content="German courses A1–C1 online: one clear program, grammar and words in the DEUS Lernen app, a teacher in Germany, and real certificates to show for it.">
 <meta property="og:image" content="https://deus-school.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,68 +19,187 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/kurse.css">
 </head>
 <body data-page="kurse" data-title="kurse.title">
 <main>
-  <section class="page-hero">
-    <div class="glow" aria-hidden="true"><i></i><i></i></div>
-    <div class="wrap">
-      
-      <h1 data-i18n="kurse.h1"></h1>
-      <p class="lead" data-i18n="kurse.lead"></p>
-      
+  <!-- 1. The hook: a pile of printouts that flies apart as you scroll, and the app takes its place -->
+  <section class="sh dark" aria-labelledby="sh-title">
+    <div class="sh-stage">
+      <div class="sh-papers" aria-hidden="true"></div>
+      <div class="sh-copy wrap">
+        <p class="eyebrow" data-i18n="story.eyebrow"></p>
+        <h1 id="sh-title"><span class="sh-a" data-i18n="story.hero.a"></span> <span class="sh-b" data-i18n="story.hero.b"></span></h1>
+        <div class="sh-more">
+          <p class="sh-sub" data-i18n="story.hero.sub"></p>
+          <div class="btns">
+            <a class="btn primary" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
+            <a class="btn line" href="#prices" data-i18n="story.hero.prices"></a>
+          </div>
+        </div>
+      </div>
+      <div class="sh-phone"><div class="device"><div class="screen"><img class="sh-shot" alt="" decoding="async"></div></div></div>
+      <div class="sh-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     </div>
   </section>
 
-  <section class="sec">
+  <!-- 2. Inside the course: "elsewhere" against "at DEUS", each with a short clip from the app -->
+  <section class="story dark" id="inside">
     <div class="wrap">
-      <div class="grid tiers" data-render="courses"></div>
-      <p class="note" data-i18n="course.rateNote"></p>
+      <header class="story-head" data-rv>
+        <p class="eyebrow" data-i18n="story.inside.eyebrow"></p>
+        <h2 data-i18n="story.inside.title"></h2>
+      </header>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>01</b> <span data-i18n="story.c1.eyebrow"></span></p>
+          <h2 data-i18n="story.c1.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c1.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c1.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="program"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>02</b> <span data-i18n="story.c2.eyebrow"></span></p>
+          <h2 data-i18n="story.c2.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c2.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c2.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="grammar"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>03</b> <span data-i18n="story.c3.eyebrow"></span></p>
+          <h2 data-i18n="story.c3.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c3.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c3.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="vocab"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>04</b> <span data-i18n="story.c4.eyebrow"></span></p>
+          <h2 data-i18n="story.c4.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c4.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c4.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="articles"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>05</b> <span data-i18n="story.c5.eyebrow"></span></p>
+          <h2 data-i18n="story.c5.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c5.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c5.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="speaking"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>06</b> <span data-i18n="story.c6.eyebrow"></span></p>
+          <h2 data-i18n="story.c6.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c6.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c6.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="community"></figure>
+      </article>
+
+      <article class="chapter">
+        <div class="ch-text" data-rv>
+          <p class="eyebrow"><b>07</b> <span data-i18n="story.c7.eyebrow"></span></p>
+          <h2 data-i18n="story.c7.title"></h2>
+          <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.c7.old"></span></p>
+          <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.c7.new"></span></p>
+        </div>
+        <figure class="ch-media" data-clip="languages"></figure>
+      </article>
     </div>
   </section>
 
-  <section class="sec alt">
+  <!-- 3. The people: a teacher in Germany, students from many countries -->
+  <section class="story dark story-band">
     <div class="wrap">
-      <h2 data-i18n="inc.title"></h2>
-      <ul class="checks">
-        <li data-i18n="inc.1"></li>
-        <li data-i18n="inc.2"></li>
-        <li data-i18n="inc.3"></li>
-        <li data-i18n="inc.4"></li>
-        <li data-i18n="inc.5"></li>
-        <li data-i18n="inc.6"></li>
-      </ul>
+      <div class="ch-text wide" data-rv>
+        <p class="eyebrow"><b>08</b> <span data-i18n="story.t.eyebrow"></span></p>
+        <h2 data-i18n="story.t.title"></h2>
+        <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.t.old"></span></p>
+        <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.t.new"></span></p>
+      </div>
+      <div class="big-stats" data-rv>
+        <div><b data-val="teachingYears"></b><span data-i18n="stat.teach"></span></div>
+        <div><b data-val="germanyYears"></b><span data-i18n="stat.de"></span></div>
+      </div>
+      <ul class="chips" data-render="countries"></ul>
     </div>
   </section>
 
-  <section class="sec">
+  <!-- 4. After the exam: the way on to Germany -->
+  <section class="story dark story-band">
     <div class="wrap">
-      <h2 data-i18n="services.title"></h2>
-      <p class="sec-lead" data-i18n="services.lead"></p>
-      <div class="grid services">
-        <article class="card"><div class="ic">A–C</div><h3 data-i18n="s1.title"></h3><p data-i18n="s1.text"></p></article>
-        <article class="card"><div class="ic">✓</div><h3 data-i18n="s2.title"></h3><p data-i18n="s2.text"></p></article>
-        <article class="card"><div class="ic">🎓</div><h3 data-i18n="s3.title"></h3><p data-i18n="s3.text"></p></article>
-        <article class="card"><div class="ic">🛂</div><h3 data-i18n="s4.title"></h3><p data-i18n="s4.text"></p></article>
-        <article class="card"><div class="ic">∑</div><h3 data-i18n="s5.title"></h3><p data-i18n="s5.text"></p></article>
-        <article class="card"><div class="ic">📝</div><h3 data-i18n="s6.title"></h3><p data-i18n="s6.text"></p></article>
+      <div class="ch-text wide" data-rv>
+        <p class="eyebrow"><b>09</b> <span data-i18n="story.b.eyebrow"></span></p>
+        <h2 data-i18n="story.b.title"></h2>
+        <p class="vs-old"><span class="tag" data-i18n="story.old"></span><span data-i18n="story.b.old"></span></p>
+        <p class="vs-new"><span class="tag" data-i18n="story.new"></span><span data-i18n="story.b.new"></span></p>
+      </div>
+      <div class="ways">
+        <a class="way" href="/studienkolleg/" data-rv><span class="way-ic" aria-hidden="true">🎓</span><b data-i18n="story.b.1.t"></b><span data-i18n="story.b.1.d"></span></a>
+        <a class="way" href="/ausbildung/" data-rv><span class="way-ic" aria-hidden="true">🛠️</span><b data-i18n="story.b.2.t"></b><span data-i18n="story.b.2.d"></span></a>
+        <a class="way" href="/visum/" data-rv><span class="way-ic" aria-hidden="true">📄</span><b data-i18n="story.b.3.t"></b><span data-i18n="story.b.3.d"></span></a>
+        <div class="way" data-rv><span class="way-ic" aria-hidden="true">🤝</span><b data-i18n="story.b.4.t"></b><span data-i18n="story.b.4.d"></span></div>
       </div>
     </div>
   </section>
 
-  <section class="sec alt">
+  <!-- 5. The proof: real certificates, the time they took -->
+  <section class="story dark proof">
     <div class="wrap">
-      <h2 data-i18n="how.title"></h2>
-      <ol class="steps">
-        <li><b>1</b><h3 data-i18n="h1.title"></h3><p data-i18n="h1.text"></p></li>
-        <li><b>2</b><h3 data-i18n="h2.title"></h3><p data-i18n="h2.text"></p></li>
-        <li><b>3</b><h3 data-i18n="h3.title"></h3><p data-i18n="h3.text"></p></li>
-        <li><b>4</b><h3 data-i18n="h4.title"></h3><p data-i18n="h4.text"></p></li>
-      </ol>
+      <header class="story-head" data-rv>
+        <p class="eyebrow" data-i18n="story.p.eyebrow"></p>
+        <h2><span data-i18n="story.p.a"></span> <span class="gold" data-i18n="story.p.b"></span></h2>
+        <p class="story-lead" data-i18n="story.p.lead"></p>
+      </header>
+      <div class="proof-stats" data-render="proofStats"></div>
+      <p class="proof-note" data-i18n="story.p.avg"></p>
+      <div class="grid results" data-render="featuredResults"></div>
+      <p class="proof-more"><a class="link-more" href="/results/"><span data-i18n="story.p.all"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="pace-box" id="pace" data-rv>
+        <h3 data-i18n="story.pace.title"></h3>
+        <p class="pace-lead" data-i18n="story.pace.lead"></p>
+        <div class="pace" data-render="pace"></div>
+        <a class="btn primary" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
+      </div>
     </div>
   </section>
 
-  <section class="sec" id="faq">
+  <!-- 6. Only now: formats and prices -->
+  <section class="sec" id="prices">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="story.price.eyebrow"></p>
+      <h2 data-i18n="story.price.title"></h2>
+      <p class="sec-lead" data-i18n="story.price.lead"></p>
+      <div class="grid tiers" data-render="courses"></div>
+      <p class="note" data-i18n="course.rateNote"></p>
+      <h3 class="incl-title" data-i18n="story.incl.title"></h3>
+      <ul class="incl">
+        <li data-i18n="story.incl.1"></li>
+        <li data-i18n="story.incl.2"></li>
+        <li data-i18n="story.incl.3"></li>
+        <li data-i18n="story.incl.7"></li>
+        <li data-i18n="story.incl.4"></li>
+        <li data-i18n="story.incl.5"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="faq">
     <div class="wrap">
       <h2 data-i18n="faq.title"></h2>
       <div class="faq" data-render="faq"></div>
@@ -97,11 +216,13 @@
     </div>
   </section>
 </main>
+<a class="btn primary float-cta" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial" aria-hidden="true" tabindex="-1"></a>
 <script src="/assets/content.js"></script>
 <script src="/assets/i18n/common.js"></script>
 <script src="/assets/i18n/kurse.js"></script>
 <script src="/assets/i18n/faq.js"></script>
 <script src="/assets/app.js"></script>
+<script src="/assets/kurse.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5067515179d446bbaca45d76780aa2e7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -42,6 +42,8 @@ window.DEUS = {
   // from = the level they started at, shown as "From A1 to C1: n months" instead of "Preparation";
   // via = a level reached on the way, shown as "B2 after n months" (months counted from the start).
   // Order: mixed, the highest levels towards the end; the first two are also on the home page.
+  // featured: true = also on the Courses page, as a big number and a card (keep Nastya's two apart)
+  // quote = a line from the student's own review (reviews below), shown with the big number
   results: [
     {
       name: "Parisa M.",
@@ -64,6 +66,13 @@ window.DEUS = {
       level: "B2",
       from: "A1",
       months: 3,
+      featured: true,
+      quote: {
+        de: "Ich würde Sie immer wieder als den besten Deutschlehrer empfehlen.",
+        ru: "Я всегда буду рекомендовать вас как лучшего преподавателя немецкого.",
+        uz: "Sizni har doim eng yaxshi nemis tili o'qituvchisi sifatida tavsiya qilaman.",
+        en: "I would recommend you again and again as the best German teacher.",
+      },
       scores: [["Lesen", 83, 100], ["Hören", 90, 100], ["Schreiben", 69, 100], ["Sprechen", 84, 100]],
     },
     {
@@ -80,6 +89,13 @@ window.DEUS = {
       level: "B2",
       from: "A2",
       months: 2.5,
+      featured: true,
+      quote: {
+        ru: "Сдать модуль говорения на 94 балла раньше казалось мне чем-то недосягаемым!",
+        en: "Scoring 94 points in the speaking module used to seem completely out of reach.",
+        de: "94 Punkte im Modul Sprechen schienen mir früher unerreichbar.",
+        uz: "Gapirish modulidan 94 ball olish ilgari menga erishib bo'lmaydigandek tuyulardi.",
+      },
       scores: [["Lesen", 83, 100], ["Hören", 90, 100], ["Schreiben", 81, 100], ["Sprechen", 94, 100]],
     },
     {
@@ -103,6 +119,13 @@ window.DEUS = {
       level: "C1",
       from: "A1",
       months: 8,
+      featured: true,
+      quote: {
+        de: "Ehrlich gesagt bin ich immer noch überrascht, dass ich nur 8 Monate gebraucht habe, um C1 zu erreichen.",
+        ru: "Честно говоря, я до сих пор удивляюсь, что мне понадобилось всего 8 месяцев, чтобы выйти на уровень C1.",
+        uz: "Rostini aytsam, C1 darajasiga atigi 8 oyda chiqqanimdan haligacha hayronman.",
+        en: "Honestly, I'm still surprised it took me only 8 months to reach C1.",
+      },
       scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 5, 5, "TDN 5"], ["Schreiben", 5, 5, "TDN 5"], ["Sprechen", 4, 5, "TDN 4"]],
     },
   ],
