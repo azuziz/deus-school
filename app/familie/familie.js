@@ -17,9 +17,9 @@
   "use strict";
 
   const D = window.DEUS, C = D.core;
-  const { state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, swap, title, row, bar, doneScreen, showReward, drawStreak, choiceKeys, saveResult } = C;
+  const { state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, swap, title, row, bar, doneScreen, drawStreak, choiceKeys, saveResult } = C;
 
-  const DATA = 1;            // the version of course.json: raise it whenever it changes
+  const DATA = 2;            // the version of course.json: raise it whenever it changes
   const SAY_TIMES = 3;       // a sentence to say aloud: this many times (✅), then on
   // Two flags, three choices: Russian, Uzbek in Latin letters, Uzbek in Cyrillic letters
   const LANGS = [["ru", "🇷🇺", "Русский", "RU"], ["uz", "🇺🇿", "O'zbekcha", "UZ"], ["uzc", "🇺🇿", "Ўзбекча", "ЎЗ"]];
@@ -479,6 +479,24 @@
     };
   }
 
+  // The box under the result: the bot's numbers (points, days in a row, sparks) in the course's own words
+  // (ui.py rw_*): «вы» and «siz» in the course's language, and - unlike the app's other exercises - no
+  // comparison with the school's students
+  function reward(rw, right, total) {
+    const box = document.getElementById("reward");
+    if (!box || !rw) return;
+    const lines = [];
+    if (rw.shield_used) lines.push(u("rw_spark_used"));
+    if (rw.goal_reached_now) lines.push(`<b>${rw.streak > 1 ? u("rw_goal", { n: rw.streak }) : u("rw_goal_first")}</b>`);
+    else if (rw.today === 2) lines.push(u("rw_two"));
+    else if (rw.today > 2) lines.push(u("rw_more", { n: rw.today }));
+    if (rw.shield_won) lines.push(u("rw_spark_won", { n: rw.shields, m: (state.me.progress.game || {}).spark_max || 5 }));
+    lines.push(right / total >= 0.8 ? u(`rw_good_${1 + Math.floor(Math.random() * 3)}`) : u("rw_step"));
+    box.innerHTML = `<span class="xp">+${rw.xp} XP</span>${lines.map((line) => `<p>${line}</p>`).join("")}`;
+    box.hidden = false;
+    haptic(rw.goal_reached_now ? "success" : "tap");
+  }
+
   // The end of a lesson: the result (kept in the bot, it counts for the streak and the points), ⭐ phrases
   // to keep, and the way to the sentence for the family
   async function finish() {
@@ -502,7 +520,7 @@
     take(result);
     state.me.progress = result.progress;
     drawStreak();
-    showReward(result.reward, null, null);
+    reward(result.reward, right, total);
   }
 
   function saveHtml(part) {
