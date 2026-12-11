@@ -89,10 +89,10 @@ Object.assign(window.T, {
     de: "Ein, zwei Stunden Sprechen pro Woche, und nur im Unterricht.",
   },
   "story.c5.new": {
-    en: "Your lessons, plus a free speaking club with guests from Germany. Want more? DEUS Sprechen is there as a paid extra: an assistant that gives you personal tips on words, grammar and presenting like a pro, and remembers your mistakes for next time.",
-    ru: "Уроки, плюс бесплатный разговорный клуб с гостями из Германии. Хочешь больше? Есть DEUS Sprechen, платная опция: ассистент, который даёт личные советы по словам, грамматике и профессиональной подаче доклада и помнит твои ошибки к следующему разу.",
-    uz: "Darslar, ustiga Germaniyadan mehmonlar keladigan bepul suhbat klubi. Ko'proq xohlaysizmi? DEUS Sprechen pullik qo'shimcha sifatida bor: so'zlar, grammatika va taqdimotni professional qilish bo'yicha shaxsiy maslahat beradigan va xatolaringizni keyingi safarga eslab qoladigan yordamchi.",
-    de: "Dein Unterricht, dazu ein kostenloser Sprachclub mit Gästen aus Deutschland. Du willst mehr? DEUS Sprechen gibt es als kostenpflichtiges Extra: ein Assistent, der dir persönliche Tipps zu Wortschatz, Grammatik und professionellem Präsentieren gibt und sich deine Fehler fürs nächste Mal merkt.",
+    en: "Your lessons, plus a free speaking club with guests from Germany. Want more? There's DEUS Sprechen: an assistant that gives you personal tips on words, grammar and presenting like a pro, and remembers your mistakes for next time.",
+    ru: "Уроки, плюс бесплатный разговорный клуб с гостями из Германии. Хочешь больше? Есть DEUS Sprechen: ассистент, который даёт личные советы по словам, грамматике и профессиональной подаче доклада и помнит твои ошибки к следующему разу.",
+    uz: "Darslar, ustiga Germaniyadan mehmonlar keladigan bepul suhbat klubi. Ko'proq xohlaysizmi? DEUS Sprechen bor: so'zlar, grammatika va taqdimotni professional qilish bo'yicha shaxsiy maslahat beradigan va xatolaringizni keyingi safarga eslab qoladigan yordamchi.",
+    de: "Dein Unterricht, dazu ein kostenloser Sprachclub mit Gästen aus Deutschland. Du willst mehr? Es gibt DEUS Sprechen: ein Assistent, der dir persönliche Tipps zu Wortschatz, Grammatik und professionellem Präsentieren gibt und sich deine Fehler fürs nächste Mal merkt.",
   },
 
   "story.c6.eyebrow": { en: "Community", ru: "Сообщество", uz: "Hamjamiyat", de: "Gemeinschaft" },
@@ -196,6 +196,13 @@ Object.assign(window.T, {
     ru: "Это реальные результаты отдельных студентов. В среднем нашим студентам нужно 5–6 месяцев от A1 до B1 и 6–8 месяцев от A1 до B2, включая сертификат.",
     uz: "Bular alohida talabalarning haqiqiy natijalari. O'rtacha talabalarimizga sertifikat bilan birga A1 dan B1 gacha 5–6 oy, A1 dan B2 gacha 6–8 oy kerak bo'ladi.",
     de: "Das sind echte Ergebnisse einzelner Lernender. Im Schnitt brauchen unsere Lernenden von A1 bis B1 5–6 Monate und von A1 bis B2 6–8 Monate, mit Zertifikat.",
+  },
+  "story.cta.book": { en: "Book a class", ru: "Записаться на урок", uz: "Darsga yozilish", de: "Stunde buchen" },
+  "story.cta.free": {
+    en: "your first class is a free trial",
+    ru: "первый урок — пробный и бесплатный",
+    uz: "birinchi dars — bepul sinov darsi",
+    de: "die erste ist eine kostenlose Probestunde",
   },
   "story.pace.title": { en: "How long will it take you?", ru: "Сколько времени понадобится тебе?", uz: "Sizga qancha vaqt kerak bo'ladi?", de: "Wie lange brauchst du?" },
   "story.pace.lead": {

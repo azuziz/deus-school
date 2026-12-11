@@ -125,14 +125,16 @@
     addEventListener("resize", () => { measure(); request(); });
   }
 
-  // ---------- the floating trial button (phones): after the hero, until the pace picker comes ----------
+  // ---------- the floating "Book a class" button (phones): not at the start, only once the app has
+  // been shown - from the teacher chapter on, until the pace picker with its own button ----------
   const float = document.querySelector(".float-cta");
-  if (float && hero) {
-    const prices = document.getElementById("pace") || document.getElementById("prices");   // the picker has its own button
+  const floatFrom = document.querySelector(".story-band");
+  const floatUntil = document.getElementById("pace") || document.getElementById("prices");
+  if (float && floatFrom && floatUntil) {
     let raf = 0;
     const place = () => {
       raf = 0;
-      const on = hero.getBoundingClientRect().bottom < innerHeight * 0.4 && prices.getBoundingClientRect().top > innerHeight;
+      const on = floatFrom.getBoundingClientRect().top < innerHeight * 0.5 && floatUntil.getBoundingClientRect().top > innerHeight;
       float.classList.toggle("on", on);
       float.setAttribute("aria-hidden", String(!on));
       float.tabIndex = on ? 0 : -1;

@@ -36,8 +36,6 @@
 
 @media (max-width: 600px) {
   .story-motion .paper { top: 58%; }
-  .sh-more .btns { gap: 4px; }
-  .sh-more .btn.line { border: 0; padding: 10px 14px; text-decoration: underline; text-underline-offset: 4px; color: var(--s-muted); }
 }
 
 /* a sheet of paper, photocopied too often */
@@ -186,7 +184,11 @@ a.way::after { content: "→"; margin-top: auto; padding-top: 6px; color: var(--
 .story-motion .ways [data-rv]:nth-child(3) { transition-delay: .16s; }
 .story-motion .ways [data-rv]:nth-child(4) { transition-delay: .24s; }
 
-/* phones: the trial lesson stays one tap away between the hero and the prices */
+/* "Book a class" with a second, smaller line: the first class is a free trial */
+.btn.two-line { flex-direction: column; gap: 2px; padding-top: 10px; padding-bottom: 10px; line-height: 1.15; }
+.btn.two-line small { font-size: 12px; font-weight: 600; opacity: .72; }
+
+/* phones: "Book a class" stays one tap away in the second half of the story */
 .float-cta { position: fixed; z-index: 9; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 160%);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); white-space: nowrap; }
 .float-cta.on { transform: translate(-50%, 0); }
