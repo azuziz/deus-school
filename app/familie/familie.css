@@ -1,0 +1,127 @@
+/* DEUS Familie (familie.js) - on top of app.css, with its colours. Large type and large buttons: the
+   learners are 50 and older. */
+
+/* the language: two flags, three choices (Russian, Uzbek Latin, Uzbek Cyrillic) */
+.fam-langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fam-lang { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 6px; border-radius: 14px;
+  background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.fam-lang span { font-size: 18px; line-height: 1; }
+.fam-lang.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fam-lang-mini { flex: none; padding: 6px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 800; font-size: 13px; white-space: nowrap; }
+.fam-mini-row { display: flex; justify-content: center; }
+
+/* the course's home */
+.fam-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fam-head-icon { font-size: 34px; line-height: 1; }
+.fam-head-text { display: grid; gap: 2px; min-width: 0; }
+.fam-head-text b { font: 700 18px/1.25 Unbounded, Manrope, sans-serif; }
+.fam-head-text small { color: var(--muted); font-size: 14px; }
+.btn.fam-next { justify-content: flex-start; gap: 14px; text-align: left; padding: 14px 18px; min-height: 64px; }
+.fam-next-icon { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #16181d; font-size: 15px; }
+.fam-next-text { display: grid; gap: 1px; min-width: 0; }
+.fam-next-text small { font-size: 12.5px; font-weight: 700; opacity: .75; }
+.fam-next-text b { font-size: 17px; }
+.fam-later { opacity: .62; }
+.fam .row-text b { font-size: 16.5px; }
+
+/* texts */
+.fam-de { font-weight: 800; color: var(--blue); }
+.fam-kicker { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--muted); line-height: 1.35; }
+.fam-grow { flex: 1; min-width: 0; }
+.fam-muted { color: var(--muted); font-size: 14px; }
+.fam-text { font-size: 17px; line-height: 1.5; }
+.fam-emoji { font-size: 44px; line-height: 1; }
+.fam-de-title { color: var(--muted); font-weight: 700; }
+.fam-goal { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--bg-alt); font-size: 16.5px; line-height: 1.45; }
+.fam-goal small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.fam-card { gap: 12px; }
+.fam-card h2 { font-size: 22px; }
+.fam-hint { font-size: 19px; color: var(--muted); font-weight: 600; }
+.fam-meaning { font-size: 20px; font-weight: 700; line-height: 1.35; }
+.fam-like { font-size: 15.5px; color: var(--muted); }
+.fam-note { font-size: 15.5px; line-height: 1.45; max-width: 34ch; padding: 10px 12px; border-radius: 14px; background: var(--bg-alt); }
+.fam-box { display: grid; gap: 10px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+.fam-box.tip { background: var(--gold-soft); border-color: transparent; }
+.fam-box.warn { background: var(--red-soft); border-color: transparent; }
+.fam-to { font-size: 17px; line-height: 1.5; font-weight: 600; }
+.fam-steps { margin: 0; padding-left: 24px; display: grid; gap: 6px; }
+
+/* sound: ▶ normal, 🐢 slow */
+.fam-sound { display: inline-flex; gap: 10px; justify-content: center; }
+.fam-play { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 18px; }
+.fam-play.slow { background: var(--bg-alt); color: var(--ink); font-size: 22px; }
+.fam-sound.big .fam-play { width: 62px; height: 62px; font-size: 22px; }
+.fam-sound.big .fam-play.slow { font-size: 27px; }
+.fam-play:active, .fam-mini:active { transform: scale(.94); }
+.fam-mini { flex: none; margin-left: auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-alt); color: var(--ink); font-size: 13px; }
+
+/* a scene: the lines as chat bubbles, the men on the right */
+.fam-scene { display: grid; gap: 10px; }
+.fam-line { display: grid; gap: 3px; justify-items: start; }
+.fam-line.m { justify-items: end; }
+.fam-line small { color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 0 6px; }
+.fam-bubble { max-width: 88%; display: grid; gap: 3px; padding: 11px 15px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); text-align: left; }
+.fam-line.m .fam-bubble { background: var(--gold-soft); border-color: transparent; }
+.fam-bubble b { font-size: 19px; }
+.fam-bubble span { font-size: 14.5px; color: var(--muted); }
+.fam-bubble:active { transform: scale(.98); }
+.btn.fam-all { margin-top: 4px; }
+
+/* tasks */
+.fam-task { min-height: 0; flex: none; gap: 10px; text-align: center; align-items: center; }
+.fam-task .task-q { font-size: 20px; }
+.fam-task.small .task-q { font-size: 18px; }
+.fam-pic { font-size: 44px; line-height: 1.1; }
+.fam-pic.big { font-size: 64px; }
+.fam-heard { font-size: 16px; }
+.fam-opts { display: grid; gap: 8px; }
+.fam-opts.pics { grid-template-columns: repeat(3, 1fr); }
+.fam-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 12px 16px; border-radius: 16px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 18px; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.fam-opts.pics .fam-opt { justify-content: center; padding: 10px; }
+.fam-opt.is-right { border-color: var(--green); background: var(--green-soft); }
+.fam-opt.is-wrong { border-color: var(--red); background: var(--red-soft); }
+.fam-opt.dim { opacity: .55; }
+.fam-feedback { display: grid; gap: 6px; padding: 13px 15px; border-radius: 16px; font-size: 16.5px; line-height: 1.45; }
+.fam-feedback.right { background: var(--green-soft); }
+.fam-feedback.right > b { color: var(--green); }
+.fam-feedback.wrong { background: var(--red-soft); }
+.fam-feedback.wrong > b { color: var(--red); }
+.fam-feedback .fam-sound { justify-content: flex-start; }
+
+/* match */
+.fam-match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fam-col { display: grid; gap: 8px; align-content: start; }
+.fam-m { min-height: 56px; padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; text-align: center; overflow-wrap: anywhere; }
+.fam-m.sel { border-color: var(--accent); background: var(--bg-alt); box-shadow: 0 0 0 2px var(--accent) inset; }
+.fam-m.ok { border-color: var(--green); background: var(--green-soft); opacity: .7; }
+.fam-m.bad { border-color: var(--red); background: var(--red-soft); animation: fam-shake .3s; }
+@keyframes fam-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .fam-m.bad { animation: none; } }
+
+/* build */
+.fam-built { min-height: 66px; display: flex; flex-wrap: wrap; align-content: center; gap: 8px; padding: 10px; border-radius: 16px; border: 2px dashed var(--line); }
+.fam-built.right { border: 2px solid var(--green); background: var(--green-soft); }
+.fam-built.wrong { border: 2px solid var(--red); background: var(--red-soft); }
+.fam-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 48px; }
+.fam-tile { padding: 10px 16px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line); font-size: 19px; font-weight: 700; }
+.fam-built .fam-tile { background: var(--gold-soft); border-color: transparent; }
+
+/* say it aloud: three dots, «Сказал(а) ✓» */
+.fam-dots { display: flex; gap: 12px; justify-content: center; }
+.fam-dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--bg-alt); border: 2px solid var(--line); transition: background .15s ease; }
+.fam-dots i.on { background: var(--green); border-color: var(--green); }
+.btn.fam-said { background: var(--green); color: #fff; min-height: 58px; font-size: 18px; }
+.fam-link { justify-self: center; padding: 6px 10px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* the end of a lesson: ⭐ phrases for the Sprachführer */
+.fam-save { display: grid; gap: 8px; width: 100%; margin-top: 8px; text-align: left; }
+.fam-star { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); }
+.fam-star span { grid-row: span 2; font-size: 22px; }
+.fam-star b { font-size: 17px; }
+.fam-star small { color: var(--muted); }
+.fam-star.on { border-color: var(--gold); background: var(--gold-soft); }
+
+/* a phrase to show a German: big */
+.fam-show { min-height: 300px; }
+.fam-show-de { font: 700 32px/1.2 Unbounded, Manrope, sans-serif; overflow-wrap: anywhere; }

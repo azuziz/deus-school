@@ -882,12 +882,13 @@
       <div class="list">
         ${row("spr", {}, "DEUS Sprechen", t("spr_sub"), me.sprechen ? "" : `<span class="pill">💎</span>`, { text: "🎙" })}
         ${lid ? row("lid", {}, "DEUS Leben in Deutschland", lidOpen && me.lid.land ? t("lid_learned", { n: me.lid.learned, total: me.lid.total }) : t("dc_lid_sub"), lidOpen ? "" : `<span class="pill">🔒</span>`, { text: "🇩🇪" }) : ""}
-        ${row("familie", {}, "DEUS Familie", t("dc_fam_sub"), `<span class="pill">${esc(t("dc_soon"))}</span>`, { text: "👪" })}
+        ${row("familie", {}, "DEUS Familie", t("dc_fam_sub"), "", { text: "👪" })}
       </div>`;
     handlers = {
       spr: () => go("spr"),
       lid: () => enter("lid"),
-      familie: () => { haptic("tap"); toast(t("dc_fam_toast")); },
+      // the course's files are loaded only for those it is open to (the teacher, for now)
+      familie: () => { if (COURSES.some((course) => course.id === "familie")) enter("familie"); else { haptic("tap"); toast(t("dc_fam_toast")); } },
     };
   };
 
@@ -3729,8 +3730,9 @@
   // home screen above the tiles. It gets the shared helpers in DEUS.core and nothing else; app.js knows
   // only the file name and its version (raise it when the course's files change). DEUS Leben in
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
-  // DEUS students (a «Скоро» card until they are in a class).
-  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], classes: ["classes/classes", 3] };
+  // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
+  // only until it is built.
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 1] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {

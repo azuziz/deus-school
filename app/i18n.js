@@ -574,7 +574,7 @@ window.DEUS_I18N = {
   dc_name: ["Digital Courses", "Digitale Kurse", "Цифровые курсы", "Raqamli kurslar"],
   dc_sub: ["Sprechen · Leben in Deutschland · Familie", "Sprechen · Leben in Deutschland · Familie", "Sprechen · Leben in Deutschland · Familie", "Sprechen · Leben in Deutschland · Familie"],
   dc_soon: ["soon", "bald", "скоро", "tez orada"],
-  dc_fam_sub: ["German for your parents", "Deutsch für deine Eltern", "Немецкий для твоих родителей", "Ota-onangiz uchun nemis tili"],
+  dc_fam_sub: ["German for loved ones", "Deutsch für die Familie", "Немецкий для родных", "Yaqinlar uchun nemis tili"],
   dc_fam_toast: ["DEUS Familie is coming soon. We'll tell you when it opens.", "DEUS Familie kommt bald. Wir sagen dir Bescheid, wenn es losgeht.", "DEUS Familie скоро. Сообщим, когда откроется.", "DEUS Familie tez orada. Ochilganda xabar beramiz."],
   dc_lid_sub: ["All official test questions · EN/RU", "Alle offiziellen Testfragen · EN/RU", "Все официальные вопросы теста · EN/RU", "Testning barcha rasmiy savollari · EN/RU"],
   lid_why_h: ["Why this test?", "Wozu dieser Test?", "Зачем этот тест?", "Bu test nima uchun kerak?"],
