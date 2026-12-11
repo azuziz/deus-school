@@ -11,6 +11,17 @@
   } = window.DEUS.core;
   // the 🚩 in the header (an app.js from before it, still on a phone, has none: then there is no flag)
   const headerFlag = (label, sent) => { if (window.DEUS.core.flag) window.DEUS.core.flag(label, sent); };
+  // 🔊 the course's recordings (scripts/farsi_audio.py): farsi/audio/<id>.mp3, read once by a Persian
+  // voice; 🐢 plays the same file slower
+  const player = new Audio();
+  const play = (au, slow) => {
+    if (!au) return;
+    player.pause();
+    player.src = `farsi/audio/${au}.mp3`;
+    player.defaultPlaybackRate = player.playbackRate = slow ? 0.7 : 1;
+    player.preservesPitch = true;
+    player.play().catch(() => {});   // no sound before a first tap on some phones: the 🔊 is there
+  };
   const VIEWS = {};
 
   const FA_STEPS = {
@@ -25,6 +36,7 @@
     affix: ["🧬", "Word building", "Stem + suffix → new word"], fill: ["✏️", "Fill the verb", "The book's gap sentences"],
     rewrite: ["📝", "Rewrite", "Join, transform, report: write it"], text: ["📰", "Reading", "Questions on the text"],
     book: ["📚", "Book exercises", "Think, turn over, compare"], test: ["🏁", "Unit test", "A mix of everything"],
+    listen: ["🎧", "Listening", "Hear it, then pick or build"],
     mistakes: ["🔁", "My mistakes", "The tasks you got wrong, until they are right"],
   };
   const faUnit = (n) => state.me.farsi.units.find((item) => item.n === n);
@@ -165,6 +177,10 @@
       let seen = new Set();
       const firstTry = new Set();   // the items right at the first try
       const flagged = new Set();    // the items reported with the 🚩
+      let heard = null;             // the listening item played by itself last, so it plays once
+      // 🔊 and 🐢: on a listening item from the start (it is the question), on a card, else once answered
+      const sound = (item, big) => (item.au && (item.listen || item.t === "flip" || answered)
+        ? `<div class="fa-sound ${big ? "big" : ""}"><button class="btn ghost fa-play" type="button" data-act="play" aria-label="Play">🔊</button><button class="btn ghost fa-play" type="button" data-act="slow" aria-label="Play slowly">🐢</button></div>` : "");
       let done = 0, right = 0, answered = null, open = false, placed = [];
       // "↩ Back" (or ←) steps back through the items already answered, newest first: an answered
       // item comes back as it was left (your pick and the right one marked), a card comes back
@@ -190,6 +206,7 @@
             <span class="fa-missed-ok" dir="auto">✓ ${answerOf(item)}</span>
             ${item.after ? `<small dir="auto">${esc(item.after)}</small>` : ""}
             ${english(item) ? `<small>${esc(english(item))}</small>` : ""}
+            ${item.au ? `<button class="btn ghost fa-play" type="button" data-act="say" data-au="${esc(item.au)}" aria-label="Play">🔊</button>` : ""}
           </li>`);
         const heading = !payload.scored ? `To look at again (${rows.length})` : rows.length === 1 ? "Your mistake" : `Your ${rows.length} mistakes`;
         return rows.length ? `<div class="fa-missed"><h3>${heading}</h3><ol>${rows.join("")}</ol></div>` : "";
@@ -213,7 +230,7 @@
           review: below,
         });
         if (!view.querySelector(".fa-missed, .level-line") && below) view.querySelector("#reward").insertAdjacentHTML("beforebegin", below);   // an older app.js
-        on({ again: show, back, next: () => swap("faStep", { n, step: next }) });
+        on({ again: show, back, next: () => swap("faStep", { n, step: next }), say: (data) => play(data.au) });
         const wrong = [...new Set(missed.map(({ item }) => item))];
         save(payload.scored ? right : 1, payload.scored ? total : 1, payload.scored ? wrong : [],
           review ? payload.items.filter((item) => firstTry.has(item)).map((item) => item.k) : []);
@@ -256,12 +273,14 @@
         const top = `<div class="session-top"><button class="undo" type="button" data-act="prev" ${history.length ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, total)}</div>`;
         const next = `<button class="btn" data-act="next">${esc(t("next"))}</button>`;
         view.className = "session";
+        if (item.listen && !answered && heard !== item) { heard = item; play(item.au); }
         headerFlag(answered || (item.t === "flip" && open) ? "Something wrong with this task?" : null, flagged.has(item));
         if (item.t === "flip") {
           view.innerHTML = `${top}
             <div class="card wk ${open ? "open static" : ""}" data-act="reveal">
               ${item.sub ? `<span class="card-hint">${esc(item.sub)}</span>` : ""}
               <span class="card-word ${item.big ? "fa-big" : item.q.length > 40 ? "long" : ""}">${fa(item.q, item.qfa)}</span>
+              ${sound(item)}
               ${open ? item.back.filter(([text]) => text).map(([text, on]) => `<span class="${on ? "card-tr" : "card-ex"}" dir="auto">${fa(text, on)}</span>`).join("")
                 : `<span class="card-hint">Tap to turn over</span>`}
             </div>
@@ -273,7 +292,8 @@
           view.innerHTML = `${top}
             <div class="card static wk ${mood}">
               <span class="card-hint">${esc(item.sub)}</span>
-              <span class="card-word ${item.q.length > 30 ? "long" : ""}">${fa(item.q, item.qfa)}</span>
+              ${item.q ? `<span class="card-word ${item.q.length > 30 ? "long" : ""}">${fa(item.q, item.qfa)}</span>` : ""}
+              ${sound(item, item.listen && !answered)}
               ${answered && item.after ? `<span class="card-ex" dir="auto">${esc(item.after)}</span>` : ""}
               ${englishLine(item)}
             </div>
@@ -290,6 +310,7 @@
             <div class="card static wk ${mood}">
               <span class="card-hint">${esc(item.sub)}</span>
               ${item.q ? `<span class="card-ex" dir="auto">${fa(item.q, item.qfa)}</span>` : ""}
+              ${sound(item, item.listen && !answered)}
               <span class="card-word fa-built ${item.sep ? "long" : ""}" dir="rtl">${esc(built) || "…"}</span>
               ${answered && !answered.ok ? `<span class="card-tr fa" dir="rtl">${esc(item.a)}</span>` : ""}
               ${englishLine(item)}
@@ -322,6 +343,8 @@
           move();
         },
         pick: (data) => settle(data.v === queue[0].a, data.v),
+        play: () => play(queue[0] && queue[0].au),
+        slow: () => play(queue[0] && queue[0].au, true),
         // 🚩 "something is wrong with this task": the item as shown and the answer given go to the
         // teacher, checked by a model first (src/farsi/flag.py)
         flag: async () => {

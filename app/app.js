@@ -3730,7 +3730,7 @@
   // only the file name and its version (raise it when the course's files change). DEUS Leben in
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class).
-  const COURSE_FILES = { farsi: ["farsi/farsi", 4], lid: ["lid/lid", 4], classes: ["classes/classes", 3] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], classes: ["classes/classes", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
