@@ -318,8 +318,8 @@
 
   // ---- the event log (events.py): every screen shown, with the one before it - how people find things.
   // It goes along with the usage report. Ids and levels only, never anything typed.
-  const EVENT_COURSES = ["lid", "classes"];   // the separate courses that count in DEUS's numbers
-  const EVENT_PARAMS = ["level", "lesson", "n", "id", "kind", "part", "game", "round", "topic"];
+  const EVENT_COURSES = ["lid", "classes", "kaskade"];   // the separate courses that count in DEUS's numbers
+  const EVENT_PARAMS = ["level", "lesson", "n", "id", "kind", "part", "game", "round", "topic", "step"];
   const evQueue = [];
   let evLast = { sign: "", view: "" };
 
@@ -1641,6 +1641,7 @@
   const WK_ICON = { cards: "🃏", rev: "🔄", articles: "🎯", links: "🔗", kol: "🤝", prep: "🧩", gaps: "✏️", typing: "✍️", blitz: "⚡", test: "🏁" };
   const WK_ROUND = 12;      // questions in the links and typing rounds
   const WK_BLITZ_SECONDS = 60;
+  const WK_TEST_SECONDS = 180;   // the lesson test: 3 minutes for all its questions
   const WK_BLITZ_MIN = 10;  // answering fewer than this in a Blitz can't count as passed
   const wkCache = {};
   const wkLevel = (id) => state.me.wortkiste.levels.find((level) => level.id === id);
@@ -1970,7 +1971,7 @@
     loading(entry, load, (words) => {
       const flag = wkFlagHandler(level, lesson);
 
-      const finish = async (right, total, mistakes) => {
+      const finish = async (right, total, mistakes, timeUp) => {
         const pass = state.me.wortkiste.pass;
         const percent = Math.round((100 * right) / total);
         const learn = WK_LEARN.includes(step);
@@ -1993,7 +1994,7 @@
           headline: learn ? t("wk_cards_done") : `${percent}%`,
           lines: final ? [t("wk_right_of", { right, total }), point ? t(passed ? "wk_mix_passed" : "wk_final_not_yet", { n: pass })
             : t(passed ? "wk_final_passed" : "wk_final_not_yet", { level: info.label, n: pass })]
-            : [...(learn ? [] : [t("wk_right_of", { right, total })]), ...(cheer ? [cheer] : []), t("wk_tasks_done", { done: done.length, n: tasks.length }),
+            : [...(timeUp ? [t("wk_time_up")] : []), ...(learn ? [] : [t("wk_right_of", { right, total })]), ...(cheer ? [cheer] : []), t("wk_tasks_done", { done: done.length, n: tasks.length }),
               ...(allDone && next && !nextOpen ? [t("wk_next_locked", { n: pass })] : [])],
           review: mistakes ? mistakeReview(mistakes) : "",
           buttons: final ? [{ act: "again", label: t("wk_final_again") }, { act: "back", label: t("wk_to_level") }] : [
@@ -2085,22 +2086,51 @@
       };
 
       // 2-4 and the test: one question at a time. With `repeat`, a missed one comes back later;
-      // the score is what was right at the first try.
-      const questions = (items, repeat) => {
+      // the score is what was right at the first try. `seconds`: the time for the whole round (the
+      // lesson test) - on the clock, so a phone that sleeps doesn't stop it; when it is over, what
+      // wasn't answered yet counts as wrong.
+      const questions = (items, repeat, seconds) => {
         const queue = items.slice();
         const total = queue.length;
-        let done = 0, right = 0, answered = null;
+        let done = 0, right = 0, answered = null, timer = 0;
         const seen = new Set();
         const mistakes = [];   // first-try misses, for the review after the test
+        const ends = seconds ? Date.now() + seconds * 1000 : 0;
+        const clockText = () => {
+          const left = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
+          return `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+        };
+        const timeUp = () => {
+          clearInterval(timer);
+          for (const item of queue) {
+            if (!seen.has(item)) { seen.add(item); mistakes.push({ sub: item.sub, prompt: item.prompt, given: "", answer: item.answer }); }
+          }
+          haptic("error");
+          finish(right, total, mistakes, true);
+        };
+        if (seconds) {
+          timer = setInterval(() => {
+            if (current() !== entry) { clearInterval(timer); return; }
+            const clock = $("wk-clock");
+            if (clock) {
+              clock.textContent = clockText();
+              clock.classList.toggle("low", ends - Date.now() <= 30 * 1000);
+            }
+            if (Date.now() >= ends) timeUp();
+          }, 500);
+        }
 
         const draw = () => {
-          if (!queue.length) return finish(right, total, step === "test" || final ? mistakes : null);
+          if (!queue.length) {
+            clearInterval(timer);
+            return finish(right, total, step === "test" || final ? mistakes : null);
+          }
           const item = queue[0];
           const state2 = answered ? (answered.ok ? "right" : "wrong") : "";
           // A typed answer opens the phone's keyboard: the compact layout keeps the card in sight.
           view.className = item.typed && !answered ? "session kb" : "session";
           view.innerHTML = `
-            <div class="session-top">${bar(done, total)}${wkFlag(answered ? item.word : null)}</div>
+            <div class="session-top">${bar(done, total)}${seconds ? `<em class="wk-clock ${ends - Date.now() <= 30 * 1000 ? "low" : ""}" id="wk-clock">${clockText()}</em>` : ""}${wkFlag(answered ? item.word : null)}</div>
             <div class="card static wk ${state2}">
               <span class="card-hint">${esc(item.sub)}</span>
               <span class="card-word ${item.prompt.length > 30 ? "long" : ""}">${esc(item.prompt)}</span>
@@ -2209,8 +2239,8 @@
       else if (step === "gaps") questions(wkPick(wkGapItems(words), WK_ROUND), true);
       else if (step === "blitz") blitz();
       else if (final) questions(wkFinalItems(words, info.german), false);
-      else if (info.german) questions(shuffle([...wkPick(wkKolItems(words), 3), ...wkPick(wkPrepItems(words), 3), ...wkPick(wkGapItems(words), 4), ...wkPick(wkLinkItems(words), 2), ...wkPick(wkArticleItems(words), 2), ...wkPick(wkTypeItems(words), 3), ...wkPick(wkMeaningItems(words), 6)].slice(0, 15)), false);
-      else questions(shuffle([...wkPick(wkMeaningItems(words), 4), ...wkPick(wkArticleItems(words), 4), ...wkPick(wkLinkItems(words), 3), ...wkPick(wkTypeItems(words), 4)]), false);
+      else if (info.german) questions(shuffle([...wkPick(wkKolItems(words), 3), ...wkPick(wkPrepItems(words), 3), ...wkPick(wkGapItems(words), 4), ...wkPick(wkLinkItems(words), 2), ...wkPick(wkArticleItems(words), 2), ...wkPick(wkTypeItems(words), 3), ...wkPick(wkMeaningItems(words), 6)].slice(0, 15)), false, WK_TEST_SECONDS);
+      else questions(shuffle([...wkPick(wkMeaningItems(words), 4), ...wkPick(wkArticleItems(words), 4), ...wkPick(wkLinkItems(words), 3), ...wkPick(wkTypeItems(words), 4)]), false, WK_TEST_SECONDS);
     });
   };
 
@@ -4246,11 +4276,12 @@
   // A course kept in its own folder is loaded only for those whose start answer has its key, and
   // plugs in with DEUS.course({ id, views, kept, placeOk, tile, card? }) - `card(me)` is drawn on the
   // home screen above the tiles. It gets the shared helpers in DEUS.core and nothing else; app.js knows
-  // only the file name and its version (raise it when the course's files change). DEUS Leben in
+  // only the file name and its version (raise it when the course's files change), and runs them in this
+  // order, so the cards and tiles always come in the same order. DEUS Leben in
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
-  // only until it is built.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 1], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -4262,6 +4293,7 @@
     core: {
       state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, backTo, swap, title, row, bar,
       show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher, confirmThen,
+      current, loadContent, mistakeReview,   // the screen on top; the verbs and the rest (the Kaskade); a test's mistakes
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
       onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
@@ -4278,6 +4310,7 @@
       style.href = `${file}.css?v=${version}`;
       document.head.appendChild(style);
       const script = document.createElement("script");
+      script.async = false;   // loaded side by side, run in COURSE_FILES order
       script.src = `${file}.js?v=${version}`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown

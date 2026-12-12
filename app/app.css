@@ -171,6 +171,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 #view.session { gap: 14px; }
 .session-top { display: flex; align-items: center; gap: 10px; }
 .session-top em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.session-top em.wk-clock.low { color: var(--red); }   /* the lesson test's last 30 seconds */
 .session-bottom { margin-top: auto; display: grid; gap: 10px; position: sticky; bottom: calc(12px + var(--safe-bottom)); }
 .card {
   flex: 1; min-height: 260px; width: 100%;
