@@ -3025,6 +3025,61 @@
       </section>`;
   }
 
+  // The talk about the last feedback, like a chat: Sophie's feedback first, then the student's
+  // questions and her answers (sprechen_chat.py: the same Sophie as in the Telegram chat).
+  VIEWS.sprChat = (params, entry) => {
+    title(t("spr_chat_title"));
+    loading(entry, () => api("spr_chat"), (data) => sprChatDraw(entry, data));
+  };
+
+  function sprChatDraw(entry, data) {
+    if (current() !== entry) return;
+    if (!data.feedback) {
+      view.innerHTML = `<p class="lead">${esc(t("spr_chat_none"))}</p>`;
+      handlers = {};
+      return;
+    }
+    const bubble = (who, text) => `<div class="chat-msg ${who}"><p>${esc(text)}</p></div>`;
+    const typing = entry.asking ? `<div class="chat-msg sophie typing"><p>…</p></div>` : "";
+    view.innerHTML = `
+      <p class="kicker">${esc(String(data.feedback.level || "").toUpperCase())} · «${esc(data.feedback.topic || "")}»</p>
+      <div class="chat" id="sprChat">
+        ${bubble("sophie", data.feedback.text)}
+        ${data.msgs.map((m) => bubble(m.who, m.text)).join("")}
+        ${entry.asking ? bubble("me", entry.asking) : ""}${typing}
+      </div>
+      ${data.left ? `<div class="chat-ask">
+          <textarea id="sprAsk" rows="2" maxlength="800" placeholder="${esc(t("spr_chat_ph"))}" ${entry.asking ? "disabled" : ""}>${esc(entry.draft || "")}</textarea>
+          <button class="btn" data-act="ask" ${entry.asking ? "disabled" : ""}>➤</button>
+        </div>
+        <p class="fine center-text">${esc(t("spr_chat_left", { n: data.left }))}</p>`
+      : `<p class="fine center-text">${esc(t("spr_chat_used"))}</p>`}`;
+    const box = $("sprAsk");
+    if (box) box.addEventListener("input", () => { entry.draft = box.value; });
+    const end = view.querySelector(".chat-msg:last-child");
+    if (end) end.scrollIntoView({ block: "end" });
+    handlers = {
+      ask: async () => {
+        const text = (box && box.value || "").trim();
+        if (!text || entry.asking) return;
+        entry.asking = text;
+        entry.draft = "";
+        sprChatDraw(entry, data);
+        try {
+          const fresh = await api("spr_chat_ask", { text });
+          entry.asking = null;
+          haptic("success");
+          sprChatDraw(entry, fresh);
+        } catch (error) {
+          entry.asking = null;
+          entry.draft = text;
+          toast(t(error.status === 429 ? "spr_chat_used" : error.status === 503 ? "spr_chat_fail" : "err_net"));
+          sprChatDraw(entry, error.data && error.data.msgs ? error.data : data);
+        }
+      },
+    };
+  }
+
   VIEWS.spr = (params, entry) => {
     title("DEUS Sprechen");
     if (!state.me.sprechen) { sprLocked(entry); return; }
@@ -3080,8 +3135,10 @@
         ${sprWeek(data, sprHint(!data.history.length, "spr_hint_topic"))}
         ${sprProgress(data)}
         ${data.left ? "" : `<p class="fine center-text">${esc(t("spr_none_left"))}</p>`}
+        ${sprNew() && data.history[0] && data.now - data.history[0].at < 72 * 3600 ? `<button class="btn" data-act="talk">💬 ${esc(t("spr_chat_open"))}</button>` : ""}
         ${data.history.length ? `<h3 class="section">${esc(t("spr_history"))}</h3><div class="spr-history">${data.history.map((attempt, i) => sprAttempt(attempt, i === 0 && fresh)).join("")}</div>` : ""}`;
       handlers = {
+        talk: () => go("sprChat"),
         topic: (d, node) => {
           if (!data.left) { toast(t("spr_none_left")); return; }
           call("spr_start", { topic: d.id }, node).then((ok) => { if (ok) haptic("success"); });
@@ -3163,7 +3220,11 @@
       handlers = { chat: toChat };
       entry.timer = setInterval(() => {
         if (!stack.includes(entry)) return clearInterval(entry.timer);
-        if (current() === entry) api("spr_state").then((fresh) => { if (!(fresh.session && fresh.session.sent)) redraw(fresh); }).catch(() => {});
+        if (current() === entry) api("spr_state").then((fresh) => {
+          if (fresh.session && fresh.session.sent) return;
+          if (sprNew() && fresh.history[0] && current() === entry) { sprDraw(entry, fresh); go("sprChat"); return; }
+          redraw(fresh);
+        }).catch(() => {});
       }, 8000);
       return;
     }
@@ -3283,7 +3344,7 @@
           api("spr_state").then(redraw).catch(() => {});
           return;
         }
-        toast(t("err_net"));
+        toast(t(error.status >= 500 ? "spr_rec_server_fail" : "err_net"));
         if (current() === entry) draw();   // the take stays here: "send again"
       }
     };

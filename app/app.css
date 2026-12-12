@@ -463,6 +463,15 @@ form.typing { gap: 10px; }
 .word .tag { margin-right: 40px; }
 .link-btn { align-self: center; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .spr-history { display: grid; gap: 8px; }
+.chat { display: grid; gap: 10px; }
+.chat-msg { max-width: 88%; padding: 10px 14px; border-radius: 18px; line-height: 1.45; font-size: 15px; }
+.chat-msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-msg.sophie { justify-self: start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.chat-msg.me { justify-self: end; background: var(--gold-soft); border-bottom-right-radius: 6px; }
+.chat-msg.typing p { color: var(--muted); font-weight: 800; letter-spacing: 2px; }
+.chat-ask { position: sticky; bottom: 8px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+.chat-ask textarea { flex: 1; min-height: 44px; max-height: 140px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; font-size: 15px; }
+.chat-ask .btn { padding: 10px 16px; }
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .spr-attempt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .spr-attempt-top em { font-style: normal; font-weight: 800; color: var(--gold); }
