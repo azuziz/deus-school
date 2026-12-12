@@ -3080,8 +3080,464 @@
     };
   }
 
+  // ---- The new DEUS Sprechen (the teacher's design of 2026-12-12, for the teacher first: sprNew).
+  // The first time, an intro like a product page; then, from the first talk on, the progress on entry
+  // and the two levels with the certificate (sprechen_levels.py); for whoever hasn't got it, the
+  // offer: a DEUS student's 7 free days (sprechen_trial.py, its A/B groups) or 4 weeks for a price.
+  const sprZone = (value) => (value >= 80 ? "good" : value >= 60 ? "mid" : "low");
+  const SPR_ZONE_ICON = { good: "✓", mid: "↗", low: "!" };
+  const sxLocale = () => (state.lang === "uz" ? "uz-Latn" : state.lang);   // dates in the app's language, as in the class schedule
+  const sxDate = (at) => new Date(at * 1000).toLocaleDateString(sxLocale(), { day: "numeric", month: "long" });
+
+  /** A score line as SVG: the zones under it (red under 60 %, gold to 79 %, green from 80 %), the
+   * talks evenly spaced. `main`: the big one, with its axis, the 80 % goal, the last value and a tap
+   * target on every point; otherwise a small one with only its last point. */
+  function sprLine(values, main, wide) {
+    const W = main || wide ? 320 : 150, H = main ? 170 : 54;
+    const L = main ? 30 : 2, R = main ? 44 : 2, T = main ? 12 : 5, B = main ? 22 : 5, inset = main ? 10 : 5;
+    const n = values.length;
+    const low = Math.max(0, Math.min(40, Math.floor((Math.min(...values) - 8) / 10) * 10));
+    const x = (i) => (n === 1 ? (L + W - R) / 2 : L + inset + (i * (W - L - R - 2 * inset)) / (n - 1));
+    const y = (v) => T + ((100 - v) * (H - T - B)) / (100 - low);
+    const f = (v) => v.toFixed(1);
+    const band = (from, to, zone) => `<rect class="z-${zone}" x="${L}" y="${f(y(to))}" width="${W - L - R}" height="${f(y(from) - y(to))}"/>`;
+    const d = values.map((v, i) => `${i ? "L" : "M"}${f(x(i))} ${f(y(v))}`).join(" ");
+    const dots = values.map((v, i) => (main || i === n - 1
+      ? `<circle class="pt ${sprZone(v)}${i === n - 1 ? " last" : ""}" cx="${f(x(i))}" cy="${f(y(v))}" r="${i === n - 1 ? 6 : 4.5}" style="--t:${n > 1 ? (i / (n - 1)).toFixed(2) : 0}"/>` : "")).join("");
+    const extra = main ? `${[60, 80, 100].map((v) => `<text x="${L - 6}" y="${f(y(v) + 3.5)}" text-anchor="end">${v}</text>`).join("")}
+        <line class="goal" x1="${L}" x2="${W - R}" y1="${f(y(80))}" y2="${f(y(80))}"/>
+        <text class="goal-label" x="${L + 6}" y="${f(y(80) - 5)}">${esc(t("sp_goal"))}</text>
+        ${n > 1 ? `<text x="${f(x(0))}" y="${H - 5}" text-anchor="middle">1</text>` : ""}<text x="${f(x(n - 1))}" y="${H - 5}" text-anchor="middle">${n}</text>
+        <text class="val" x="${f(x(n - 1) + 10)}" y="${f(y(values[n - 1]) + 4.5)}">${values[n - 1]} %</text>` : "";
+    const hits = main ? values.map((v, i) => `<circle class="hit" data-act="pt" data-i="${i}" cx="${f(x(i))}" cy="${f(y(v))}" r="14"/>`).join("") : "";
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(values.join(" · "))}">
+        ${band(80, 100, "good")}${band(60, 80, "mid")}${band(low, 60, "low")}${extra}
+        ${n > 1 ? `<path class="ln" pathLength="1" d="${d}"/>` : ""}${dots}${hits}</svg>`;
+  }
+
+  // On entry, from the first talk on: where the speaking stands (the average of the last three talks,
+  // the growth since the first one), every talk's overall score as a line, each criterion as a small
+  // line of its own, and what to watch out for this time. "Got it!" leads to the topics. Every value
+  // is in the list of talks too.
+  function sprProgressScreen(entry, data) {
+    const lv = data.levels;
+    const series = lv.series;
+    const totals = series.map((item) => Number(item.scores.gesamt));
+    const n = totals.length;
+    const current = data.forecast && data.forecast.current != null ? data.forecast.current : totals[n - 1];
+    const best = Math.max(...totals);
+    const gain = n > 1 ? current - totals[0] : 0;
+    const newBest = n > 1 && totals[n - 1] === best && totals.slice(0, -1).every((v) => v < best);
+    const talks = lv.levels.reduce((sum, item) => sum + item.talks, 0);
+    const shown = SPR_SCORES.filter(([key]) => series.some((item) => item.scores[key] != null));
+    const minis = shown.map(([key, label], index) => {
+      const values = series.map((item) => item.scores[key]).filter((v) => v != null).map(Number);
+      const last = values[values.length - 1], zone = sprZone(last);
+      const delta = values.length > 1 ? last - values[0] : null;
+      return `<div class="sp-mini">
+          <div class="sp-mini-top"><span>${esc(label)}</span><em class="sp-chip ${zone}">${SPR_ZONE_ICON[zone]} ${last} %</em></div>
+          ${sprLine(values, false, shown.length % 2 === 1 && index === shown.length - 1)}
+          ${delta == null ? "" : `<small class="sp-delta ${delta > 0 ? "up" : ""}">${delta > 0 ? `▲ +${delta}` : delta < 0 ? `▼ ${delta}` : "= 0"}</small>`}
+        </div>`;
+    }).join("");
+    view.innerHTML = `
+      <section class="sp-hero">
+        <p class="kicker">📈 ${esc(t("sp_kicker"))}</p>
+        <div class="sp-big">${current}<small>%</small></div>
+        <p class="sp-sub">${esc(t(n >= 3 ? "sp_avg3" : n === 2 ? "sp_avg2" : "sp_avg1"))}</p>
+        ${gain > 0 ? `<span class="sp-up">${esc(t("sp_up", { n: gain }))}</span>` : ""}
+        ${newBest ? `<span class="sp-up best">${esc(t("sp_best_new"))}</span>` : ""}
+        ${n > 1 && gain <= 0 && !newBest ? `<p class="sp-sub">${esc(t("sp_steady"))}</p>` : ""}
+        <div class="sp-stats">
+          <div><b>${best} %</b><span>${esc(t("sp_best"))}</span></div>
+          <div><b>${talks}</b><span>${esc(t("sp_talks"))}</span></div>
+          <div><b>${lv.level}</b><span>${esc(t("sp_level"))}</span></div>
+        </div>
+      </section>
+      <section class="sp-chart" id="spChart">
+        <h3>${esc(t("sp_total"))}</h3>
+        ${sprLine(totals, true)}
+        <div class="sp-tip" id="spTip" hidden></div>
+        <p class="sp-note">${esc(t(n === 1 ? "sp_start" : "sp_tip"))}</p>
+      </section>
+      <div class="sp-legend"><span><i class="good"></i>✓ ${esc(t("sp_zone_good"))}</span><span><i class="mid"></i>↗ ${esc(t("sp_zone_mid"))}</span><span><i class="low"></i>! ${esc(t("sp_zone_low"))}</span></div>
+      <h3 class="section">${esc(t("sp_criteria"))}</h3>
+      <div class="sp-grid">${minis}</div>
+      ${sprReminder(data.reminder, false)}
+      <button class="btn" data-act="got">${esc(t("sp_got"))}</button>`;
+    handlers = {
+      got: () => { entry.progressSeen = true; haptic("tap"); sprDraw(entry, data); window.scrollTo(0, 0); },
+      pt: (d, node) => {
+        const item = series[Number(d.i)];
+        const tip = $("spTip"), box = $("spChart");
+        const svg = box && box.querySelector("svg");
+        if (!item || !tip || !svg) return;
+        const frame = svg.getBoundingClientRect(), outer = box.getBoundingClientRect();
+        const scale = frame.width / 320;
+        const left = frame.left - outer.left + Number(node.getAttribute("cx")) * scale;
+        const top = frame.top - outer.top + Number(node.getAttribute("cy")) * scale;
+        const value = document.createElement("b");
+        value.textContent = `${item.scores.gesamt} %`;
+        const what = document.createElement("span");
+        what.textContent = `${item.topic} · ${new Date(item.at * 1000).toLocaleDateString(sxLocale(), { day: "numeric", month: "short" })}`;
+        tip.replaceChildren(value, what);
+        tip.style.left = `${Math.max(116, Math.min(outer.width - 116, left))}px`;   // the whole box inside the card
+        tip.style.top = `${top}px`;
+        tip.hidden = false;
+        haptic("tap");
+      },
+    };
+  }
+
+  // The topics, in two levels: the level's rules, how far to its 80 %, the next topics and all of
+  // them; the certificate on offer (asked, never given by itself) or given; this week's talks.
+  function sprHome(entry, data, call) {
+    const lv = data.levels;
+    if (lv.series.length && !entry.progressSeen) { sprProgressScreen(entry, data); return; }
+    const pick = entry.level || lv.level;
+    const level = lv.levels[pick - 1];
+    const number = Object.fromEntries(level.topics.map((item, i) => [item.id, i + 1]));
+    const byId = Object.fromEntries(level.topics.map((item) => [item.id, item]));
+    const topicRow = (item) => row("topic", { id: item.id }, item.title, "", "", { text: item.done ? "✓" : String(number[item.id]), cls: item.done ? "ok" : "gold" });
+    const offer = lv.offer;
+    const fresh = data.history[0] && data.now - data.history[0].at < 3600;
+    const toGo = level.open && level.best != null && level.best < lv.pass && !(level.n === 2 && (offer || lv.cert))
+      ? `<small>${esc(t(level.n === 1 ? "sl_to_go" : "sl_to_cert", { n: lv.pass - level.best }))}</small>${bar(level.best, lv.pass, true)}` : "";
+    const week = lv.week;
+    view.innerHTML = `
+      ${lv.new_level ? `<section class="sl-banner"><b>${esc(t("sl_up_t"))}</b><p>${esc(t("sl_up"))}</p></section>` : ""}
+      ${lv.cert ? `<section class="sc-have"><b>${esc(t("sc_have", { n: lv.cert.grade }))}</b><small>Nr. ${esc(lv.cert.id)}</small>
+          <button class="btn ghost" data-act="certView">${esc(t("sc_open"))}</button></section>`
+        : offer && !offer.later ? `<section class="sc-offer"><p class="kicker">🏅 DEUS Sprechen</p><h3>${esc(t("sc_q", { n: offer.grade }))}</h3>
+          <p>${esc(t("sc_body", { n: offer.grade }))}</p>
+          <button class="btn" data-act="cert">${esc(t("sc_yes"))}</button>
+          <button class="btn ghost" data-act="later">${esc(t("sc_later"))}</button></section>` : ""}
+      <div class="sl-tabs" role="tablist">${lv.levels.map((item) => `<button type="button" role="tab" data-act="lvl" data-n="${item.n}" class="${item.n === pick ? "on" : ""}" aria-selected="${item.n === pick}">
+          ${esc(t("sl_level", { n: item.n }))}${item.open ? (item.n < lv.level ? " ✓" : "") : " 🔒"}<small>${esc(t(`sl_name_${item.n}`))}</small></button>`).join("")}</div>
+      <section class="sl-card ${level.open ? "" : "sl-lock"}">
+        <p class="kicker">${esc(t("sl_level", { n: level.n }))} · ${esc(t(`sl_name_${level.n}`))}</p>
+        <p>${esc(t(`sl_rules_${level.n}`))}</p>
+        ${level.open ? `${level.talks ? `<small>${esc(t("sl_stats", { best: level.best != null ? level.best : "–", n: level.talks }))}</small>` : ""}${toGo}`
+          : `<small>🔒 ${esc(t("sl_locked"))}${lv.levels[0].best != null ? ` ${esc(t("sl_best_so_far", { n: lv.levels[0].best }))}` : ""}</small>`}
+        ${level.n === 2 && offer && offer.later ? `<button class="link-btn" type="button" data-act="cert">${esc(t("sc_waiting", { n: offer.grade }))}</button>` : ""}
+      </section>
+      ${level.open ? `<h3 class="section">${esc(t("sl_next"))}</h3>
+        <div class="list">${level.next.map((id) => topicRow(byId[id])).join("")}</div>
+        <details class="sl-all"><summary>${esc(t("sl_all", { n: level.topics.length }))}</summary>
+          <div class="list">${level.topics.map(topicRow).join("")}</div></details>` : ""}
+      <section class="sl-week">
+        <div><b>${esc(t("spr_week_goal", { done: week.done, n: week.target }))}</b>${week.ends ? `<small>${esc(t("spr_days_left", { n: Math.max(1, Math.ceil((week.ends - data.now) / 86400)) }))}</small>` : ""}</div>
+        ${bar(Math.min(week.done, week.target), week.target, true)}
+      </section>
+      ${data.left ? "" : `<p class="fine center-text">${esc(t("spr_none_left"))}</p>`}
+      ${data.history[0] && data.now - data.history[0].at < 72 * 3600 ? `<button class="btn" data-act="talk">💬 ${esc(t("spr_chat_open"))}</button>` : ""}
+      ${data.history.length ? `<h3 class="section">${esc(t("spr_history"))}</h3><div class="spr-history">${data.history.map((attempt, i) => sprAttempt(attempt, i === 0 && fresh)).join("")}</div>` : ""}
+      <button class="link-btn" type="button" data-act="intro">${esc(t("sl_intro"))}</button>`;
+    handlers = {
+      lvl: (d) => { entry.level = Number(d.n); haptic("tap"); sprDraw(entry, data); },
+      topic: (d, node) => {
+        if (!data.left) { toast(t("spr_none_left")); return; }
+        call("spr_start", { topic: d.id }, node).then((ok) => { if (ok) haptic("success"); });
+      },
+      talk: () => go("sprChat"),
+      cert: () => go("sprCert"),
+      certView: () => go("sprCert"),
+      later: (d, node) => call("spr_cert_later", { n: offer.n }, node),
+      intro: () => go("sprIntro"),
+    };
+  }
+
+  // The certificate: how it will look, with the name as the student writes it (made once, after a
+  // yes), or the one they have, sent to their chat again on a tap (sprechen_levels.issue / send).
+  VIEWS.sprCert = (params, entry) => {
+    title(t("sc_title"));
+    loading(entry, () => api("spr_state"), (data) => {
+      const { cert, offer, name } = data.levels;
+      if (!cert && !offer) { back(); return; }
+      const grade = cert ? cert.grade : offer.grade;
+      const shown = cert ? cert.name : entry.name != null ? entry.name : name;
+      view.innerHTML = `
+        <section class="sc-mock" aria-hidden="true">
+          <small>DEUS Digital School</small>
+          <h3>Sprechen-Zertifikat</h3>
+          <p>DEUS Sprechen · Präsentation und Vortrag</p>
+          <b id="scMockName">${esc(shown || "…")}</b>
+          <p>hat beide Stufen von DEUS Sprechen gemeistert – Präsentation und Vortrag auf Deutsch, mit ${grade}&nbsp;% im Gesamtergebnis.</p>
+          <span class="sc-stamp">${grade}%</span>
+        </section>
+        ${cert ? `<p class="lead center-text">${esc(t("sc_have", { n: cert.grade }))} · Nr. ${esc(cert.id)}</p>
+          <button class="btn" data-act="send">${esc(t("sc_again"))}</button>`
+        : `<label class="sc-field"><span>${esc(t("sc_name"))}</span><input id="scName" maxlength="40" autocomplete="name" enterkeyhint="done" value="${esc(shown || "")}"></label>
+          <p class="fine">${esc(t("sc_note"))}</p>
+          <button class="btn" data-act="get">🏅 ${esc(t("sc_get"))}</button>`}`;
+      const input = $("scName");
+      if (input) input.addEventListener("input", () => { entry.name = input.value; $("scMockName").textContent = input.value.trim() || "…"; });
+      handlers = {
+        send: async (d, node) => {
+          node.disabled = true;
+          try { await api("spr_cert_send"); toast(t("sc_sent")); haptic("success"); } catch (error) { toast(t("err_net")); }
+          node.disabled = false;
+        },
+        get: (d, node) => confirmThen(t("sc_confirm", { name: input.value.trim().replace(/\s+/g, " "), n: grade }), async () => {
+          node.disabled = true;
+          try {
+            await api("spr_cert", { name: input.value });
+            haptic("success");
+            toast(t("sc_done"));
+            show();
+          } catch (error) {
+            node.disabled = false;
+            toast(t(error.status === 400 ? "sc_bad_name" : "err_net"));
+            if (error.status === 409) show();
+          }
+        }),
+      };
+    });
+  };
+
+  // ---- The intro: eight slides like a product page - what Sophie hears, how she grades and
+  // remembers, the levels and the certificate, how a talk goes - and on the last one the offer. It
+  // comes once by itself (spr_offer marks it seen; for a DEUS student that is the moment of their
+  // free days, sprechen_trial.offer) and from the topics again on a tap.
+  const SX_WAVE = [30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 40, 85, 65, 30, 75, 90, 45, 60, 100, 55, 35, 80, 50, 70, 40, 90, 60, 30];
+  const SX_EXAMPLE = [["Inhalt", 90], ["Grammatik", 78], ["Wortschatz", 85], ["Kohärenz", 88], ["Aussprache", 81]];
+  const SX_RISE = [52, 58, 66, 73, 81];
+
+  function sxSlides(prep) {
+    const slide = (i, inner) => `<section class="sx-slide${i === 0 ? " on" : ""}" aria-roledescription="slide"><div class="sx-inner">${inner}</div></section>`;
+    const head = (kicker, h, body, grad) => `<p class="sx-kicker sx-in">${esc(kicker)}</p><h2 class="sx-in${grad ? " sx-grad" : ""}" style="--d:1">${esc(h)}</h2>${body ? `<p class="sx-body sx-in" style="--d:2">${esc(body)}</p>` : ""}`;
+    const rise = (() => {
+      const x = (i) => 20 + i * 65, y = (v) => 100 - (v - 40) * 1.4;
+      return `<svg class="sx-rise sx-in" style="--d:4" viewBox="0 0 300 110" aria-hidden="true">
+          <path class="ln" pathLength="1" d="${SX_RISE.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v).toFixed(1)}`).join(" ")}"/>
+          ${SX_RISE.map((v, i) => `<circle class="${sprZone(v)}" cx="${x(i)}" cy="${y(v).toFixed(1)}" r="${i === 4 ? 6 : 4.5}"/>`).join("")}
+          <text x="${x(4) - 10}" y="${(y(81) - 12).toFixed(1)}" text-anchor="end">81 %</text></svg>`;
+    })();
+    return [
+      slide(0, `${head("DEUS Sprechen", t("sx_h1"), t("sx_b1"), true)}
+        <div class="sx-wave sx-in" style="--d:3" aria-hidden="true">${SX_WAVE.map((h, i) => `<i style="--i:${i};--h:${h}%"></i>`).join("")}</div>
+        <span class="sx-rec sx-in" style="--d:4"><i></i>REC · 2:41</span>`),
+      slide(1, `${head("Sophie KI", t("sx_h2"), t("sx_b2"))}
+        <div class="sx-sophie sx-in" style="--d:3"><span class="sx-avatar">S</span><div><b>Sophie KI</b><small>${esc(t("sx_sophie_role"))}</small></div></div>
+        <div class="sx-bubble sx-in" style="--d:4">Gesamt: 84 % – klar aufgebaut und gut verständlich. 🎯 Achte noch auf das Verb im Nebensatz.<small>${esc(t("sx_example"))}</small></div>`),
+      slide(2, `${head(t("sx_k3"), t("sx_h3"), t("sx_b3"))}
+        <div class="sx-chips">${[["🗣", "sx_c_pron"], ["⏱", "sx_c_speed"], ["🌊", "sx_c_flow"], ["🧩", "sx_c_gram"], ["📚", "sx_c_vocab"], ["💡", "sx_c_content"]]
+          .map(([icon, key], i) => `<span class="sx-in" style="--d:${3 + i * 0.6}"><em>${icon}</em>${esc(t(key))}</span>`).join("")}</div>`),
+      slide(3, `${head(t("sx_k4"), t("sx_h4"), t("sx_b4"))}
+        <div class="sx-score sx-in" style="--d:3"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" pathLength="100"/></svg>
+          <div><b>84 %</b><small>${esc(t("sx_ready"))}</small></div></div>
+        <div class="sx-bars sx-in" style="--d:4">${SX_EXAMPLE.map(([name, v], i) => `<div style="--i:${i}"><span>${name}</span><i><b class="${sprZone(v)}" style="--v:${v}%"></b></i><em>${SPR_ZONE_ICON[sprZone(v)]} ${v}</em></div>`).join("")}</div>
+        <p class="sx-example">${esc(t("sx_example"))}</p>`),
+      slide(4, `${head(t("sx_k5"), t("sx_h5"), t("sx_b5"))}
+        <div class="sx-memo sx-in" style="--d:3"><small>🎯 ${esc(t("spr_focus_title"))}</small><b>Im Nebensatz steht das Verb am Ende.</b><small>${esc(t("sx_memo_seen"))}</small></div>
+        ${rise}<p class="sx-example">${esc(t("sx_example"))}</p>`),
+      slide(5, `${head(t("sx_k6"), t("sx_h6"), t("sx_b6"))}
+        <div class="sx-path">
+          <div class="sx-step sx-in" style="--d:3"><em>1</em><div><b>${esc(t("sl_name_1"))}</b><small>80 % → ${esc(t("sl_level", { n: 2 }))}</small></div></div>
+          <div class="sx-step sx-in" style="--d:4"><em>2</em><div><b>${esc(t("sl_name_2"))}</b><small>80 % → ${esc(t("sx_cert_word"))}</small></div></div>
+          <div class="sx-cert sx-in" style="--d:5"><span>86%</span><div><b>Sprechen-Zertifikat</b><small>DEUS Digital School</small></div></div>
+        </div>`),
+      slide(6, `${head(t("sx_k7"), t("sx_h7", { n: prep }), "")}
+        <ol class="sx-steps">${[["⏳", t("sx_st1", { n: prep })], ["🎙", t("sx_st2")], ["💬", t("sx_st3")]]
+          .map(([icon, text], i) => `<li class="sx-in" style="--d:${2 + i}"><em>${icon}</em><span>${esc(text)}</span></li>`).join("")}</ol>`),
+      slide(7, `${head("Speaking Boost", t("sx_h8"), t("sx_b8"), true)}
+        <div class="sx-stats sx-in" style="--d:3"><div><b>4</b><span>${esc(t("sx_weeks"))}</span></div><div><b>16</b><span>${esc(t("sx_talks"))}</span></div><div><b>1</b><span>${esc(t("sx_cert_word"))}</span></div></div>
+        <div id="sxOffer" class="sx-offer sx-in" style="--d:4"><div class="loading"><i></i><i></i><i></i></div></div>`),
+    ].join("");
+  }
+
+  /** The offer: the price for 4 weeks (the DEUS students' share or the launch offer crossed against
+   * the regular one) and the way in - the free days to try, to start or running, or the payment.
+   * The teacher can look at it as a DEUS student of each group or as a guest (`preview`). */
+  function sxOffer(info, preview) {
+    const p = info.premium || premium();
+    const regular = p.regular != null ? p.regular : p.eur;
+    const days = info.trial_days || 7;
+    let price = p.offer ? { now: p.eur, was: p.offer.was } : p.student ? { now: p.eur, was: p.student.was, off: p.student.off } : { now: p.eur };
+    let mode;
+    if (preview) {
+      const off = info.off || 0;
+      price = preview === "guest" || !off ? { now: regular } : { now: Math.round((regular * (100 - off)) / 100), was: regular, off };
+      mode = preview === "now" ? "on" : preview === "later" ? "wait" : "buy";
+    } else if (info.access && info.trial && info.trial.active) mode = "on";
+    else if (info.access) mode = "open";
+    else if (info.trial && info.trial.can_start) mode = "wait";
+    else if (info.eligible) mode = "try";
+    else mode = "buy";
+    const until = preview ? Date.now() / 1000 + days * 86400 : info.trial && info.trial.until;
+    const by = preview ? Date.now() / 1000 + (info.window_days || 14) * 86400 : info.trial && info.trial.by;
+    const act = (name) => (preview ? "pvtap" : name);
+    const ways = {
+      on: `<p class="sx-state">${esc(t("sx_on", { n: days, date: sxDate(until) }))}</p><button class="sx-cta" type="button" data-act="${act("close")}">${esc(t("sx_go"))}</button>`,
+      open: `<button class="sx-cta" type="button" data-act="close">${esc(t("sx_go"))}</button>`,
+      wait: `<p class="sx-state">${esc(t("sx_wait", { n: days, date: sxDate(by) }))}</p>
+        <button class="sx-cta" type="button" data-act="${act("start")}">${esc(t("sx_start", { n: days }))}</button>
+        <button class="sx-link" type="button" data-act="${act("close")}">${esc(t("sx_later"))}</button>`,
+      try: `<button class="sx-cta" type="button" data-act="try">${esc(t("sx_try", { n: days }))}</button><p class="sx-fine">${esc(t("sx_try_note"))}</p>`,
+      buy: `<button class="sx-cta" type="button" data-act="${act("buy")}">💎 ${esc(t("sx_buy"))}</button>
+        <button class="sx-link" type="button" data-act="${act("close")}">${esc(t("sx_not_now"))}</button>`,
+    };
+    const showPrice = mode !== "open" || preview;
+    return `${showPrice ? `<p class="sx-price">${price.was ? `<s>${price.was} €</s> ` : ""}<b>${esc(t("sx_price", { eur: price.now }))}</b></p>
+        ${price.off ? `<p class="sx-off">${esc(t("sx_student_off", { off: price.off }))}</p>` : ""}${!preview && p.offer ? offerLine(p) : ""}` : ""}
+      ${ways[mode]}
+      ${info.teacher ? `<div class="sx-preview"><span>${esc(t("sx_pv"))}</span>${[["", "sx_pv_me"], ["now", "sx_pv_now"], ["later", "sx_pv_later"], ["guest", "sx_pv_guest"]]
+        .map(([value, key]) => `<button type="button" data-act="pv" data-v="${value}" class="${(preview || "") === value ? "on" : ""}">${esc(t(key))}</button>`).join("")}</div>
+        ${preview && preview !== "guest" && !info.off ? `<p class="sx-fine">${esc(t("sx_pv_off"))}</p>` : ""}` : ""}`;
+  }
+
+  /** What the offer's buttons do, on the intro's last slide and on the offer screen alike. */
+  function sxOfferHandlers(entry, draw, close) {
+    return {
+      pv: (d) => { entry.preview = d.v || null; draw(); },
+      pvtap: () => toast(t("sx_pv_note")),
+      close: () => close(),
+      buy: () => close("premiumPay"),
+      try: async (d, node) => {
+        node.disabled = true;
+        const fresh = await sxSeen(entry);
+        if (fresh) { haptic("success"); draw(); } else { node.disabled = false; toast(t("err_net")); }
+      },
+      start: async (d, node) => {
+        node.disabled = true;
+        try {
+          entry.info = state.sprIntro = await api("spr_trial_start");
+          state.me.sprechen = entry.info.access;
+          haptic("success");
+        } catch (error) {
+          if (error.data && error.data.premium) entry.info = state.sprIntro = error.data;
+          toast(error.status === 410 ? t("sx_late", { n: (entry.info && entry.info.window_days) || 14 }) : t("err_net"));
+        }
+        draw();
+      },
+    };
+  }
+
+  /** The offer was shown (spr_offer): the intro counts as seen, a DEUS student's group is drawn. Once. */
+  function sxSeen(entry) {
+    if (!entry.offered) {
+      entry.offered = api("spr_offer").then((fresh) => {
+        entry.info = state.sprIntro = fresh;
+        state.me.sprechen = fresh.access;
+        return fresh;
+      }).catch(() => { entry.offered = null; return null; });
+    }
+    return entry.offered;
+  }
+
+  VIEWS.sprIntro = (params, entry) => {
+    title("DEUS Sprechen");
+    state.sprIntroShown = true;
+    view.className = "deck-view";
+    document.body.classList.add("deck-open");
+    const slides = 8;
+    view.innerHTML = `<div class="sx" role="dialog" aria-label="DEUS Sprechen">
+        <div class="sx-top"><span class="sx-brand">DEUS Sprechen</span><button class="sx-skip" id="sxSkip" type="button" data-act="skip">${esc(t("sx_skip"))}</button></div>
+        <div class="sx-track" id="sxTrack">${sxSlides((state.sprIntro && state.sprIntro.prep) || 15)}</div>
+        <div class="sx-bottom"><div class="sx-dots" id="sxDots">${Array.from({ length: slides }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
+          <button class="sx-next" id="sxNext" type="button" data-act="next">${esc(t("sx_next"))}</button></div>
+      </div>`;
+    const track = $("sxTrack");
+    const all = track.querySelectorAll(".sx-slide");
+    let at = 0, target = null, settle = 0;
+    const mark = (i) => {
+      at = i;
+      all[i].classList.add("on");   // once seen, it stays drawn
+      $("sxDots").querySelectorAll("i").forEach((dot, k) => dot.classList.toggle("on", k === i));
+      $("sxNext").hidden = i === slides - 1;
+      $("sxSkip").hidden = i === slides - 1;
+    };
+    track.addEventListener("scroll", () => {
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (target != null) { if (i === target) target = null; return; }   // a tap on "Next" is on its way
+      if (i !== at && i >= 0 && i < slides) mark(i);
+    }, { passive: true });
+    const goTo = (i) => {
+      target = i;
+      mark(i);
+      clearTimeout(settle);
+      settle = setTimeout(() => { target = null; }, 900);
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    };
+    const draw = () => {
+      const box = $("sxOffer");
+      if (box && entry.info) box.innerHTML = sxOffer(entry.info, entry.preview);
+    };
+    const close = async (next) => {
+      await sxSeen(entry);
+      entry.closing = true;
+      if (next) swap(next); else back();
+    };
+    // Leaving by Telegram's back button counts as seen too; the screen below then shows what is new.
+    leaving = () => {
+      document.body.classList.remove("deck-open");
+      sxSeen(entry).then(() => { const now = current(); if (!entry.closing && now && now.view === "spr") show(); });
+    };
+    (state.sprIntro ? Promise.resolve(state.sprIntro) : api("spr_intro")).then((info) => {
+      entry.info = entry.info || info;
+      state.sprIntro = state.sprIntro || info;
+      if (current() === entry) draw();
+    }).catch(() => {
+      entry.info = { premium: premium(), access: state.me.sprechen };
+      if (current() === entry) draw();
+    });
+    handlers = {
+      next: () => goTo(Math.min(slides - 1, at + 1)),
+      skip: () => goTo(slides - 1),
+      ...sxOfferHandlers(entry, draw, close),
+    };
+  };
+
+  // Without DEUS Sprechen (after the intro): the offer on a card of its own.
+  function sprOfferScreen(entry, info) {
+    entry.info = entry.info || info;
+    const draw = () => {
+      view.innerHTML = `<section class="sx-card">
+          <p class="sx-kicker">Speaking Boost</p>
+          <h2 class="sx-grad">${esc(t("sx_h8"))}</h2>
+          <p class="sx-body">${esc(t("sx_b8"))}</p>
+          <div class="sx-stats"><div><b>4</b><span>${esc(t("sx_weeks"))}</span></div><div><b>16</b><span>${esc(t("sx_talks"))}</span></div><div><b>1</b><span>${esc(t("sx_cert_word"))}</span></div></div>
+          <div class="sx-offer">${sxOffer(entry.info, entry.preview)}</div>
+        </section>
+        <button class="link-btn" type="button" data-act="intro">${esc(t("sl_intro"))}</button>`;
+    };
+    const close = async (next) => {
+      await sxSeen(entry);
+      if (next) go(next);
+      else if (state.me.sprechen) show();
+      else back();
+    };
+    draw();
+    handlers = { ...sxOfferHandlers(entry, () => { if (state.me.sprechen && !entry.preview) show(); else draw(); }, close), intro: () => go("sprIntro") };
+  }
+
+  // The way in (sprNew): the intro the first time, then for whoever has DEUS Sprechen the progress
+  // and the levels, for whoever hasn't the offer.
+  function sprEnter(entry) {
+    const intro = () => {
+      if (state.sprIntroShown) return false;
+      state.sprIntroShown = true;
+      go("sprIntro");
+      return true;
+    };
+    if (!state.me.sprechen) {
+      loading(entry, () => api("spr_intro"), (info) => {
+        state.sprIntro = info;
+        if (info.access) { state.me.sprechen = true; show(); return; }
+        if (!info.seen && intro()) return;
+        sprOfferScreen(entry, info);
+      });
+      return;
+    }
+    loading(entry, () => api("spr_state"), (data) => {
+      if (!data.intro_seen && !data.session && intro()) return;
+      sprDraw(entry, data);
+    });
+  }
+
   VIEWS.spr = (params, entry) => {
     title("DEUS Sprechen");
+    if (sprNew()) { sprEnter(entry); return; }
     if (!state.me.sprechen) { sprLocked(entry); return; }
     loading(entry, () => api("spr_state"), (data) => sprDraw(entry, data));
   };
@@ -3120,8 +3576,9 @@
     const session = data.session;
 
     // No talk going on: how it works (until the first talk), the student's level and forecast, this
-    // week's topics, the last talks with Sophie's feedback.
+    // week's topics, the last talks with Sophie's feedback. The new way: the progress, then the levels.
     if (!session) {
+      if (sprNew()) { sprHome(entry, data, call); return; }
       const howTo = data.program.started ? "" : `<div class="intro-blocks">
           ${[["🗓", t("spr_how1", { w: data.program.weeks, n: data.program.target })], ["⏳", t("spr_how2", { n: data.prep / 60, m: data.record / 60 })], ["📊", t("spr_how3")], ["🔥", t("spr_promo_4")]]
             .map(([icon, text]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(text)}</p></div></div>`).join("")}
@@ -3222,7 +3679,7 @@
         if (!stack.includes(entry)) return clearInterval(entry.timer);
         if (current() === entry) api("spr_state").then((fresh) => {
           if (fresh.session && fresh.session.sent) return;
-          if (sprNew() && fresh.history[0] && current() === entry) { sprDraw(entry, fresh); go("sprChat"); return; }
+          if (sprNew() && fresh.history[0] && current() === entry) { entry.progressSeen = false; sprDraw(entry, fresh); go("sprChat"); return; }
           redraw(fresh);
         }).catch(() => {});
       }, 8000);
