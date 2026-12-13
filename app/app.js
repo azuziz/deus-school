@@ -1559,7 +1559,8 @@
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
     view.innerHTML = `
       ${vocabIntro()}
-      ${!state.me.student && state.me.booster_until ? `<p class="fine">🎁 ${esc(t("vocab_free_week", { date: sxDate(state.me.booster_until) }))}</p>` : ""}
+      ${state.me.booster === "course" ? `<p class="fine">✨ ${esc(t("vocab_in_course"))}</p>`
+        : !state.me.student && state.me.booster_until ? `<p class="fine">🎁 ${esc(t("vocab_free_week", { date: sxDate(state.me.booster_until) }))}</p>` : ""}
       <div class="list">
         ${last ? row("topic", { id: last.id }, last.name, t("vocab_continue"), `<span class="count">${last.pos}/${last.total}</span>`, { text: "▶", cls: "gold" }) : ""}
         ${sprNew() ? row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" }) : ""}
