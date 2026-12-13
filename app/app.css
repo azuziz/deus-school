@@ -641,6 +641,9 @@ details[open] .spr-more::after { content: " ▴"; }
 
 /* Premium's launch offer: the regular price crossed out, the places left */
 .premium-price s { color: var(--muted); font-weight: 600; margin-right: 2px; }
+.pay-price { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.pay-price .premium-price { font-size: 20px; }
+.pay-price .sx-off { justify-self: center; }
 .offer { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 800; font-size: 14px; line-height: 1.4; }
 
 /* Wortkiste lesson: the lessons either side on top (arrows; a sideways swipe does the same) */

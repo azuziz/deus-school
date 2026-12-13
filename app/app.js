@@ -2946,7 +2946,7 @@
       ${p.finished ? `<p class="fine center-text">${esc(t("spr_finished", { n: p.weeks }))}</p>` : ""}`;
   }
 
-  // Locked - Premium (access.has_sprechen): what it gives in three lines, the price, the way in.
+  // Locked (access.has_sprechen) - the old screen, before the new DEUS Sprechen: what it gives in three lines, the price, the way in.
   const writeToTeacher = () => writeTeacher(t("spr_msg"));
   const premium = () => state.me.premium || { eur: 25, stars: 0, som: 0, card: false, offer: null };
   // The launch offer (payments.offer): the regular price crossed out, and the places left (a true number).
@@ -2969,12 +2969,30 @@
     handlers = { get: () => go("premiumPay") };
   }
 
-  // How to pay: Telegram Stars (a monthly subscription, payments.py) or a card transfer in so'm that
-  // the teacher confirms. Without either, a message to the teacher.
+  // The DEUS Sprechen course and how to pay for it. Each course is paid on its own - no Premium (the
+  // teacher, 2026-12-13): what the course gives, this person's price (40 €, DEUS students half, or the
+  // launch offer - everyone else sees what DEUS students pay), then Telegram Stars (a monthly
+  // subscription, payments.py) or a card transfer in so'm that the teacher confirms. Without either, a
+  // message to the teacher.
+  const PAY_POINTS = ["🎧", "📝", "🧠", "💬", "⭐", "⏱", "🏆"];
   VIEWS.premiumPay = (params, entry) => {
-    title("Premium");
+    title("DEUS Sprechen");
     const p = premium();
-    view.innerHTML = `${offerLine(p)}<p class="lead">${esc(t("premium_how"))}</p>
+    const was = p.offer ? p.offer.was : p.student ? p.student.was : null;
+    const prep = (state.sprIntro && state.sprIntro.prep) || 15;
+    view.innerHTML = `<section class="spr-promo">
+        <p class="kicker">${esc(t("pay_kicker"))}</p>
+        <h2>${esc(t("sx_h8"))}</h2>
+        <p>${esc(t("sx_b8"))}</p>
+      </section>
+      <p class="kicker">${esc(t("pay_what"))}</p>
+      <div class="intro-blocks">${PAY_POINTS.map((icon, i) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`pay_h${i + 1}`))}</b><p>${esc(t(`pay_b${i + 1}`, { n: prep }))}</p></div></div>`).join("")}</div>
+      <div class="pay-price">
+        <p class="premium-price">${was ? `<s>${esc(String(was))} €</s> ` : ""}${esc(t("sx_price", { eur: p.eur }))}</p>
+        ${p.student ? `<p class="sx-off">${esc(t("sx_student_off", { off: p.student.off }))}</p>` : ""}
+        ${!p.student && !p.offer && p.student_price ? `<p class="fine">${esc(t("pay_students", { eur: p.student_price }))}</p>` : ""}
+      </div>
+      ${offerLine(p)}<p class="lead">${esc(t("premium_how"))}</p>
       <div class="list">
         ${p.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: p.stars })) : ""}
         ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(p.som)} ${t("premium_som")}*`) : ""}
