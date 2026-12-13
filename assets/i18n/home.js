@@ -16,8 +16,8 @@ Object.assign(window.T, {
   "hero.exams": { en: "We prepare you for", ru: "Готовим к экзаменам", uz: "Imtihonlarga tayyorlaymiz", de: "Wir bereiten dich vor auf" },
   "chat.hello": {
     en: "👋 Hi, I'm Sophie - your personal AI assistant here at DEUS! I'll help you book classes, practice German, and answer any questions along the way.",
-    ru: "👋 Привет, меня зовут София — твоя личная AI-помощница в школе DEUS! Я помогу тебе записаться на занятия, попрактиковать немецкий и отвечу на вопросы.",
-    uz: "👋 Salom, men Sofiya — DEUS maktabidagi shaxsiy AI-yordamchingizman! Darslarga yozilishda, nemis tilini mashq qilishda yordam beraman va savollaringizga javob beraman.",
+    ru: "👋 Привет, меня зовут Sophie — твоя личная AI-помощница в школе DEUS! Я помогу тебе записаться на занятия, попрактиковать немецкий и отвечу на вопросы.",
+    uz: "👋 Salom, men Sophie — DEUS maktabidagi shaxsiy AI-yordamchingizman! Darslarga yozilishda, nemis tilini mashq qilishda yordam beraman va savollaringizga javob beraman.",
     de: "👋 Hallo, ich bin Sophie - deine persönliche KI-Assistentin bei DEUS! Ich helfe dir, Kurse zu buchen, Deutsch zu üben und beantworte deine Fragen.",
   },
   "chat.btn.book": { en: "📅 Book an appointment", ru: "📅 Записаться на урок", uz: "📅 Uchrashuvga yozilish", de: "📅 Termin vereinbaren" },
@@ -50,14 +50,14 @@ Object.assign(window.T, {
   "home.app.title": { en: "Studying has never been this easy", ru: "Учиться ещё никогда не было так просто", uz: "O'qish hech qachon bunchalik oson bo'lmagan", de: "Lernen war noch nie so einfach" },
   "home.app.text": {
     en: "Our app in Telegram: course words, grammar, verbs and Sophie 24/7 — clean, automated and always in your pocket. The best results in the shortest time.",
-    ru: "Наше приложение в Telegram: слова курса, грамматика, глаголы и София 24/7 — чисто, автоматически и всегда в кармане. Максимум результата за минимум времени.",
-    uz: "Telegramdagi ilovamiz: kurs so'zlari, grammatika, fe'llar va 24/7 Sofiya — tartibli, avtomatik va doim cho'ntagingizda. Eng qisqa vaqtda eng yuqori natija.",
+    ru: "Наше приложение в Telegram: слова курса, грамматика, глаголы и Sophie 24/7 — чисто, автоматически и всегда в кармане. Максимум результата за минимум времени.",
+    uz: "Telegramdagi ilovamiz: kurs so'zlari, grammatika, fe'llar va 24/7 Sophie — tartibli, avtomatik va doim cho'ntagingizda. Eng qisqa vaqtda eng yuqori natija.",
     de: "Unsere App in Telegram: Kurswörter, Grammatik, Verben und Sophie rund um die Uhr – aufgeräumt, automatisch und immer in der Tasche. Das beste Ergebnis in kürzester Zeit.",
   },
   "home.app.l1": { en: "🔥 A daily streak that keeps you going", ru: "🔥 Огоньки, которые не дают остановиться", uz: "🔥 To'xtashga qo'ymaydigan kunlik seriya", de: "🔥 Eine Tagesserie, die dich dranbleiben lässt" },
   "home.app.l2": { en: "📦 Your course words, lesson by lesson", ru: "📦 Слова курса урок за уроком", uz: "📦 Kurs so'zlari darsma-dars", de: "📦 Deine Kurswörter, Lektion für Lektion" },
   "home.app.l3": { en: "🎯 Your path to the goal, in percent", ru: "🎯 Путь к цели — в процентах", uz: "🎯 Maqsad sari yo'l — foizlarda", de: "🎯 Dein Weg zum Ziel, in Prozent" },
-  "home.app.l4": { en: "🤖 Sophie answers day and night", ru: "🤖 София отвечает днём и ночью", uz: "🤖 Sofiya kechayu kunduz javob beradi", de: "🤖 Sophie antwortet Tag und Nacht" },
+  "home.app.l4": { en: "🤖 Sophie answers day and night", ru: "🤖 Sophie отвечает днём и ночью", uz: "🤖 Sophie kechayu kunduz javob beradi", de: "🤖 Sophie antwortet Tag und Nacht" },
   "home.app.more": { en: "Discover DEUS Lernen", ru: "Подробнее о DEUS Lernen", uz: "DEUS Lernen haqida batafsil", de: "DEUS Lernen entdecken" },
 
   "home.courses.title": { en: "Three ways to learn", ru: "Три формата обучения", uz: "O'qishning uch formati", de: "Drei Wege zu lernen" },

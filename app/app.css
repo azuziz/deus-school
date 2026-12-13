@@ -642,7 +642,7 @@ details[open] .spr-more::after { content: " ▴"; }
 /* Premium's launch offer: the regular price crossed out, the places left */
 .premium-price s { color: var(--muted); font-weight: 600; margin-right: 2px; }
 .pay-price { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.pay-price .premium-price { font-size: 20px; }
+.pay-price .premium-price { font-size: 16px; font-weight: 700; }   /* prices small and plain; the big type is for the strengths */
 .pay-student { display: grid; gap: 2px; width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1.5px dashed var(--gold); background: var(--gold-soft); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
 .pay-student b { font-size: 16px; }
 .pay-student span { font-size: 13px; color: var(--muted); }
@@ -742,6 +742,8 @@ details[open] .spr-more::after { content: " ▴"; }
 .sl-banner { display: grid; gap: 4px; padding: 16px; border-radius: var(--radius); background: linear-gradient(135deg, var(--green-soft), var(--gold-soft)); animation: hint-in .5s ease-out both; }
 .sl-banner b { font-size: 17px; }
 .sl-banner p { color: var(--muted); font-size: 14.5px; }
+.sl-banner .btn { margin-top: 10px; }
+.sl-banner .link-btn { justify-self: center; }
 details.sl-all { display: grid; gap: 8px; }
 details.sl-all summary { cursor: pointer; list-style: none; color: var(--muted); font-weight: 800; font-size: 14px; padding: 4px 2px; }
 details.sl-all summary::-webkit-details-marker { display: none; }
@@ -757,6 +759,20 @@ details.sl-all .list { margin-top: 8px; }
 .sc-offer p { font-size: 14.5px; line-height: 1.45; }
 .sc-have { display: grid; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--gold); }
 .sc-have small { color: var(--muted); font-weight: 700; }
+/* The certificate, the student's for good: a small picture to tap (progress, offer screen), the big one, the whole screen. */
+.sp-cert { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--gold); text-align: left; color: inherit; animation: hint-in .5s ease-out both; }
+.sp-cert-pic { flex: 0 0 104px; aspect-ratio: 2000 / 1414; border-radius: 6px; overflow: hidden; display: grid; place-items: center; background: #fffdf8; box-shadow: 0 1px 4px rgba(22, 24, 29, .2); }
+.sp-cert-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-cert-pic i { font-style: normal; font-size: 26px; }
+.sp-cert b { display: block; font-size: 16px; }
+.sp-cert small { display: block; margin-top: 2px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.sc-pic { display: block; width: 100%; padding: 0; background: none; border-radius: 14px; }
+.sc-img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 12px rgba(22, 24, 29, .2); }
+.sc-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0, 0, 0, .92); animation: hint-in .25s ease-out both; }
+.sc-zoom img { max-width: 96vw; max-height: 96vh; border-radius: 6px; }
+@media (orientation: portrait) {   /* a phone held upright: the certificate turned sideways, as big as the screen allows */
+  .sc-zoom img { max-width: none; max-height: none; width: min(94vh, 133vw); transform: rotate(90deg); }
+}
 .sc-mock { position: relative; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 26px 20px 86px; border-radius: 14px; background: #fffdf8; color: #16181d; box-shadow: 0 1px 2px rgba(22, 24, 29, .08), 0 12px 32px rgba(22, 24, 29, .12); overflow: hidden; }
 .sc-mock::before { content: ""; position: absolute; inset: 9px; border: 1.5px solid #d9b45a; border-radius: 9px; pointer-events: none; }
 .sc-mock small { color: #8a6d1f; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
@@ -773,7 +789,6 @@ body.deck-open { overflow: hidden; }
 .sx { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #050507; color: #f5f5f7; }
 .sx-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 18px 4px; }
 .sx-brand { font: 700 13px/1 Unbounded, Manrope, sans-serif; color: #86868b; }
-.sx-skip { color: #a1a1a6; font-weight: 700; font-size: 14px; padding: 8px 2px; }
 .sx-track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .sx-track::-webkit-scrollbar { display: none; }
 .sx-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; overflow-y: auto; display: flex; padding: 8px 26px 16px; }
@@ -857,14 +872,15 @@ body.deck-open { overflow: hidden; }
 .sx-stats span { color: #a1a1a6; font-size: 13px; font-weight: 700; margin-top: 4px; }
 .sx-offer { display: grid; gap: 10px; }
 .sx-offer .loading i { background: #f5f5f7; }
-.sx-price { font-size: 20px; }
+.sx-price { font-size: 15px; font-weight: 600; color: #d2d2d7; }   /* small and plain, like Apple's */
 .sx-price s { color: #86868b; font-weight: 700; }
-.sx-price b { font-weight: 800; }
 .sx-off { justify-self: start; padding: 3px 10px; border-radius: 99px; background: #30d158; color: #04210f; font-weight: 800; font-size: 13px; }
 .sx-offer .offer { color: #ffd60a; }
 .sx-state { color: #f5f5f7; font-size: 15.5px; line-height: 1.45; }
 .sx-cta { min-height: 54px; border-radius: 99px; text-align: center; font-weight: 800; font-size: 16px; color: #1a1006; background: linear-gradient(90deg, #ffd36e, #ff9a5c); }
 .sx-cta:disabled { opacity: .6; }
+.sx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }   /* the course page: «learn more» bright, buying plain */
+.sx-cta.sx-plain { color: #f5f5f7; background: transparent; border: 1.5px solid rgba(245, 245, 247, .45); }
 .sx-link { min-height: 40px; color: #a1a1a6; font-weight: 700; text-align: center; }
 .sx-fine { color: #86868b; font-size: 13px; line-height: 1.4; }
 .sx-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; padding-top: 10px; border-top: 1px solid #2c2c2e; }

@@ -11,8 +11,8 @@ Object.assign(window.T, {
   },
   "lernen.lead": {
     en: "DEUS Lernen is how studying works today: clean, automated, clear — and always with you. A few minutes a day, progress you can see, and Sophie by your side 24/7. The best results in the shortest time — and you enjoy every step.",
-    ru: "DEUS Lernen — так учатся сегодня: чисто, автоматически, понятно — и всегда под рукой. Несколько минут в день, прогресс, который видно, и София рядом 24/7. Максимум результата за минимум времени — и удовольствие от каждого шага.",
-    uz: "DEUS Lernen — bugun shunday o'qiladi: tartibli, avtomatik, tushunarli va doim yoningizda. Kuniga bir necha daqiqa, ko'rinib turgan natija va 24/7 yoningizda Sofiya. Eng qisqa vaqtda eng yuqori natija — va har bir qadamdan zavq.",
+    ru: "DEUS Lernen — так учатся сегодня: чисто, автоматически, понятно — и всегда под рукой. Несколько минут в день, прогресс, который видно, и Sophie рядом 24/7. Максимум результата за минимум времени — и удовольствие от каждого шага.",
+    uz: "DEUS Lernen — bugun shunday o'qiladi: tartibli, avtomatik, tushunarli va doim yoningizda. Kuniga bir necha daqiqa, ko'rinib turgan natija va 24/7 yoningizda Sophie. Eng qisqa vaqtda eng yuqori natija — va har bir qadamdan zavq.",
     de: "DEUS Lernen ist Lernen von heute: aufgeräumt, automatisch, verständlich – und immer dabei. Ein paar Minuten am Tag, Fortschritt, den du siehst, und Sophie rund um die Uhr an deiner Seite. Das beste Ergebnis in kürzester Zeit – und Freude an jedem Schritt.",
   },
 
@@ -47,7 +47,7 @@ Object.assign(window.T, {
   "lernen.o4": { en: "No idea how far you've come", ru: "Непонятно, сколько уже пройдено", uz: "Qancha yo'l bosilgani noma'lum", de: "Keine Ahnung, wie weit du schon bist" },
   "lernen.n1": { en: "Everything in one app, in your pocket", ru: "Всё в одном приложении — в кармане", uz: "Hammasi bitta ilovada — cho'ntagingizda", de: "Alles in einer App, in deiner Tasche" },
   "lernen.n2": { en: "Your course words, lesson by lesson, whenever you like", ru: "Слова твоего курса урок за уроком — когда тебе удобно", uz: "Kursingiz so'zlari darsma-dars — sizga qulay paytda", de: "Deine Kurswörter, Lektion für Lektion, wann du willst" },
-  "lernen.n3": { en: "Sophie answers in seconds, day and night", ru: "София отвечает за секунды — днём и ночью", uz: "Sofiya soniyalarda javob beradi — kechayu kunduz", de: "Sophie antwortet in Sekunden, Tag und Nacht" },
+  "lernen.n3": { en: "Sophie answers in seconds, day and night", ru: "Sophie отвечает за секунды — днём и ночью", uz: "Sophie soniyalarda javob beradi — kechayu kunduz", de: "Sophie antwortet in Sekunden, Tag und Nacht" },
   "lernen.n4": { en: "Your path to the goal, in percent", ru: "Путь к цели — в процентах", uz: "Maqsad sari yo'l — foizlarda", de: "Dein Weg zum Ziel, in Prozent" },
 
   // features
@@ -94,11 +94,11 @@ Object.assign(window.T, {
     uz: "Har bir mavzu bo'yicha B2–C1 so'zlari. Ona tilida so'zlashuvchidek gapiring, professional darajada yozing.",
     de: "B2–C1-Wörter zu jedem Thema. Sprich wie ein Muttersprachler, schreib wie ein Profi.",
   },
-  "lernen.f7.t": { en: "Sophie, 24/7", ru: "София 24/7", uz: "Sofiya 24/7", de: "Sophie, rund um die Uhr" },
+  "lernen.f7.t": { en: "Sophie, 24/7", ru: "Sophie 24/7", uz: "Sophie 24/7", de: "Sophie, rund um die Uhr" },
   "lernen.f7.d": {
     en: "Homework at midnight? Sophie explains the rule — the answer you write yourself.",
-    ru: "Домашка в полночь? София объяснит правило, а ответ останется за тобой.",
-    uz: "Yarim tunda uy vazifasi? Sofiya qoidani tushuntiradi, javobni esa o'zingiz yozasiz.",
+    ru: "Домашка в полночь? Sophie объяснит правило, а ответ останется за тобой.",
+    uz: "Yarim tunda uy vazifasi? Sophie qoidani tushuntiradi, javobni esa o'zingiz yozasiz.",
     de: "Hausaufgabe um Mitternacht? Sophie erklärt die Regel – die Antwort schreibst du selbst.",
   },
   "lernen.f8.t": { en: "Points and progress", ru: "Очки и прогресс", uz: "Ballar va natijalar", de: "Punkte und Fortschritt" },
