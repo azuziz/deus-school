@@ -191,13 +191,18 @@ Object.assign(window.T, {
     de: "Echte Zertifikate unserer Lernenden, mit allen Punkten. Wir bereiten dich auf Goethe, telc, ÖSD, TestDaF und DTZ vor, mit Modelltests im echten Format.",
   },
   "story.p.fromTo": { en: "from {from} to {level}", ru: "с {from} до {level}", uz: "{from} dan {level} gacha", de: "von {from} bis {level}" },
+  "story.t.world": {
+    en: "students from different countries around the world",
+    ru: "студенты из разных стран мира",
+    uz: "dunyoning turli mamlakatlaridan talabalar",
+    de: "Lernende aus verschiedenen Ländern der Welt",
+  },
   "story.p.avg": {
     en: "These are real results of individual students. On average, our students need 5–6 months from A1 to B1 and 6–8 months from A1 to B2, certificate included.",
     ru: "Это реальные результаты отдельных студентов. В среднем нашим студентам нужно 5–6 месяцев от A1 до B1 и 6–8 месяцев от A1 до B2, включая сертификат.",
     uz: "Bular alohida talabalarning haqiqiy natijalari. O'rtacha talabalarimizga sertifikat bilan birga A1 dan B1 gacha 5–6 oy, A1 dan B2 gacha 6–8 oy kerak bo'ladi.",
     de: "Das sind echte Ergebnisse einzelner Lernender. Im Schnitt brauchen unsere Lernenden von A1 bis B1 5–6 Monate und von A1 bis B2 6–8 Monate, mit Zertifikat.",
   },
-  "story.cta.book": { en: "Book a class", ru: "Записаться на урок", uz: "Darsga yozilish", de: "Stunde buchen" },
   "story.cta.free": {
     en: "your first class is a free trial",
     ru: "первый урок — пробный и бесплатный",

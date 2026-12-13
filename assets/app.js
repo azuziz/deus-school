@@ -124,21 +124,31 @@
   }
 
   // ---------- cards ----------
-  function courseCard(c, i) {
+  // Prices the Apple way (the teacher's rule, 2026-12-13): small and plain at the bottom of a card and clear
+  // about what they are; the big type is for what the course gives. Booking is a quiet link; where there is
+  // more to see (home, international: data-more), "Learn more" is the shiny button.
+  const CHEVRON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+  function courseCard(c, i, more) {
     const [lo, hi] = c.size;
     const size = hi === 1 ? t("course.one") : t("course.size", { lo, hi });
+    const price = IN_UZ ? som(c.uzs) : eur(c.eur);
     return `<article class="tier tier-${c.id}">
       <div class="tier-head"><span class="tier-step">${i + 1}</span><span class="tier-kind">${esc(t(`course.${c.id}.kind`))}</span></div>
       <h3 class="tier-name">${esc(t(`course.${c.id}.name`))}</h3>
       <p class="tier-sub">${esc(t(`course.${c.id}.sub`))}</p>
-      <div class="amount"><b>${IN_UZ ? num(c.uzs) : eur(c.eur)}</b> <span>${IN_UZ ? esc(t("cur.som")) + " " : ""}${esc(t(c.id === "privat" ? "course.perMonth" : "course.perPersonMonth"))}</span></div>
       <ul>
         <li>${esc(size)}</li>
         <li>${esc(t("course.schedule", { n: c.perWeek, m: c.minutes }))}</li>
         <li>${esc(t("course.lessons", { n: c.lessons }))}</li>
       </ul>
       <p class="tier-text">${esc(t(`course.${c.id}.text`))}</p>
-      <a class="btn ${c.id === "privatgruppe" ? "primary" : "ghost"}" href="${esc(D.links.bot)}" target="_blank" rel="noopener">${esc(t("cta.trial"))}</a>
+      <div class="tier-foot">
+        <p class="tier-price"><b>${esc(price)}</b> ${esc(t(c.id === "privat" ? "course.perMonth" : "course.perPersonMonth"))}</p>
+        <div class="tier-acts">
+          ${more ? `<a class="btn primary" href="/kurse/">${esc(t("course.more"))}</a>` : ""}
+          <a class="link-buy" href="${esc(D.links.bot)}" target="_blank" rel="noopener">${esc(t("course.book"))}${CHEVRON}</a>
+        </div>
+      </div>
     </article>`;
   }
 
@@ -199,11 +209,11 @@
       ${p.popular ? `<span class="badge">${esc(t("visa.popular"))}</span>` : ""}
       <h3 class="tier-name">${esc(t(`visa.${p.id}.name`))}</h3>
       <p class="tier-sub">${esc(t(`visa.${p.id}.for`))}</p>
-      <div class="old">${som(p.regular)}</div>
-      <div class="amount"><b>${num(p.founder)}</b> <span>${esc(t("cur.som"))}</span></div>
-      <div class="uzs">≈ ${eur(toEur(p.founder))}</div>
       <ul>${items}</ul>
-      <a class="btn ${p.popular ? "primary" : "ghost"}" href="${esc(D.links.teacher)}" target="_blank" rel="noopener">${esc(t("visa.cta"))}</a>
+      <div class="tier-foot">
+        <p class="tier-price"><b>${som(p.founder)}</b> <s>${num(p.regular)}</s><br>≈ ${eur(toEur(p.founder))}</p>
+        <div class="tier-acts"><a class="link-buy" href="${esc(D.links.teacher)}" target="_blank" rel="noopener">${esc(t("visa.cta"))}${CHEVRON}</a></div>
+      </div>
     </article>`;
   }
 
@@ -333,7 +343,7 @@
     featuredResults: () => featured().map(resultCard).join(""),
     proofStats: () => featured().filter((r) => r.from && r.months).map(proofStat).join(""),
     pace: paceView,
-    courses: () => D.courses.map(courseCard).join(""),
+    courses: (el) => D.courses.map((c, i) => courseCard(c, i, el.hasAttribute("data-more"))).join(""),
     results: () => D.results.map(resultCard).join("") + yourCard(),
     resultsTeaser: () => D.results.slice(0, 2).map(resultCard).join("") + yourCard(),
     intlResults: () => D.intlResults.map(resultCard).join(""),
@@ -390,7 +400,7 @@
     document.querySelectorAll("[data-val]").forEach((el) => (el.textContent = D.experience[el.dataset.val]));
     document.querySelectorAll("[data-render]").forEach((el) => {
       const k = el.dataset.render;
-      el.innerHTML = RENDER[k]();
+      el.innerHTML = RENDER[k](el);
       const hideId = el.dataset.hideEmpty;
       if (hideId && SIZE[k] != null) document.getElementById(hideId).hidden = SIZE[k] === 0;
       const showId = el.dataset.showEmpty;

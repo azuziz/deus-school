@@ -17,6 +17,7 @@ Object.assign(window.T, {
   "nav.more": { en: "More", ru: "Ещё", uz: "Yana", de: "Mehr" },
 
   "cta.trial": { en: "Free trial lesson", ru: "Бесплатный пробный урок", uz: "Bepul sinov darsi", de: "Kostenlose Probestunde" },
+  "cta.book": { en: "Book a class", ru: "Записаться на урок", uz: "Darsga yozilish", de: "Stunde buchen" },
   "cta.trialShort": { en: "Free trial", ru: "Пробный урок", uz: "Sinov darsi", de: "Probestunde" },
   "cta.courses": { en: "See the courses", ru: "Смотреть курсы", uz: "Kurslarni ko'rish", de: "Kurse ansehen" },
   "cta.more": { en: "Learn more", ru: "Подробнее", uz: "Batafsil", de: "Mehr erfahren" },
@@ -73,6 +74,8 @@ Object.assign(window.T, {
   "course.one": { en: "1 student", ru: "1 ученик", uz: "1 talaba", de: "1 Person" },
   "course.schedule": { en: "{n}× a week, {m} min", ru: "{n} раза в неделю по {m} мин", uz: "Haftasiga {n} marta, {m} daqiqadan", de: "{n}× pro Woche, je {m} Min." },
   "course.lessons": { en: "{n} lessons a month", ru: "{n} уроков в месяц", uz: "Oyiga {n} ta dars", de: "{n} Stunden im Monat" },
+  "course.more": { en: "Learn more", ru: "Подробнее", uz: "Batafsil", de: "Mehr erfahren" },
+  "course.book": { en: "Book a class", ru: "Записаться", uz: "Yozilish", de: "Buchen" },
   "course.fixedNote": {
     en: "Prices are fixed in so'm. We review them once every 6 months.",
     ru: "Цены зафиксированы в сумах. Мы пересматриваем их раз в 6 месяцев.",

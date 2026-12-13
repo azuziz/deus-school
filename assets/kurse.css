@@ -121,10 +121,20 @@
 
 /* ---------- 3 + 4. teacher, after the exam ---------- */
 .story-band { border-top: 1px solid var(--s-line); }
-.big-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 560px; margin: 56px 0 30px; }
+.big-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 880px; margin: 56px 0 30px; }
 .big-stats b { display: block; font: 700 clamp(46px, 8vw, 104px)/1 Unbounded, sans-serif; letter-spacing: -.04em; color: var(--gold); }
 .big-stats span { display: block; margin-top: 10px; color: var(--s-muted); font-size: 15px; line-height: 1.4; hyphens: auto; overflow-wrap: break-word; }
-@media (max-width: 600px) { .big-stats { gap: 12px; } .big-stats span { font-size: 14px; } }
+/* the third one: a gold globe as tall as the numbers */
+.big-stats b.globe { display: flex; align-items: center; height: 1em; }
+.big-stats b.globe svg { width: .86em; height: .86em; }
+@media (max-width: 600px) {
+  .big-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .big-stats span { font-size: 14px; }
+  /* phones: the globe gets its own row, next to its words */
+  .big-stats .world { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .big-stats .world b.globe { font-size: 46px; }
+  .big-stats .world span { margin-top: 0; }
+}
 /* headlines break into even lines, no single word left alone on the last one */
 .sh h1 span, .story h2 { text-wrap: balance; }
 .dark .chips li { background: rgba(255, 255, 255, .06); border-color: var(--s-line); color: var(--s-ink); }
