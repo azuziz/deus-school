@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Bäckerei">
+  <rect width="240" height="160" rx="18" fill="#e6eef5"/>
+  <path d="M0 146H240a18 18 0 0 1-18 14H18A18 18 0 0 1 0 146Z" fill="#cdd6de"/>
+  <rect x="30" y="22" width="180" height="124" fill="#f6ead7" stroke="#c9b48f" stroke-width="2"/>
+  <rect x="56" y="30" width="128" height="24" rx="4" fill="#7a4a21"/>
+  <text x="120" y="47" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" text-anchor="middle" fill="#fff3dc">Bäckerei</text>
+  <g>
+    <rect x="36" y="60" width="168" height="14" fill="#ffffff"/>
+    <g fill="#d9443a"><rect x="36" y="60" width="21" height="14"/><rect x="78" y="60" width="21" height="14"/><rect x="120" y="60" width="21" height="14"/><rect x="162" y="60" width="21" height="14"/></g>
+    <g fill="#d9443a"><circle cx="46.5" cy="74" r="10.5"/><circle cx="88.5" cy="74" r="10.5"/><circle cx="130.5" cy="74" r="10.5"/><circle cx="172.5" cy="74" r="10.5"/></g>
+    <g fill="#ffffff" stroke="#ead9bd" stroke-width="1"><circle cx="67.5" cy="74" r="10.5"/><circle cx="109.5" cy="74" r="10.5"/><circle cx="151.5" cy="74" r="10.5"/><circle cx="193.5" cy="74" r="10.5"/></g>
+  </g>
+  <rect x="42" y="90" width="98" height="48" rx="4" fill="#cfe3f1" stroke="#9c8463" stroke-width="3"/>
+  <path transform="translate(78 114) scale(.62)" fill="none" stroke="#a0562a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M14 6C8-4 0-12-6-16C-30-22-34 14 0 16C34 14 30-22 6-16C0-12-8-4-14 6"/>
+  <ellipse cx="116" cy="126" rx="15" ry="7" fill="#c98a4b"/><path d="M106 123l4-4M114 123l4-4M122 123l4-4" stroke="#a0662f" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="116" cy="105" rx="12" ry="6" fill="#d9a35f"/>
+  <rect x="152" y="90" width="42" height="56" rx="3" fill="#8f5b2e"/>
+  <rect x="158" y="96" width="30" height="20" rx="2" fill="#cfe3f1"/>
+  <circle cx="186" cy="124" r="2.5" fill="#f2d16b"/>
+</svg>

@@ -125,3 +125,64 @@
 /* a phrase to show a German: big */
 .fam-show { min-height: 300px; }
 .fam-show-de { font: 700 32px/1.2 Unbounded, Manrope, sans-serif; overflow-wrap: anywhere; }
+
+/* the first visit: the language (asked in all three), then the slides */
+.fam-welcome { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 28px 8px 6px; }
+.fam-welcome h2 { font: 700 24px/1.2 Unbounded, Manrope, sans-serif; margin: 4px 0 10px; }
+.fam-welcome p { margin: 0; font-size: 17px; font-weight: 600; color: var(--muted); }
+.fam-lang-big { display: grid; gap: 10px; }
+.fam-lang-pick { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; border-radius: 18px;
+  background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); font-weight: 800; font-size: 20px; }
+.fam-lang-pick span { font-size: 28px; line-height: 1; }
+.fam-lang-pick:active { transform: scale(.98); }
+.card.fam-slide { justify-content: flex-start; align-items: stretch; text-align: left; }
+.fam-slide > .fam-emoji, .fam-slide > h2 { text-align: center; }
+.fam-slide-lines { display: grid; gap: 10px; font-size: 17.5px; line-height: 1.5; }
+.fam-slide-lines p { margin: 0; }
+.fam-demo { display: grid; justify-items: center; gap: 10px; padding: 14px; border-radius: 16px; background: var(--bg-alt); text-align: center; }
+.fam-demo small { color: var(--muted); font-weight: 700; font-size: 14px; }
+.fam-demo .fam-play.slow { background: var(--card); }
+.fam-says { display: grid; gap: 8px; }
+.fam-say { display: grid; gap: 2px; padding: 11px 14px; border-radius: 16px; background: var(--gold-soft); text-align: left; }
+.fam-say b { font-size: 18px; }
+.fam-say b::before { content: "▶ "; font-size: 13px; vertical-align: 2px; }
+.fam-say small { color: var(--muted); font-size: 14.5px; }
+.fam-say:active { transform: scale(.98); }
+
+/* «← Назад» beside «Дальше» */
+.fam-nav { display: flex; gap: 10px; }
+.fam-nav > .btn { flex: 1; width: auto; min-width: 0; }
+.fam-nav > .btn.fam-prev { flex: none; padding-left: 16px; padding-right: 16px; }
+
+/* German that plays again when tapped, and the legend under the first word of a lesson */
+.fam-tap { text-decoration: underline dotted; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.fam-tap:active { opacity: .65; }
+.fam-legend { max-width: 32ch; color: var(--muted); font-size: 13.5px; line-height: 1.4; text-align: center; }
+
+/* ☆ / ⭐ on a phrase: «Мои фразы» */
+.fam-card { position: relative; }
+.fam-star-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-alt); color: var(--muted); font-size: 22px; line-height: 1; }
+.fam-star-btn.on { background: var(--gold-soft); color: var(--gold); }
+.fam-star-btn:active { transform: scale(.92); }
+.fam-card > .fam-star-btn { position: absolute; top: 10px; right: 10px; }
+.fam-card > .fam-star-btn + .card-word { padding-inline: 46px; }   /* the family card: no label above the word */
+.fam-line-row { display: flex; align-items: center; gap: 8px; max-width: 100%; }
+.fam-line.m .fam-line-row { flex-direction: row-reverse; }
+.fam-line-row .fam-bubble { max-width: calc(100% - 50px); }
+.fam-line-row .fam-star-btn { width: 38px; height: 38px; font-size: 18px; }
+.fam-save-row { display: flex; align-items: center; gap: 8px; }
+.fam-save-row .fam-star { flex: 1; min-width: 0; text-align: left; }
+.fam-save-row .fam-mini { margin-left: 0; }
+
+/* pictures: how things look in Germany */
+.fam-fig { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.fam-fig figcaption { max-width: 34ch; color: var(--muted); font-size: 15px; line-height: 1.45; text-align: center; }
+.fam-img { display: block; width: 100%; max-width: 230px; height: auto; border-radius: 14px; }
+.fam-img.big { max-width: 250px; }
+.fam-box .fam-fig { padding: 4px 0; }
+
+/* the sentence for the family: the other phrases to say instead */
+.fam-more { display: grid; gap: 8px; }
+.fam-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fam-chip { padding: 9px 14px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: 16px; }
+.fam-chip.on { border-color: var(--accent); background: var(--bg-alt); box-shadow: 0 0 0 2px var(--accent) inset; }
