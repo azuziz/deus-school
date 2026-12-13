@@ -3120,9 +3120,9 @@
   const sxDate = (at) => new Date(at * 1000).toLocaleDateString(sxLocale(), { day: "numeric", month: "long" });
 
   /** A score line as SVG: the zones under it (red under 60 %, gold to 79 %, green from 80 %), the
-   * talks evenly spaced. `main`: the big one, with its axis, the 80 % goal, the last value and a tap
-   * target on every point; otherwise a small one with only its last point. */
-  function sprLine(values, main, wide) {
+   * talks evenly spaced. `main`: the big one, with its axis, the goal (the level's mark), the last value
+   * and a tap target on every point; otherwise a small one with only its last point. */
+  function sprLine(values, main, wide, goal = 80) {
     const W = main || wide ? 320 : 150, H = main ? 170 : 54;
     const L = main ? 30 : 2, R = main ? 44 : 2, T = main ? 12 : 5, B = main ? 22 : 5, inset = main ? 10 : 5;
     const n = values.length;
@@ -3135,8 +3135,8 @@
     const dots = values.map((v, i) => (main || i === n - 1
       ? `<circle class="pt ${sprZone(v)}${i === n - 1 ? " last" : ""}" cx="${f(x(i))}" cy="${f(y(v))}" r="${i === n - 1 ? 6 : 4.5}" style="--t:${n > 1 ? (i / (n - 1)).toFixed(2) : 0}"/>` : "")).join("");
     const extra = main ? `${[60, 80, 100].map((v) => `<text x="${L - 6}" y="${f(y(v) + 3.5)}" text-anchor="end">${v}</text>`).join("")}
-        <line class="goal" x1="${L}" x2="${W - R}" y1="${f(y(80))}" y2="${f(y(80))}"/>
-        <text class="goal-label" x="${L + 6}" y="${f(y(80) - 5)}">${esc(t("sp_goal"))}</text>
+        <line class="goal" x1="${L}" x2="${W - R}" y1="${f(y(goal))}" y2="${f(y(goal))}"/>
+        <text class="goal-label" x="${L + 6}" y="${f(y(goal) - 5)}">${esc(t("sp_goal", { n: goal }))}</text>
         ${n > 1 ? `<text x="${f(x(0))}" y="${H - 5}" text-anchor="middle">1</text>` : ""}<text x="${f(x(n - 1))}" y="${H - 5}" text-anchor="middle">${n}</text>
         <text class="val" x="${f(x(n - 1) + 10)}" y="${f(y(values[n - 1]) + 4.5)}">${values[n - 1]} %</text>` : "";
     const hits = main ? values.map((v, i) => `<circle class="hit" data-act="pt" data-i="${i}" cx="${f(x(i))}" cy="${f(y(v))}" r="14"/>`).join("") : "";
@@ -3186,7 +3186,7 @@
       </section>
       <section class="sp-chart" id="spChart">
         <h3>${esc(t("sp_total"))}</h3>
-        ${sprLine(totals, true)}
+        ${sprLine(totals, true, false, lv.level === 1 ? sprOne(lv).total : lv.pass)}
         <div class="sp-tip" id="spTip" hidden></div>
         <p class="sp-note">${esc(t(n === 1 ? "sp_start" : "sp_tip"))}</p>
       </section>
@@ -3219,8 +3219,12 @@
     };
   }
 
-  // The topics, in two levels: the level's rules, how far to its 80 %, the next topics and all of
-  // them; the certificate on offer (asked, never given by itself) or given; this week's talks.
+  // Level 1's two ways through (sprechen_levels.passed_one): one talk with 85 % overall, or three talks
+  // with 85 % in 3 of the 5 criteria. The numbers come from the bot; these are the ones of 2026-12-13.
+  const sprOne = (lv) => lv.one || { total: 85, criterion: 85, count: 3, talks: 3, strong: 0 };
+
+  // The topics, in two levels: the level's rules, how far along its way through, the next topics and
+  // all of them; the certificate on offer (asked, never given by itself) or given; this week's talks.
   function sprHome(entry, data, call) {
     const lv = data.levels;
     if (lv.series.length && !entry.progressSeen) { sprProgressScreen(entry, data); return; }
@@ -3231,8 +3235,18 @@
     const topicRow = (item) => row("topic", { id: item.id }, item.title, "", "", { text: item.done ? "✓" : String(number[item.id]), cls: item.done ? "ok" : "gold" });
     const offer = lv.offer;
     const fresh = data.history[0] && data.now - data.history[0].at < 3600;
-    const toGo = level.open && level.best != null && level.best < lv.pass && !(level.n === 2 && (offer || lv.cert))
-      ? `<small>${esc(t(level.n === 1 ? "sl_to_go" : "sl_to_cert", { n: lv.pass - level.best }))}</small>${bar(level.best, lv.pass, true)}` : "";
+    const one = sprOne(lv);
+    // From the first talk on, level 1's two ways through as two rows with how far along each is (the
+    // rule in words only before that).
+    const paths = level.n === 1 && lv.level === 1 && level.talks ? `<div class="sl-paths"><small>${esc(t("sl_paths"))}</small>
+          <div class="sl-path"><p>${esc(t("sl_path_total", { n: one.total }))}</p><em>${level.best != null ? esc(t("sl_path_more", { n: Math.max(0, one.total - level.best) })) : ""}</em>
+            ${bar(Math.min(level.best || 0, one.total), one.total, true)}</div>
+          <div class="sl-path"><p>${esc(t("sl_path_crit", { n: one.criterion }))}</p><em>${esc(t("sl_path_done", { done: Math.min(one.strong, one.talks), n: one.talks }))}</em>
+            <span class="sl-dots" aria-hidden="true">${Array.from({ length: one.talks }, (_, i) => `<i class="${i < one.strong ? "on" : ""}"></i>`).join("")}</span></div>
+        </div>` : "";
+    const toGo = level.n === 1 ? paths
+      : level.open && level.best != null && level.best < lv.pass && !(offer || lv.cert)
+        ? `<small>${esc(t("sl_to_cert", { n: lv.pass - level.best }))}</small>${bar(level.best, lv.pass, true)}` : "";
     const week = lv.week;
     view.innerHTML = `
       ${lv.new_level ? `<section class="sl-banner"><b>${esc(t("sl_up_t"))}</b><p>${esc(t("sl_up"))}</p></section>` : ""}
@@ -3246,9 +3260,9 @@
           ${esc(t("sl_level", { n: item.n }))}${item.open ? (item.n < lv.level ? " ✓" : "") : " 🔒"}<small>${esc(t(`sl_name_${item.n}`))}</small></button>`).join("")}</div>
       <section class="sl-card ${level.open ? "" : "sl-lock"}">
         <p class="kicker">${esc(t("sl_level", { n: level.n }))} · ${esc(t(`sl_name_${level.n}`))}</p>
-        <p>${esc(t(`sl_rules_${level.n}`))}</p>
+        <p>${esc(t(`sl_rules_${level.n}`, { b: lv.pass }))}${level.n === 1 && !paths ? ` ${esc(t("sl_pass_1", { a: one.total }))}` : ""}</p>
         ${level.open ? `${level.talks ? `<small>${esc(t("sl_stats", { best: level.best != null ? level.best : "–", n: level.talks }))}</small>` : ""}${toGo}`
-          : `<small>🔒 ${esc(t("sl_locked"))}${lv.levels[0].best != null ? ` ${esc(t("sl_best_so_far", { n: lv.levels[0].best }))}` : ""}</small>`}
+          : `<small>🔒 ${esc(t("sl_locked", { a: one.total }))}${lv.levels[0].best != null ? ` ${esc(t("sl_best_so_far", { n: lv.levels[0].best }))}` : ""}</small>`}
         ${level.n === 2 && offer && offer.later ? `<button class="link-btn" type="button" data-act="cert">${esc(t("sc_waiting", { n: offer.grade }))}</button>` : ""}
       </section>
       ${level.open ? `<h3 class="section">${esc(t("sl_next"))}</h3>
@@ -3333,7 +3347,8 @@
   const SX_EXAMPLE = [["Inhalt", 90], ["Grammatik", 78], ["Wortschatz", 85], ["Kohärenz", 88], ["Aussprache", 81]];
   const SX_RISE = [52, 58, 66, 73, 81];
 
-  function sxSlides(prep) {
+  function sxSlides(info) {
+    const prep = info.prep || 15, one = info.pass1 || 85, two = info.pass || 80;
     const slide = (i, inner) => `<section class="sx-slide${i === 0 ? " on" : ""}" aria-roledescription="slide"><div class="sx-inner">${inner}</div></section>`;
     const head = (kicker, h, body, grad) => `<p class="sx-kicker sx-in">${esc(kicker)}</p><h2 class="sx-in${grad ? " sx-grad" : ""}" style="--d:1">${esc(h)}</h2>${body ? `<p class="sx-body sx-in" style="--d:2">${esc(body)}</p>` : ""}`;
     const rise = (() => {
@@ -3361,10 +3376,10 @@
       slide(4, `${head(t("sx_k5"), t("sx_h5"), t("sx_b5"))}
         <div class="sx-memo sx-in" style="--d:3"><small>🎯 ${esc(t("spr_focus_title"))}</small><b>Im Nebensatz steht das Verb am Ende.</b><small>${esc(t("sx_memo_seen"))}</small></div>
         ${rise}<p class="sx-example">${esc(t("sx_example"))}</p>`),
-      slide(5, `${head(t("sx_k6"), t("sx_h6"), t("sx_b6"))}
+      slide(5, `${head(t("sx_k6"), t("sx_h6"), t("sx_b6", { a: one, b: two }))}
         <div class="sx-path">
-          <div class="sx-step sx-in" style="--d:3"><em>1</em><div><b>${esc(t("sl_name_1"))}</b><small>80 % → ${esc(t("sl_level", { n: 2 }))}</small></div></div>
-          <div class="sx-step sx-in" style="--d:4"><em>2</em><div><b>${esc(t("sl_name_2"))}</b><small>80 % → ${esc(t("sx_cert_word"))}</small></div></div>
+          <div class="sx-step sx-in" style="--d:3"><em>1</em><div><b>${esc(t("sl_name_1"))}</b><small>${one}&nbsp;% → ${esc(t("sl_level", { n: 2 }))}</small></div></div>
+          <div class="sx-step sx-in" style="--d:4"><em>2</em><div><b>${esc(t("sl_name_2"))}</b><small>${two}&nbsp;% → ${esc(t("sx_cert_word"))}</small></div></div>
           <div class="sx-cert sx-in" style="--d:5"><span>86%</span><div><b>Sprechen-Zertifikat</b><small>DEUS Digital School</small></div></div>
         </div>`),
       slide(6, `${head(t("sx_k7"), t("sx_h7", { n: prep }), "")}
@@ -3463,7 +3478,7 @@
     const slides = 8;
     view.innerHTML = `<div class="sx" role="dialog" aria-label="DEUS Sprechen">
         <div class="sx-top"><span class="sx-brand">DEUS Sprechen</span><button class="sx-skip" id="sxSkip" type="button" data-act="skip">${esc(t("sx_skip"))}</button></div>
-        <div class="sx-track" id="sxTrack">${sxSlides((state.sprIntro && state.sprIntro.prep) || 15)}</div>
+        <div class="sx-track" id="sxTrack">${sxSlides(state.sprIntro || {})}</div>
         <div class="sx-bottom"><div class="sx-dots" id="sxDots">${Array.from({ length: slides }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
           <button class="sx-next" id="sxNext" type="button" data-act="next">${esc(t("sx_next"))}</button></div>
       </div>`;
