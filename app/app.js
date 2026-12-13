@@ -3352,6 +3352,7 @@
         : "";
     const week = lv.week;
     view.innerHTML = `
+      ${week.bonus && week.done === week.target - 2 ? `<section class="sl-banner sl-bonus"><b>${esc(t("spr_bonus_t"))}</b><p>${esc(t("spr_bonus", { n: 2 }))}</p></section>` : ""}
       ${lv.can_up && !lv.stay ? `<section class="sl-banner"><b>${esc(t("sl_up_t"))}</b><p>${esc(t("sl_up"))}</p><p>🏅 ${esc(t("sl_up_cert", { b: lv.pass }))}</p>
           <button class="btn" type="button" data-act="up">${esc(t("sl_up_go"))}</button>
           <button class="link-btn" type="button" data-act="stay">${esc(t("sl_up_stay"))}</button></section>` : ""}
@@ -3375,8 +3376,8 @@
         <div class="list">${level.next.map((id) => topicRow(byId[id])).join("")}</div>
         <details class="sl-all"><summary>${esc(t("sl_all", { n: level.topics.length }))}</summary>
           <div class="list">${level.topics.map(topicRow).join("")}</div></details>` : ""}
-      <section class="sl-week">
-        <div><b>${esc(t("spr_week_goal", { done: week.done, n: week.target }))}</b>${week.ends ? `<small>${esc(t("spr_days_left", { n: Math.max(1, Math.ceil((week.ends - data.now) / 86400)) }))}</small>` : ""}</div>
+      <section class="sl-week${week.bonus ? " bonus" : ""}">
+        <div><b>${esc(week.full ? t("spr_week_full", { date: sxDate(week.ends) }) : t(week.bonus ? "spr_week_bonus" : "spr_week_goal", { done: week.done, n: week.target }))}</b>${week.ends && !week.full ? `<small>${esc(t("spr_days_left", { n: Math.max(1, Math.ceil((week.ends - data.now) / 86400)) }))}</small>` : ""}</div>
         ${bar(Math.min(week.done, week.target), week.target, true)}
       </section>
       ${data.left ? "" : `<p class="fine center-text">${esc(t("spr_none_left"))}</p>`}
@@ -3550,7 +3551,7 @@
           <div class="sx-cert sx-in" style="--d:5"><span>86%</span><div><b>Sprechen-Zertifikat</b><small>DEUS Digital School</small></div></div>
         </div>`),
       slide(6, `${head(t("sx_k7"), t("sx_h7", { n: prep }), "")}
-        <ol class="sx-steps">${[["⏳", t("sx_st1", { n: prep })], ["🎙", t("sx_st2")], ["💬", t("sx_st3")]]
+        <ol class="sx-steps">${[["⏳", t("sx_st1", { n: prep })], ["🎙", t("sx_st2")], ["💬", t("sx_st3")], ["⚡", t("sx_st4")]]
           .map(([icon, text], i) => `<li class="sx-in" style="--d:${2 + i}"><em>${icon}</em><span>${esc(text)}</span></li>`).join("")}</ol>`),
       slide(7, `${head("Speaking Boost", t("sx_h8"), t("sx_b8"), true)}
         <div class="sx-stats sx-in" style="--d:3"><div><b>4</b><span>${esc(t("sx_weeks"))}</span></div><div><b>16</b><span>${esc(t("sx_talks"))}</span></div><div><b>1</b><span>${esc(t("sx_cert_word"))}</span></div></div>
@@ -3765,7 +3766,8 @@
         return true;
       } catch (error) {
         if (node) node.disabled = false;
-        toast(t(error.status === 429 ? "spr_none_left" : "err_net"));
+        const full = error.data && error.data.error === "week";
+        toast(full ? t("spr_week_full", { date: sxDate(error.data.ends) }) : t(error.status === 429 ? "spr_none_left" : "err_net"));
         if (error.status === 409 || error.status === 429) api("spr_state").then(redraw).catch(() => {});
         return false;
       }

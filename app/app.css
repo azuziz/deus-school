@@ -743,6 +743,8 @@ details[open] .spr-more::after { content: " ▴"; }
 .sl-banner b { font-size: 17px; }
 .sl-banner p { color: var(--muted); font-size: 14.5px; }
 .sl-banner .btn { margin-top: 10px; }
+.sl-bonus { border: 1.5px solid #ff9a5c; background: linear-gradient(135deg, color-mix(in srgb, #ff9a5c 18%, var(--card)), var(--card)); }   /* the bonus week, the moment it is earned */
+.sl-week.bonus b { color: #ff9a5c; }
 .sl-banner .link-btn { justify-self: center; }
 details.sl-all { display: grid; gap: 8px; }
 details.sl-all summary { cursor: pointer; list-style: none; color: var(--muted); font-weight: 800; font-size: 14px; padding: 4px 2px; }
