@@ -232,7 +232,8 @@
       case "verbs": case "grammar": return true;
       case "part": return me.verbs.parts.some((part) => part.part === p.part) && verbOpen(me, p.part);
       case "topic": return me.grammar.topics.some((topic) => topic.id === p.id);
-      case "vocab": case "wk": case "spr": return Boolean(me.student);
+      case "vocab": return Boolean(me.student || me.booster);   // a guest has it in the DEUS Sprechen free days
+      case "wk": case "spr": return Boolean(me.student);
       case "rm": case "rmLevel": case "rmExam": case "rmList": return true;   // the exam phrases are open to everyone
       case "wkLevel": return Boolean(lesson());
       case "wkLesson": return Boolean(lesson() && lesson().lessons.some((item) => item.n === p.lesson && item.open));
@@ -772,7 +773,7 @@
       sophie: () => tile("sophie", "💬", t("sophie"), t("sophie_sub")),
       rm: () => tile("rm", "🗣", "Redemittel", t("rm_sub")),
       courses: () => tile("courses", "🎓", t("dc_name"), t("dc_sub")),
-      vocab: () => tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, true),
+      vocab: () => tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, !me.booster),
       wk: () => tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true),
       rmTease: () => tile("rmTease", "📝", t("rm"), t("rm_tease_sub"), 0, 0, true),
     };
@@ -1550,7 +1551,7 @@
   VIEWS.vocab = (params, entry) => {
     const vocab = state.me.vocab;
     title(t("vocab"));
-    if (!state.me.student) {
+    if (!state.me.student && !state.me.booster) {
       view.innerHTML = `${vocabIntro()}${lockPanel()}`;
       handlers = { ...lockHandlers };
       return;
@@ -1558,6 +1559,7 @@
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
     view.innerHTML = `
       ${vocabIntro()}
+      ${!state.me.student && state.me.booster_until ? `<p class="fine">🎁 ${esc(t("vocab_free_week", { date: sxDate(state.me.booster_until) }))}</p>` : ""}
       <div class="list">
         ${last ? row("topic", { id: last.id }, last.name, t("vocab_continue"), `<span class="count">${last.pos}/${last.total}</span>`, { text: "▶", cls: "gold" }) : ""}
         ${sprNew() ? row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" }) : ""}
@@ -3852,10 +3854,10 @@
           <span class="meter"><i id="sprMeter" style="width:${Math.max(0, (100 * (session.prep_end - now())) / data.prep)}%"></i></span></div>
         ${sprHint(first, "spr_hint_prep")}
         ${sprNew() ? `${sprMine(session.phrases, true)}
-        <div class="actions two">
+        ${state.me.student || state.me.booster ? `<div class="actions two">
           <button class="btn ghost" data-act="booster">🧠 Booster</button>
           <button class="btn ghost" data-act="stars">⭐ ${esc(t("stars"))}</button>
-        </div>
+        </div>` : ""}
         <button class="link-btn" type="button" data-act="rm">📝 ${esc(t("spr_all_phrases"))}</button>` : `<div class="actions two">
           <button class="btn ghost" data-act="rm">📝 ${esc(t("rm"))}</button>
           <button class="btn ghost" data-act="booster">🧠 Booster</button>

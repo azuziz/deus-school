@@ -23,6 +23,7 @@ window.DEUS_I18N = {
   grammar_sub: ["Rules and practice, A1–C1", "Regeln und Übungen, A1–C1", "Правила и упражнения, A1–C1", "Qoidalar va mashqlar, A1–C1"],
   vocab: ["Vocabulary Booster", "Wortschatz-Booster", "Прокачка лексики", "Lug'atni boyitish"],
   vocab_sub: ["B2–C1 words for every topic", "B2–C1 Wörter zu jedem Thema", "Слова B2–C1 на любую тему", "Har bir mavzu uchun B2–C1 so'zlari"],
+  vocab_free_week: ["Open for you during your DEUS Sprechen free days – until {date}.", "Für dich offen während deiner Gratistage bei DEUS Sprechen – bis {date}.", "Открыт для тебя в бесплатные дни DEUS Sprechen — до {date}.", "DEUS Sprechen bepul kunlarida siz uchun ochiq — {date} gacha."],
   articles: ["Articles", "Artikel", "Артикли", "Artikllar"],
   prepositions: ["Prepositions", "Präpositionen", "Предлоги", "Predloglar"],
   sophie: ["Chat with Sophie", "Chat mit Sophie", "Чат с Sophie", "Sophie bilan chat"],
