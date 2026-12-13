@@ -2817,7 +2817,9 @@
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   // Being tried out by the teacher first: the recorder, the own phrases and the stars. Students keep
   // the voice message in the chat until it is opened for them.
-  const sprNew = () => Boolean(state.me && state.me.teacher);
+  // The new DEUS Sprechen (recorder, phrases, stars, intro, levels, certificate, chat with Sophie): the
+  // teacher's only until 2026-12-13, for everyone since. The old screens behind "false" can go.
+  const sprNew = () => true;
   const canRecord = () => sprNew() && Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && AudioCtx);
 
   /** A recorder. prime() inside the tap (iPhone lets sound start only there), then start(). */

@@ -390,7 +390,7 @@ window.DEUS_I18N = {
   bonus_learn: ["Learn", "Lernen", "Учёба", "O'qish"],
 
   // ---- DEUS Sprechen (src/sprechen.py)
-  spr_sub: ["Speak with confidence in 3 months", "In 3 Monaten sicher sprechen", "Уверенная речь за 3 месяца", "3 oyda ishonchli nutq"],
+  spr_sub: ["Speaking Boost: graded like the exam", "Speaking Boost: bewertet wie in der Prüfung", "Speaking Boost: оценка как на экзамене", "Speaking Boost: imtihondagidek baholash"],
   spr_none_left: ["That's all attempts for today – come back tomorrow!", "Das waren alle Versuche für heute – morgen geht's weiter!", "На сегодня попытки закончились — возвращайся завтра!", "Bugungi urinishlar tugadi — ertaga qayting!"],
   spr_history: ["Your last talks", "Deine letzten Vorträge", "Твои последние доклады", "Oxirgi taqdimotlaringiz"],
   spr_how1: ["{w} weeks, {n} talks a week – on any days you like. The first week starts with your first talk.", "{w} Wochen, {n} Vorträge pro Woche – an beliebigen Tagen. Die erste Woche beginnt mit deinem ersten Vortrag.", "{w} недель, {n} доклада в неделю — в любые дни. Первая неделя начнётся с твоего первого доклада.", "{w} hafta, haftasiga {n} ta taqdimot — xohlagan kunlaringizda. Birinchi hafta birinchi taqdimotingizdan boshlanadi."],
