@@ -643,7 +643,17 @@ details[open] .spr-more::after { content: " ▴"; }
 .premium-price s { color: var(--muted); font-weight: 600; margin-right: 2px; }
 .pay-price { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .pay-price .premium-price { font-size: 20px; }
-.pay-price .sx-off { justify-self: center; }
+.pay-student { display: grid; gap: 2px; width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1.5px dashed var(--gold); background: var(--gold-soft); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.pay-student b { font-size: 16px; }
+.pay-student span { font-size: 13px; color: var(--muted); }
+.pay-student.checking { opacity: .7; }
+.pay-reward { display: grid; justify-items: center; gap: 8px; padding: 22px 18px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.pay-reward h2 { font-size: 21px; }
+.pay-reward p { color: var(--muted); }
+.pay-reward .premium-price { color: var(--ink); font-size: 20px; }
+.pay-badge { padding: 8px 20px; border-radius: 99px; background: #30d158; color: #04210f; font-weight: 900; font-size: 30px; line-height: 1.2; animation: pay-pop .6s cubic-bezier(.2, .9, .3, 1.4) both; }
+@keyframes pay-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pay-badge { animation: none; } }
 .offer { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 800; font-size: 14px; line-height: 1.4; }
 
 /* Wortkiste lesson: the lessons either side on top (arrows; a sideways swipe does the same) */

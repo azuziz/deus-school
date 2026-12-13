@@ -2970,15 +2970,17 @@
   }
 
   // The DEUS Sprechen course and how to pay for it. Each course is paid on its own - no Premium (the
-  // teacher, 2026-12-13): what the course gives, this person's price (40 €, DEUS students half, or the
-  // launch offer - everyone else sees what DEUS students pay), then Telegram Stars (a monthly
-  // subscription, payments.py) or a card transfer in so'm that the teacher confirms. Without either, a
-  // message to the teacher.
+  // teacher, 2026-12-13). The course page: what the course gives and the regular price (or the launch
+  // offer's) for everyone, «🎓 I study at DEUS» and «Go to payment». The DEUS students' discount is not
+  // shown right away - it is the little reward of the next page (premiumWays): the app asks the server
+  // again (the check - it knows who is a DEUS student) and a DEUS student gets −50 %; anyone else learns
+  // the discount is for DEUS students, with a way to write to us. The ways to pay are only on the next
+  // page, so the price you see is always the price you pay.
   const PAY_POINTS = ["🎧", "📝", "🧠", "💬", "⭐", "⏱", "🏆"];
   VIEWS.premiumPay = (params, entry) => {
     title("DEUS Sprechen");
     const p = premium();
-    const was = p.offer ? p.offer.was : p.student ? p.student.was : null;
+    const regular = p.regular != null ? p.regular : p.eur;
     const prep = (state.sprIntro && state.sprIntro.prep) || 15;
     view.innerHTML = `<section class="spr-promo">
         <p class="kicker">${esc(t("pay_kicker"))}</p>
@@ -2988,33 +2990,85 @@
       <p class="kicker">${esc(t("pay_what"))}</p>
       <div class="intro-blocks">${PAY_POINTS.map((icon, i) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`pay_h${i + 1}`))}</b><p>${esc(t(`pay_b${i + 1}`, { n: prep }))}</p></div></div>`).join("")}</div>
       <div class="pay-price">
-        <p class="premium-price">${was ? `<s>${esc(String(was))} €</s> ` : ""}${esc(t("sx_price", { eur: p.eur }))}</p>
-        ${p.student ? `<p class="sx-off">${esc(t("sx_student_off", { off: p.student.off }))}</p>` : ""}
-        ${!p.student && !p.offer && p.student_price ? `<p class="fine">${esc(t("pay_students", { eur: p.student_price }))}</p>` : ""}
+        <p class="premium-price">${p.offer ? `<s>${esc(String(p.offer.was))} €</s> ${esc(t("sx_price", { eur: p.eur }))}` : esc(t("sx_price", { eur: regular }))}</p>
       </div>
-      ${offerLine(p)}<p class="lead">${esc(t("premium_how"))}</p>
+      ${offerLine(p)}
+      ${p.students && !p.offer ? `<button class="pay-student" type="button" data-act="student"><b>🎓 ${esc(t("pay_student_btn"))}</b><span>${esc(t("pay_student_sub"))}</span></button>` : ""}
+      <button class="btn" type="button" data-act="pay">${esc(t("pay_go"))}</button>`;
+    handlers = {
+      pay: () => go("premiumWays"),
+      student: async (d, node) => {
+        node.disabled = true;
+        node.classList.add("checking");
+        const sub = node.querySelector("span");
+        sub.textContent = t("pay_checking");
+        try {
+          Object.assign(state.me, await api("start"));   // the check: the server knows who is a DEUS student
+          go("premiumWays", { student: 1 });
+        } catch (error) {
+          node.disabled = false;
+          node.classList.remove("checking");
+          sub.textContent = t("pay_student_sub");
+          toast(t("err_net"));
+        }
+      },
+    };
+  };
+
+  // How to pay, after the course page: Telegram Stars (a monthly subscription, payments.py) or a card
+  // transfer in so'm that the teacher confirms; without either, a message to the teacher. A DEUS student
+  // sees their discount here, whichever button brought them (the invoice has it either way:
+  // payments.deal_for); the teacher, who pays nothing, sees what a DEUS student sees.
+  VIEWS.premiumWays = (params, entry) => {
+    title(t("pay_title"));
+    const p = premium();
+    const preview = !!(state.me.teacher && params.student && !p.student && p.students);
+    const deal = preview ? { ...p, eur: p.students.eur, stars: p.students.stars, som: p.students.som, student: { was: p.regular, off: p.students.off } } : p;
+    const top = deal.student
+      ? `<section class="pay-reward">
+          <div class="pay-badge">−${esc(String(deal.student.off))}&nbsp;%</div>
+          <h2>${esc(t("pay_reward_title"))}</h2>
+          <p>${esc(t("pay_reward_text"))}</p>
+          <p class="premium-price"><s>${esc(String(deal.student.was))} €</s> ${esc(t("sx_price", { eur: deal.eur }))}</p>
+        </section>`
+      : `${params.student ? `<section class="panel pay-not">
+          <b>${esc(t("pay_not_title"))}</b>
+          <p>${esc(t("pay_not_text"))}</p>
+          <button class="btn ghost" type="button" data-act="check">✉️ ${esc(t("pay_not_write"))}</button>
+        </section>` : ""}
+        <div class="pay-price"><p class="premium-price">${p.offer ? `<s>${esc(String(p.offer.was))} €</s> ` : ""}${esc(t("sx_price", { eur: deal.eur }))}</p></div>
+        ${offerLine(p)}`;
+    view.innerHTML = `${top}<p class="lead">${esc(t("premium_how"))}</p>
       <div class="list">
-        ${p.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: p.stars })) : ""}
-        ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(p.som)} ${t("premium_som")}*`) : ""}
+        ${deal.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: deal.stars })) : ""}
+        ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(deal.som)} ${t("premium_som")}*`) : ""}
         ${row("write", {}, `✉️ ${t("premium_write")}`, t("premium_write_sub"))}
       </div>
       ${p.card ? `<p class="fine">* ${esc(t("premium_som_note"))}</p>` : ""}`;
+    if (deal.student && !entry.cheered) { entry.cheered = true; haptic("success"); }
+    // Paid, or open already: DEUS Sprechen in place of these screens and the offer before them.
+    const toCourse = () => {
+      const at = stack.map((item) => item.view).lastIndexOf("premiumPay");
+      stack.splice(at >= 0 ? at : stack.indexOf(entry));
+      swap("spr");
+    };
     // After paying in Stars, the bot opens it as soon as Telegram tells it (payments.on_successful_payment).
     const waitForIt = async (tries) => {
       try {
         Object.assign(state.me, await api("start"));
-        if (state.me.sprechen) { haptic("success"); stack.splice(stack.indexOf(entry)); swap("spr"); return; }
+        if (state.me.sprechen) { haptic("success"); toCourse(); return; }
       } catch (error) { /* try again */ }
       if (tries > 0) setTimeout(() => waitForIt(tries - 1), 1500);
     };
     handlers = {
       write: writeToTeacher,
+      check: () => writeTeacher(t("pay_check_msg")),
       card: () => go("premiumCard"),
       stars: async (d, node) => {
         node.disabled = true;
         try {
           const answer = await api("premium_invoice");
-          if (answer.open) { Object.assign(state.me, await api("start")); back(); return; }
+          if (answer.open) { Object.assign(state.me, await api("start")); toCourse(); return; }
           if (IN_TELEGRAM && tg.openInvoice) {
             tg.openInvoice(answer.link, (status) => {
               node.disabled = false;
@@ -3418,11 +3472,11 @@
     const p = info.premium || premium();
     const regular = p.regular != null ? p.regular : p.eur;
     const days = info.trial_days || 7;
-    let price = p.offer ? { now: p.eur, was: p.offer.was } : p.student ? { now: p.eur, was: p.student.was, off: p.student.off } : { now: p.eur };
+    // The regular price for everyone, DEUS students too: their discount is the reward of «I study at DEUS» on the course page.
+    let price = p.offer ? { now: p.eur, was: p.offer.was } : { now: regular };
     let mode;
     if (preview) {
-      const off = info.off || 0;
-      price = preview === "guest" || !off ? { now: regular } : { now: Math.round((regular * (100 - off)) / 100), was: regular, off };
+      price = { now: regular };
       mode = preview === "now" ? "on" : preview === "later" ? "wait" : "buy";
     } else if (info.access && info.trial && info.trial.active) mode = "on";
     else if (info.access) mode = "open";
@@ -3440,11 +3494,12 @@
         <button class="sx-link" type="button" data-act="${act("close")}">${esc(t("sx_later"))}</button>`,
       try: `<button class="sx-cta" type="button" data-act="try">${esc(t("sx_try", { n: days }))}</button><p class="sx-fine">${esc(t("sx_try_note"))}</p>`,
       buy: `<button class="sx-cta" type="button" data-act="${act("buy")}">💎 ${esc(t("sx_buy"))}</button>
+        ${(preview ? info.off : p.students && !p.offer) ? `<p class="sx-fine">🎓 ${esc(t("sx_student_teaser"))}</p>` : ""}
         <button class="sx-link" type="button" data-act="${act("close")}">${esc(t("sx_not_now"))}</button>`,
     };
     const showPrice = mode !== "open" || preview;
     return `${showPrice ? `<p class="sx-price">${price.was ? `<s>${price.was} €</s> ` : ""}<b>${esc(t("sx_price", { eur: price.now }))}</b></p>
-        ${price.off ? `<p class="sx-off">${esc(t("sx_student_off", { off: price.off }))}</p>` : ""}${!preview && p.offer ? offerLine(p) : ""}` : ""}
+        ${!preview && p.offer ? offerLine(p) : ""}` : ""}
       ${ways[mode]}
       ${info.teacher ? `<div class="sx-preview"><span>${esc(t("sx_pv"))}</span>${[["", "sx_pv_me"], ["now", "sx_pv_now"], ["later", "sx_pv_later"], ["guest", "sx_pv_guest"]]
         .map(([value, key]) => `<button type="button" data-act="pv" data-v="${value}" class="${(preview || "") === value ? "on" : ""}">${esc(t(key))}</button>`).join("")}</div>
