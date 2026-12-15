@@ -2442,6 +2442,7 @@
       ${badgesPanel(me)}
       <h3 class="section">${esc(t("pr_all_time"))}</h3>
       <section class="stats small">
+        ${stat(`🔥 ${p.streak_best != null ? p.streak_best : p.streak}`, t("st_streak_best"), "gold")}
         ${stat(game.xp_total || 0, t("st_xp_total"))}
         ${medals ? stat(medals, t("st_medals"), "gold") : ""}
         ${p.crowns ? stat(`👑 ${p.crowns}`, t("st_crowns"), "gold") : ""}

@@ -78,6 +78,7 @@ window.DEUS_I18N = {
   vocab_done: ["You have seen all {n} entries of this topic.", "Du hast alle {n} Einträge dieses Themas gesehen.", "Все {n} слов этой темы просмотрены.", "Bu mavzuning barcha {n} ta so'zini ko'rib chiqdingiz."],
 
   st_streak: ["Streak (days)", "Serie (Tage)", "Огоньки (дни подряд)", "Seriya (kunlar)"],
+  st_streak_best: ["Best streak (days)", "Längste Serie (Tage)", "Рекорд огоньков (дней подряд)", "Eng uzun seriya (kunlar)"],
   lv_kicker: ["Your level at DEUS", "Dein Level bei DEUS", "Твой уровень в DEUS", "DEUSdagi darajangiz"],
   hl_days: ["{level} in ≈ {n} d at your pace", "{level} in ≈ {n} T. in deinem Tempo", "До {level}: ≈ {n} дн. в твоём темпе", "{level} gacha ≈ {n} kun — sizning sur'atingizda"],
   hl_days_last: ["The rest of {level}: ≈ {n} d at your pace", "Der Rest von {level}: ≈ {n} T. in deinem Tempo", "До конца {level}: ≈ {n} дн. в твоём темпе", "{level} oxirigacha ≈ {n} kun — sizning sur'atingizda"],
