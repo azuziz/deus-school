@@ -3,7 +3,8 @@
    the teacher gave it to (the start answer's "kaskade"); plugs into app.js with DEUS.course and uses
    only DEUS.core.
 
-   Home: a card with the week, what is still to do and until when (red when a week is late). The
+   Home: a card with a short message for where the student is (the chat's reminders, made for the app),
+   what is still to do and until when (red when a week is late); the same message tops the path. The
    Kaskade: the 4 weeks with their steps (✓ passed, ▶ open, 🔒 locked) and three tips. A step: a level's
    verbs, its cards (the verbs section's own deck) and the test; the Fehlerjagd and the Supertest with
    what they are. A round: the chat's verb test - each verb's Präteritum, Perfekt and translation within
@@ -66,10 +67,31 @@
     return parts.join(" + ");
   }
 
-  function whenText(week) {
-    if (week.late) return t("kk_late_due", { day: dayText(week.due) });
-    const days = daysFrom(deviceToday(), week.due);
-    return days <= 0 ? t("kk_due_today") : t("kk_due_in", { day: dayText(week.due), n: days + 1 });
+  // ------------------------------------------------------------------ the message: the chat's reminders, for the app
+  const thisWeek = (info) => info.weeks.find((item) => !item.done);
+  const daysLeft = (week) => daysFrom(deviceToday(), week.due) + 1;   // today included
+
+  /** A short push for where the student is: late, the last day, the last 3 days, a week not begun, under way. */
+  function message(info) {
+    if (info.done) return t("kk_done_home");
+    const week = thisWeek(info);
+    if (!week.open) return t("kk_week_done_wait", { n: week.n - 1 });
+    if (week.late) return t("kk_msg_late");
+    const days = daysLeft(week);
+    if (days <= 1) return t("kk_msg_last");
+    if (days <= 3) return t("kk_msg_soon", { n: days });
+    if (week.steps.some((step) => info.steps[step].state === "passed")) return t("kk_msg_going");
+    return week.n === 1 ? t("kk_msg_start") : week.n === info.weeks.length ? t("kk_msg_final") : t("kk_msg_new", { n: week.n });
+  }
+
+  /** The facts under it: what the week still needs and until when, or when the next week opens. */
+  function facts(info) {
+    if (info.done) return t("kk_done_sub");
+    const week = thisWeek(info);
+    if (!week.open) return t("kk_opens", { n: week.n, day: dayText(week.opens) });
+    const left = leftText(week);
+    if (week.late) return t("kk_facts_late", { left, day: dayText(week.due) });
+    return daysLeft(week) <= 1 ? t("kk_left", { left }) : t("kk_facts", { left, day: dayText(week.due) });
   }
 
   // ------------------------------------------------------------------ home
@@ -77,26 +99,12 @@
     const info = me.kaskade;
     if (!info) return "";
     const done = passedCount(info);
-    let kicker = "DEUS Kaskade", main, sub = "", cls = "";
-    if (info.done) {
-      main = t("kk_done_home");
-      sub = t("kk_done_sub");
-      cls = "finished";
-    } else {
-      const week = info.weeks.find((item) => !item.done);
-      kicker = `DEUS Kaskade · ${t("kk_week_n", { n: week.n })}`;
-      if (!week.open) {
-        main = t("kk_opens", { n: week.n, day: dayText(week.opens) });
-        sub = t("kk_week_done_wait", { n: week.n - 1 });
-      } else {
-        main = t("kk_left", { left: leftText(week) });
-        sub = whenText(week);
-        cls = week.late ? "late" : "";
-      }
-    }
+    const week = info.done ? null : thisWeek(info);
+    const kicker = week ? `DEUS Kaskade · ${t("kk_week_n", { n: week.n })}` : "DEUS Kaskade";
+    const cls = info.done ? "finished" : week.open && week.late ? "late" : "";
     return `<button class="kk-home ${cls}" type="button" data-act="kaskade">
       <span class="kk-home-icon">${info.done ? "🏆" : "🪜"}</span>
-      <span class="kk-home-text"><span class="kicker">${esc(kicker)}</span><b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}
+      <span class="kk-home-text"><span class="kicker">${esc(kicker)}</span><b>${esc(message(info))}</b><small>${esc(facts(info))}</small>
         <span class="kk-home-bar">${bar(done, STEP_COUNT, true)}<em>${done}/${STEP_COUNT}</em></span></span>
     </button>`;
   }
@@ -114,7 +122,7 @@
       <section class="kk-top">
         <div class="kk-top-row"><b>${esc(info.done ? t("kk_done_home") : t("kk_day", { day: Math.min(info.day, info.days), days: info.days }))}</b><em>${esc(t("kk_steps_done", { done, total: STEP_COUNT }))}</em></div>
         ${bar(done, STEP_COUNT, true)}
-        <p class="lead">${esc(t("kk_intro"))}</p>
+        ${info.done ? "" : `<p class="kk-msg ${thisWeek(info).open && thisWeek(info).late ? "late" : ""}">${esc(message(info))}</p>`}
       </section>
       ${info.weeks.map(weekBlock).join("")}
       <section class="kk-tips">

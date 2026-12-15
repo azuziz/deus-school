@@ -30,8 +30,19 @@
   function t(key, vars) {
     const row = window.DEUS_I18N[key];
     let text = row ? row[LANGS.indexOf(state.lang)] || row[0] : key;
-    if (vars) for (const name in vars) text = text.split(`{${name}}`).join(vars[name]);
+    if (vars) {
+      // A word after a number takes its form from it: {n:упражнение|упражнения|упражнений} (Russian:
+      // 1 / 2-4 / 5-20, 21 like 1, 22 like 2), {n:minute|minutes} (1 / the rest).
+      text = text.replace(/\{(\w+):([^{}]+)\}/g, (all, name, forms) => (name in vars ? plural(Number(vars[name]), forms.split("|")) : all));
+      for (const name in vars) text = text.split(`{${name}}`).join(vars[name]);
+    }
     return text;
+  }
+
+  function plural(n, forms) {
+    if (forms.length < 3) return forms[n === 1 ? 0 : forms.length - 1];
+    const one = n % 10, ten = n % 100;
+    return forms[one === 1 && ten !== 11 ? 0 : one >= 2 && one <= 4 && (ten < 12 || ten > 14) ? 1 : 2];
   }
 
   function shuffle(list) {
@@ -762,7 +773,7 @@
       return tile(act, LADDER[game].icon, LADDER[game].name(), `${lad.current.level.toUpperCase()} · ${sub}`, done, total);
     };
     // Students: the teacher's order, two by two - Wortkiste and Wörterbuch, Verbs and the Booster,
-    // PrüfungsPhrasen and Digital Courses, then DEUS Bonus. Guests: their own exercises first, then the
+    // PrüfungsPhrasen and Digital Courses, DEUS Sprechen and DEUS Bonus. Guests: their own exercises first, then the
     // students' sections, which they see with a lock - in an order that follows what they use (tileUsed).
     const guestTile = {
       verbs: () => tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length),
@@ -772,6 +783,7 @@
       prepositions: () => ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv"),
       sophie: () => tile("sophie", "💬", t("sophie"), t("sophie_sub")),
       rm: () => tile("rm", "🗣", "Redemittel", t("rm_sub")),
+      spr: () => tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen),
       courses: () => tile("courses", "🎓", t("dc_name"), t("dc_sub")),
       vocab: () => tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, !me.booster),
       wk: () => tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true),
@@ -793,12 +805,13 @@
         ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, me.vocab.topics.length)}
         ${tile("rm", "📝", t("rm"), t("rm_sub"))}
         ${tile("courses", "🎓", t("dc_name"), t("dc_sub"))}
+        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen)}
         ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : tileOrder(GUEST_TILES).map((id) => guestTile[id]()).join("")}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
       <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
     handlers = {
-      spr: () => go("spr"),
+      spr: used("spr", () => go("spr")),
       courses: used("courses", () => go("courses")),
       fire: () => go("fire"),
       level: (data) => (data.guest ? go("grammar", { level: data.guest }) : resumeLevel()),
@@ -822,7 +835,7 @@
   // follows what the guest really uses: a tile opened 3 times in a row moves up to the 3rd place, 10
   // times in a row to the 1st (and stays there until another one climbs past it). Kept on the phone
   // and in Telegram's cloud storage, like the place. The students' order is the teacher's and fixed.
-  const GUEST_TILES = ["verbs", "grammar", "wb", "articles", "prepositions", "sophie", "rm", "courses", "vocab", "wk", "rmTease"];
+  const GUEST_TILES = ["verbs", "grammar", "wb", "articles", "prepositions", "sophie", "rm", "spr", "courses", "vocab", "wk", "rmTease"];
   const TILE_KEY = "deus.tiles";
   let tiles = { order: [], last: null, run: 0 };
   let tilesTimer = 0;
@@ -871,10 +884,10 @@
   }
 
   // ---- Digital Courses: paid courses of their own, the same folder for guests and students - DEUS
-  // Sprechen (Premium), DEUS Leben in Deutschland (lid/lid.js; 🔒 until the teacher opens it on the
-  // student card, access.has_lid) and DEUS Familie (German for the students' parents), closed for
-  // everyone until it is built: a tap only says it is coming. A closed course shows what it is and
-  // how to get it.
+  // Leben in Deutschland (lid/lid.js; 🔒 until the teacher opens it on the student card, access.has_lid)
+  // and DEUS Familie (German for the students' parents), closed for everyone until it is built: a tap
+  // only says it is coming. A closed course shows what it is and how to get it. DEUS Sprechen has a
+  // tile of its own on the home screen (the teacher, 2026-12-15).
   VIEWS.courses = () => {
     const me = state.me;
     title(t("dc_name"));
@@ -882,12 +895,10 @@
     const lidOpen = Boolean(me.lid && me.lid.open);
     view.innerHTML = `
       <div class="list">
-        ${row("spr", {}, "DEUS Sprechen", t("spr_sub"), me.sprechen ? "" : `<span class="pill">🔒</span>`, { text: "🎙" })}
         ${lid ? row("lid", {}, "DEUS Leben in Deutschland", lidOpen && me.lid.land ? t("lid_learned", { n: me.lid.learned, total: me.lid.total }) : t("dc_lid_sub"), lidOpen ? "" : `<span class="pill">🔒</span>`, { text: "🇩🇪" }) : ""}
         ${row("familie", {}, "DEUS Familie", t("dc_fam_sub"), "", { text: "👪" })}
       </div>`;
     handlers = {
-      spr: () => go("spr"),
       lid: () => enter("lid"),
       // the course's files are loaded only for those it is open to (the teacher, for now)
       familie: () => { if (COURSES.some((course) => course.id === "familie")) enter("familie"); else { haptic("tap"); toast(t("dc_fam_toast")); } },
@@ -1646,6 +1657,8 @@
   const WK_ROUND = 12;      // questions in the links and typing rounds
   const WK_BLITZ_SECONDS = 60;
   const WK_TEST_SECONDS = 180;   // the lesson test: 3 minutes for all its questions
+  const WK_SECONDS_EACH = 12;    // the final and the mixed tests: the lesson test's pace (15 questions in 3 minutes)
+  const wkMinutes = (questions) => Math.max(1, Math.ceil((questions * WK_SECONDS_EACH) / 60));   // their time, in whole minutes
   const WK_BLITZ_MIN = 10;  // answering fewer than this in a Blitz can't count as passed
   const wkCache = {};
   const wkLevel = (id) => state.me.wortkiste.levels.find((level) => level.id === id);
@@ -1719,11 +1732,11 @@
         ${info.lessons.map((lesson) => row(lesson.open ? "lesson" : "locked", { n: lesson.n }, `${info.label} · ${lesson.label}`, t("wk_words", { n: lesson.words }),
           lesson.open ? "" : `<span class="pill">🔒</span>`, lesson.passed ? { text: "✓", cls: "ok" } : { text: String(lesson.n), cls: lesson.open ? "gold" : "" })
           + (info.mixes || []).filter((mix) => mix.after === lesson.n).map((mix) => row(mix.open ? "mix" : "mixLocked", { id: mix.id },
-            t(mix.kind === "big" ? "wk_big_title" : "wk_mix_title"), t("wk_mix_sub", { span: wkSpan(info, mix), n: mix.size }),
+            t(mix.kind === "big" ? "wk_big_title" : "wk_mix_title"), t("wk_mix_sub", { span: wkSpan(info, mix), n: mix.size, min: wkMinutes(mix.size) }),
             mix.best != null ? `<span class="pill ${mix.best >= state.me.wortkiste.pass ? "ok" : ""}">${mix.best}%</span>` : mix.open ? "" : `<span class="pill">🔒</span>`,
             { text: mix.kind === "big" ? "🧩" : "🔀", cls: mix.open ? "gold" : "" })).join("")).join("")}
       </div>
-      ${info.final ? `<div class="list">${row(info.final.open ? "final" : "finalLocked", {}, t("wk_s_final"), t("wk_d_final", { n: info.final.size }),
+      ${info.final ? `<div class="list">${row(info.final.open ? "final" : "finalLocked", {}, t("wk_s_final"), t("wk_d_final", { n: info.final.size, min: wkMinutes(info.final.size) }),
         info.final.best != null ? `<span class="pill ${info.final.best >= state.me.wortkiste.pass ? "ok" : ""}">${info.final.best}%</span>` : info.final.open ? "" : `<span class="pill">🔒</span>`,
         { text: "🏁", cls: info.final.open ? "gold" : "" })}</div>` : ""}
       ${info.lessons.some((lesson) => !lesson.open) ? `<button class="btn ghost" data-act="place">${esc(t("wk_further"))}</button>` : ""}`;
@@ -1996,7 +2009,7 @@
         doneScreen({
           emoji: allDone ? "🏆" : learn ? "🎉" : passed ? "🏆" : "💪",
           headline: learn ? t("wk_cards_done") : `${percent}%`,
-          lines: final ? [t("wk_right_of", { right, total }), point ? t(passed ? "wk_mix_passed" : "wk_final_not_yet", { n: pass })
+          lines: final ? [...(timeUp ? [t("wk_time_up")] : []), t("wk_right_of", { right, total }), point ? t(passed ? "wk_mix_passed" : "wk_final_not_yet", { n: pass })
             : t(passed ? "wk_final_passed" : "wk_final_not_yet", { level: info.label, n: pass })]
             : [...(timeUp ? [t("wk_time_up")] : []), ...(learn ? [] : [t("wk_right_of", { right, total })]), ...(cheer ? [cheer] : []), t("wk_tasks_done", { done: done.length, n: tasks.length }),
               ...(allDone && next && !nextOpen ? [t("wk_next_locked", { n: pass })] : [])],
@@ -2091,8 +2104,8 @@
 
       // 2-4 and the test: one question at a time. With `repeat`, a missed one comes back later;
       // the score is what was right at the first try. `seconds`: the time for the whole round (the
-      // lesson test) - on the clock, so a phone that sleeps doesn't stop it; when it is over, what
-      // wasn't answered yet counts as wrong.
+      // lesson test, the final and the mixed tests) - on the clock, so a phone that sleeps doesn't stop
+      // it; when it is over, what wasn't answered yet counts as wrong.
       const questions = (items, repeat, seconds) => {
         const queue = items.slice();
         const total = queue.length;
@@ -2242,7 +2255,7 @@
       else if (step === "prep") questions(wkPick(wkPrepItems(words), WK_ROUND), true);
       else if (step === "gaps") questions(wkPick(wkGapItems(words), WK_ROUND), true);
       else if (step === "blitz") blitz();
-      else if (final) questions(wkFinalItems(words, info.german), false);
+      else if (final) { const items = wkFinalItems(words, info.german); questions(items, false, wkMinutes(items.length) * 60); }
       else if (info.german) questions(shuffle([...wkPick(wkKolItems(words), 3), ...wkPick(wkPrepItems(words), 3), ...wkPick(wkGapItems(words), 4), ...wkPick(wkLinkItems(words), 2), ...wkPick(wkArticleItems(words), 2), ...wkPick(wkTypeItems(words), 3), ...wkPick(wkMeaningItems(words), 6)].slice(0, 15)), false, WK_TEST_SECONDS);
       else questions(shuffle([...wkPick(wkMeaningItems(words), 4), ...wkPick(wkArticleItems(words), 4), ...wkPick(wkLinkItems(words), 3), ...wkPick(wkTypeItems(words), 4)]), false, WK_TEST_SECONDS);
     });
@@ -4451,7 +4464,7 @@
     if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
     else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
     else if (opened === "lid" && course) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
-    else if (opened === "spr") stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "spr", params: {} });
+    else if (opened === "spr") stack.push({ view: "home", params: {} }, { view: "spr", params: {} });
     else if (course) stack.push({ view: "home", params: {} }, { view: course.id, params: {} });
     else stack.push({ view: "home", params: {} }, ...keptPath(place.open));
     show();
@@ -4469,7 +4482,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 1], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 2], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
