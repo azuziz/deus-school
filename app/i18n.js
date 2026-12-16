@@ -1039,7 +1039,7 @@ window.DEUS_I18N = {
   kk_to_path: ["To the Kaskade", "Zur Kaskade", "К Kaskade", "Kaskadega"],
 
   // The tour: one page of everything the app does (app.js VIEWS.tour), each function's own intro (tourOne)
-  tour_h: ["Everything for your German. In one app.", "Alles für dein Deutsch. In einer App.", "Всё для твоего немецкого. В одном приложении.", "Nemis tilingiz uchun hammasi. Bitta ilovada."],
+  tour_h: ["Everything for your German. In one app.", "Alles für dein Deutsch. In einer App.", "Всё для твоего немецкого. В одном приложении.", "Nemis tilingiz uchun hammasi. Bitta ilovada."],
   tour_b: ["A little every day – and the goal is closer than you think.", "Jeden Tag ein bisschen – und das Ziel ist näher, als du denkst.", "Немного каждый день — и цель ближе, чем кажется.", "Har kuni ozgina — va maqsad o'ylaganingizdan yaqinroq."],
   tour_wk_line: ["Every word of your course, lesson by lesson – cards, articles, writing and a test.", "Alle Wörter deines Kurses, Lektion für Lektion – Karten, Artikel, Schreiben und ein Test.", "Все слова твоего курса, урок за уроком — карточки, артикли, письмо и тест.", "Kursingizning barcha so'zlari, darsma-dars — kartochkalar, artikllar, yozish va test."],
   tour_kaskade_line: ["24 days, and the irregular verbs are yours. A plan from DEUS, one step a day.", "24 Tage, und die unregelmäßigen Verben gehören dir. Ein Plan von DEUS, ein Schritt pro Tag.", "24 дня — и неправильные глаголы твои. План от DEUS, по шагу в день.", "24 kun — va noto'g'ri fe'llar sizniki. DEUS rejasi, kuniga bir qadam."],

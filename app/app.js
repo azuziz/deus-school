@@ -3593,7 +3593,7 @@
         <div class="tour-scroll" id="tourScroll">
           <header class="tour-hero">
             <span class="tour-mark tour-in">${DEUS_MARK}</span>
-            <h2 class="sx-grad tour-in" style="--d:1">${esc(t("tour_h"))}</h2>
+            <h2 class="sx-grad tour-in" style="--d:1">${esc(t("tour_h")).replace(/\. /, ".<br>")}</h2>
             <p class="sx-body tour-in" style="--d:2">${esc(t("tour_b"))}</p>
           </header>
           <div class="tour-list">${TOUR.map((item, i) => `
