@@ -1037,4 +1037,23 @@ window.DEUS_I18N = {
   kk_almost: ["So close – the goal is {pct} %! One more try and you're there.", "Ganz knapp – das Ziel ist {pct} %! Noch ein Versuch, und du hast es.", "Совсем чуть-чуть — цель {pct} %! Ещё одна попытка — и всё получится.", "Juda oz qoldi — maqsad {pct} %! Yana bir urinish — va hammasi bo'ladi."],
   kk_next: ["Next: {step}", "Weiter: {step}", "Дальше: {step}", "Keyingisi: {step}"],
   kk_to_path: ["To the Kaskade", "Zur Kaskade", "К Kaskade", "Kaskadega"],
+
+  // The tour: one page of everything the app does (app.js VIEWS.tour), each function's own intro (tourOne)
+  tour_h: ["Everything for your German. In one app.", "Alles für dein Deutsch. In einer App.", "Всё для твоего немецкого. В одном приложении.", "Nemis tilingiz uchun hammasi. Bitta ilovada."],
+  tour_b: ["A little every day – and the goal is closer than you think.", "Jeden Tag ein bisschen – und das Ziel ist näher, als du denkst.", "Немного каждый день — и цель ближе, чем кажется.", "Har kuni ozgina — va maqsad o'ylaganingizdan yaqinroq."],
+  tour_wk_line: ["Every word of your course, lesson by lesson – cards, articles, writing and a test.", "Alle Wörter deines Kurses, Lektion für Lektion – Karten, Artikel, Schreiben und ein Test.", "Все слова твоего курса, урок за уроком — карточки, артикли, письмо и тест.", "Kursingizning barcha so'zlari, darsma-dars — kartochkalar, artikllar, yozish va test."],
+  tour_kaskade_line: ["24 days, and the irregular verbs are yours. A plan from DEUS, one step a day.", "24 Tage, und die unregelmäßigen Verben gehören dir. Ein Plan von DEUS, ein Schritt pro Tag.", "24 дня — и неправильные глаголы твои. План от DEUS, по шагу в день.", "24 kun — va noto'g'ri fe'llar sizniki. DEUS rejasi, kuniga bir qadam."],
+  tour_fire: ["Streak & progress", "Serie & Fortschritt", "Огоньки и прогресс", "Olovlar va natijalar"],
+  tour_fire_line: ["Every day you practise adds a fire. Sparks protect your streak, the best of the week win medals.", "Jeder Tag mit einer Übung bringt ein Feuer dazu. Funken schützen deine Serie, die Besten der Woche bekommen Medaillen.", "Каждый день с упражнением — новый огонёк. Искры берегут серию, лучшие недели получают медали.", "Mashq qilingan har bir kun — yangi olov. Uchqunlar seriyani asraydi, haftaning eng yaxshilari medal oladi."],
+  tour_lid_line: ["All 460 official questions of the test – with translations and an exam simulation.", "Alle 460 offiziellen Fragen des Tests – mit Übersetzung und Prüfungssimulation.", "Все 460 официальных вопросов теста — с переводом и симуляцией экзамена.", "Testning barcha 460 ta rasmiy savoli — tarjima va imtihon simulyatsiyasi bilan."],
+  tour_familie_line: ["German for everyday life, for your loved ones – step by step, with slow audio.", "Deutsch für den Alltag, für deine Familie – Schritt für Schritt, mit langsamem Audio.", "Немецкий для жизни — для твоих родных. Шаг за шагом, с медленной озвучкой.", "Hayot uchun nemis tili — yaqinlaringiz uchun. Qadamma-qadam, sekin ovoz bilan."],
+  tour_vocab_line: ["B2–C1 words for every topic – so they come to mind by themselves when you speak.", "B2–C1-Wörter zu jedem Thema – damit sie dir beim Sprechen von selbst einfallen.", "Слова B2–C1 на любую тему — чтобы они сами приходили в голову, когда говоришь.", "Har bir mavzu uchun B2–C1 so'zlari — gapirganingizda o'zi yodga kelsin."],
+  tour_more: ["Learn more", "Mehr erfahren", "Подробнее", "Batafsil"],
+  tour_go: ["Let's start", "Los geht's", "Начать", "Boshlash"],
+  tour_close: ["Close", "Schließen", "Закрыть", "Yopish"],
+  tour_open: ["Open {name}", "{name} öffnen", "Открыть: {name}", "Ochish: {name}"],
+  tour_later: ["Opens once DEUS turns it on for you.", "Öffnet sich, sobald DEUS es für dich freischaltet.", "Откроется, когда DEUS включит его для тебя.", "DEUS uni siz uchun yoqqanda ochiladi."],
+  tour_soon: ["Coming soon. We'll tell you when it opens.", "Kommt bald. Wir sagen dir Bescheid, wenn es losgeht.", "Скоро. Сообщим, когда откроется.", "Tez orada. Ochilganda xabar beramiz."],
+  tour_news: ["✨ Meet DEUS Lernen – everything it can do", "✨ Entdecke alles, was DEUS Lernen kann", "✨ Знакомься: всё, что умеет DEUS Lernen", "✨ DEUS Lernen nimalar qila olishini ko'ring"],
+  tour_link: ["✨ What DEUS Lernen can do", "✨ Was DEUS Lernen kann", "✨ Что умеет DEUS Lernen", "✨ DEUS Lernen nimalar qila oladi"],
 };
