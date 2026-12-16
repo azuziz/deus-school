@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Polizei">
+  <defs><clipPath id="body"><path d="M30 112V96c0-8 6-12 14-13l26-3 18-22c4-5 9-7 16-7h46c7 0 12 3 16 8l16 21 20 4c8 2 12 7 12 14v14Z"/></clipPath></defs>
+  <rect width="240" height="160" rx="18" fill="#e6eef5"/>
+  <path d="M0 124H240V142a18 18 0 0 1-18 18H18A18 18 0 0 1 0 142Z" fill="#cdd6de"/>
+  <path d="M0 136H240" stroke="#f4f6f8" stroke-width="3" stroke-dasharray="18 14"/>
+  <rect x="100" y="43" width="40" height="9" rx="3" fill="#1f4e9c"/>
+  <rect x="104" y="45" width="12" height="5" rx="2" fill="#7fb2ff"/><rect x="124" y="45" width="12" height="5" rx="2" fill="#7fb2ff"/>
+  <path d="M30 112V96c0-8 6-12 14-13l26-3 18-22c4-5 9-7 16-7h46c7 0 12 3 16 8l16 21 20 4c8 2 12 7 12 14v14Z" fill="#eef1f4"/>
+  <rect x="20" y="89" width="200" height="23" fill="#1f4e9c" clip-path="url(#body)"/>
+  <path d="M30 112V96c0-8 6-12 14-13l26-3 18-22c4-5 9-7 16-7h46c7 0 12 3 16 8l16 21 20 4c8 2 12 7 12 14v14Z" fill="none" stroke="#5f6b78" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M78 80l16-19c2-2 5-3 8-3h16v22Z" fill="#bcd7ea"/>
+  <path d="M124 58h24c4 0 7 1 9 4l15 18h-48Z" fill="#bcd7ea"/>
+  <text x="124" y="105" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#ffffff">POLIZEI</text>
+  <rect x="205" y="90" width="9" height="6" rx="2" fill="#fff6c8"/>
+  <rect x="30" y="91" width="6" height="8" rx="2" fill="#e0533f"/>
+  <circle cx="68" cy="114" r="16" fill="#2b2b2b"/><circle cx="68" cy="114" r="7" fill="#bdbdbd"/>
+  <circle cx="176" cy="114" r="16" fill="#2b2b2b"/><circle cx="176" cy="114" r="7" fill="#bdbdbd"/>
+</svg>

@@ -1,0 +1,41 @@
+/* DEUS Kaskade (kaskade.js) - on top of app.css, with its colours. */
+
+/* the home screen: the week, what is left, until when */
+.kk-home { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); }
+.kk-home:active { transform: scale(.99); }
+.kk-home.late { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.kk-home.late small { color: var(--red); font-weight: 700; }
+.kk-home.finished { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.kk-home-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--gold-soft); font-size: 22px; }
+.kk-home.late .kk-home-icon { background: var(--red-soft); }
+.kk-home-text { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.kk-home-text .kicker { font-size: 11px; }
+.kk-home-text b { font-size: 16px; line-height: 1.3; }
+.kk-home-text small { color: var(--muted); font-size: 13px; }
+.kk-home-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.kk-home-bar .meter { flex: 1; }
+.kk-home-bar em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* the path */
+.kk-top { display: grid; gap: 10px; }
+.kk-msg { padding: 12px 14px; border-radius: 16px; background: var(--gold-soft); font-size: 15px; font-weight: 700; line-height: 1.4; }
+.kk-msg.late { background: var(--red-soft); color: var(--red); }
+.kk-top-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.kk-top-row b { font: 700 18px/1.25 Unbounded, Manrope, sans-serif; }
+.kk-top-row em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kk-week { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kk-week .pill { text-transform: none; letter-spacing: 0; }
+.kk-tips { display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--radius); background: var(--gold-soft); }
+.kk-tips h3 { font: 700 15px/1.3 Manrope, sans-serif; }
+.kk-tips ul { display: grid; gap: 6px; padding-left: 18px; margin: 0; }
+.kk-tips li { font-size: 14px; line-height: 1.45; }
+.kk-passed { color: var(--green); font-weight: 700; }
+
+/* a round: the time of the verb */
+.kk-clock { display: flex; align-items: center; gap: 10px; }
+.kk-clock .meter { flex: 1; height: 8px; }
+.kk-clock .meter i { transition: width .2s linear; }
+.kk-clock .meter.low i { background: var(--red); }
+.kk-clock b { min-width: 2ch; text-align: right; font: 700 18px/1 Unbounded, Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+.kk-late { color: var(--red); font-weight: 700; }
+.kk-ready p { max-width: 34ch; }

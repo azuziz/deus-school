@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Apotheke">
+  <rect width="240" height="160" rx="18" fill="#e6eef5"/>
+  <rect x="72" y="12" width="96" height="96" rx="14" fill="#ffffff" stroke="#d6262b" stroke-width="4"/>
+  <path fill="#d6262b" fill-rule="evenodd" d="M114 24h12l30 76h-18l-6-17h-24l-6 17H84ZM120 46l-8 24h16Z"/>
+  <text x="120" y="140" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#d6262b">Apotheke</text>
+</svg>
