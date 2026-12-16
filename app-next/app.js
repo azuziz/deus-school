@@ -795,7 +795,7 @@
         <h1>${esc(me.name ? t("hello_name", { name: me.name }) : t("hello"))}${myMedal(me.progress)}</h1>
       </section>
       ${goalCard(me)}
-      ${fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
+      ${!tourSeenFlag ? `<button class="news tour-news" type="button" data-act="tour">${esc(t("tour_news"))}</button>` : fireNews() && me.progress.streak ? `<button class="news" type="button" data-act="fire">${esc(t("fire_news"))}</button>` : ""}
       ${homeLevelCard(me)}
       ${COURSES.map((course) => (course.card ? course.card(me) : "")).join("")}
       <section class="tiles">${me.student ? `
@@ -809,8 +809,10 @@
         ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : tileOrder(GUEST_TILES).map((id) => guestTile[id]()).join("")}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
-      <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
+      <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>
+      ${tourSeenFlag ? `<button class="fb-link tour-link" type="button" data-act="tour">${esc(t("tour_link"))}</button>` : ""}`;
     handlers = {
+      tour: () => go("tour"),
       spr: used("spr", () => go("spr")),
       courses: used("courses", () => go("courses")),
       fire: () => go("fire"),
@@ -2641,7 +2643,11 @@
       }
       haptic("success");
       toast(t("about_saved"));
-      if (params.first) { stack.length = 0; stack.push({ view: "home", params: {} }); show(); } else back();
+      if (params.first) {
+        stack.length = 0;
+        stack.push({ view: "home", params: {} });
+        if (!tourSeenFlag) go("tour"); else show();
+      } else back();
     };
   };
 
@@ -3523,6 +3529,158 @@
     }
     node.disabled = false;
   }
+
+  // ---- The tour (docs/app_plan/ROADMAP.md): one page like an Apple overview of everything the app
+  // does, in the owner's order (Wortkiste, Kaskade, the огоньки, LiD, Familie, the Booster), each with
+  // «learn more» to its own intro (tourOne). It comes once by itself after the very first «about me»,
+  // and from the home screen any time: a news line until it is seen, then a link under the tiles.
+  // Seen: deus.tour on the phone and in Telegram's cloud storage. Always dark, like the DEUS Sprechen intro.
+  const TOUR_KEY = "deus.tour";
+  const TOUR = [
+    { id: "wk", icon: "📦", name: () => "Wortkiste", from: "#ffd36e", to: "#ff9a5c" },
+    { id: "kaskade", icon: "🪜", name: () => "DEUS Kaskade", from: "#64d2ff", to: "#0a84ff" },
+    { id: "fire", icon: "🔥", name: () => t("tour_fire"), from: "#ffb340", to: "#ff453a" },
+    { id: "lid", icon: "🇩🇪", name: () => "Leben in Deutschland", from: "#5be37d", to: "#0a9f5a" },
+    { id: "familie", icon: "👪", name: () => "DEUS Familie", from: "#ff8fa8", to: "#e0457b" },
+    { id: "vocab", icon: "🧠", name: () => t("vocab"), from: "#d38bff", to: "#6e5cf6" },
+  ];
+  const DEUS_MARK = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#16181d"/><rect x="7" y="8" width="18" height="4.5" rx="2" fill="#f6f3ec"/><rect x="7" y="14" width="18" height="4.5" rx="2" fill="#c8352c"/><rect x="7" y="20" width="18" height="4.5" rx="2" fill="#e3a414"/></svg>`;
+  let tourSeenFlag = false;
+  try { tourSeenFlag = Boolean(localStorage.getItem(TOUR_KEY)); } catch (e) { /* private mode */ }
+
+  /** Another phone may have seen it: Telegram's cloud storage, asked once at the start. */
+  function tourSeenLoad() {
+    if (tourSeenFlag || !cloud) return;
+    try {
+      cloud.getItem(TOUR_KEY, (error, value) => {
+        if (error || !value) return;
+        tourSeenFlag = true;
+        try { localStorage.setItem(TOUR_KEY, value); } catch (e) { /* private mode */ }
+        const now = current();
+        if (now && now.view === "home") show();
+      });
+    } catch (e) { /* older clients */ }
+  }
+
+  function tourSeen() {
+    if (tourSeenFlag) return;
+    tourSeenFlag = true;
+    const value = String(Date.now());
+    try { localStorage.setItem(TOUR_KEY, value); } catch (e) { /* private mode */ }
+    try { if (cloud) cloud.setItem(TOUR_KEY, value, () => {}); } catch (e) { /* older clients */ }
+  }
+
+  const tourIcon = (item, cls) => `<span class="tour-icon ${cls || ""}" style="--a:${item.from};--b:${item.to}" aria-hidden="true">${item.icon}</span>`;
+  const tourClose = () => `<button class="tour-x" type="button" data-act="close" aria-label="${esc(t("tour_close"))}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
+
+  /** The parts of a tour screen come in as they scroll into sight (once). */
+  function tourReveal(root) {
+    const parts = [...root.querySelectorAll(".tour-in")];
+    if (!("IntersectionObserver" in window)) { parts.forEach((node) => node.classList.add("on")); return; }
+    const seen = new IntersectionObserver((list) => {
+      for (const item of list) if (item.isIntersecting) { item.target.classList.add("on"); seen.unobserve(item.target); }
+    }, { root, threshold: 0.15 });
+    parts.forEach((node) => seen.observe(node));
+  }
+
+  VIEWS.tour = (params, entry) => {
+    title("DEUS Lernen");
+    tourSeen();
+    view.className = "deck-view";
+    document.body.classList.add("deck-open");
+    view.innerHTML = `<div class="sx tour${entry.drawn ? " again" : ""}" role="dialog" aria-label="DEUS Lernen">
+        <div class="sx-top"><span class="sx-brand">DEUS Lernen</span>${tourClose()}</div>
+        <div class="tour-scroll" id="tourScroll">
+          <header class="tour-hero">
+            <span class="tour-mark tour-in">${DEUS_MARK}</span>
+            <h2 class="sx-grad tour-in" style="--d:1">${esc(t("tour_h")).replace(/\. /, ".<br>")}</h2>
+            <p class="sx-body tour-in" style="--d:2">${esc(t("tour_b"))}</p>
+          </header>
+          <div class="tour-list">${TOUR.map((item, i) => `
+            <button class="tour-item tour-in" style="--d:${Math.min(3 + i, 5)}" type="button" data-act="one" data-id="${item.id}">
+              ${tourIcon(item)}
+              <span class="tour-text"><b>${esc(item.name())}</b><span>${esc(t(`tour_${item.id}_line`))}</span>
+                <em style="--c:${item.from}">${esc(t("tour_more"))}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+            </button>`).join("")}
+          </div>
+        </div>
+        <div class="sx-bottom tour-bottom"><button class="sx-next" type="button" data-act="close">${esc(t("tour_go"))}</button></div>
+      </div>`;
+    const scroller = $("tourScroll");
+    if (entry.top) scroller.scrollTop = entry.top;   // back from a «learn more»: where it was
+    scroller.addEventListener("scroll", () => { entry.top = scroller.scrollTop; }, { passive: true });
+    tourReveal(scroller);
+    entry.drawn = true;   // drawn again (back from a «learn more»): everything at once, nothing moves
+    leaving = () => document.body.classList.remove("deck-open");
+    handlers = {
+      one: (d) => { haptic("tap"); go("tourOne", { id: d.id }); },
+      close: () => { haptic("tap"); back(); },
+    };
+  };
+
+  /** Can this person open the function now, and how. Null: not for them yet (the note says why). */
+  function tourOpen(id) {
+    const has = (course) => COURSES.some((item) => item.id === course);
+    const home = () => { stack.length = 0; stack.push({ view: "home", params: {} }); };
+    const inCourses = (course) => () => { home(); stack.push({ view: "courses", params: {} }); enter(course); };
+    if (id === "wk") return () => { home(); enter("wk"); };
+    if (id === "vocab") return () => { home(); enter("vocab"); };
+    if (id === "fire") return () => tab("progress");
+    if (id === "kaskade") return has("kaskade") && state.me.kaskade ? () => { home(); enter("kaskade"); } : null;
+    if (id === "lid") return has("lid") ? inCourses("lid") : null;
+    if (id === "familie") return has("familie") ? inCourses("familie") : null;
+    return null;
+  }
+
+  // One function's own intro: slides like the DEUS Sprechen intro, the last one with the way in. Until a
+  // function has its slides (steps 3-8 of the roadmap) it is one slide: its picture and its line.
+  const TOUR_SLIDES = {};
+
+  VIEWS.tourOne = ({ id }, entry) => {
+    const item = TOUR.find((one) => one.id === id) || TOUR[0];
+    title(item.name());
+    view.className = "deck-view";
+    document.body.classList.add("deck-open");
+    const own = TOUR_SLIDES[item.id] ? TOUR_SLIDES[item.id](item) : [];
+    const first = `<div class="tour-one">${tourIcon(item, "big tour-in")}
+        <p class="sx-kicker tour-in" style="--d:1;color:${item.from}">${esc(item.name())}</p>
+        <h2 class="tour-in" style="--d:2">${esc(t(`tour_${item.id}_line`))}</h2></div>`;
+    const slides = [first, ...own];
+    const open = tourOpen(item.id);
+    const way = open
+      ? `<button class="sx-next" type="button" data-act="open">${esc(t("tour_open", { name: item.name() }))}</button>`
+      : `<p class="tour-note">${esc(t(item.id === "familie" ? "tour_soon" : "tour_later"))}</p>`;
+    view.innerHTML = `<div class="sx tour" role="dialog" aria-label="${esc(item.name())}">
+        <div class="sx-top"><span class="sx-brand">DEUS Lernen</span>${tourClose()}</div>
+        <div class="sx-track" id="tourTrack">${slides.map((inner, i) => `<section class="sx-slide${i ? "" : " on"}"><div class="sx-inner">${inner}</div></section>`).join("")}</div>
+        <div class="sx-bottom">${slides.length > 1 ? `<div class="sx-dots" id="tourDots">${slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
+          <button class="sx-next" id="tourNext" type="button" data-act="next" ${slides.length > 1 ? "" : "hidden"}>${esc(t("sx_next"))}</button>
+          <div class="tour-way" id="tourWay" ${slides.length > 1 ? "hidden" : ""}>${way}</div></div>
+      </div>`;
+    const track = $("tourTrack");
+    const all = track.querySelectorAll(".sx-slide");
+    let at = 0;
+    const mark = (i) => {
+      at = i;
+      all[i].classList.add("on");
+      all[i].querySelectorAll(".tour-in").forEach((node) => node.classList.add("on"));
+      const dots = $("tourDots");
+      if (dots) dots.querySelectorAll("i").forEach((dot, k) => dot.classList.toggle("on", k === i));
+      $("tourNext").hidden = i === slides.length - 1;
+      $("tourWay").hidden = i !== slides.length - 1;
+    };
+    track.addEventListener("scroll", () => {
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (i !== at && i >= 0 && i < slides.length) mark(i);
+    }, { passive: true });
+    requestAnimationFrame(() => mark(0));
+    leaving = () => document.body.classList.remove("deck-open");
+    handlers = {
+      next: () => { haptic("tap"); track.scrollTo({ left: Math.min(slides.length - 1, at + 1) * track.clientWidth, behavior: "smooth" }); },
+      open: () => { haptic("tap"); if (open) open(); },
+      close: () => { haptic("tap"); back(); },
+    };
+  };
 
   // ---- The intro: eight slides like a product page - what Sophie hears, how she grades and
   // remembers, the levels and the certificate, how a talk goes - and on the last one the offer. It
@@ -4471,6 +4629,7 @@
     // Results that couldn't be sent last time (no connection) go now; the screens catch up after.
     if (outboxRead().length) flushOutbox().then((n) => { if (n) refreshMe(); });
     loadContent().catch(() => {}); // warm up the cards while the student looks at the home screen
+    tourSeenLoad();
   }
 
   // ---------------------------------------------------------- separate courses
@@ -4508,11 +4667,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.cb05d97`;
+      style.href = `${file}.css?v=${version}.c153f9f`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.cb05d97`;
+      script.src = `${file}.js?v=${version}.c153f9f`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
