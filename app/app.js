@@ -3800,6 +3800,7 @@
   const FX_WEEK = ["f", "f", "f", "f", "f", "f", "f"];
   const FX_MONTH = "fffff.ffffffsfffffffffff".split("");   // 24 days: 🔥, ✨ (a spark covered it), · (nothing yet)
   function fxWeekdays() {
+    if (state.lang === "uz") return ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];   // phones often lack Uzbek day names
     const locale = state.lang === "uz" ? "uz-Latn" : state.lang;
     return [...Array(7)].map((_, i) => {
       try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(/\.$/, ""); } catch (e) { return ""; }
@@ -3831,8 +3832,8 @@
       // the month and the best streak
       `${head(t("tab_progress"), t("fx_h_month"), t("fx_b_month"))}
         <div class="fx-month tour-in" style="--d:3">
-          <div class="fx-cal">${days.map((day) => `<span class="fx-wd">${esc(day.slice(0, 2))}</span>`).join("")}${FX_MONTH.map((kind, i) => `<span class="fx-c ${kind === "f" ? "fire" : kind === "s" ? "spark" : "empty"}" style="--i:${i}">${kind === "f" ? "🔥" : kind === "s" ? "✨" : i + 1}</span>`).join("")}</div>
           <div class="fx-best"><b>🔥 <span class="fx-rec">0</span></b><small>${esc(t("st_streak_best"))}</small></div>
+          <div class="fx-cal">${days.map((day) => `<span class="fx-wd">${esc(day.slice(0, 2))}</span>`).join("")}${FX_MONTH.map((kind, i) => `<span class="fx-c ${kind === "f" ? "fire" : kind === "s" ? "spark" : "gap"}" style="--i:${i}">${kind === "f" ? "🔥" : kind === "s" ? "✨" : i + 1}</span>`).join("")}</div>
         </div>`,
       // the week's top 3 get medals; what an exercise brings
       `${head(t("top_title"), t("fx_h_top"), t("fx_b_top"))}
@@ -3841,7 +3842,7 @@
       // three weeks at number 1: a crown
       `${head(t("fx_k_crown"), t("fx_h_crown", { n: crown }), t("fx_b_crown", { n: crown }))}
         <div class="fx-run tour-in" style="--d:3">${Array.from({ length: crown }, (_, i) => `<div style="--i:${i}"><small>${esc(t("kk_week", { n: i + 1 }))}</small><em>🥇</em><b>${i + 1}/${crown}</b></div>`).join("")}<span class="fx-crown">👑</span></div>
-        <div class="fx-row tour-in" style="--d:5"><span class="fx-place">1</span><b>${esc(t("top_you"))} <span class="fx-crowned">👑</span></b><span class="fx-pill">510 XP</span></div>`,
+        <div class="fx-row tour-in" style="--d:5"><span class="fx-place">1</span><b>${esc(t("top_you").charAt(0).toUpperCase() + t("top_you").slice(1))} <span class="fx-crowned">👑</span></b><span class="fx-pill">510 XP</span></div>`,
     ];
   };
   tourPlay.fire = (slide, i) => {
