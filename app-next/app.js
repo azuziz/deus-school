@@ -515,7 +515,7 @@
     if (handler) handler(node.dataset, node);
   });
   $("back").addEventListener("click", back);
-  $("streak").addEventListener("click", () => { if (state.me && current() && current().view !== "fire") { haptic("tap"); go("fire"); } });
+  $("streak").addEventListener("click", () => { if (state.me && current() && current().view !== "fire" && current().view !== "tourOne") { haptic("tap"); openFire(); } });
   // Typing an answer: the phone's keyboard takes half the screen, so while an input in an exercise
   // has the focus the card shrinks to its text (CSS #view.session.kb) and stays above the keyboard.
   view.addEventListener("focusin", (event) => {
@@ -740,6 +740,10 @@
 
   // Once, after sparks came: a line on the home screen that leads to how the streak works.
   const FIRE_SEEN_KEY = "deus.fire.seen";
+  /** «Streak and sparks»; the very first time, the streak's intro comes first (over it). */
+  function openFire() {
+    if (!tourFirst("fire", tourFresh("fire"), [{ view: "fire", params: {} }])) go("fire");
+  }
   function fireNews() {
     try { return !localStorage.getItem(FIRE_SEEN_KEY); } catch (e) { return false; }
   }
@@ -815,7 +819,7 @@
       tour: () => go("tour"),
       spr: used("spr", () => go("spr")),
       courses: used("courses", () => go("courses")),
-      fire: () => go("fire"),
+      fire: () => openFire(),
       level: (data) => (data.guest ? go("grammar", { level: data.guest }) : resumeLevel()),
       fb: () => go("fb", { from: "home" }),
       verbs: used("verbs", () => enter("verbs")),
@@ -2477,7 +2481,8 @@
         ${p.certificate ? `<p>${esc(t("cert_yes"))}</p>` : ""}
         ${me.verbs.mistakes.length ? `<button class="btn" data-act="mistakes">${esc(t("mistakes"))}</button>` : ""}
         <button class="btn ghost" data-act="chat">${esc(t("open_chat"))}</button>
-      </div>`;
+      </div>
+      <button class="fb-link fx-how" type="button" data-act="how">${esc(t("fx_how"))}</button>`;
     const here = view.querySelector(".route-row .here");   // a long way (A1 to C1) scrolls: the current level in view
     if (here) here.parentElement.scrollLeft = Math.max(0, here.offsetLeft - (here.parentElement.clientWidth - here.offsetWidth) / 2);
     handlers = {
@@ -2486,6 +2491,7 @@
       continue: resumeLevel,
       level: (data) => go("grammar", { level: data.guest }),
       about: () => go("about"),
+      how: () => go("tourOne", { id: "fire", over: true }),
     };
   };
 
@@ -2731,8 +2737,9 @@
       <div class="intro-blocks">
         ${[["🔥", "fire_how_1"], ["🧊", "fire_how_2"], ["✨", "fire_how_3"], ["💔", "fire_how_4"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`${key}_t`))}</b><p>${esc(t(key, { every, max }))}</p></div></div>`).join("")}
       </div>
-      <button class="btn" data-act="ok">${esc(t("fire_ok"))}</button>`;
-    handlers = { ok: back };
+      <button class="btn" data-act="ok">${esc(t("fire_ok"))}</button>
+      <button class="fb-link fx-how" type="button" data-act="how">${esc(t("fx_how"))}</button>`;
+    handlers = { ok: back, how: () => go("tourOne", { id: "fire", over: true }) };
     try { localStorage.setItem(FIRE_SEEN_KEY, "1"); } catch (e) { /* private mode */ }
   };
 
@@ -3678,6 +3685,7 @@
   function tourFresh(id) {
     if (id === "wk") return wkFresh();
     if (id === "kaskade") return Boolean(state.me.kaskade && Object.values(state.me.kaskade.steps || {}).every((step) => step.state !== "passed" && !step.tries));
+    if (id === "fire") return fireNews();   // never opened «Streak and sparks» on this phone
     return false;
   }
 
@@ -3784,6 +3792,79 @@
           <div class="kkx-card-bar"><span class="wkx-bar"><i style="--v:${(5 / 14) * 100}%"></i></span><em>5/14</em></div></div></div>
         <div class="kkx-bubble tour-in" style="--d:5"><span class="sx-avatar">S</span><p>${esc(t("kk_msg_soon", { n: 3 }))}</p></div>`,
     ];
+  };
+
+  // The streak and progress: a day and its fire, 🧊 until the day's first exercise (and Sophie's
+  // reminder), the sparks, the month and the best streak, the week's medals, the crown. Numbers from the
+  // bot's rules (spark_every, spark_max, crown_run); the people and days are an example.
+  const FX_WEEK = ["f", "f", "f", "f", "f", "f", "f"];
+  const FX_MONTH = "fffff.ffffffsfffffffffff".split("");   // 24 days: 🔥, ✨ (a spark covered it), · (nothing yet)
+  function fxWeekdays() {
+    if (state.lang === "uz") return ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];   // phones often lack Uzbek day names
+    const locale = state.lang === "uz" ? "uz-Latn" : state.lang;
+    return [...Array(7)].map((_, i) => {
+      try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(/\.$/, ""); } catch (e) { return ""; }
+    });
+  }
+  TOUR_SLIDES.fire = (item) => {
+    const game = (state.me.progress && state.me.progress.game) || {};
+    const every = game.spark_every || 7, max = game.spark_max || 5;
+    const crown = (state.me.progress && state.me.progress.medals && state.me.progress.medals.crown_run) || 3;
+    const color = item.from;
+    const head = (kicker, h, body) => `<p class="sx-kicker tour-in" style="color:${color}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const days = fxWeekdays();
+    const strip = (cells, cls) => `<div class="fx-strip ${cls || ""}">${cells.map((kind, i) => `<span class="fx-d ${kind}" style="--i:${i}"><small>${esc(days[i] || "")}</small><em>${kind === "s" ? "✨" : kind === "m" ? "" : "🔥"}</em></span>`).join("")}</div>`;
+    const podium = [[2, 420, 1], [1, 510, 0], [3, 360, 2]];
+    return [
+      // a day, a fire: the week lights up and the number follows
+      `${head(t("wkx_k_day"), t("fx_h_day"), t("fx_b_day"))}
+        <div class="fx-count tour-in" style="--d:3"><span class="fx-flame">🔥</span><b class="fx-n">0</b></div>
+        <div class="tour-in" style="--d:3">${strip(FX_WEEK, "lights")}</div>`,
+      // not yet today: 🧊, Sophie's reminder, one exercise and it burns again
+      `${head(t("fire_how_2_t"), t("fx_h_cold"), t("fx_b_cold"))}
+        <button class="fx-chip tour-in" style="--d:3" type="button" data-act="fxLight" aria-label="${esc(t("fire_title"))}"><span class="fx-ice">🧊 <b>12</b></span><span class="fx-hot">🔥 <b>13</b></span></button>
+        <div class="fx-msg tour-in" style="--d:4"><span class="sx-avatar">S</span><div><p>${esc(t("fx_nudge", { n: 12 }))}</p><span class="fx-msg-btn">${esc(t("fx_nudge_btn"))}</span></div></div>`,
+      // the sparks: a missed day, covered
+      `${head(t("fire_how_3_t"), t("fx_h_spark"), t("fx_b_spark", { every, max }))}
+        <div class="fx-save tour-in" style="--d:3">${strip(["f", "f", "f", "m", "f", "f", "f"], "saved")}</div>
+        <div class="fx-sparks tour-in" style="--d:4"><span>${esc(t("st_sparks"))}</span><div>${Array.from({ length: max }, (_, i) => `<i class="${i < 3 ? "on" : ""}${i === 2 ? " used" : ""}">✨</i>`).join("")}</div></div>`,
+      // the month and the best streak
+      `${head(t("tab_progress"), t("fx_h_month"), t("fx_b_month"))}
+        <div class="fx-month tour-in" style="--d:3">
+          <div class="fx-best"><b>🔥 <span class="fx-rec">0</span></b><small>${esc(t("st_streak_best"))}</small></div>
+          <div class="fx-cal">${days.map((day) => `<span class="fx-wd">${esc(day.slice(0, 2))}</span>`).join("")}${FX_MONTH.map((kind, i) => `<span class="fx-c ${kind === "f" ? "fire" : kind === "s" ? "spark" : "gap"}" style="--i:${i}">${kind === "f" ? "🔥" : kind === "s" ? "✨" : i + 1}</span>`).join("")}</div>
+        </div>`,
+      // the week's top 3 get medals; what an exercise brings
+      `${head(t("top_title"), t("fx_h_top"), t("fx_b_top"))}
+        <div class="fx-podium tour-in" style="--d:3" aria-hidden="true">${podium.map(([place, xp, k]) => `<div class="p${place}" style="--i:${k}"><em>${MEDAL_ICONS[place - 1]}</em><i><b>${place}</b></i><small>${xp} XP</small></div>`).join("")}</div>
+        <div class="fx-xp tour-in" style="--d:4">${[["fx_xp_any", 10], ["fx_xp_80", 15], ["fx_xp_100", 20]].map(([key, xp]) => `<span><small>${esc(t(key))}</small><b>${xp} XP</b></span>`).join("")}</div>`,
+      // three weeks at number 1: a crown
+      `${head(t("fx_k_crown"), t("fx_h_crown", { n: crown }), t("fx_b_crown", { n: crown }))}
+        <div class="fx-run tour-in" style="--d:3">${Array.from({ length: crown }, (_, i) => `<div style="--i:${i}"><small>${esc(t("kk_week", { n: i + 1 }))}</small><em>🥇</em><b>${i + 1}/${crown}</b></div>`).join("")}<span class="fx-crown">👑</span></div>
+        <div class="fx-row tour-in" style="--d:5"><span class="fx-place">1</span><b>${esc(t("top_you").charAt(0).toUpperCase() + t("top_you").slice(1))} <span class="fx-crowned">👑</span></b><span class="fx-pill">510 XP</span></div>`,
+    ];
+  };
+  tourPlay.fire = (slide, i) => {
+    const count = (node, to, step) => {
+      if (!node) return;
+      for (let k = 1; k <= to; k += 1) setTimeout(() => { node.textContent = String(k); }, step(k));
+    };
+    if (i === 1 && !slide.dataset.counted) {   // the number follows the fires of the week
+      slide.dataset.counted = "1";
+      count(slide.querySelector(".fx-n"), 7, (k) => 700 + k * 260);
+    }
+    if (i === 2 && !slide.dataset.lit) {   // the reminder comes, then the fire is lit again
+      slide.dataset.lit = "1";
+      setTimeout(() => { const chip = slide.querySelector(".fx-chip"); if (chip && chip.isConnected) { chip.classList.add("lit"); } }, 2600);
+    }
+    if (i === 4 && !slide.dataset.counted) {   // the record counts up
+      slide.dataset.counted = "1";
+      count(slide.querySelector(".fx-rec"), 23, (k) => 900 + k * 45);
+    }
+  };
+  tourActs.fire = {
+    fxLight: (d, node) => { haptic(node.classList.contains("lit") ? "tap" : "success"); node.classList.toggle("lit"); },
   };
 
   tourPlay.wk = (slide, i) => {
@@ -4845,11 +4926,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.0118a48`;
+      style.href = `${file}.css?v=${version}.25088f6`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.0118a48`;
+      script.src = `${file}.js?v=${version}.25088f6`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
