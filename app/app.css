@@ -996,6 +996,7 @@ body.deck-open { overflow: hidden; }
 
 .wkx-test { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .wkx-test .sx-score { width: 148px; height: 148px; justify-self: auto; }
+.wkx-test .sx-score small { max-width: 88px; font-size: 11px; }
 .wkx-clock { padding: 8px 14px; border-radius: 99px; background: #1c1c1e; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
 .wkx-open { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(48, 209, 88, .12); color: #30d158; font-weight: 800; font-size: 15px; }
 .wkx-open em { font-style: normal; font-size: 20px; }

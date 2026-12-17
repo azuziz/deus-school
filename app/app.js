@@ -1720,7 +1720,7 @@
       </div>
       <button class="fb-link wk-how" type="button" data-act="how">${esc(t("wkx_how"))}</button>`;
     handlers = {
-      how: () => go("tourOne", { id: "wk" }),
+      how: () => go("tourOne", { id: "wk", over: true }),
       level: (data) => go("wkLevel", { level: data.id }),
       soon: () => toast(t("wk_soon")),
       waits: () => toast(t("wk_level_waits", { level: path.label })),
@@ -3585,7 +3585,7 @@
   function tourFirst(id, fresh, path) {
     if (toursSeen.has(id) || !fresh) return false;
     stack.push(...path);
-    go("tourOne", { id, first: true });
+    go("tourOne", { id, over: true });
     return true;
   }
 
@@ -3764,7 +3764,7 @@
     wkxFlip: (d, node) => { haptic("tap"); node.classList.toggle("turned"); },
   };
 
-  VIEWS.tourOne = ({ id, first: firstTime }, entry) => {
+  VIEWS.tourOne = ({ id, over }, entry) => {
     const item = TOUR.find((one) => one.id === id) || TOUR[0];
     title(item.name());
     if (TOUR_SLIDES[item.id]) tourOneSeen(item.id);
@@ -3775,7 +3775,7 @@
         <p class="sx-kicker tour-in" style="--d:1;color:${item.from}">${esc(item.name())}</p>
         <h2 class="tour-in" style="--d:2">${esc(keepDash(t(`tour_${item.id}_line`)))}</h2></div>`;
     const slides = [first, ...own];
-    const open = firstTime ? () => back() : tourOpen(item.id);   // the first time it lies over the function: back is the way in
+    const open = over ? () => back() : tourOpen(item.id);   // over the function itself (its first time, its own link): back is the way in
     const way = open
       ? `<button class="sx-next" type="button" data-act="open">${esc(t("tour_open", { name: item.name() }))}</button>`
       : `<p class="tour-note">${esc(t(item.id === "familie" ? "tour_soon" : "tour_later"))}</p>`;
