@@ -39,7 +39,7 @@
 
   async function loadData() {
     if (data) return data;
-    const get = (name) => fetch(`lid/${name}.json?v=${DATA}.838fd55`).then((response) => {
+    const get = (name) => fetch(`lid/${name}.json?v=${DATA}.0118a48`).then((response) => {
       if (!response.ok) { const error = new Error(`HTTP ${response.status}`); error.status = response.status; throw error; }
       return response.json();
     });
@@ -158,13 +158,13 @@
           <button class="lid-star ${saved ? "on" : ""}" type="button" data-act="star" aria-label="☆">${saved ? "★" : "☆"}</button>
         </div>
         <p class="lid-text">${marked(q.text, words)}</p>
-        ${q.image ? `<img class="lid-img" src="lid/${esc(q.image)}?v=${DATA}.838fd55" alt="">` : ""}
+        ${q.image ? `<img class="lid-img" src="lid/${esc(q.image)}?v=${DATA}.0118a48" alt="">` : ""}
         ${q.credit ? `<small class="lid-credit">${esc(q.credit)}</small>` : ""}
       </div>
       <div class="lid-opts ${pics ? "pics" : ""}">
         ${q.options.map((option, i) => `<button class="lid-opt ${cls(i)} ${picked !== null && picked !== undefined ? "chosen" : ""}" type="button" data-act="pick" data-i="${i}">
           <span class="lid-letter">${"ABCD"[i]}</span>
-          ${pics ? `<img src="lid/${esc(pics[i])}?v=${DATA}.838fd55" alt="${esc(option)}">` : `<span class="lid-o">${marked(option, words)}</span>`}
+          ${pics ? `<img src="lid/${esc(pics[i])}?v=${DATA}.0118a48" alt="${esc(option)}">` : `<span class="lid-o">${marked(option, words)}</span>`}
         </button>`).join("")}
       </div>
       ${tr.en && !plain ? trBlock(tr, !pics) : ""}`;

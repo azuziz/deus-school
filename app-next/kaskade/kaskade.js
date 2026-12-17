@@ -128,8 +128,10 @@
       <section class="kk-tips">
         <h3>${esc(t("kk_tips_title"))}</h3>
         <ul>${["kk_tip_1", "kk_tip_2", "kk_tip_3"].map((key) => `<li>${esc(t(key))}</li>`).join("")}</ul>
-      </section>`;
+      </section>
+      <button class="fb-link kk-how" type="button" data-act="how">${esc(t("kkx_how"))}</button>`;
     C.on({
+      how: () => go("tourOne", { id: "kaskade", over: true }),   // app.js's intro, over the path
       step: (data) => go("kkStep", { step: data.step }),
       locked: (data) => toast(data.opens ? t("kk_locked_week", { day: dayText(data.opens) }) : t("kk_locked")),
     });

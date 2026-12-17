@@ -139,7 +139,7 @@
   // ------------------------------------------------------------------ the data
   async function loadCourse() {
     if (course) return course;
-    const response = await fetch(`familie/course.json?v=${DATA}.838fd55`);
+    const response = await fetch(`familie/course.json?v=${DATA}.0118a48`);
     if (!response.ok) { const error = new Error(`HTTP ${response.status}`); error.status = response.status; throw error; }
     course = await response.json();
     return course;

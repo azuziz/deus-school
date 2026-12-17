@@ -829,7 +829,7 @@
       articles: used("articles", () => openLadder("art")),
       prepositions: used("prepositions", () => openLadder("praep")),
       sophie: used("sophie", () => openChat()),
-      ...Object.fromEntries(COURSES.map((course) => [course.id, () => enter(course.id)])),
+      ...Object.fromEntries(COURSES.map((course) => [course.id, () => { if (!tourFirst(course.id, tourFresh(course.id), [{ view: course.id, params: {} }])) enter(course.id); }])),
     };
   };
 
@@ -3583,7 +3583,7 @@
   /** Opening a function the very first time: its intro comes first, over the function itself (its ✕ and its
    *  last button show the function). Only for someone who hasn't used it yet - `fresh` says so - and once. */
   function tourFirst(id, fresh, path) {
-    if (toursSeen.has(id) || !fresh) return false;
+    if (toursSeen.has(id) || !fresh || !TOUR_SLIDES[id]) return false;
     stack.push(...path);
     go("tourOne", { id, over: true });
     return true;
@@ -3674,6 +3674,13 @@
   const artWord = (text) => `<span class="wkx-w">${text.replace(/^(der|die|das) /, (all, article) => `<i class="art-${article}">${article}</i> `)}</span>`;
   const keepDash = (text) => text.replace(/ ([—–]) /g, "\u00a0$1 ");   // a dash never starts a line
 
+  /** Someone who hasn't used the function yet (its intro comes by itself the first time). */
+  function tourFresh(id) {
+    if (id === "wk") return wkFresh();
+    if (id === "kaskade") return Boolean(state.me.kaskade && Object.values(state.me.kaskade.steps || {}).every((step) => step.state !== "passed" && !step.tries));
+    return false;
+  }
+
   TOUR_SLIDES.wk = () => {
     const wk = state.me.wortkiste || { levels: [], pass: 80 };
     const pass = wk.pass || 80;
@@ -3736,6 +3743,46 @@
           <div class="wkx-day-top"><span>${esc(levels[mine] || "A2.1")} · Lektion 7</span><span class="wkx-fire">🔥 <b>12</b></span></div>
           <span class="wkx-go">▶ ${esc(t("wk_next_task", { task: t("wk_s_blitz") }))}</span>
         </div>`,
+    ];
+  };
+
+  // Kaskade: the 4 weeks, a level (a verb in the test), the Fehlerjagd, the Supertest (its prize stays
+  // Sophie's surprise, as in the chat), the home card and Sophie's reminders. Numbers from the bot's rules.
+  const KKX_VERB = { inf: "gehen", praet: "ging", perf: "ist gegangen", tr: ["to go", "to go", "идти", "идти"] };   // the verbs show ru for uz too
+  const KKX_HUNT = [["bringen", "bringte", "brachte"], ["denken", "hat gedenkt", "hat gedacht"], ["bleiben", "hat geblieben", "ist geblieben"]];
+  TOUR_SLIDES.kaskade = (item) => {
+    const info = state.me.kaskade || {};
+    const rules = info.rules || { L: [15, 80], F: [10, 90], S: [25, 80], seconds: 20 };
+    const color = item.from;
+    const head = (kicker, h, body) => `<p class="sx-kicker tour-in" style="color:${color}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const weeks = [["1", "2", "3", "🎯"], ["4", "5", "6", "🎯"], ["7", "8", "9", "🎯"], ["10", "★"]];
+    const tr = KKX_VERB.tr[LANGS.indexOf(state.lang)] || KKX_VERB.tr[0];
+    let k = 0;
+    return [
+      `${head(t("kkx_k_plan"), t("kkx_h_plan"), t("kkx_b_plan"))}
+        <div class="kkx-weeks">${weeks.map((steps, w) => `<div class="kkx-week tour-in" style="--d:${3 + w * 0.6}">
+          <span>${esc(w === 3 ? t("kk_final_week") : t("kk_week", { n: w + 1 }))}</span>
+          <div>${steps.map((step) => `<i class="${step === "🎯" ? "fj" : step === "★" ? "super" : ""}" style="--i:${k++}">${step}</i>`).join("")}</div></div>`).join("")}
+        </div>`,
+      `${head(t("kkx_k_level"), t("kkx_h_level", { n: rules.L[0], s: rules.seconds }), t("kkx_b_level", { pct: rules.L[1] }))}
+        <div class="kkx-test tour-in" style="--d:3">
+          <div class="kkx-test-top"><b>${KKX_VERB.inf}</b><span class="kkx-secs"><i></i></span></div>
+          ${[["Präteritum", KKX_VERB.praet], ["Perfekt", KKX_VERB.perf], [t("kkx_tr"), tr]].map(([label, value], i) => `<div class="kkx-field" style="--i:${i}">
+            <small>${esc(label)}</small><span><b>${esc(value)}</b><em>✓</em></span></div>`).join("")}
+        </div>`,
+      `${head("Fehlerjagd", t("kkx_h_fj"), t("kkx_b_fj", { pct: rules.F[1] }))}
+        <div class="kkx-hunt">${KKX_HUNT.map(([verb, wrong, right], i) => `<div class="tour-in" style="--d:${3 + i * 0.7};--i:${i}">
+          <span>${verb}</span><s>${wrong}</s><b>${right}</b></div>`).join("")}</div>`,
+      `${head("Supertest", t("kkx_h_super"), t("kkx_b_super", { n: rules.S[0] }))}
+        <div class="kkx-stairs tour-in" style="--d:3" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i class="${i === 13 ? "top" : [3, 7, 11].includes(i) ? "fj" : ""}" style="--i:${i};--h:${16 + i * 6}%"></i>`).join("")}<span class="kkx-gift">🎁</span></div>`,
+      `${head(t("kkx_k_remind"), t("kkx_h_remind"), t("kkx_b_remind"))}
+        <div class="kkx-card tour-in" style="--d:3"><span class="kkx-card-icon">🪜</span><div>
+          <small>DEUS Kaskade · ${esc(t("kk_week_n", { n: 2 }))}</small>
+          <b>${esc(t("kk_msg_going"))}</b>
+          <span>${esc(t("kk_left", { left: `${t("kk_lv_many", { n: 2 })} + Fehlerjagd` }))}</span>
+          <div class="kkx-card-bar"><span class="wkx-bar"><i style="--v:${(5 / 14) * 100}%"></i></span><em>5/14</em></div></div></div>
+        <div class="kkx-bubble tour-in" style="--d:5"><span class="sx-avatar">S</span><p>${esc(t("kk_msg_soon", { n: 3 }))}</p></div>`,
     ];
   };
 
@@ -4772,7 +4819,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 2], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 3], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -4798,11 +4845,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.838fd55`;
+      style.href = `${file}.css?v=${version}.0118a48`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.838fd55`;
+      script.src = `${file}.js?v=${version}.0118a48`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
