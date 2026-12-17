@@ -821,7 +821,7 @@
       verbs: used("verbs", () => enter("verbs")),
       grammar: used("grammar", () => enter("grammar")),
       vocab: () => enter("vocab"),
-      wk: () => enter("wk"),
+      wk: () => { if (!tourFirst("wk", wkFresh(), [{ view: "wk", params: {} }])) enter("wk"); },
       rm: used("rm", () => enter("rm")),
       rmTease: () => go("rmTease"),
       wb: used("wb", () => go("wb")),
@@ -1717,8 +1717,10 @@
           return row("level", { id: level.id }, level.label, t("wk_lessons", { n: level.lessons.length }), `<span class="count">${done}/${level.lessons.length}</span>`,
             { text: level.label.slice(0, 2), cls: done === level.lessons.length ? "ok" : level.id === (path && path.id) ? "gold" : "" });
         }).join("")}
-      </div>`;
+      </div>
+      <button class="fb-link wk-how" type="button" data-act="how">${esc(t("wkx_how"))}</button>`;
     handlers = {
+      how: () => go("tourOne", { id: "wk" }),
       level: (data) => go("wkLevel", { level: data.id }),
       soon: () => toast(t("wk_soon")),
       waits: () => toast(t("wk_level_waits", { level: path.label })),
@@ -3548,18 +3550,43 @@
   let tourSeenFlag = false;
   try { tourSeenFlag = Boolean(localStorage.getItem(TOUR_KEY)); } catch (e) { /* private mode */ }
 
-  /** Another phone may have seen it: Telegram's cloud storage, asked once at the start. */
+  // The functions whose own intro was seen (tourOne): "wk,kaskade" in deus.tours, on the phone and in the cloud.
+  const TOURS_KEY = "deus.tours";
+  const toursSeen = new Set();
+  try { (localStorage.getItem(TOURS_KEY) || "").split(",").filter(Boolean).forEach((id) => toursSeen.add(id)); } catch (e) { /* private mode */ }
+
+  /** Another phone may have seen them: Telegram's cloud storage, asked once at the start. */
   function tourSeenLoad() {
-    if (tourSeenFlag || !cloud) return;
+    if (!cloud) return;
     try {
-      cloud.getItem(TOUR_KEY, (error, value) => {
-        if (error || !value) return;
+      cloud.getItems([TOUR_KEY, TOURS_KEY], (error, values) => {
+        if (error || !values) return;
+        (values[TOURS_KEY] || "").split(",").filter(Boolean).forEach((id) => toursSeen.add(id));
+        try { if (toursSeen.size) localStorage.setItem(TOURS_KEY, [...toursSeen].join(",")); } catch (e) { /* private mode */ }
+        if (tourSeenFlag || !values[TOUR_KEY]) return;
         tourSeenFlag = true;
-        try { localStorage.setItem(TOUR_KEY, value); } catch (e) { /* private mode */ }
+        try { localStorage.setItem(TOUR_KEY, values[TOUR_KEY]); } catch (e) { /* private mode */ }
         const now = current();
         if (now && now.view === "home") show();
       });
     } catch (e) { /* older clients */ }
+  }
+
+  function tourOneSeen(id) {
+    if (toursSeen.has(id)) return;
+    toursSeen.add(id);
+    const value = [...toursSeen].join(",");
+    try { localStorage.setItem(TOURS_KEY, value); } catch (e) { /* private mode */ }
+    try { if (cloud) cloud.setItem(TOURS_KEY, value, () => {}); } catch (e) { /* older clients */ }
+  }
+
+  /** Opening a function the very first time: its intro comes first, over the function itself (its ✕ and its
+   *  last button show the function). Only for someone who hasn't used it yet - `fresh` says so - and once. */
+  function tourFirst(id, fresh, path) {
+    if (toursSeen.has(id) || !fresh) return false;
+    stack.push(...path);
+    go("tourOne", { id, first: true });
+    return true;
   }
 
   function tourSeen() {
@@ -3635,18 +3662,120 @@
   // One function's own intro: slides like the DEUS Sprechen intro, the last one with the way in. Until a
   // function has its slides (steps 3-8 of the roadmap) it is one slide: its picture and its line.
   const TOUR_SLIDES = {};
+  const tourPlay = {};   // id -> (slide node, index): what moves when a slide comes into sight
+  const tourActs = {};   // id -> handlers for taps inside its slides
 
-  VIEWS.tourOne = ({ id }, entry) => {
+  // Wortkiste: the course lesson by lesson, a card, the tasks, the lesson test, the mixes, every day.
+  // The pictures are made of the app's own parts and a real card of A2.1 (das Ende).
+  const WKX_CARD = { de: "das Ende", ex: "Das Ende der Geschichte ist lustig.", tr: ["end", "end", "конец", "oxir, tugash"], ant: "der Anfang", fam: ["enden", "endlich", "das Wochenende"] };
+  const WKX_TASKS = ["cards", "links", "rev", "articles", "blitz", "typing"];
+  const wkFresh = () => Boolean(state.me.student && state.me.wortkiste
+    && !state.me.wortkiste.levels.some((level) => level.lessons.some((lesson) => lesson.passed || Object.keys(lesson.best || {}).length)));
+  const artWord = (text) => `<span class="wkx-w">${text.replace(/^(der|die|das) /, (all, article) => `<i class="art-${article}">${article}</i> `)}</span>`;
+  const keepDash = (text) => text.replace(/ ([—–]) /g, "\u00a0$1 ");   // a dash never starts a line
+
+  TOUR_SLIDES.wk = () => {
+    const wk = state.me.wortkiste || { levels: [], pass: 80 };
+    const pass = wk.pass || 80;
+    const total = wk.levels.reduce((sum, level) => sum + level.lessons.length, 0) || 152;
+    const levels = wk.levels.length ? wk.levels.map((level) => level.label) : ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1"];
+    const path = state.me.progress && state.me.progress.path;
+    const mine = Math.max(0, levels.indexOf(path && path.label) >= 0 ? levels.indexOf(path.label) : 2);
+    const head = (kicker, h, body, color) => `<p class="sx-kicker tour-in" style="color:${color || "#ffb547"}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const lessonRow = (n, state_, d, extra) => `<div class="wkx-row ${state_} tour-in" style="--d:${d}">
+        <em>${state_ === "ok" ? "✓" : state_ === "locked" ? "🔒" : n}</em><span>Lektion ${n}</span>${extra || ""}</div>`;
+    const tr = WKX_CARD.tr[LANGS.indexOf(state.lang)] || WKX_CARD.tr[0];
+    const mins = (n) => t("wkx_min", { m: wkMinutes(n) });
+    const dots = (k) => `<span class="wkx-dots">${[0, 1, 2].map((i) => `<i style="--i:${k * 4 + i}"></i>`).join("")}</span>`;
+    return [
+      // the course, lesson by lesson
+      `${head(t("wkx_k_path"), t("wkx_h_path"), t("wkx_b_path", { n: total, p: pass }))}
+        <div class="wkx-levels tour-in" style="--d:3">${levels.map((label, i) => `<span class="${i < mine ? "done" : i === mine ? "on" : ""}">${esc(label)}</span>`).join("")}</div>
+        <div class="wkx-list">
+          ${lessonRow(5, "ok", 4, `<b class="wkx-pill">92 %</b>`)}
+          ${lessonRow(6, "ok", 5, `<b class="wkx-pill">85 %</b>`)}
+          ${lessonRow(7, "now", 6, `<span class="wkx-bar"><i style="--v:50%"></i></span><small>3/6</small>`)}
+          ${lessonRow(8, "locked", 7)}
+        </div>`,
+      // a card, turned by itself once and then on a tap
+      `${head(t("wk_s_cards"), t("wkx_h_card"), t("wkx_b_card"))}
+        <button class="wkx-card tour-in" style="--d:3" type="button" data-act="wkxFlip" aria-label="${esc(t("wkx_tap"))}">
+          <span class="wkx-face front"><b>${artWord(WKX_CARD.de)}</b><small>${esc(t("wkx_tap"))}</small></span>
+          <span class="wkx-face back"><b>${artWord(WKX_CARD.de)}</b><span class="wkx-tr">${esc(tr)}</span>
+            <span class="wkx-ex">${esc(WKX_CARD.ex)}</span>
+            <span class="wkx-rel"><em>${esc(t("wk_ant"))}</em>${artWord(WKX_CARD.ant)}</span>
+            <span class="wkx-rel"><em>${esc(t("wk_fam"))}</em>${WKX_CARD.fam.map(artWord).join("<i class=\"wkx-sep\">·</i>")}</span></span>
+        </button>`,
+      // the tasks, from meeting a word to writing it
+      `${head(t("wk_tasks_title"), t("wkx_h_tasks"), t("wkx_b_tasks"))}
+        <ol class="wkx-tasks">${WKX_TASKS.map((step, i) => `<li class="tour-in" style="--d:${3 + i * 0.5};--i:${i}"><em>${WK_ICON[step]}</em><span>${esc(t(`wk_s_${step}`))}</span><i class="wkx-tick">✓</i></li>`).join("")}</ol>
+        <div class="wkx-total tour-in" style="--d:6"><span>${esc(t("wk_tasks_title"))}</span><b class="wkx-count">0/6</b><span class="wkx-bar"><i></i></span></div>`,
+      // the lesson test
+      `${head(t("wk_s_test"), t("wkx_h_test", { m: WK_TEST_SECONDS / 60 }), t("wkx_b_test"))}
+        <div class="wkx-test tour-in" style="--d:3">
+          <div class="sx-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <div><b>84 %</b><small>${esc(t("wkx_passed"))}</small></div></div>
+          <span class="wkx-clock">⏱ <b class="wkx-time">3:00</b></span>
+        </div>
+        <div class="wkx-open tour-in" style="--d:5"><em>🔓</em><span>${esc(t("wkx_unlocked", { name: "Lektion 8" }))}</span></div>`,
+      // the mixes and the final test
+      `${head(t("wkx_k_mix"), t("wkx_h_mix"), t("wkx_b_mix"))}
+        <div class="wkx-way tour-in" style="--d:3">
+          ${dots(0)}<span class="wkx-stop" style="--i:3"><em>🔀</em></span>
+          ${dots(1)}<span class="wkx-stop" style="--i:7"><em>🔀</em></span>
+          ${dots(2)}<span class="wkx-stop end" style="--i:11"><em>🏁</em></span>
+        </div>
+        <div class="wkx-legend tour-in" style="--d:4">
+          <div><em>🔀</em><b>${esc(t("wk_mix_title"))}</b><small>15 · ${esc(mins(15))}</small></div>
+          <div><em>🏁</em><b>${esc(t("wk_s_final"))}</b><small>20 · ${esc(mins(20))}</small></div>
+        </div>`,
+      // every day: one tap back to where you stopped
+      `${head(t("wkx_k_day"), t("wkx_h_day"), t("wkx_b_day"))}
+        <div class="wkx-day tour-in" style="--d:3">
+          <div class="wkx-day-top"><span>${esc(levels[mine] || "A2.1")} · Lektion 7</span><span class="wkx-fire">🔥 <b>12</b></span></div>
+          <span class="wkx-go">▶ ${esc(t("wk_next_task", { task: t("wk_s_blitz") }))}</span>
+        </div>`,
+    ];
+  };
+
+  tourPlay.wk = (slide, i) => {
+    if (i === 2 && !slide.dataset.flipped) {   // the card turns once by itself
+      slide.dataset.flipped = "1";
+      setTimeout(() => { const card = slide.querySelector(".wkx-card"); if (card) card.classList.add("turned"); }, 1100);
+    }
+    if (i === 3 && !slide.dataset.counted) {   // the tasks tick one after another, the count follows
+      slide.dataset.counted = "1";
+      const count = slide.querySelector(".wkx-count");
+      WKX_TASKS.forEach((_, k) => setTimeout(() => { if (count) count.textContent = `${k + 1}/6`; }, 900 + k * 260));
+    }
+    if (i === 4 && !slide.dataset.timed) {   // the clock runs a little
+      slide.dataset.timed = "1";
+      const clock = slide.querySelector(".wkx-time");
+      let left = WK_TEST_SECONDS;
+      const tick = setInterval(() => {
+        if (!clock || !clock.isConnected || left <= WK_TEST_SECONDS - 19) { clearInterval(tick); return; }
+        left -= 1;
+        clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      }, 110);
+    }
+  };
+  tourActs.wk = {
+    wkxFlip: (d, node) => { haptic("tap"); node.classList.toggle("turned"); },
+  };
+
+  VIEWS.tourOne = ({ id, first: firstTime }, entry) => {
     const item = TOUR.find((one) => one.id === id) || TOUR[0];
     title(item.name());
+    if (TOUR_SLIDES[item.id]) tourOneSeen(item.id);
     view.className = "deck-view";
     document.body.classList.add("deck-open");
     const own = TOUR_SLIDES[item.id] ? TOUR_SLIDES[item.id](item) : [];
     const first = `<div class="tour-one">${tourIcon(item, "big tour-in")}
         <p class="sx-kicker tour-in" style="--d:1;color:${item.from}">${esc(item.name())}</p>
-        <h2 class="tour-in" style="--d:2">${esc(t(`tour_${item.id}_line`))}</h2></div>`;
+        <h2 class="tour-in" style="--d:2">${esc(keepDash(t(`tour_${item.id}_line`)))}</h2></div>`;
     const slides = [first, ...own];
-    const open = tourOpen(item.id);
+    const open = firstTime ? () => back() : tourOpen(item.id);   // the first time it lies over the function: back is the way in
     const way = open
       ? `<button class="sx-next" type="button" data-act="open">${esc(t("tour_open", { name: item.name() }))}</button>`
       : `<p class="tour-note">${esc(t(item.id === "familie" ? "tour_soon" : "tour_later"))}</p>`;
@@ -3664,6 +3793,7 @@
       at = i;
       all[i].classList.add("on");
       all[i].querySelectorAll(".tour-in").forEach((node) => node.classList.add("on"));
+      if (tourPlay[item.id]) tourPlay[item.id](all[i], i);
       const dots = $("tourDots");
       if (dots) dots.querySelectorAll("i").forEach((dot, k) => dot.classList.toggle("on", k === i));
       $("tourNext").hidden = i === slides.length - 1;
@@ -3679,6 +3809,7 @@
       next: () => { haptic("tap"); track.scrollTo({ left: Math.min(slides.length - 1, at + 1) * track.clientWidth, behavior: "smooth" }); },
       open: () => { haptic("tap"); if (open) open(); },
       close: () => { haptic("tap"); back(); },
+      ...(tourActs[item.id] || {}),
     };
   };
 
