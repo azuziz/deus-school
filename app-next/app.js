@@ -905,7 +905,7 @@
         ${row("familie", {}, "DEUS Familie", t("dc_fam_sub"), "", { text: "👪" })}
       </div>`;
     handlers = {
-      lid: () => enter("lid"),
+      lid: () => { if (!tourFirst("lid", tourFresh("lid"), [{ view: "lid", params: {} }])) enter("lid"); },
       // the course's files are loaded only for those it is open to (the teacher, for now)
       familie: () => { if (COURSES.some((course) => course.id === "familie")) enter("familie"); else { haptic("tap"); toast(t("dc_fam_toast")); } },
     };
@@ -3686,6 +3686,7 @@
     if (id === "wk") return wkFresh();
     if (id === "kaskade") return Boolean(state.me.kaskade && Object.values(state.me.kaskade.steps || {}).every((step) => step.state !== "passed" && !step.tries));
     if (id === "fire") return fireNews();   // never opened «Streak and sparks» on this phone
+    if (id === "lid") return Boolean(state.me.lid && state.me.lid.open && !state.me.lid.land);   // open, no Bundesland chosen yet
     return false;
   }
 
@@ -3890,6 +3891,149 @@
   };
   tourActs.wk = {
     wkxFlip: (d, node) => { haptic("tap"); node.classList.toggle("turned"); },
+  };
+
+  // Leben in Deutschland: the test in three numbers, your Bundesland (300 + 10), the words and the
+  // translation, practice (mistakes come back), the exam simulation, what you know. The questions are
+  // real ones of the BAMF catalogue (lid/questions.json, translations.json), copied here so the intro
+  // needs none of the course's files (it is also shown to those the course isn't open for yet).
+  const LIDX_WORDS = {
+    text: "In Deutschland dürfen Menschen offen etwas gegen die Regierung sagen, weil\u00a0…",
+    words: [["offen", "openly", "открыто"], ["Regierung", "government", "правительство"]],
+    tr: { en: "In Germany, people may openly say things against the government because\u00a0…", ru: "В Германии люди могут открыто высказываться против правительства, потому что\u00a0…" },
+  };
+  const LIDX_PICK = { text: "Wie viele Bundesländer hat die Bundesrepublik Deutschland?", options: ["14", "15", "16", "17"], key: 2, wrong: 1 };
+  const LIDX_LANDS = [["by", "Bayern"], ["be", "Berlin"], ["bb", "Brandenburg"], ["hb", "Bremen"], ["hh", "Hamburg"], ["he", "Hessen"], ["nw", "Nordrhein-Westfalen"], ["sn", "Sachsen"]];
+  const LIDX_EXAMS = [14, 23, 31];   // three exam simulations, an example: the first not yet passed
+  const LIDX_EXAM = "111111011111111111111110111111111";   // 31 of 33 answered right in the exam picture: 0 = wrong
+  const lidxTr = () => (["ru", "uz"].includes(state.lang) ? "ru" : "en");   // like the course: Russian for ru/uz, else English
+  TOUR_SLIDES.lid = (item) => {
+    const color = item.from;
+    const head = (kicker, h, body) => `<p class="sx-kicker tour-in" style="color:${color}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const lid = state.me.lid || {};
+    const land = LIDX_LANDS.find(([code]) => code === lid.land) || LIDX_LANDS[1];
+    const near = (() => {   // the chosen Bundesland with one before and one after it, like the list in the course
+      const i = Math.max(1, Math.min(LIDX_LANDS.length - 2, LIDX_LANDS.indexOf(land)));
+      return LIDX_LANDS.slice(i - 1, i + 2);
+    })();
+    const tr = lidxTr();
+    let text = esc(LIDX_WORDS.text);
+    LIDX_WORDS.words.forEach(([de], k) => { text = text.replace(de, `<button class="lidx-w" type="button" data-act="lidxWord" data-k="${k}">${de}</button>`); });
+    const pass = LIDX_EXAM.split("").filter((one) => one === "1").length;
+    return [
+      // the test: 33 questions, 60 minutes, 17 to pass
+      `${head(t("lidx_k_test"), t("lidx_h_test"), t("lidx_b_test"))}
+        <div class="lidx-nums tour-in" style="--d:3">${[[33, "lidx_n_q", ""], [60, "lidx_n_min", ""], [17, "lidx_n_pass", "ok"]].map(([n, key, cls], i) => `
+          <div class="${cls}" style="--i:${i}"><b class="lidx-count" data-to="${n}">${n}</b><small>${esc(t(key))}</small></div>`).join("")}</div>`,
+      // your Bundesland: 300 + 10 = 310
+      `${head(t("lid_land"), t("lidx_h_land"), t("lidx_b_land"))}
+        <div class="lidx-sum tour-in" style="--d:3"><span style="--i:0"><b>300</b></span><i style="--i:1">+</i><span class="land" style="--i:2"><b>10</b></span><i style="--i:3">=</i><span class="all" style="--i:4"><b>310</b></span></div>
+        <div class="lidx-lands tour-in" style="--d:4">${near.map(([code, name]) => `<div class="${code === land[0] ? "on" : ""}"><em>${code.toUpperCase()}</em><span>${esc(name)}</span><i>✓</i></div>`).join("")}</div>`,
+      // the words: tap one, or translate the whole question
+      `${head(t("lid_translate"), t("lidx_h_words"), t("lidx_b_words"))}
+        <div class="lidx-q tour-in" style="--d:3">
+          <span class="lidx-tag">${esc(t("lid_q_no", { n: 1 }))}</span>
+          <p class="lidx-text">${text}</p>
+          <div class="lidx-pop" hidden></div>
+          <div class="lidx-tr"><span class="lidx-chip">🌐 ${esc(t("lid_translate"))}</span><span class="lidx-chip small${tr === "en" ? " on" : ""}">EN</span><span class="lidx-chip small${tr === "ru" ? " on" : ""}">RU</span></div>
+          <p class="lidx-tr-body">${esc(LIDX_WORDS.tr[tr])}</p>
+        </div>`,
+      // practice: a round of 10; a mistake comes back
+      `${head(t("lid_practice"), t("lidx_h_practice"), t("lidx_b_practice"))}
+        <div class="lidx-q tour-in" style="--d:3">
+          <p class="lidx-text">${esc(LIDX_PICK.text)}</p>
+          <div class="lidx-opts">${LIDX_PICK.options.map((option, i) => `<button class="lidx-opt" type="button" data-act="lidxPick" data-i="${i}"><em>${"ABCD"[i]}</em><span>${option}</span></button>`).join("")}</div>
+        </div>
+        <div class="lidx-rows tour-in" style="--d:4">
+          <div class="lidx-row wrong"><em>✗</em><span>${esc(t("lid_wrong"))}</span><b class="lidx-pill red">3</b></div>
+          <div class="lidx-row"><em>⭐</em><span>${esc(t("lid_saved"))}</span><b class="lidx-pill">5</b></div>
+        </div>`,
+      // the exam simulation: German only, the clock, the overview, the result
+      `${head(t("lid_exam"), t("lidx_h_exam"), t("lidx_b_exam"))}
+        <div class="lidx-exam tour-in" style="--d:3">
+          <div class="lidx-exam-top"><span class="lidx-of"><b class="lidx-at">1</b> / 33</span><span class="lidx-clock">⏱ <b>60:00</b></span></div>
+          <div class="lidx-grid">${LIDX_EXAM.split("").map((one, i) => `<i class="${one === "1" ? "ok" : "no"}" style="--i:${i}"></i>`).join("")}</div>
+          <div class="lidx-result"><b>${pass}/33</b><span>${esc(t("lidx_passed"))} ✓</span></div>
+        </div>`,
+      // what you know: learned, the exams
+      `${head(t("lid_stats"), t("lidx_h_stats"), t("lidx_b_stats"))}
+        <div class="lidx-progress tour-in" style="--d:3">
+          <div><b>${esc(t("lid_learned", { n: 0, total: 310 })).replace(/\b0\b/, '<span class="lidx-learned">0</span>')}</b><em class="lidx-pct">0%</em></div>
+          <span class="wkx-bar"><i style="--v:${(286 / 310) * 100}%"></i></span>
+        </div>
+        <div class="lidx-exams tour-in" style="--d:4"><small>${esc(t("lid_st_exams"))}</small>
+          <div>${LIDX_EXAMS.map((n, i) => `<span class="${n >= 17 ? "ok" : ""}" style="--i:${i};--h:${Math.round((n / 33) * 84)}px"><i></i><b>${n}/33</b></span>`).join("")}</div></div>`,
+    ];
+  };
+  tourPlay.lid = (slide, i) => {
+    const count = (node, to, ms, unit) => {
+      if (!node) return;
+      const steps = Math.min(to, 30);
+      for (let k = 1; k <= steps; k += 1) setTimeout(() => { if (node.isConnected) node.textContent = `${Math.round((to * k) / steps)}${unit || ""}`; }, ms(k, steps));
+    };
+    if (i === 1 && !slide.dataset.played) {   // the three numbers count up
+      slide.dataset.played = "1";
+      slide.querySelectorAll(".lidx-count").forEach((node, k) => { node.textContent = "0"; count(node, Number(node.dataset.to), (s, all) => 600 + k * 250 + (s / all) * 900); });
+    }
+    if (i === 3 && !slide.dataset.played) {   // a word explains itself, then the whole question
+      slide.dataset.played = "1";
+      setTimeout(() => { const word = slide.querySelector('.lidx-w[data-k="1"]'); if (word && word.isConnected && !slide.querySelector(".lidx-pop:not([hidden])")) lidxWord(word); }, 1300);
+      setTimeout(() => { const q = slide.querySelector(".lidx-q"); if (q && q.isConnected) q.classList.add("open"); }, 2900);
+    }
+    if (i === 4 && !slide.dataset.played) {   // someone answers 15: wrong, 16 lights up, the mistake goes to its list
+      slide.dataset.played = "1";
+      setTimeout(() => { const q = slide.querySelector(".lidx-opts"); if (q && q.isConnected && !q.classList.contains("done")) lidxPick(q, LIDX_PICK.wrong); }, 1400);
+    }
+    if (i === 5 && !slide.dataset.played) {   // the exam: the clock runs, the questions fill, the result
+      slide.dataset.played = "1";
+      const clock = slide.querySelector(".lidx-clock b"), at = slide.querySelector(".lidx-at");
+      let left = 3600;
+      const tick = setInterval(() => {
+        if (!clock.isConnected || left <= 3600 - 33 * 47) { clearInterval(tick); return; }
+        left -= 47;
+        clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+        if (at) at.textContent = String(Math.min(33, Math.round((3600 - left) / 47)));
+      }, 70);
+    }
+    if (i === 6 && !slide.dataset.played) {   // learned counts up to 286
+      slide.dataset.played = "1";
+      count(slide.querySelector(".lidx-learned"), 286, (s, all) => 700 + (s / all) * 1000);
+      count(slide.querySelector(".lidx-pct"), 92, (s, all) => 700 + (s / all) * 1000, "%");
+    }
+  };
+  /** A word's meaning in a bubble under the question text, like in the course. */
+  function lidxWord(node) {
+    const q = node.closest(".lidx-q"), pop = q && q.querySelector(".lidx-pop");
+    if (!pop) return;
+    const [de, en, ru] = LIDX_WORDS.words[Number(node.dataset.k)];
+    const tr = lidxTr();
+    q.querySelectorAll(".lidx-w").forEach((one) => one.classList.toggle("on", one === node));
+    pop.innerHTML = `<b>${esc(de)}</b><span>${esc(tr === "ru" ? ru : en)}</span><small>${tr === "ru" ? "EN" : "RU"}: ${esc(tr === "ru" ? en : ru)}</small>`;
+    pop.hidden = false;
+    pop.classList.remove("in");
+    void pop.offsetWidth;
+    pop.classList.add("in");
+  }
+  /** An answer: right is green, a wrong one red with the right one green next to it. */
+  function lidxPick(opts, i) {
+    opts.classList.add("done");
+    opts.querySelectorAll(".lidx-opt").forEach((node, k) => {
+      node.classList.toggle("right", k === LIDX_PICK.key);
+      node.classList.toggle("wrong", k === i && k !== LIDX_PICK.key);
+    });
+    const rows = opts.closest(".sx-inner").querySelector(".lidx-row.wrong");
+    if (rows) rows.classList.toggle("bump", i !== LIDX_PICK.key);
+    const pill = rows && rows.querySelector(".lidx-pill");
+    if (pill) pill.textContent = i === LIDX_PICK.key ? "3" : "4";
+  }
+  tourActs.lid = {
+    lidxWord: (d, node) => { haptic("tap"); lidxWord(node); },
+    lidxPick: (d, node) => {
+      const opts = node.closest(".lidx-opts"), i = Number(d.i);
+      haptic(i === LIDX_PICK.key ? "success" : "error");
+      lidxPick(opts, i);
+    },
   };
 
   VIEWS.tourOne = ({ id, over }, entry) => {
@@ -4900,7 +5044,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 3], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 5], kaskade: ["kaskade/kaskade", 3], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -4926,11 +5070,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.25088f6`;
+      style.href = `${file}.css?v=${version}.0e16b6a`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.25088f6`;
+      script.src = `${file}.js?v=${version}.0e16b6a`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
