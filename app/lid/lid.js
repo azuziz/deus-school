@@ -228,6 +228,8 @@
 
   // ------------------------------------------------------------------ the course's home
   const VIEWS = {};
+  /** «How this course works»: app.js's intro (TOUR_SLIDES.lid). An app.js without it: nothing. */
+  const how = () => (t("lidx_how") !== "lidx_how" ? `<button class="fb-link lid-how" type="button" data-act="how">${esc(t("lidx_how"))}</button>` : "");
   const big = (act, cls, icon, name, sub) => `<button class="btn lid-big ${cls}" type="button" data-act="${act}">
       <span class="lid-big-icon">${icon}</span><span class="lid-big-text"><b>${esc(name)}</b><small>${esc(sub)}</small></span></button>`;
 
@@ -262,7 +264,8 @@
           ${row("landBlock", {}, landName(mine.land), t("lid_land_sub"), `<span class="count">${landQuestions(mine.land).filter(isLearned).length}/10</span>`, { text: "🏛" })}
           ${row("stats", {}, t("lid_stats"), t("lid_stats_sub"), "", { text: "📊" })}
           ${row("about", {}, t("lid_about"), t("lid_about_sub"), "", { text: "ℹ" })}
-        </div>`;
+        </div>
+        ${how()}`;
       C.on({
         land: () => go("lidLand"),
         practice: () => go("lidPlay", { kind: "mix" }),
@@ -273,6 +276,7 @@
         landBlock: () => go("lidPlay", { kind: "land" }),
         stats: () => go("lidStats"),
         about: () => go("lidAbout"),
+        how: () => go("tourOne", { id: "lid", over: true }),   // app.js's intro, over the course
       });
     });
   };
@@ -297,13 +301,14 @@
         </ul>
       </section>
       <small class="lid-credit">${esc(t("lid_source"))}</small>
+      ${mode === "locked" ? how() : ""}
       ${mode === "first" ? `<button class="btn" data-act="land">${esc(t("lid_start"))}</button>` : ""}
       ${mode === "locked" ? `<div class="lock">
         <div class="lock-icon">🔒</div>
         <p><b>${esc(t("lid_locked"))}</b></p>
         <button class="btn" data-act="get">${esc(t("lid_get"))}</button>
       </div>` : ""}`;
-    C.on({ land: () => go("lidLand"), get: () => C.writeTeacher(t("lid_msg")) });
+    C.on({ land: () => go("lidLand"), get: () => C.writeTeacher(t("lid_msg")), how: () => go("tourOne", { id: "lid", over: true }) });
   }
 
   VIEWS.lidAbout = (params, entry) => {
