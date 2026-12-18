@@ -907,7 +907,7 @@
     handlers = {
       lid: () => { if (!tourFirst("lid", tourFresh("lid"), [{ view: "lid", params: {} }])) enter("lid"); },
       // the course's files are loaded only for those it is open to (the teacher, for now)
-      familie: () => { if (COURSES.some((course) => course.id === "familie")) enter("familie"); else { haptic("tap"); toast(t("dc_fam_toast")); } },
+      familie: () => { if (COURSES.some((course) => course.id === "familie")) enter("familie"); else { haptic("tap"); go("tourOne", { id: "familie" }); } },   // closed: what is coming
     };
   };
 
@@ -4034,6 +4034,143 @@
       haptic(i === LIDX_PICK.key ? "success" : "error");
       lidxPick(opts, i);
     },
+  };
+
+  // DEUS Familie: told to the student, whose parents and grandparents the course is for - what it is for,
+  // in their language, the slow sound (real, from familie/audio), a 7-minute lesson, the voice message the
+  // family gets, the 15 topics. Words, sounds and pictures are the course's own (familie/course.json, img/).
+  const FMX_LANGS = [["ru", "🇷🇺", "Русский"], ["uz", "🇺🇿", "O'zbekcha"], ["uzc", "🇺🇿", "Ўзбекча"]];
+  const FMX_BITTE = {
+    de: "Bitte!",
+    tr: { ru: "Пожалуйста!", uz: "Iltimos! Marhamat!", uzc: "Илтимос! Марҳамат!" },
+    hint: { ru: "Би́тте", uz: "Bítte", uzc: "Би́тте" },
+    note: {
+      ru: "Одно слово на три случая: когда просите, когда подаёте что-то и в ответ на «спасибо».",
+      uz: "Bitta so'z uch holatda: biror narsa so'raganda, berganda va «rahmat»ga javoban.",
+      uzc: "Битта сўз уч ҳолатда: бирор нарса сўраганда, берганда ва «раҳмат»га жавобан.",
+    },
+  };
+  const FMX_MORGEN = { de: "Guten Morgen!", a: "93fe1340adb54afc", hint: { ru: "Гу́тен мо́рген", uz: "Gúten mórgen" }, tr: { ru: "Доброе утро!", uz: "Xayrli tong!" } };
+  const FMX_KOCHEN = { de: "Was kochen wir heute?", a: "cdb18ca1c2d09c1d" };
+  const FMX_PICS = [["baeckerei", 0], ["apotheke", 1], ["haltestelle", 2], ["taxi", 3]];
+  const FMX_STEPS = [["🎬", "fmx_s_scene"], ["📘", "fmx_s_words"], ["✍️", "fmx_s_tasks"], ["🗣", "fmx_s_say"], ["✅", "fmx_s_test"], ["💌", "fmx_s_family"]];
+  const FMX_TOPICS = [   // the course map (src/familie/data/plan.py): German, Russian, Uzbek
+    ["Los geht's!", "Начало", "Boshlanish"], ["Wenn es schwer wird", "Если трудно", "Qiyin bo'lsa"], ["Meine Familie", "Моя семья", "Mening oilam"],
+    ["Zahlen bis 20", "Числа до 20", "20 gacha sonlar"], ["Ankunft", "Прилёт", "Yetib kelish"], ["Einkaufen", "Покупки", "Xarid"],
+    ["Café und Restaurant", "Кафе и ресторан", "Kafe va restoran"], ["Uhrzeit", "Время", "Vaqt"], ["Unterwegs", "В дороге", "Yo'lda"],
+    ["Gesundheit", "Здоровье", "Sog'liq"], ["Zahlen bis 100", "Числа до 100", "100 gacha sonlar"], ["Kontakte", "Общение", "Muloqot"],
+    ["Freizeit", "Свободное время", "Bo'sh vaqt"], ["Zuhause", "Дома", "Uyda"], ["Papiere", "Документы", "Hujjatlar"],
+  ];
+  const FMX_WAVE = [35, 60, 85, 50, 95, 70, 40, 75, 100, 55, 45, 80, 65, 35, 70, 90, 50, 30, 60, 40];
+  const fmxOwn = () => (state.lang === "uz" ? "uz" : "ru");   // the hint and meaning shown on the sound slide
+  const fmxPlayer = typeof Audio === "function" ? new Audio() : null;
+  let fmxNow = null;   // the button that is playing
+  /** A real sound of the course: ▶ normal, 🐢 slow; the button shows it is playing until it ends. */
+  function fmxPlay(node, key, slow) {
+    if (!fmxPlayer) return;
+    const done = () => { if (fmxNow) fmxNow.classList.remove("playing"); fmxNow = null; };
+    done();
+    try { fmxPlayer.pause(); } catch (e) { /* nothing playing */ }
+    fmxNow = node;
+    node.classList.add("playing");
+    fmxPlayer.onended = fmxPlayer.onerror = done;
+    fmxPlayer.src = `familie/audio/${key}${slow ? "s" : ""}.mp3`;
+    const started = fmxPlayer.play();
+    if (started && started.catch) started.catch(done);
+  }
+  /** The language card shows one of the course's three languages. */
+  function fmxLang(card, code) {
+    card.querySelectorAll(".fmx-lang").forEach((node) => node.classList.toggle("on", node.dataset.code === code));
+    const set = (sel, text) => { const node = card.querySelector(sel); if (node) node.textContent = text; };
+    set(".fmx-hint", FMX_BITTE.hint[code]);
+    set(".fmx-mean", FMX_BITTE.tr[code]);
+    set(".fmx-note", FMX_BITTE.note[code]);
+    const body = card.querySelector(".fmx-word-body");
+    if (body) { body.classList.remove("in"); void body.offsetWidth; body.classList.add("in"); }
+  }
+  const fmxVoice = (phrase, k) => `<div class="fmx-msg in" style="--i:${k}">
+      <button class="fmx-voice" type="button" data-act="fmxVoice" data-k="${k}" aria-label="▶ ${esc(phrase.de)}">
+        <span class="fmx-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="fmx-wave" aria-hidden="true">${FMX_WAVE.map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join("")}</span>
+        <small>0:0${k ? 2 : 1}</small>
+      </button>
+      <p>${esc(phrase.de)}</p></div>`;
+  TOUR_SLIDES.familie = (item) => {
+    const color = item.from;
+    const head = (kicker, h, body) => `<p class="sx-kicker tour-in" style="color:${color}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const own = fmxOwn();
+    const start = state.lang === "uz" ? "uz" : "ru";
+    const topicCol = state.lang === "ru" ? 1 : state.lang === "uz" ? 2 : 0;
+    return [
+      // what it is for: life in Germany, with the course's own pictures
+      `${head(t("fmx_k_who"), t("fmx_h_who"), t("fmx_b_who"))}
+        <div class="fmx-pics tour-in" style="--d:3">${FMX_PICS.map(([name, i]) => `<img src="familie/img/${name}.svg" alt="" style="--i:${i}" loading="lazy">`).join("")}</div>`,
+      // in their language: Russian, Uzbek in Latin or Cyrillic letters (tap to switch)
+      `${head(t("fmx_k_lang"), t("fmx_h_lang"), t("fmx_b_lang"))}
+        <div class="fmx-card fmx-langcard tour-in" style="--d:3">
+          <div class="fmx-langs">${FMX_LANGS.map(([code, flag, name]) => `<button class="fmx-lang${code === start ? " on" : ""}" type="button" data-act="fmxLang" data-code="${code}"><span>${flag}</span>${esc(name)}</button>`).join("")}</div>
+          <div class="fmx-word-body">
+            <b class="fmx-de">${esc(FMX_BITTE.de)}</b>
+            <span class="fmx-hint">${esc(FMX_BITTE.hint[start])}</span>
+            <span class="fmx-mean">${esc(FMX_BITTE.tr[start])}</span>
+            <p class="fmx-note">${esc(FMX_BITTE.note[start])}</p>
+          </div>
+        </div>`,
+      // the sound: ▶ and the slow 🐢, real
+      `${head(t("fmx_k_sound"), t("fmx_h_sound"), t("fmx_b_sound"))}
+        <div class="fmx-card fmx-sound tour-in" style="--d:3">
+          <button class="fmx-say" type="button" data-act="fmxPlay" data-slow="0"><b class="fmx-de">${esc(FMX_MORGEN.de)}</b></button>
+          <span class="fmx-hint">${esc(FMX_MORGEN.hint[own])}</span>
+          <span class="fmx-mean">${esc(FMX_MORGEN.tr[own])}</span>
+          <div class="fmx-btns">
+            <button class="fmx-btn" type="button" data-act="fmxPlay" data-slow="0" aria-label="▶"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            <button class="fmx-btn slow" type="button" data-act="fmxPlay" data-slow="1" aria-label="🐢"><span>🐢</span></button>
+          </div>
+        </div>`,
+      // a lesson: 7 minutes, six parts
+      `${head(t("fmx_k_lesson"), t("fmx_h_lesson"), t("fmx_b_lesson"))}
+        <div class="fmx-steps tour-in" style="--d:3">${FMX_STEPS.map(([icon, key], i) => `<span style="--i:${i}"><em>${icon}</em><b>${esc(t(key))}</b><i>✓</i></span>`).join("")}</div>`,
+      // the family: a voice message in German, then another, then the answer
+      `${head(t("fmx_s_family"), t("fmx_h_family"), t("fmx_b_family"))}
+        <div class="fmx-chat tour-in" style="--d:3">
+          <div class="fmx-chat-top"><span class="fmx-ava">${esc(t("fmx_mom").charAt(0))}</span><b>${esc(t("fmx_mom"))}</b></div>
+          ${fmxVoice(FMX_MORGEN, 0)}${fmxVoice(FMX_KOCHEN, 1)}
+          <div class="fmx-reply">${esc(t("fmx_reply"))}</div>
+        </div>`,
+      // the course: 15 topics, the papers at the end
+      `${head(t("fmx_k_course"), t("fmx_h_course"), t("fmx_b_course"))}
+        <div class="fmx-topics tour-in" style="--d:3">${FMX_TOPICS.map((topic, i) => `<span style="--i:${i}"><em>${i + 1}</em>${esc(topic[topicCol])}</span>`).join("")}</div>`,
+    ];
+  };
+  tourPlay.familie = (slide, i) => {
+    if (i === 2 && !slide.dataset.played) {   // the card shows the three languages, then stays on the student's own
+      slide.dataset.played = "1";
+      const card = slide.querySelector(".fmx-langcard"), start = state.lang === "uz" ? "uz" : "ru";
+      const order = FMX_LANGS.map(([code]) => code);
+      const turn = order.slice(order.indexOf(start) + 1).concat(order.slice(0, order.indexOf(start) + 1));
+      turn.forEach((code, k) => setTimeout(() => { if (card.isConnected && !card.dataset.touched) fmxLang(card, code); }, 1900 + k * 1700));
+    }
+    if (i === 3 && !slide.dataset.played) {   // ▶ asks to be tapped
+      slide.dataset.played = "1";
+      setTimeout(() => { const node = slide.querySelector(".fmx-btn"); if (node && node.isConnected) node.classList.add("hint"); }, 1400);
+    }
+  };
+  tourActs.familie = {
+    fmxLang: (d, node) => {
+      haptic("tap");
+      const card = node.closest(".fmx-langcard");
+      card.dataset.touched = "1";
+      fmxLang(card, d.code);
+    },
+    fmxPlay: (d, node) => {
+      haptic("tap");
+      const card = node.closest(".fmx-sound");
+      card.querySelectorAll(".fmx-btn").forEach((one) => one.classList.remove("hint"));
+      const button = d.slow === "1" ? card.querySelector(".fmx-btn.slow") : card.querySelector(".fmx-btn:not(.slow)");
+      fmxPlay(button, FMX_MORGEN.a, d.slow === "1");
+    },
+    fmxVoice: (d, node) => { haptic("tap"); fmxPlay(node, [FMX_MORGEN, FMX_KOCHEN][Number(d.k)].a, false); },
   };
 
   VIEWS.tourOne = ({ id, over }, entry) => {
