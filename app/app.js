@@ -3898,14 +3898,14 @@
   // real ones of the BAMF catalogue (lid/questions.json, translations.json), copied here so the intro
   // needs none of the course's files (it is also shown to those the course isn't open for yet).
   const LIDX_WORDS = {
-    text: "In Deutschland dürfen Menschen offen etwas gegen die Regierung sagen, weil …",
+    text: "In Deutschland dürfen Menschen offen etwas gegen die Regierung sagen, weil\u00a0…",
     words: [["offen", "openly", "открыто"], ["Regierung", "government", "правительство"]],
-    tr: { en: "In Germany, people may openly say things against the government because …", ru: "В Германии люди могут открыто высказываться против правительства, потому что …" },
+    tr: { en: "In Germany, people may openly say things against the government because\u00a0…", ru: "В Германии люди могут открыто высказываться против правительства, потому что\u00a0…" },
   };
   const LIDX_PICK = { text: "Wie viele Bundesländer hat die Bundesrepublik Deutschland?", options: ["14", "15", "16", "17"], key: 2, wrong: 1 };
   const LIDX_LANDS = [["by", "Bayern"], ["be", "Berlin"], ["bb", "Brandenburg"], ["hb", "Bremen"], ["hh", "Hamburg"], ["he", "Hessen"], ["nw", "Nordrhein-Westfalen"], ["sn", "Sachsen"]];
   const LIDX_EXAMS = [14, 23, 31];   // three exam simulations, an example: the first not yet passed
-  const LIDX_EXAM = "1111110111011111111101111111111";   // 31 of 33 answered right in the exam picture: 0 = wrong
+  const LIDX_EXAM = "111111011111111111111110111111111";   // 31 of 33 answered right in the exam picture: 0 = wrong
   const lidxTr = () => (["ru", "uz"].includes(state.lang) ? "ru" : "en");   // like the course: Russian for ru/uz, else English
   TOUR_SLIDES.lid = (item) => {
     const color = item.from;
@@ -3963,7 +3963,7 @@
           <span class="wkx-bar"><i style="--v:${(286 / 310) * 100}%"></i></span>
         </div>
         <div class="lidx-exams tour-in" style="--d:4"><small>${esc(t("lid_st_exams"))}</small>
-          <div>${LIDX_EXAMS.map((n, i) => `<span class="${n >= 17 ? "ok" : ""}" style="--i:${i};--h:${Math.round((n / 33) * 100)}%"><i></i><b>${n}/33</b></span>`).join("")}</div></div>`,
+          <div>${LIDX_EXAMS.map((n, i) => `<span class="${n >= 17 ? "ok" : ""}" style="--i:${i};--h:${Math.round((n / 33) * 84)}px"><i></i><b>${n}/33</b></span>`).join("")}</div></div>`,
     ];
   };
   tourPlay.lid = (slide, i) => {
