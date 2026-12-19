@@ -1,0 +1,15 @@
+{
+  "appId": "com.deusschool.lernen",
+  "appName": "DEUS Lernen",
+  "webDir": "www",
+  "appendUserAgent": "DEUSLernenApp/1",
+  "backgroundColor": "#f6f3ec",
+  "server": {
+    "url": "https://deus-school.com/app-next/",
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The three bars of the DEUS mark (assets/favicon.svg) on the 108dp adaptive-icon canvas: the mark's 32 units
+     are drawn on the 72dp that every launcher shows (scale 2.25, offset 18). The dark square is the background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#F6F3EC" android:pathData="M38.25,36h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+    <path android:fillColor="#C8352C" android:pathData="M38.25,49.5h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+    <path android:fillColor="#E3A414" android:pathData="M38.25,63h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+</vector>
