@@ -824,7 +824,7 @@
       fb: () => go("fb", { from: "home" }),
       verbs: used("verbs", () => enter("verbs")),
       grammar: used("grammar", () => enter("grammar")),
-      vocab: () => enter("vocab"),
+      vocab: () => { if (!tourFirst("vocab", tourFresh("vocab"), [{ view: "vocab", params: {} }])) enter("vocab"); },
       wk: () => { if (!tourFirst("wk", wkFresh(), [{ view: "wk", params: {} }])) enter("wk"); },
       rm: used("rm", () => enter("rm")),
       rmTease: () => go("rmTease"),
@@ -1563,14 +1563,16 @@
       ${[["🎯", "vb_why"], ["📚", "vb_what"], ["🚀", "vb_how"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`${key}_t`))}</b><p>${esc(t(key))}</p></div></div>`).join("")}
       <p class="intro-tag">${esc(t("vb_tag"))}</p>
     </div>`;
+  const vocabHow = () => `<button class="fb-link vb-how" type="button" data-act="how">${esc(t("bvx_how"))}</button>`;
+  const vocabHowGo = () => { haptic("tap"); go("tourOne", { id: "vocab", over: true }); };
   const fold = (text) => text.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
 
   VIEWS.vocab = (params, entry) => {
     const vocab = state.me.vocab;
     title(t("vocab"));
     if (!state.me.student && !state.me.booster) {
-      view.innerHTML = `${vocabIntro()}${lockPanel()}`;
-      handlers = { ...lockHandlers };
+      view.innerHTML = `${vocabIntro()}${vocabHow()}${lockPanel()}`;
+      handlers = { ...lockHandlers, how: vocabHowGo };
       return;
     }
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
@@ -1583,7 +1585,8 @@
         ${sprNew() ? row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" }) : ""}
       </div>
       <form class="search" data-form><input type="search" placeholder="${esc(t("vocab_search"))}" value="${esc(entry.query || "")}" autocapitalize="off" autocorrect="off" enterkeyhint="search"></form>
-      <div class="list" id="topics"></div>`;
+      <div class="list" id="topics"></div>
+      ${vocabHow()}`;
     const input = view.querySelector("input");
     const list = $("topics");
     const draw = (ids) => {
@@ -1611,7 +1614,7 @@
       if (!list.querySelector(".row")) timer = setTimeout(search, 450);
     });
     view.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); input.blur(); search(); });
-    handlers = { topic: (data) => go("words", { id: data.id }), stars: () => go("stars") };
+    handlers = { topic: (data) => go("words", { id: data.id }), stars: () => go("stars"), how: vocabHowGo };
     draw();
     if (entry.query && !list.querySelector(".row")) search();
   };
@@ -3687,6 +3690,7 @@
     if (id === "kaskade") return Boolean(state.me.kaskade && Object.values(state.me.kaskade.steps || {}).every((step) => step.state !== "passed" && !step.tries));
     if (id === "fire") return fireNews();   // never opened «Streak and sparks» on this phone
     if (id === "lid") return Boolean(state.me.lid && state.me.lid.open && !state.me.lid.land);   // open, no Bundesland chosen yet
+    if (id === "vocab") return vocabFresh();   // has the Booster, no topic opened yet
     return false;
   }
 
@@ -4171,6 +4175,140 @@
       fmxPlay(button, FMX_MORGEN.a, d.slow === "1");
     },
     fmxVoice: (d, node) => { haptic("tap"); fmxPlay(node, [FMX_MORGEN, FMX_KOCHEN][Number(d.k)].a, false); },
+  };
+
+  // The Booster: why words have to come by themselves, the topics, six at a time, the search, the
+  // stars, the place it keeps. Real words of «Wohnen und Wohnungsmarkt» (exam_vocab_data), in the
+  // mixed order the Booster gives them (exam_vocab.new_order: every six hold every kind).
+  const BVX_SETS = [
+    [["n", "die Kaution, -en", "Beim Einzug muss man meist bis zu drei Monatsmieten Kaution zahlen."],
+      ["v", "ein|ziehen – zog ein, ist eingezogen", "Nächsten Monat ziehen wir in die neue Wohnung ein."],
+      ["a", "hellhörig", "Die Wände sind so hellhörig, dass man jedes Gespräch der Nachbarn hört."],
+      ["r", "auf Wohnungssuche sein", "Seit drei Monaten bin ich auf Wohnungssuche."],
+      ["n", "die Nebenkosten (Pl.)", "Die Nebenkosten für Heizung und Wasser sind stark gestiegen."],
+      ["v", "vermieten an + A", "Er vermietet ein Zimmer an Studenten."]],
+    [["n", "die Miete, -n", "Die Miete frisst fast die Hälfte meines Gehalts."],
+      ["a", "bezahlbar", "Bezahlbarer Wohnraum ist in Großstädten knapp."],
+      ["r", "die eigenen vier Wände", "Endlich habe ich meine eigenen vier Wände."],
+      ["v", "renovieren", "Bevor wir einziehen, müssen wir die Wohnung renovieren."],
+      ["n", "der Vermieter, -", "Der Vermieter hat die Miete schon wieder erhöht."],
+      ["a", "möbliert", "Für das Semester suche ich ein möbliertes Zimmer."]],
+  ];
+  const BVX_TOPIC = "Wohnen und Wohnungsmarkt";
+  const BVX_TOPICS = ["Arbeitswelt und Arbeitsbedingungen", "Wohnen und Wohnungsmarkt", "Gesundheit und Medizin", "Umwelt- und Klimaschutz",
+    "Künstliche Intelligenz", "Bewerbung und Vorstellungsgespräch", "Reisen und Tourismus", "Soziale Netzwerke", "Migration und Integration",
+    "Studium und Hochschule", "Geld, Finanzen und Schulden", "Familie und Lebensformen"];
+  const BVX_FIND = [["Miete", "Wohnen und Wohnungsmarkt"], ["Bewerbng", "Bewerbung und Vorstellungsgespräch"]];   // what the bot's search answers (exam_vocab.find_topics)
+  const bvxWord = ([kind, head, example], i, star) => `<div class="word bvx-word k-${kind}" style="--i:${i}">
+      ${star ? `<button type="button" class="star bvx-star" data-act="bvxStar" aria-label="☆">☆</button>` : ""}
+      <span class="tag">${esc(KIND[kind])}</span><b>${esc(head)}</b><p>${esc(example)}</p></div>`;
+  const bvxBar = (pos, total) => `<span class="bvx-meter"><i style="width:${(100 * pos / total).toFixed(1)}%"></i></span><em>${pos}/${total}</em>`;
+  /** Someone with the Booster who hasn't opened a topic yet (its intro comes by itself the first time). */
+  const vocabFresh = () => Boolean((state.me.student || state.me.booster) && state.me.vocab && state.me.vocab.topics.every((topic) => !topic.pos));
+
+  TOUR_SLIDES.vocab = (item) => {
+    const color = item.from;
+    const head = (kicker, h, body) => `<p class="sx-kicker tour-in" style="color:${color}">${esc(kicker)}</p>
+        <h2 class="tour-in" style="--d:1">${esc(keepDash(h))}</h2>${body ? `<p class="sx-body tour-in" style="--d:2">${esc(keepDash(body))}</p>` : ""}`;
+    const n = 50, words = "2\u202f500";   // the Booster's own topics, 50 entries each (topics students asked for come on top)
+    const set = (state.me.vocab && state.me.vocab.set) || 6;
+    return [
+      // a word you know but can't find while speaking: «ähm…», then it comes
+      `${head(t("bvx_k_use"), t("bvx_h_use"), t("bvx_b_use"))}
+        <div class="bvx-say tour-in" style="--d:3">
+          <p class="bvx-line">Die <span class="bvx-gap"><i class="bvx-um">ähm…</i><b class="bvx-got">Miete</b></span> frisst fast die Hälfte meines Gehalts.</p>
+          <small class="bvx-cap">die Miete, -n · Nomen</small>
+        </div>`,
+      // the topics: their names pop in
+      `${head(t("bvx_k_topics", { n }), t("bvx_h_topics"), t("bvx_b_topics", { w: words }))}
+        <div class="bvx-topics tour-in" style="--d:3">${BVX_TOPICS.map((name, i) => `<span style="--i:${i}">${esc(name)}</span>`).join("")}<span class="more" style="--i:${BVX_TOPICS.length}">+${n - BVX_TOPICS.length}</span></div>`,
+      // six at a time, every kind mixed; the button brings the next six
+      `${head(t("bvx_k_six"), t("bvx_h_six"), t("bvx_b_six"))}
+        <div class="bvx-set tour-in" style="--d:3" data-at="0">
+          <div class="bvx-set-top"><b>${esc(BVX_TOPIC)}</b><span class="bvx-prog">${bvxBar(set, 50)}</span></div>
+          <div class="bvx-words">${BVX_SETS[0].map((word, i) => bvxWord(word, i)).join("")}</div>
+          <button class="bvx-more" type="button" data-act="bvxMore">${esc(t("vocab_more", { n: set }))}</button>
+        </div>`,
+      // the search: a German word, even with a typo, finds the topic
+      `${head(t("bvx_k_find"), t("bvx_h_find"), t("bvx_b_find"))}
+        <div class="bvx-find tour-in" style="--d:3">
+          <div class="bvx-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="bvx-typed"></span><i class="bvx-caret"></i></div>
+          <div class="bvx-hit"><span class="bvx-hit-mark">🧠</span><b></b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>`,
+      // the stars: ☆ → ★, and «Starred» gets one more
+      `${head(t("stars"), t("bvx_h_star"), t("bvx_b_star"))}
+        <div class="bvx-stars tour-in" style="--d:3">
+          ${bvxWord(BVX_SETS[1][2], 0, true)}
+          <div class="bvx-fav"><span>⭐</span><b>${esc(t("stars"))}</b><em class="bvx-count">3</em></div>
+        </div>`,
+      // the place it keeps, and the promise
+      `${head(t("bvx_k_day"), t("bvx_h_day"), t("bvx_b_day"))}
+        <div class="bvx-go tour-in" style="--d:3">
+          <span class="bvx-go-mark">▶</span>
+          <span class="bvx-go-text"><b>${esc(BVX_TOPIC)}</b><small>${esc(t("vocab_continue"))}</small></span>
+          <span class="bvx-go-count">18/50</span>
+        </div>
+        <p class="bvx-tag sx-grad tour-in" style="--d:4">${esc(t("vb_tag"))}</p>`,
+    ];
+  };
+
+  function bvxStar(node, on) {
+    if (node.classList.contains("on") === on) return;
+    node.classList.toggle("on", on);
+    node.textContent = on ? "★" : "☆";
+    node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop");
+    const count = node.closest(".bvx-stars").querySelector(".bvx-count");
+    count.textContent = on ? "4" : "3";
+    count.classList.remove("bump"); void count.offsetWidth; count.classList.add("bump");
+  }
+
+  /** The search field types a word letter by letter, then the topic comes; the next word after a pause. */
+  function bvxType(box) {
+    const typed = box.querySelector(".bvx-typed"), hit = box.querySelector(".bvx-hit");
+    const run = (k) => {
+      if (!box.isConnected) return;
+      const [word, topic] = BVX_FIND[k % BVX_FIND.length];
+      typed.textContent = "";
+      hit.classList.remove("on");
+      [...word].forEach((letter, j) => setTimeout(() => { if (box.isConnected) typed.textContent += letter; }, 260 + j * 150));
+      const done = 260 + word.length * 150;
+      setTimeout(() => { if (!box.isConnected) return; hit.querySelector("b").textContent = topic; hit.classList.add("on"); }, done + 450);
+      if (k + 1 < BVX_FIND.length * 2) setTimeout(() => run(k + 1), done + 3200);
+    };
+    run(0);
+  }
+
+  tourPlay.vocab = (slide, i) => {
+    if (slide.dataset.played) return;
+    if (i === 1) {   // the word comes after a moment of «ähm…»
+      slide.dataset.played = "1";
+      setTimeout(() => { const say = slide.querySelector(".bvx-say"); if (say) say.classList.add("got"); }, 1700);
+    }
+    if (i === 3) {   // «next six» asks to be tapped
+      slide.dataset.played = "1";
+      setTimeout(() => { const more = slide.querySelector(".bvx-more"); if (more && more.isConnected) more.classList.add("hint"); }, 2600);
+    }
+    if (i === 4) { slide.dataset.played = "1"; bvxType(slide.querySelector(".bvx-find")); }
+    if (i === 5) {   // the star fills by itself once
+      slide.dataset.played = "1";
+      setTimeout(() => { const star = slide.querySelector(".bvx-star"); if (star && star.isConnected && !star.dataset.touched) bvxStar(star, true); }, 1600);
+    }
+  };
+  tourActs.vocab = {
+    bvxMore: (d, node) => {
+      haptic("tap");
+      node.classList.remove("hint");
+      const box = node.closest(".bvx-set"), list = box.querySelector(".bvx-words");
+      const at = (Number(box.dataset.at) + 1) % BVX_SETS.length;
+      const set = (state.me.vocab && state.me.vocab.set) || 6;
+      box.dataset.at = String(at);
+      list.classList.remove("in"); void list.offsetWidth;
+      list.innerHTML = BVX_SETS[at].map((word, i) => bvxWord(word, i)).join("");
+      list.classList.add("in");
+      box.querySelector(".bvx-prog").innerHTML = bvxBar(set * (at + 1), 50);
+    },
+    bvxStar: (d, node) => { haptic("tap"); node.dataset.touched = "1"; bvxStar(node, !node.classList.contains("on")); },
   };
 
   VIEWS.tourOne = ({ id, over }, entry) => {
