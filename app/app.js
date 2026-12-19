@@ -5311,6 +5311,7 @@
       state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, backTo, swap, title, row, bar,
       show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher, confirmThen,
       current, loadContent, mistakeReview,   // the screen on top; the verbs and the rest (the Kaskade); a test's mistakes
+      platform: P,   // platform.js: Telegram or not, links, downloads - a course never calls Telegram itself
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
       onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
