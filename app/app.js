@@ -419,6 +419,39 @@
   window.addEventListener("pagehide", () => usageSend(true));
   setInterval(() => { if (!document.hidden) usageSend(false); }, USAGE_SEND_MS);
 
+  // ---- Tasks without screenshots (ROADMAP step 14). In the Android app their screen is protected (no screenshots,
+  // no screen recording, blank in the recent-apps list); in Telegram or a browser, which can't do that, the task
+  // says it is only in the app. Which tasks: NO_SHOT (the owner decides; docs/app_plan/REVIEW.md). For now only the
+  // teacher meets it (NO_SHOT_FOR), so students see nothing new.
+  const NO_SHOT = {
+    wkStep: (params) => params.step === "test" || params.step === "final",   // a Wortkiste lesson test, the final test
+    lidExam: () => true,                                                     // the LiD exam simulation
+  };
+  const NO_SHOT_FOR = () => Boolean(state.me && state.me.teacher);
+  let secured = false;
+
+  /** True when this screen is a no-screenshot task that can't be done here: the «only in the app» screen is drawn. */
+  function noShot(entry) {
+    const rule = NO_SHOT[entry.view];
+    const protect = Boolean(rule && rule(entry.params || {}) && NO_SHOT_FOR());
+    if (protect !== secured) { secured = protect; P.secureScreen(protect); }
+    if (!protect || P.nativeApp) return false;
+    title("DEUS Lernen");
+    view.className = "noshot-view";
+    view.innerHTML = `<div class="noshot">
+        <span class="noshot-art" aria-hidden="true"><span class="dev-phone new"><span class="dev-screen">${DEUS_MARK}</span>
+          <b class="noshot-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></b></span></span>
+        <h2>${esc(t("noshot_h"))}</h2>
+        <p class="lead">${esc(keepDash(t("noshot_b")))}</p>
+        <div class="noshot-bottom">
+          <button class="btn" type="button" data-act="ok">${esc(t("noshot_ok"))}</button>
+          <p class="fine">${esc(keepDash(t("noshot_fine")))}</p>
+        </div>
+      </div>`;
+    handlers = { ok: () => { haptic("tap"); back(); } };
+    return true;
+  }
+
   function show() { render(false); }
 
   function render(forward) {
@@ -433,7 +466,7 @@
     swipe = null;
     view.className = "";
     if (flagWord) wkFlag(null);
-    VIEWS[entry.view](entry.params || {}, entry);
+    if (!noShot(entry)) VIEWS[entry.view](entry.params || {}, entry);
     window.scrollTo(0, 0);
     const root = stack.length === 1 && TABS.includes(entry.view);
     $("tabs").hidden = !root;
