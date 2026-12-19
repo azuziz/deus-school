@@ -5451,13 +5451,15 @@
     const status = $("loginStatus"), pair = $("devPair");
     let busy = false, over = false;
     const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
-    const end = (text, button) => {   // a «no» or a ticket that ran out: one way on, back to the log-in screen
+    const end = (heading, text, button) => {   // a «no» or a ticket that ran out: one way on, back to the log-in screen
       over = true;
       clearInterval(loginPoll);
       keep.drop(DEVICE_WAIT_KEY);
       haptic("error");
       pair.classList.add("no");
-      say(text, "bad");
+      view.querySelector(".login-device h1").textContent = t(heading);
+      view.querySelector(".login-device .login-lead").textContent = keepDash(t(text));
+      status.hidden = true;
       $("devBottom").innerHTML = `<button class="btn" type="button" data-act="back">${esc(t(button))}</button>`;
     };
     const take = (answer) => {
@@ -5468,7 +5470,7 @@
         pair.classList.add("ok");
         say(t("login_done"), "good");
         setTimeout(() => loggedIn(answer.token), 900);
-      } else if (answer.status === "no") end(t("dev_no"), "login_back");
+      } else if (answer.status === "no") end("dev_no_h", "dev_no", "login_back");
       else if (answer.status === "cancelled") { over = true; clearInterval(loginPoll); keep.drop(DEVICE_WAIT_KEY); loginScreen(); }
     };
     const ask = async () => {
@@ -5476,7 +5478,7 @@
       if (document.hidden || busy || over) return;
       busy = true;
       try { take(await api("login_device", { ticket: waiting.ticket })); }
-      catch (error) { if (error.status === 410 || error.status === 400) end(t("dev_gone"), "login_btn"); }
+      catch (error) { if (error.status === 410 || error.status === 400) end("dev_h", "dev_gone", "login_btn"); }
       busy = false;
     };
     loginPoll = setInterval(ask, 4000);
@@ -5562,8 +5564,8 @@
       state.me = await api("start", { open: true, src: openSource() });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
+      if (error.status === 401 && error.data && error.data.error === "replaced") return;   // api() went to loggedOutHere
       if (error.status === 401 && session) {   // the token ran out or was logged out elsewhere: log in again
-        if (error.data && error.data.error === "replaced") return;   // api() already went to loggedOutHere
         session = null;
         keep.drop(SESSION_KEY);
         loginScreen();

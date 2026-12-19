@@ -1202,6 +1202,7 @@ window.DEUS_I18N = {
   dev_wait: ["Waiting for your teacher…", "Warte auf deine Lehrkraft …", "Ждём ответа учителя…", "O'qituvchi javobi kutilmoqda…"],
   dev_cancel: ["Cancel", "Abbrechen", "Отменить", "Bekor qilish"],
   dev_fine: ["The answer also comes in Telegram – you can close the app meanwhile.", "Die Antwort kommt auch in Telegram – du kannst die App so lange schließen.", "Ответ придёт и в Telegram — пока можно закрыть приложение.", "Javob Telegramga ham keladi — hozircha ilovani yopishingiz mumkin."],
+  dev_no_h: ["Not confirmed", "Nicht bestätigt", "Устройство не подтверждено", "Qurilma tasdiqlanmadi"],
   dev_no: ["Your teacher didn't confirm this device. If you need to switch, write to them.", "Deine Lehrkraft hat dieses Gerät nicht bestätigt. Wenn du wechseln musst, schreib ihr.", "Учитель не подтвердил это устройство. Если нужно сменить устройство, напиши учителю.", "O'qituvchi bu qurilmani tasdiqlamadi. Qurilmani almashtirish kerak bo'lsa, o'qituvchiga yozing."],
   dev_gone: ["This request has run out. Log in again.", "Diese Anfrage ist abgelaufen. Melde dich noch einmal an.", "Запрос устарел. Войди ещё раз.", "So'rov eskirdi. Qaytadan kiring."],
   rep_h: ["You're on another device now", "Du bist jetzt auf einem anderen Gerät", "Ты теперь на другом устройстве", "Siz endi boshqa qurilmadasiz"],
