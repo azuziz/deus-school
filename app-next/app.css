@@ -1501,3 +1501,16 @@ body.login-open #bar { display: none; }
 .login-device .login-status { margin-top: 18px; }
 :root[data-theme="dark"] .dev-phone.new { box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .9); }
 @media (prefers-reduced-motion: reduce) { .dev-pair, .dev-flow i { animation: none; } .dev-phone, .dev-badge { transition: none; } }
+
+/* A no-screenshot task outside the Android app: «only in the app» (noShot in app.js) */
+.noshot { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 420px; margin: 0 auto; }
+.noshot-art { margin-top: auto; margin-bottom: 26px; animation: login-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.noshot-art .dev-phone { width: 66px; height: 112px; border-radius: 17px; }
+.noshot-art .dev-screen, .noshot-art .dev-screen svg { width: 34px; height: 34px; }
+.noshot-lock { position: absolute; right: -11px; bottom: -11px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px var(--bg); }
+.noshot-lock svg { width: 17px; height: 17px; }
+.noshot h2 { font: 800 26px/1.15 Manrope, sans-serif; letter-spacing: -.02em; text-wrap: balance; max-width: 18ch; }
+.noshot .lead { margin-top: 12px; max-width: 32ch; color: var(--muted); font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.noshot-bottom { display: grid; gap: 12px; width: 100%; margin-top: auto; padding-top: 36px; }
+.noshot-bottom .fine { justify-self: center; max-width: 34ch; }
+@media (prefers-reduced-motion: reduce) { .noshot-art { animation: none; } }

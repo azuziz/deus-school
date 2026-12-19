@@ -100,6 +100,19 @@
     /** Back to the chat with the bot: Telegram just closes the app; outside, the chat opens in a new tab. */
     toChat(url) { if (inTelegram) quiet(() => tg.close()); else openWindow(url); },
 
+    /** Screenshots and screen recording off (on = true) or on again: only the Android app can (FLAG_SECURE through
+     *  its DeusScreen plugin, apk/); false where it can't. */
+    secureScreen(on) {
+      const native = nativeApp && window.Capacitor;
+      if (!native) return false;
+      try {
+        const plugin = native.Plugins && native.Plugins.DeusScreen;
+        const call = plugin ? plugin.secure({ on: Boolean(on) }) : native.nativePromise("DeusScreen", "secure", { on: Boolean(on) });
+        if (call && call.catch) call.catch(() => {});   // an older app without the plugin
+        return true;
+      } catch (e) { return false; }
+    },
+
     // ---- questions and payments
     /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */
     confirm(text, then) {
