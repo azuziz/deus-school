@@ -16,6 +16,17 @@
   const nativeApp = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
   // In the Android app a page of another site leaves the WebView: the app hands it to Telegram or the browser.
   const openWindow = (url) => { if (nativeApp) location.href = url; else window.open(url, "_blank"); };
+  /** A method of the Android app's own plugin (apk/.../DeusScreenPlugin.java); false outside it. */
+  const nativeCall = (method, options) => {
+    const native = nativeApp && window.Capacitor;
+    if (!native) return false;
+    try {
+      const plugin = native.Plugins && native.Plugins.DeusScreen;
+      const call = plugin ? plugin[method](options) : native.nativePromise("DeusScreen", method, options);
+      if (call && call.catch) call.catch(() => {});   // an older app without that method
+      return true;
+    } catch (e) { return false; }
+  };
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
 
   const platform = {
@@ -56,6 +67,15 @@
       let meta = document.querySelector('meta[name="theme-color"]');
       if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
       meta.content = color;
+      if (nativeApp) quiet(() => {   // the Android app: status bar icons dark on a light background, light on a dark one
+        const bars = window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars;
+        const hex = /^#([0-9a-f]{6})$/i.exec(String(color).trim());
+        if (!bars || !hex) return;
+        const value = parseInt(hex[1], 16);
+        const light = 0.299 * (value >> 16) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255) > 140;
+        const call = bars.setStyle({ style: light ? "LIGHT" : "DARK" });
+        if (call && call.catch) call.catch(() => {});
+      });
     },
 
     /** Telegram's own back button. `available` false: the app shows its own (#back). */
@@ -64,7 +84,14 @@
       show() { if (platform.back.available) quiet(() => tg.BackButton.show()); },
       hide() { if (platform.back.available) quiet(() => tg.BackButton.hide()); },
       onClick(handler) { if (platform.back.available) quiet(() => tg.BackButton.onClick(handler)); },
+      /** The Android app's back button (its MainActivity sends "deusback"): `handler` returns false when there is
+       *  nowhere left to go back to - then the app goes to the background, like any Android app. */
+      onAndroid(handler) {
+        if (nativeApp) window.addEventListener("deusback", () => { if (!handler()) platform.toBackground(); });
+      },
     },
+    /** The Android app to the background (the home screen); nothing elsewhere. */
+    toBackground() { nativeCall("toBackground", {}); },
 
     /** Full screen on phones (Bot API 8.0): Telegram's header goes away. */
     fullscreen: {
@@ -82,6 +109,10 @@
     },
 
     haptic(kind) {
+      if (nativeApp && navigator.vibrate) {   // the Android app: short ticks like Telegram's haptics
+        quiet(() => navigator.vibrate(kind === "tap" ? 8 : kind === "success" ? [12, 60, 18] : kind === "error" ? [30, 50, 30, 50, 30] : 15));
+        return;
+      }
       if (!inTelegram || !tg.HapticFeedback) return;
       quiet(() => {
         if (kind === "tap") tg.HapticFeedback.selectionChanged();
@@ -102,16 +133,7 @@
 
     /** Screenshots and screen recording off (on = true) or on again: only the Android app can (FLAG_SECURE through
      *  its DeusScreen plugin, apk/); false where it can't. */
-    secureScreen(on) {
-      const native = nativeApp && window.Capacitor;
-      if (!native) return false;
-      try {
-        const plugin = native.Plugins && native.Plugins.DeusScreen;
-        const call = plugin ? plugin.secure({ on: Boolean(on) }) : native.nativePromise("DeusScreen", "secure", { on: Boolean(on) });
-        if (call && call.catch) call.catch(() => {});   // an older app without the plugin
-        return true;
-      } catch (e) { return false; }
-    },
+    secureScreen(on) { return nativeCall("secure", { on: Boolean(on) }); },
 
     // ---- questions and payments
     /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */

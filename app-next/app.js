@@ -526,6 +526,14 @@
     show();
   }
   function tab(name) { stack.length = 0; go(name); }
+  // The Android app's back button: a screen back, then from another tab to the home tab, then out (P.back.onAndroid).
+  // On the log-in screens there is nothing to go back to.
+  P.back.onAndroid(() => {
+    if (document.body.classList.contains("login-open") || !stack.length) return false;
+    if (stack.length > 1) { back(); return true; }
+    if (current().view !== "home") { tab("home"); return true; }
+    return false;
+  });
   function swap(name, params) { stack.pop(); go(name, params); }
   function title(text) { $("title").textContent = text; }
 
@@ -5702,11 +5710,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.59ca344`;
+      style.href = `${file}.css?v=${version}.c868a29`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.59ca344`;
+      script.src = `${file}.js?v=${version}.c868a29`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
