@@ -12,11 +12,15 @@
   const atLeast = (version) => inTelegram && typeof tg.isVersionAtLeast === "function" && tg.isVersionAtLeast(version);
   const has = (name) => inTelegram && typeof tg[name] === "function";
   const quiet = (fn) => { try { fn(); } catch (e) { /* older clients */ } };
-  const openWindow = (url) => { window.open(url, "_blank"); };
+  /** The Android app (apk/, Capacitor): the same page in the app's WebView, with the native bridge. */
+  const nativeApp = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+  // In the Android app a page of another site leaves the WebView: the app hands it to Telegram or the browser.
+  const openWindow = (url) => { if (nativeApp) location.href = url; else window.open(url, "_blank"); };
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
 
   const platform = {
     inTelegram,
+    nativeApp,
     atLeast,
     /** "ios", "android", "tdesktop", "macos", "web" ... inside Telegram; "" outside. */
     name: inTelegram ? tg.platform || "" : "",
