@@ -28,18 +28,18 @@ jobs:
       run:
         working-directory: apk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      # The Android SDK is already on the runner (ANDROID_HOME); Gradle fetches a missing platform by itself.
 
       - name: Web shell and Android project
         run: |
@@ -79,7 +79,7 @@ jobs:
           "$APKSIGNER" verify --print-certs DEUS-Lernen.apk | grep -v "^WARNING" | head -5
           ls -l DEUS-Lernen.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: DEUS-Lernen-0.1.${{ github.run_number }}
           path: DEUS-Lernen.apk
