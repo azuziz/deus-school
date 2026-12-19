@@ -1577,7 +1577,7 @@
     }
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
     view.innerHTML = `
-      ${vocabIntro()}
+      ${vocabIntro()}${vocabHow()}
       ${state.me.booster === "course" ? `<p class="fine">✨ ${esc(t("vocab_in_course"))}</p>`
         : !state.me.student && state.me.booster_until ? `<p class="fine">🎁 ${esc(t("vocab_free_week", { date: sxDate(state.me.booster_until) }))}</p>` : ""}
       <div class="list">
@@ -1585,8 +1585,7 @@
         ${sprNew() ? row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" }) : ""}
       </div>
       <form class="search" data-form><input type="search" placeholder="${esc(t("vocab_search"))}" value="${esc(entry.query || "")}" autocapitalize="off" autocorrect="off" enterkeyhint="search"></form>
-      <div class="list" id="topics"></div>
-      ${vocabHow()}`;
+      <div class="list" id="topics"></div>`;
     const input = view.querySelector("input");
     const list = $("topics");
     const draw = (ids) => {
@@ -4195,9 +4194,8 @@
       ["a", "möbliert", "Für das Semester suche ich ein möbliertes Zimmer."]],
   ];
   const BVX_TOPIC = "Wohnen und Wohnungsmarkt";
-  const BVX_TOPICS = ["Arbeitswelt und Arbeitsbedingungen", "Wohnen und Wohnungsmarkt", "Gesundheit und Medizin", "Umwelt- und Klimaschutz",
-    "Künstliche Intelligenz", "Bewerbung und Vorstellungsgespräch", "Reisen und Tourismus", "Soziale Netzwerke", "Migration und Integration",
-    "Studium und Hochschule", "Geld, Finanzen und Schulden", "Familie und Lebensformen"];
+  const BVX_TOPICS = ["Arbeitswelt und Arbeitsbedingungen", "Ernährung", "Soziale Netzwerke", "Wohnen und Wohnungsmarkt", "Künstliche Intelligenz",
+    "Reisen und Tourismus", "Work-Life-Balance", "Gesundheit und Medizin", "Umwelt- und Klimaschutz"];
   const BVX_FIND = [["Miete", "Wohnen und Wohnungsmarkt"], ["Bewerbng", "Bewerbung und Vorstellungsgespräch"]];   // what the bot's search answers (exam_vocab.find_topics)
   const bvxWord = ([kind, head, example], i, star) => `<div class="word bvx-word k-${kind}" style="--i:${i}">
       ${star ? `<button type="button" class="star bvx-star" data-act="bvxStar" aria-label="☆">☆</button>` : ""}
@@ -4287,7 +4285,7 @@
     }
     if (i === 3) {   // «next six» asks to be tapped
       slide.dataset.played = "1";
-      setTimeout(() => { const more = slide.querySelector(".bvx-more"); if (more && more.isConnected) more.classList.add("hint"); }, 2600);
+      setTimeout(() => { const more = slide.querySelector(".bvx-more"); if (more && more.isConnected) more.classList.add("nudge"); }, 2600);
     }
     if (i === 4) { slide.dataset.played = "1"; bvxType(slide.querySelector(".bvx-find")); }
     if (i === 5) {   // the star fills by itself once
@@ -4298,7 +4296,7 @@
   tourActs.vocab = {
     bvxMore: (d, node) => {
       haptic("tap");
-      node.classList.remove("hint");
+      node.classList.remove("nudge");
       const box = node.closest(".bvx-set"), list = box.querySelector(".bvx-words");
       const at = (Number(box.dataset.at) + 1) % BVX_SETS.length;
       const set = (state.me.vocab && state.me.vocab.set) || 6;
