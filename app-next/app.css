@@ -1443,3 +1443,32 @@ body.login-open #bar { display: none; }
 .login-mark svg { border-radius: 22px; }
 @keyframes login-in { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .login-mark, .login h1, .login-lead, .login-bottom { animation: none; } }
+.login-code { position: relative; }
+.login-back { position: absolute; top: 0; left: -6px; display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 10px 0 4px; border-radius: 12px; color: var(--muted); font-weight: 700; font-size: 15px; }
+.login-back:active { background: var(--bg-alt); }
+.login-mark.small { width: 64px; height: 64px; margin-bottom: 22px; border-radius: 17px; }
+.login-mark.small svg { border-radius: 17px; }
+.otp { position: relative; display: block; width: 100%; max-width: 336px; margin-top: 30px; cursor: text; }
+.otp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: transparent; caret-color: transparent; border: 0; background: transparent; }
+.otp-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; pointer-events: none; }
+.otp-cells i { display: grid; place-items: center; height: 58px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line);
+  font: 800 26px/1 Manrope, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); transition: border-color .2s, transform .2s, background .3s; }
+.otp-cells i.full { animation: otp-pop .22s cubic-bezier(.3, 1.5, .5, 1); }
+.otp-cells i.on { border-color: var(--ink); }
+.otp-cells i.on::after { content: ""; width: 2px; height: 26px; border-radius: 2px; background: var(--ink); animation: bvx-blink 1s steps(1) infinite; }
+.otp.busy .otp-cells i { opacity: .55; }
+.otp.ok .otp-cells i { border-color: var(--green); background: var(--green-soft); }
+.otp.shake { animation: otp-shake .42s cubic-bezier(.36, .07, .19, .97); }
+.otp.shake .otp-cells i { border-color: var(--red); }
+@keyframes otp-pop { 50% { transform: scale(1.08); } }
+@keyframes otp-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.login-status { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 14px; max-width: 34ch; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.login-status.good { color: var(--green); }
+.login-status.bad { color: var(--red); }
+.login-dots { display: inline-flex; gap: 4px; }
+.login-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; animation: login-dot 1.2s ease-in-out infinite; }
+.login-dots i:nth-child(2) { animation-delay: .15s; }
+.login-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes login-dot { 40% { opacity: 1; transform: translateY(-2px); } }
+.login-code .login-bottom { padding-top: 28px; }
+@media (prefers-reduced-motion: reduce) { .otp-cells i.full, .otp.shake, .login-dots i, .otp-cells i.on::after { animation: none; } }
