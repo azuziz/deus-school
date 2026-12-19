@@ -38,4 +38,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- short haptic ticks on taps (app/platform.js haptic) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

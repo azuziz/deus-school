@@ -10,7 +10,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /**
  * Tasks without screenshots (ROADMAP step 14): the web app calls DeusScreen.secure({on: true}) when such a task
  * opens and {on: false} when it leaves (app/platform.js secureScreen). FLAG_SECURE blocks screenshots and screen
- * recording and shows the app blank in the recent-apps list.
+ * recording and shows the app blank in the recent-apps list. toBackground: the back button on the first screen.
  */
 @CapacitorPlugin(name = "DeusScreen")
 public class DeusScreenPlugin extends Plugin {
@@ -25,6 +25,16 @@ public class DeusScreenPlugin extends Plugin {
             } else {
                 activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             }
+            call.resolve();
+        });
+    }
+
+    /** The back button on the app's first screen: to the background, like any Android app (not closed). */
+    @PluginMethod
+    public void toBackground(PluginCall call) {
+        Activity activity = getActivity();
+        activity.runOnUiThread(() -> {
+            activity.moveTaskToBack(true);
             call.resolve();
         });
     }

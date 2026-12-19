@@ -526,6 +526,14 @@
     show();
   }
   function tab(name) { stack.length = 0; go(name); }
+  // The Android app's back button: a screen back, then from another tab to the home tab, then out (P.back.onAndroid).
+  // On the log-in screens there is nothing to go back to.
+  P.back.onAndroid(() => {
+    if (document.body.classList.contains("login-open") || !stack.length) return false;
+    if (stack.length > 1) { back(); return true; }
+    if (current().view !== "home") { tab("home"); return true; }
+    return false;
+  });
   function swap(name, params) { stack.pop(); go(name, params); }
   function title(text) { $("title").textContent = text; }
 

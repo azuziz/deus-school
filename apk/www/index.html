@@ -52,6 +52,9 @@
   function go() { document.body.classList.add("busy"); location.replace(APP); }
   again.addEventListener("click", go);
   window.addEventListener("online", go);
+  window.addEventListener("deusback", function () {   // the back button here: out to the home screen
+    try { window.Capacitor.Plugins.DeusScreen.toBackground(); } catch (e) { /* nothing to do */ }
+  });
   if (navigator.onLine) go();
 </script>
 </body>
