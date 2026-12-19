@@ -1179,4 +1179,8 @@ window.DEUS_I18N = {
   bvx_k_day: ["Every day", "Jeden Tag", "Каждый день", "Har kuni"],
   bvx_h_day: ["A couple of minutes, six new words.", "Ein paar Minuten, sechs neue Wörter.", "Пара минут — шесть новых слов.", "Bir-ikki daqiqa — oltita yangi so'z."],
   bvx_b_day: ["Didn't finish the topic? The Booster keeps your place: next time you go on right there.", "Das Thema nicht geschafft? Der Booster merkt sich die Stelle: Beim nächsten Mal geht's genau da weiter.", "Тема не закончена? Бустер помнит место: в следующий раз продолжишь прямо оттуда.", "Mavzu tugamadimi? Booster joyni eslab qoladi: keyingi safar aynan o'sha yerdan davom etasiz."],
+  // Outside Telegram: the log-in screen (platform.js; the code from the bot comes in roadmap steps 10-11)
+  login_h: ["Welcome to DEUS Lernen", "Willkommen bei DEUS Lernen", "Добро пожаловать в DEUS Lernen", "DEUS Lernen'ga xush kelibsiz"],
+  login_b: ["Your streak, lessons and courses are waiting for you – the same as in Telegram.", "Deine Serie, Lektionen und Kurse warten auf dich – genau wie in Telegram.", "Твои огоньки, уроки и курсы уже ждут — всё как в Telegram.", "Olovlaringiz, darslaringiz va kurslaringiz kutmoqda — hammasi Telegramdagidek."],
+  login_soon: ["Soon you'll log in here with a code from the bot. For now DEUS Lernen opens in Telegram.", "Bald meldest du dich hier mit einem Code vom Bot an. Bis dahin öffnet sich DEUS Lernen in Telegram.", "Скоро здесь можно будет войти по коду от бота. Пока DEUS Lernen открывается в Telegram.", "Tez orada bu yerga botdan kelgan kod bilan kirasiz. Hozircha DEUS Lernen Telegramda ochiladi."],
 };
