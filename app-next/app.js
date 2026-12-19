@@ -3129,13 +3129,17 @@
         </section>` : ""}
         <div class="pay-price"><p class="premium-price">${p.offer ? `<s>${esc(String(p.offer.was))} €</s> ` : ""}${esc(t("sx_price", { eur: deal.eur }))}</p></div>
         ${offerLine(p)}`;
+    // Outside Telegram (the Android app, a browser) the card transfer is done right here and comes first; Stars are
+    // paid in Telegram (the invoice opens there) - the course opens on the same DEUS account either way (step 15).
+    const starsRow = deal.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, IN_TELEGRAM ? t("premium_stars_sub", { n: deal.stars }) : t("premium_stars_tg", { n: deal.stars })) : "";
+    const cardRow = p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(deal.som)} ${t("premium_som")}*`) : "";
     view.innerHTML = `${top}<p class="lead">${esc(t("premium_how"))}</p>
       <div class="list">
-        ${deal.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: deal.stars })) : ""}
-        ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(deal.som)} ${t("premium_som")}*`) : ""}
+        ${IN_TELEGRAM ? starsRow + cardRow : cardRow + starsRow}
         ${row("write", {}, `✉️ ${t("premium_write")}`, t("premium_write_sub"))}
       </div>
-      ${p.card ? `<p class="fine">* ${esc(t("premium_som_note"))}</p>` : ""}`;
+      ${p.card ? `<p class="fine">* ${esc(t("premium_som_note"))}</p>` : ""}
+      ${IN_TELEGRAM ? "" : `<p class="fine pay-account">${esc(keepDash(t("pay_account")))}</p>`}`;
     if (deal.student && !entry.cheered) { entry.cheered = true; haptic("success"); }
     // Paid, or open already: DEUS Sprechen in place of these screens and the offer before them.
     const toCourse = () => {
@@ -3165,9 +3169,15 @@
             if (status === "paid") { toast(t("premium_paid")); waitForIt(8); }
             else if (status === "failed") toast(t("premium_failed"));
           });
-          if (!opened) {
+          if (!opened) {   // outside Telegram the invoice opens in Telegram; coming back, the app looks whether it is paid
             node.disabled = false;
-            window.open(answer.link, "_blank");
+            P.openTelegramLink(answer.link);
+            const back = () => {
+              if (document.hidden) return;
+              document.removeEventListener("visibilitychange", back);
+              if (current() === entry) waitForIt(6);
+            };
+            document.addEventListener("visibilitychange", back);
           }
         } catch (error) {
           node.disabled = false;
@@ -3182,14 +3192,39 @@
     if (premium().claimed) {
       view.innerHTML = `<div class="panel center-text"><div class="done-emoji">⏳</div><p>${esc(t("premium_claimed"))}</p></div>`;
       handlers = {};
+      // While this is in front, the app asks every few seconds whether the teacher has answered: ✅ opens the course
+      // right here, ❌ brings the card back with a word why (the bot's message says the same in the chat).
+      const timer = setInterval(async () => {
+        if (current() !== entry) { clearInterval(timer); return; }
+        if (document.hidden) return;
+        try { Object.assign(state.me, await api("start")); } catch (e) { return; }
+        if (current() !== entry) return;
+        if (state.me.sprechen) {
+          clearInterval(timer);
+          haptic("success");
+          toast(t("premium_paid"));
+          const at = stack.map((item) => item.view).lastIndexOf("premiumPay");
+          stack.splice(at >= 0 ? at : stack.indexOf(entry));
+          swap("spr");
+        } else if (!premium().claimed) {
+          clearInterval(timer);
+          haptic("error");
+          entry.declined = true;
+          show();
+        }
+      }, 8000);
+      leaving = () => clearInterval(timer);
       return;
     }
     loading(entry, () => api("premium_card"), (data) => {
-      view.innerHTML = `<p class="lead">${esc(t("premium_card_steps", { som: somText(data.som) }))}</p>
+      view.innerHTML = `${entry.declined ? `<section class="panel pay-declined"><p>${esc(keepDash(t("premium_declined")))}</p>
+          <button class="btn ghost" type="button" data-act="write">✉️ ${esc(t("premium_write"))}</button></section>` : ""}
+        <p class="lead">${esc(t("premium_card_steps", { som: somText(data.som) }))}</p>
         <section class="card-box"><pre>${esc(data.card)}</pre><button class="btn ghost" data-act="copy">${esc(t("premium_copy"))}</button></section>
         <button class="btn" data-act="sent">✅ ${esc(t("premium_sent"))}</button>
         <p class="fine">* ${esc(t("premium_som_note"))}</p>`;
       handlers = {
+        write: writeToTeacher,
         copy: async () => { try { await navigator.clipboard.writeText(data.card); toast(t("rm_copied")); haptic("tap"); } catch (e) { /* no clipboard */ } },
         sent: async (d, node) => {
           node.disabled = true;
@@ -5667,11 +5702,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.ac0d7bf`;
+      style.href = `${file}.css?v=${version}.59ca344`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.ac0d7bf`;
+      script.src = `${file}.js?v=${version}.59ca344`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
