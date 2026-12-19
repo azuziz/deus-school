@@ -5,9 +5,9 @@
   "use strict";
 
   const CFG = window.DEUS_APP || {};
-  const tg = window.Telegram && window.Telegram.WebApp;
+  const P = window.DEUS_PLATFORM;   // every Telegram call goes through platform.js (it falls back outside Telegram)
   const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const IN_TELEGRAM = Boolean(tg && tg.initData);
+  const IN_TELEGRAM = P.inTelegram;
   const API = LOCAL ? "/api/" : CFG.api;
   const FILES = LOCAL ? "/files/" : CFG.files || "";   // certificate downloads (miniapp.file_response)
   const ROUND_GAP_BAD = 3;    // a card rated "didn't know" comes back after this many others
@@ -54,13 +54,7 @@
     return a;
   }
 
-  function haptic(kind) {
-    if (!IN_TELEGRAM || !tg.HapticFeedback) return;
-    try {
-      if (kind === "tap") tg.HapticFeedback.selectionChanged();
-      else tg.HapticFeedback.notificationOccurred(kind);
-    } catch (e) { /* older clients */ }
-  }
+  const haptic = (kind) => P.haptic(kind);
 
   let toastTimer = 0;
   function toast(text) {
@@ -75,7 +69,7 @@
     const response = await fetch(API + action, {
       method: "POST",
       headers: { "Content-Type": "text/plain" }, // a "simple" request: no CORS preflight round trip
-      body: JSON.stringify({ initData: IN_TELEGRAM ? tg.initData : "", ...(body || {}) }),
+      body: JSON.stringify({ initData: P.initData(), ...(body || {}) }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -186,7 +180,7 @@
   const DOORS = ["bonus", "courses"];   // folders on the home screen: what counts is the section inside
   const SECTIONS = ["verbs", "grammar", "vocab", "wk", "rm", "spr"];   // separate courses add theirs (DEUS.course)
   const KEPT_VIEWS = ["verbs", "part", "grammar", "topic", "vocab", "wk", "wkLevel", "wkLesson", "rm", "rmLevel", "rmExam", "rmList", "spr"];
-  const cloud = IN_TELEGRAM && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null;
+  const cloud = P.cloud;
   let place = { open: [], paths: {}, topic: null };
   let placeTimer = 0;
 
@@ -357,7 +351,7 @@
 
   /** Where the app was opened from, for the event log: a bot button's ?src=, a t.me link's start parameter, or direct. */
   function openSource() {
-    const param = IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
+    const param = P.startParam();
     const src = new URLSearchParams(location.search).get("src") || (param ? `link_${param}` : "direct");
     return String(src).toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 24) || "direct";
   }
@@ -375,7 +369,7 @@
     if (!Object.keys(sections).length && !ev.length) return;
     const report = ev.length ? { sections, ev } : { sections };
     if (leaving && navigator.sendBeacon) {
-      const body = JSON.stringify({ initData: IN_TELEGRAM ? tg.initData : "", ...report });
+      const body = JSON.stringify({ initData: P.initData(), ...report });
       if (navigator.sendBeacon(API + "usage", new Blob([body], { type: "text/plain" }))) return;
     }
     api("usage", report).catch(() => { evQueue.unshift(...ev.slice(-30)); });
@@ -411,8 +405,8 @@
     $("tabs").hidden = !root;
     document.body.classList.toggle("has-tabs", root);
     for (const button of $("tabs").querySelectorAll("button")) button.classList.toggle("on", button.dataset.tab === entry.view);
-    if (IN_TELEGRAM && tg.BackButton) {
-      if (stack.length > 1) tg.BackButton.show(); else tg.BackButton.hide();
+    if (P.back.available) {
+      if (stack.length > 1) P.back.show(); else P.back.hide();
       $("back").hidden = true;
     } else {
       $("back").hidden = stack.length <= 1;
@@ -550,16 +544,12 @@
 
   function openChat(start) {
     const link = `https://t.me/${CFG.bot}${start ? `?start=${start}` : ""}`;
-    if (IN_TELEGRAM) {
-      if (start) tg.openTelegramLink(link); else tg.close();
-    } else {
-      window.open(link, "_blank");
-    }
+    if (start) P.openTelegramLink(link); else P.toChat(link);
   }
 
   function openSite(path) {
     const url = CFG.site + path;
-    if (IN_TELEGRAM) tg.openLink(url); else window.open(url, "_blank");
+    P.openLink(url);
   }
 
   async function deckDone(kind, part, score) {
@@ -690,7 +680,7 @@
   // A chat with the teacher, with the request already typed in ("I'm a student", a paid course).
   function writeTeacher(text) {
     const link = `https://t.me/${CFG.teacher}?text=${encodeURIComponent(text)}`;
-    if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
+    P.openTelegramLink(link);
   }
   const askForAccess = () => writeTeacher(t("lock_msg"));
   const lockHandlers = { "lock-trial": () => openChat("trial"), "lock-write": askForAccess };
@@ -2928,8 +2918,7 @@
   }
 
   function confirmThen(text, then) {
-    if (IN_TELEGRAM && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) tg.showConfirm(text, (ok) => { if (ok) then(); });
-    else if (window.confirm(text)) then();
+    P.confirm(text, then);
   }
 
   // A talk: its scores and focus, and Sophie's feedback under a tap (open for the newest one).
@@ -3104,13 +3093,12 @@
         try {
           const answer = await api("premium_invoice");
           if (answer.open) { Object.assign(state.me, await api("start")); toCourse(); return; }
-          if (IN_TELEGRAM && tg.openInvoice) {
-            tg.openInvoice(answer.link, (status) => {
-              node.disabled = false;
-              if (status === "paid") { toast(t("premium_paid")); waitForIt(8); }
-              else if (status === "failed") toast(t("premium_failed"));
-            });
-          } else {
+          const opened = P.openInvoice(answer.link, (status) => {
+            node.disabled = false;
+            if (status === "paid") { toast(t("premium_paid")); waitForIt(8); }
+            else if (status === "failed") toast(t("premium_failed"));
+          });
+          if (!opened) {
             node.disabled = false;
             window.open(answer.link, "_blank");
           }
@@ -3522,16 +3510,7 @@
     try {
       const link = await api("spr_cert_dl");
       const url = `${FILES}cert/${link.token}.png`;
-      if (!IN_TELEGRAM) {
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = link.file;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      } else if (FILES.startsWith("https://") && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && tg.downloadFile) {
-        tg.downloadFile({ url, file_name: link.file }, (accepted) => { if (accepted) haptic("success"); });
-      } else {
+      if (!P.download(url, link.file, (accepted) => { if (accepted) haptic("success"); })) {
         await api("spr_cert_send");
         toast(t("sc_dl_chat"));
       }
@@ -5071,7 +5050,7 @@
     handlers = {
       trial: () => openChat("trial"),
       site: (data) => openSite(data.path),
-      channel: () => { const link = `https://t.me/${CFG.channel}`; if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank"); },
+      channel: () => { const link = `https://t.me/${CFG.channel}`; P.openTelegramLink(link); },
       chat: () => openChat(),
       club: () => go("club"),
       about: () => go("about"),
@@ -5139,7 +5118,7 @@
           me.settings = await api("settings_set", { nudge: on });
           haptic("tap");
           // Sophie can only write to someone who allowed the bot to (opened from a link, never started it)
-          if (on && IN_TELEGRAM && tg.requestWriteAccess && tg.initDataUnsafe.user && tg.initDataUnsafe.user.allows_write_to_pm === false) tg.requestWriteAccess();
+          if (on) P.askWriteAccess();
         } catch (error) {
           toast(t("err_save"));
         }
@@ -5151,7 +5130,7 @@
       fb: () => go("fb", { from: "settings" }),
       share: () => {
         const link = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${CFG.bot}?startapp`)}&text=${encodeURIComponent(t("share_text"))}`;
-        if (IN_TELEGRAM) tg.openTelegramLink(link); else window.open(link, "_blank");
+        P.openTelegramLink(link);
       },
     };
   };
@@ -5161,9 +5140,9 @@
   // «Домой»» does it - the steps and a short video show that.
   VIEWS.homescreen = (params, entry) => {
     title(t("hs_row"));
-    const platform = IN_TELEGRAM ? tg.platform : "";
+    const platform = P.name;
     const android = platform === "android", phone = android || platform === "ios";
-    const can = IN_TELEGRAM && typeof tg.addToHomeScreen === "function" && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0");
+    const can = P.homeScreen.can;
     const draw = (status) => {
       view.innerHTML = `
         <p class="lead">${esc(t("hs_lead"))}</p>
@@ -5176,14 +5155,12 @@
       handlers = {
         add: () => {
           if (!can) { toast(t(phone ? "hs_update" : "hs_phone_only")); return; }
-          try { tg.addToHomeScreen(); } catch (e) { toast(t("hs_update")); }
+          try { P.homeScreen.add(); } catch (e) { toast(t("hs_update")); }
         },
       };
     };
     draw(null);
-    if (can && typeof tg.checkHomeScreenStatus === "function") {
-      try { tg.checkHomeScreenStatus((status) => { if (current() === entry) draw(status); }); } catch (e) { /* older clients */ }
-    }
+    P.homeScreen.check((status) => { if (current() === entry) draw(status); });
   };
 
   // What Sophie sends to the chat, in one list - the app itself sends nothing.
@@ -5208,17 +5185,14 @@
   // Full screen, on phones: the app takes the whole screen without Telegram's header. Telegram's own
   // buttons then float over the top; the bar keeps clear of them (--tg-content-safe-area-inset-top).
   const FULL_KEY = "deus_fullscreen";
-  const canFullscreen = IN_TELEGRAM && ["ios", "android"].includes(tg.platform) && typeof tg.requestFullscreen === "function"
-    && Boolean(tg.isVersionAtLeast) && tg.isVersionAtLeast("8.0");
+  const canFullscreen = P.fullscreen.can;
   let fullChoice = "on";
   try { if (localStorage.getItem(FULL_KEY) === "off") fullChoice = "off"; } catch (e) { /* private mode */ }
 
   function applyFullscreen() {
     if (!canFullscreen) return;
-    try {
-      if (fullChoice === "on" && !tg.isFullscreen) tg.requestFullscreen();
-      else if (fullChoice === "off" && tg.isFullscreen) tg.exitFullscreen();
-    } catch (e) { /* older clients */ }
+    if (fullChoice === "on" && !P.fullscreen.isOn()) P.fullscreen.enter();
+    else if (fullChoice === "off" && P.fullscreen.isOn()) P.fullscreen.exit();
   }
 
   function setFullscreen(code) {
@@ -5241,37 +5215,44 @@
   }
 
   function applyTheme() {
-    const auto = IN_TELEGRAM ? tg.colorScheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const auto = P.dark();
     const dark = themeChoice === "dark" || (themeChoice === "auto" && auto);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    if (IN_TELEGRAM) {
-      const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-      try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) { /* older clients */ }
-    }
+    P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+  }
+
+  /** Outside Telegram (a browser, later the Android app): the log-in screen. Until the code from the bot
+   *  works (docs/app_plan/ROADMAP.md steps 10-11) its button opens the app inside Telegram. */
+  function loginScreen() {
+    document.body.classList.add("login-open");
+    view.className = "login-view";
+    view.innerHTML = `<div class="login">
+        <span class="login-mark">${DEUS_MARK}</span>
+        <h1>${esc(t("login_h"))}</h1>
+        <p class="login-lead">${esc(keepDash(t("login_b")))}</p>
+        <div class="login-bottom">
+          <a class="btn" href="https://t.me/${esc(CFG.bot)}?startapp" data-act="login">${esc(t("gate_open"))}</a>
+          <p class="fine">${esc(t("login_soon"))}</p>
+        </div>
+      </div>`;
+    handlers = { login: () => haptic("tap") };
   }
 
   async function start() {
-    const guess = ((IN_TELEGRAM && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "en").slice(0, 2);
+    const guess = P.language();
     setLanguage(guess);
     applyTheme();
     try {   // the choices made on another phone
       if (cloud) cloud.getItem(THEME_KEY, (error, value) => { if (!error && THEMES.includes(value) && value !== themeChoice) { themeChoice = value; applyTheme(); } });
       if (cloud && canFullscreen) cloud.getItem(FULL_KEY, (error, value) => { if (!error && (value === "on" || value === "off") && value !== fullChoice) { fullChoice = value; applyFullscreen(); } });
     } catch (e) { /* older clients */ }
-    if (IN_TELEGRAM) {
-      tg.ready();
-      tg.expand();
-      applyFullscreen();
-      tg.onEvent("themeChanged", applyTheme);
-      if (tg.BackButton) tg.BackButton.onClick(back);
-    }
+    P.ready();
+    applyFullscreen();
+    P.onTheme(applyTheme);
+    P.back.onClick(back);
     title("DEUS Lernen");
-    if (!IN_TELEGRAM && !LOCAL) {
-      view.className = "center";
-      view.innerHTML = `<div class="done"><div class="done-emoji">📱</div><h2>DEUS Lernen</h2><p>${esc(t("gate"))}</p>
-        <div class="stack"><a class="btn" href="https://t.me/${esc(CFG.bot)}?startapp">${esc(t("gate_open"))}</a></div></div>`;
-      // Opened in a normal browser: go straight to the app inside Telegram.
-      setTimeout(() => { location.href = `https://t.me/${CFG.bot}?startapp`; }, 600);
+    if ((!IN_TELEGRAM && !LOCAL) || (LOCAL && new URLSearchParams(location.search).has("login"))) {
+      loginScreen();
       return;
     }
     view.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
@@ -5293,7 +5274,7 @@
     stack.length = 0;
     // The first start: three short questions (name, level, goal) before anything else.
     // Where to open: t.me/<bot>?startapp=club, or a bot button's own address (…/app/?open=classes).
-    const opened = (IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null) || new URLSearchParams(location.search).get("open");
+    const opened = P.startParam() || new URLSearchParams(location.search).get("open");
     const course = COURSES.find((item) => item.id === opened && item.views[opened]);
     if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
     else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });

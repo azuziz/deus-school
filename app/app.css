@@ -1427,3 +1427,19 @@ body.deck-open { overflow: hidden; }
   .bvx-gap > *, .bvx-cap, .bvx-topics span, .bvx-meter i, .bvx-hit { transition: none; }
   .bvx-um, .bvx-words.in .bvx-word, .bvx-more.nudge::after, .bvx-caret, .sx .bvx-star.pop, .bvx-count.bump { animation: none; }
 }
+
+/* Outside Telegram: the log-in screen (loginScreen in app.js) */
+body.login-open #bar { display: none; }
+#view.login-view { min-height: 100vh; min-height: 100dvh; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.login { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 420px; margin: 0 auto; }
+.login-mark { margin-top: auto; width: 88px; height: 88px; margin-bottom: 26px; border-radius: 22px; box-shadow: 0 22px 50px -18px rgba(22, 24, 29, .55); animation: login-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.login-mark svg { width: 100%; height: 100%; display: block; }
+.login h1 { font: 800 30px/1.12 Manrope, sans-serif; letter-spacing: -.022em; text-wrap: balance; animation: login-in .7s .08s cubic-bezier(.2, .7, .2, 1) both; }
+.login-lead { margin-top: 12px; max-width: 30ch; color: var(--muted); font-size: 17px; line-height: 1.45; text-wrap: pretty; animation: login-in .7s .16s cubic-bezier(.2, .7, .2, 1) both; }
+.login-bottom { display: grid; gap: 12px; width: 100%; margin-top: auto; padding-top: 40px; animation: login-in .7s .24s cubic-bezier(.2, .7, .2, 1) both; }
+.login-bottom .btn { text-decoration: none; }
+.login-bottom .fine { max-width: 34ch; justify-self: center; }
+:root[data-theme="dark"] .login-mark { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 22px 50px -18px rgba(0, 0, 0, .8); border-radius: 22px; }
+.login-mark svg { border-radius: 22px; }
+@keyframes login-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .login-mark, .login h1, .login-lead, .login-bottom { animation: none; } }

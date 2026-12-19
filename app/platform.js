@@ -1,0 +1,133 @@
+/* DEUS Lernen - the platform layer. Everything the app asks of Telegram (window.Telegram.WebApp) goes
+   through here, so the same app can also run outside Telegram (a browser, later the Android app).
+   Inside Telegram every call does exactly what app.js did before; outside it falls back to the browser
+   (window.open, a download link, confirm()) or does nothing (haptics, the back button, full screen).
+   Nothing here knows about screens or texts. app.js reads it as window.DEUS_PLATFORM. */
+(() => {
+  "use strict";
+
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const inTelegram = Boolean(tg && tg.initData);
+  /** Bot API version check (features came in 6.2, 6.9, 8.0 ...); always false outside Telegram. */
+  const atLeast = (version) => inTelegram && typeof tg.isVersionAtLeast === "function" && tg.isVersionAtLeast(version);
+  const has = (name) => inTelegram && typeof tg[name] === "function";
+  const quiet = (fn) => { try { fn(); } catch (e) { /* older clients */ } };
+  const openWindow = (url) => { window.open(url, "_blank"); };
+  const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+
+  const platform = {
+    inTelegram,
+    atLeast,
+    /** "ios", "android", "tdesktop", "macos", "web" ... inside Telegram; "" outside. */
+    name: inTelegram ? tg.platform || "" : "",
+
+    // ---- who is asking: the signed Telegram data the bot checks (src/miniapp.py)
+    initData: () => (inTelegram ? tg.initData : ""),
+    user: tgUser,
+    /** t.me/<bot>?startapp=<param>: where the app was asked to open. */
+    startParam: () => (inTelegram && tg.initDataUnsafe ? tg.initDataUnsafe.start_param || null : null),
+    language: () => ((tgUser() && tgUser().language_code) || navigator.language || "en").slice(0, 2),
+    /** The bot may not write to this person yet (opened from a link, never pressed Start): ask. */
+    askWriteAccess() {
+      const user = tgUser();
+      if (user && user.allows_write_to_pm === false && has("requestWriteAccess")) quiet(() => tg.requestWriteAccess());
+    },
+
+    // ---- the frame around the app
+    ready() {
+      if (!inTelegram) return;
+      quiet(() => tg.ready());
+      quiet(() => tg.expand());
+    },
+    close() { if (inTelegram) quiet(() => tg.close()); },
+    /** Telegram's dark/light, or the system's outside it. */
+    dark: () => (inTelegram ? tg.colorScheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches),
+    onTheme(handler) {
+      if (inTelegram) quiet(() => tg.onEvent("themeChanged", handler));
+      else quiet(() => window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", handler));
+    },
+    /** The colour of Telegram's header and background; outside, the browser's theme-color. */
+    setColors(color) {
+      if (inTelegram) { quiet(() => { tg.setHeaderColor(color); tg.setBackgroundColor(color); }); return; }
+      let meta = document.querySelector('meta[name="theme-color"]');
+      if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
+      meta.content = color;
+    },
+
+    /** Telegram's own back button. `available` false: the app shows its own (#back). */
+    back: {
+      available: Boolean(inTelegram && tg.BackButton),
+      show() { if (platform.back.available) quiet(() => tg.BackButton.show()); },
+      hide() { if (platform.back.available) quiet(() => tg.BackButton.hide()); },
+      onClick(handler) { if (platform.back.available) quiet(() => tg.BackButton.onClick(handler)); },
+    },
+
+    /** Full screen on phones (Bot API 8.0): Telegram's header goes away. */
+    fullscreen: {
+      can: inTelegram && ["ios", "android"].includes(tg.platform) && has("requestFullscreen") && atLeast("8.0"),
+      isOn: () => Boolean(inTelegram && tg.isFullscreen),
+      enter() { if (platform.fullscreen.can) quiet(() => tg.requestFullscreen()); },
+      exit() { if (platform.fullscreen.can) quiet(() => tg.exitFullscreen()); },
+    },
+
+    /** An icon on the phone's home screen (Bot API 8.0). check(cb) answers "added", "missed", "unknown" ... */
+    homeScreen: {
+      can: has("addToHomeScreen") && atLeast("8.0"),
+      add() { tg.addToHomeScreen(); },   // throws on clients that refuse: the caller says «update Telegram»
+      check(handler) { if (platform.homeScreen.can && has("checkHomeScreenStatus")) quiet(() => tg.checkHomeScreenStatus(handler)); },
+    },
+
+    haptic(kind) {
+      if (!inTelegram || !tg.HapticFeedback) return;
+      quiet(() => {
+        if (kind === "tap") tg.HapticFeedback.selectionChanged();
+        else tg.HapticFeedback.notificationOccurred(kind);
+      });
+    },
+
+    // ---- storage kept by Telegram for this person on all their phones (6.9); null outside
+    cloud: inTelegram && tg.CloudStorage && atLeast("6.9") ? tg.CloudStorage : null,
+
+    // ---- leaving the app
+    /** A t.me link: inside Telegram it opens the chat or the share sheet; outside, a new tab. */
+    openTelegramLink(url) { if (inTelegram) tg.openTelegramLink(url); else openWindow(url); },
+    /** Any other web page: Telegram's in-app browser, or a new tab. */
+    openLink(url) { if (inTelegram) tg.openLink(url); else openWindow(url); },
+    /** Back to the chat with the bot: Telegram just closes the app; outside, the chat opens in a new tab. */
+    toChat(url) { if (inTelegram) quiet(() => tg.close()); else openWindow(url); },
+
+    // ---- questions and payments
+    /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */
+    confirm(text, then) {
+      if (atLeast("6.2") && has("showConfirm")) tg.showConfirm(text, (ok) => { if (ok) then(); });
+      else if (window.confirm(text)) then();
+    },
+    /** Telegram Stars: the invoice opens over the app, `done(status)` gets "paid", "failed", "cancelled".
+     *  False when it can't (outside Telegram): the caller opens the link instead. */
+    openInvoice(link, done) {
+      if (!has("openInvoice")) return false;
+      tg.openInvoice(link, done);
+      return true;
+    },
+    /** Save a file. True when it was handed over (Telegram's download, 8.0, needs https; a browser's
+     *  download link); false when neither works - the caller sends it into the chat instead. */
+    download(url, name, done) {
+      if (!inTelegram) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return true;
+      }
+      if (url.startsWith("https://") && atLeast("8.0") && has("downloadFile")) {
+        tg.downloadFile({ url, file_name: name }, (accepted) => { if (done) done(Boolean(accepted)); });
+        return true;
+      }
+      return false;
+    },
+  };
+
+  window.DEUS_PLATFORM = platform;
+})();
