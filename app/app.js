@@ -65,11 +65,32 @@
     toastTimer = setTimeout(() => { node.hidden = true; }, 3200);
   }
 
+  // Outside Telegram the app sends the session token from the code login instead (loginScreen, app_login.py).
+  const keep = {   // this device's own keys; never in the way when storage is blocked
+    get: (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
+    drop: (key) => { try { localStorage.removeItem(key); } catch (e) { /* private mode */ } },
+  };
+  const SESSION_KEY = "deus.session", DEVICE_KEY = "deus.device";
+  let session = IN_TELEGRAM ? null : keep.get(SESSION_KEY);
+  const randomId = (bytes) => {
+    const raw = new Uint8Array(bytes);
+    crypto.getRandomValues(raw);
+    return btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  /** This device, for the login (one device per person builds on it): made once, kept. */
+  function deviceId() {
+    let id = keep.get(DEVICE_KEY);
+    if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) { id = randomId(16); keep.set(DEVICE_KEY, id); }
+    return id;
+  }
+  const who = () => (session ? { initData: "", session } : { initData: P.initData() });
+
   async function api(action, body) {
     const response = await fetch(API + action, {
       method: "POST",
       headers: { "Content-Type": "text/plain" }, // a "simple" request: no CORS preflight round trip
-      body: JSON.stringify({ initData: P.initData(), ...(body || {}) }),
+      body: JSON.stringify({ ...who(), ...(body || {}) }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -369,7 +390,7 @@
     if (!Object.keys(sections).length && !ev.length) return;
     const report = ev.length ? { sections, ev } : { sections };
     if (leaving && navigator.sendBeacon) {
-      const body = JSON.stringify({ initData: P.initData(), ...report });
+      const body = JSON.stringify({ ...who(), ...report });
       if (navigator.sendBeacon(API + "usage", new Blob([body], { type: "text/plain" }))) return;
     }
     api("usage", report).catch(() => { evQueue.unshift(...ev.slice(-30)); });
@@ -5094,7 +5115,8 @@
       <h3 class="section">${esc(t("set_support"))}</h3>
       <div class="list">
         ${row("fb", {}, `💬 ${t("support_row")}`, t("fb_sub"))}
-      </div>`;
+      </div>
+      ${session ? `<div class="list">${row("logout", {}, t("login_out"), t("login_out_sub"))}</div>` : ""}`;
     handlers = {
       theme: (d) => { setTheme(d.code); haptic("tap"); show(); },
       lang: async (d) => {
@@ -5128,6 +5150,7 @@
       home: () => go("homescreen"),
       full: () => { setFullscreen(fullChoice === "on" ? "off" : "on"); haptic("tap"); show(); },
       fb: () => go("fb", { from: "settings" }),
+      logout: () => { haptic("tap"); logOut(); },
       share: () => {
         const link = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${CFG.bot}?startapp`)}&text=${encodeURIComponent(t("share_text"))}`;
         P.openTelegramLink(link);
@@ -5221,21 +5244,152 @@
     P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
   }
 
-  /** Outside Telegram (a browser, later the Android app): the log-in screen. Until the code from the bot
-   *  works (docs/app_plan/ROADMAP.md steps 10-11) its button opens the app inside Telegram. */
+  // ---- Logging in outside Telegram (docs/app_plan/ROADMAP.md steps 10-11; the bot's app_login.py). There is no
+  // Telegram signature there, so the app makes a random nonce, opens t.me/<bot>?start=login_<nonce>, Sophie sends
+  // a 6-digit code, and the code buys a session token that api() sends instead of initData. The token, the device
+  // id and a login in progress live on this device only; the student's progress stays on the bot as always.
+  const LOGIN_KEY = "deus.login";       // {nonce, at} while the code is on its way
+  const LOGIN_SECONDS = 15 * 60;        // the bot's NONCE_SECONDS
+  const loginLink = (nonce) => `https://t.me/${CFG.bot}?start=login_${nonce}`;
+  let loginPoll = 0;
+
+  function loginPending() {
+    try {
+      const saved = JSON.parse(keep.get(LOGIN_KEY) || "null");
+      if (saved && /^[A-Za-z0-9_-]{16,48}$/.test(saved.nonce) && Date.now() - saved.at < LOGIN_SECONDS * 1000) return saved;
+    } catch (e) { /* a broken one: start again */ }
+    return null;
+  }
+
+  /** A new nonce, and off to Telegram for the code. */
+  function loginAsk() {
+    const pending = { nonce: randomId(18), at: Date.now() };
+    keep.set(LOGIN_KEY, JSON.stringify(pending));
+    P.openTelegramLink(loginLink(pending.nonce));
+    loginCode(pending);
+  }
+
   function loginScreen() {
     document.body.classList.add("login-open");
     view.className = "login-view";
+    clearInterval(loginPoll);
+    const pending = loginPending();
+    if (pending) { loginCode(pending); return; }
     view.innerHTML = `<div class="login">
         <span class="login-mark">${DEUS_MARK}</span>
         <h1>${esc(t("login_h"))}</h1>
         <p class="login-lead">${esc(keepDash(t("login_b")))}</p>
         <div class="login-bottom">
-          <a class="btn" href="https://t.me/${esc(CFG.bot)}?startapp" data-act="login">${esc(t("gate_open"))}</a>
-          <p class="fine">${esc(t("login_soon"))}</p>
+          <button class="btn" type="button" data-act="ask">${esc(t("login_btn"))}</button>
+          <p class="fine">${esc(keepDash(t("login_how")))}</p>
         </div>
       </div>`;
-    handlers = { login: () => haptic("tap") };
+    handlers = { ask: () => { haptic("tap"); loginAsk(); } };
+  }
+
+  /** The six digits from Telegram. It asks the bot every few seconds whether the code went out. */
+  function loginCode(pending) {
+    view.className = "login-view";
+    view.innerHTML = `<div class="login login-code">
+        <button class="login-back" type="button" data-act="cancel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("login_back"))}</button>
+        <span class="login-mark small">${DEUS_MARK}</span>
+        <h1>${esc(t("login_code_h"))}</h1>
+        <p class="login-lead">${esc(keepDash(t("login_code_b")))}</p>
+        <label class="otp" id="otp">
+          <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" enterkeyhint="done" aria-label="${esc(t("login_code_h"))}">
+          <span class="otp-cells" aria-hidden="true">${"<i></i>".repeat(6)}</span>
+        </label>
+        <p class="login-status" id="loginStatus" role="status"><span class="login-dots"><i></i><i></i><i></i></span>${esc(t("login_wait"))}</p>
+        <div class="login-bottom">
+          <button class="btn ghost" type="button" data-act="again">${esc(t("login_again"))}</button>
+        </div>
+      </div>`;
+    const box = $("otp"), input = $("otpInput"), status = $("loginStatus");
+    let busy = false, sent = false, done = false;
+    const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
+    const draw = () => {
+      const digits = input.value;
+      box.querySelectorAll(".otp-cells i").forEach((cell, i) => {
+        cell.textContent = digits[i] || "";
+        cell.classList.toggle("on", i === Math.min(digits.length, 5) && document.activeElement === input);
+        cell.classList.toggle("full", Boolean(digits[i]));
+      });
+    };
+    const submit = async () => {
+      if (busy || done) return;
+      busy = true;
+      box.classList.add("busy");
+      say(t("login_checking"));
+      try {
+        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId() });
+        done = true;
+        clearInterval(loginPoll);
+        session = answer.token;
+        keep.set(SESSION_KEY, session);
+        keep.drop(LOGIN_KEY);
+        haptic("success");
+        input.blur();
+        box.classList.remove("busy");
+        box.classList.add("ok");
+        say(t("login_done"), "good");
+        setTimeout(() => { document.body.classList.remove("login-open"); start(); }, 650);
+        return;
+      } catch (error) {
+        const data = error.data || {};
+        haptic("error");
+        if (error.status === 410) {
+          keep.drop(LOGIN_KEY);
+          clearInterval(loginPoll);
+          say(t("login_expired"), "bad");
+        } else if (data.error === "wrong") {
+          say(t("login_wrong", { n: data.left }), "bad");
+        } else {
+          say(t("err_net"), "bad");
+        }
+        box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+        input.value = "";
+        draw();
+      }
+      busy = false;
+      box.classList.remove("busy");
+    };
+    input.addEventListener("input", () => {
+      box.classList.remove("shake");
+      input.value = input.value.replace(/\D/g, "").slice(0, 6);
+      draw();
+      if (input.value.length === 6) submit();
+    });
+    input.addEventListener("focus", draw);
+    input.addEventListener("blur", draw);
+    draw();
+    // Has Sophie sent it? Asked every few seconds while this screen is in front.
+    clearInterval(loginPoll);
+    const started = Date.now();
+    const ask = async () => {
+      if (!view.contains(status)) { clearInterval(loginPoll); return; }
+      if (document.hidden || busy || done || sent) return;
+      try {
+        const answer = await api("login_wait", { nonce: pending.nonce });
+        if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); haptic("tap"); input.focus(); }
+      } catch (e) { /* the next try */ }
+      if (!sent && !busy && !done && Date.now() - started > 40000 && !status.classList.contains("bad")) say(t("login_nocode"));
+    };
+    loginPoll = setInterval(ask, 3000);
+    ask();
+    handlers = {
+      again: () => { haptic("tap"); loginAsk(); },
+      cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },
+    };
+  }
+
+  /** Settings → «Log out» (outside Telegram): the token ends on the bot too. The progress stays there. */
+  function logOut() {
+    confirmThen(t("login_out_q"), async () => {
+      try { await api("logout", {}); } catch (e) { /* it runs out on its own */ }
+      session = null;
+      keep.drop(SESSION_KEY);
+      location.reload();
+    });
   }
 
   async function start() {
@@ -5251,7 +5405,7 @@
     P.onTheme(applyTheme);
     P.back.onClick(back);
     title("DEUS Lernen");
-    if ((!IN_TELEGRAM && !LOCAL) || (LOCAL && new URLSearchParams(location.search).has("login"))) {
+    if ((!IN_TELEGRAM && !LOCAL && !session) || (LOCAL && !session && new URLSearchParams(location.search).has("login"))) {
       loginScreen();
       return;
     }
@@ -5262,6 +5416,12 @@
       state.me = await api("start", { open: true, src: openSource() });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
+      if (error.status === 401 && session) {   // the token ran out or was logged out elsewhere: log in again
+        session = null;
+        keep.drop(SESSION_KEY);
+        loginScreen();
+        return;
+      }
       view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" id="again">${esc(t("retry"))}</button></div>`;
       $("again").addEventListener("click", start);
       return;
