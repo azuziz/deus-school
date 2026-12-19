@@ -1472,3 +1472,32 @@ body.login-open #bar { display: none; }
 @keyframes login-dot { 40% { opacity: 1; transform: translateY(-2px); } }
 .login-code .login-bottom { padding-top: 28px; }
 @media (prefers-reduced-motion: reduce) { .otp-cells i.full, .otp.shake, .login-dots i, .otp-cells i.on::after { animation: none; } }
+
+/* One device per person: the new-device wait and «you're on another device» (loginDevice, movedScreen in app.js) */
+.dev-pair { margin-top: auto; margin-bottom: 30px; display: flex; align-items: center; gap: 14px; animation: login-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.dev-phone { position: relative; display: grid; place-items: center; width: 58px; height: 98px; border-radius: 15px; border: 2.5px solid var(--ink); background: var(--card); transition: opacity .5s, transform .5s cubic-bezier(.2, .7, .2, 1), border-color .4s; }
+.dev-phone::before { content: ""; position: absolute; top: 6px; width: 14px; height: 3px; border-radius: 2px; background: currentColor; opacity: .25; }
+.dev-screen { display: grid; place-items: center; width: 30px; height: 30px; }
+.dev-screen svg { width: 30px; height: 30px; display: block; border-radius: 7px; }
+.dev-phone.old { opacity: .38; transform: scale(.9); }
+.dev-phone.old .dev-screen svg { filter: grayscale(1); }
+.dev-phone.new { box-shadow: 0 18px 40px -20px rgba(22, 24, 29, .6); }
+.dev-badge { position: absolute; right: -9px; bottom: -9px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; box-shadow: 0 0 0 3px var(--bg); transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.dev-badge svg { width: 15px; height: 15px; }
+.dev-flow { display: flex; gap: 6px; }
+.dev-flow i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .25; animation: dev-flow 1.5s ease-in-out infinite; }
+.dev-flow i:nth-child(2) { animation-delay: .2s; }
+.dev-flow i:nth-child(3) { animation-delay: .4s; }
+@keyframes dev-flow { 35% { opacity: 1; transform: translateX(2px); } }
+.dev-pair.ok .dev-phone.old, .dev-pair.moved .dev-phone.old { opacity: .25; transform: scale(.86); }
+.dev-pair.ok .dev-phone.new, .dev-pair.moved .dev-phone.new { border-color: var(--green); }
+.dev-pair.ok .dev-badge, .dev-pair.moved .dev-badge { transform: scale(1); }
+.dev-pair.ok .dev-flow i, .dev-pair.moved .dev-flow i, .dev-pair.no .dev-flow i { animation: none; opacity: .25; }
+.dev-pair.moved .dev-badge { transition-delay: .5s; }
+.dev-pair.no .dev-phone.new { opacity: .38; transform: scale(.9); }
+.dev-pair.no .dev-phone.new .dev-screen svg { filter: grayscale(1); }
+.dev-pair.no .dev-phone.old { opacity: 1; transform: none; }
+.dev-pair.no .dev-phone.old .dev-screen svg { filter: none; }
+.login-device .login-status { margin-top: 18px; }
+:root[data-theme="dark"] .dev-phone.new { box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .9); }
+@media (prefers-reduced-motion: reduce) { .dev-pair, .dev-flow i { animation: none; } .dev-phone, .dev-badge { transition: none; } }

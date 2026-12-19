@@ -84,6 +84,18 @@
     if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) { id = randomId(16); keep.set(DEVICE_KEY, id); }
     return id;
   }
+  /** How the teacher sees this device when a second one asks to log in («Android · Chrome»). */
+  function deviceName() {
+    const ua = navigator.userAgent || "";
+    const os = /Android/i.test(ua) ? "Android" : /iPhone/.test(ua) ? "iPhone"
+      : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
+      : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux" : "";
+    const native = window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform();
+    if (native) return `DEUS app · ${os || "phone"}`;
+    const browser = /SamsungBrowser/.test(ua) ? "Samsung Internet" : /YaBrowser/.test(ua) ? "Yandex" : /OPR\/|Opera/.test(ua) ? "Opera"
+      : /Edg/.test(ua) ? "Edge" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /CriOS|Chrome/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "";
+    return [os, browser].filter(Boolean).join(" · ") || "Browser";
+  }
   const who = () => (session ? { initData: "", session } : { initData: P.initData() });
 
   async function api(action, body) {
@@ -93,6 +105,7 @@
       body: JSON.stringify({ ...who(), ...(body || {}) }),
     });
     const data = await response.json().catch(() => ({}));
+    if (response.status === 401 && data.error === "replaced" && session) loggedOutHere(data.by);
     if (!response.ok) {
       const error = new Error(data.error || `HTTP ${response.status}`);
       error.status = response.status;
@@ -5273,6 +5286,8 @@
     document.body.classList.add("login-open");
     view.className = "login-view";
     clearInterval(loginPoll);
+    const waiting = deviceWaiting();
+    if (waiting) { loginDevice(waiting); return; }
     const pending = loginPending();
     if (pending) { loginCode(pending); return; }
     view.innerHTML = `<div class="login">
@@ -5321,18 +5336,23 @@
       box.classList.add("busy");
       say(t("login_checking"));
       try {
-        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId() });
+        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() });
         done = true;
         clearInterval(loginPoll);
-        session = answer.token;
-        keep.set(SESSION_KEY, session);
         keep.drop(LOGIN_KEY);
         haptic("success");
         input.blur();
         box.classList.remove("busy");
         box.classList.add("ok");
+        if (answer.pending) {   // the right code, but this person already uses another device: the teacher decides
+          const waiting = { ticket: answer.pending, at: Date.now() };
+          keep.set(DEVICE_WAIT_KEY, JSON.stringify(waiting));
+          say(t("login_checking"), "good");
+          setTimeout(() => loginDevice(waiting), 650);
+          return;
+        }
         say(t("login_done"), "good");
-        setTimeout(() => { document.body.classList.remove("login-open"); start(); }, 650);
+        setTimeout(() => loggedIn(answer.token), 650);
         return;
       } catch (error) {
         const data = error.data || {};
@@ -5382,9 +5402,137 @@
     };
   }
 
+  function loggedIn(token) {
+    session = token;
+    keep.set(SESSION_KEY, session);
+    keep.drop(LOGIN_KEY);
+    keep.drop(DEVICE_WAIT_KEY);
+    document.body.classList.remove("login-open");
+    start();
+  }
+
+  // ---- One device per person (ROADMAP step 12; app_login.py). A second device gets no token at once: the teacher
+  // gets ✅ / ❌ in the bot, this device waits with a ticket (kept, so closing the app doesn't lose the place). The
+  // device that is logged out that way may still send its saved results for a week, so it sends them first.
+  const DEVICE_WAIT_KEY = "deus.devwait";   // {ticket, at}
+  const DEVICE_WAIT_SECONDS = 24 * 3600;    // the bot's REQUEST_SECONDS
+
+  function deviceWaiting() {
+    try {
+      const saved = JSON.parse(keep.get(DEVICE_WAIT_KEY) || "null");
+      if (saved && /^[0-9a-f]{16}\.[A-Za-z0-9_-]{32,64}$/.test(saved.ticket) && Date.now() - saved.at < DEVICE_WAIT_SECONDS * 1000) return saved;
+    } catch (e) { /* a broken one: start again */ }
+    keep.drop(DEVICE_WAIT_KEY);
+    return null;
+  }
+
+  /** The old phone, the dots, the new phone: what a second device means, without words. */
+  const devicePair = (mode) => `<div class="dev-pair ${mode}" id="devPair" aria-hidden="true">
+      <span class="dev-phone old"><span class="dev-screen">${mode === "moved" ? "" : DEUS_MARK}</span></span>
+      <span class="dev-flow"><i></i><i></i><i></i></span>
+      <span class="dev-phone new"><span class="dev-screen">${DEUS_MARK}</span><b class="dev-badge"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span>
+    </div>`;
+
+  /** This is a new device: waiting for the teacher's answer (asked every few seconds while in front). */
+  function loginDevice(waiting) {
+    document.body.classList.add("login-open");
+    view.className = "login-view";
+    clearInterval(loginPoll);
+    view.innerHTML = `<div class="login login-device">
+        ${devicePair("wait")}
+        <h1>${esc(t("dev_h"))}</h1>
+        <p class="login-lead">${esc(keepDash(t("dev_b")))}</p>
+        <p class="login-status" id="loginStatus" role="status"><span class="login-dots"><i></i><i></i><i></i></span>${esc(t("dev_wait"))}</p>
+        <div class="login-bottom" id="devBottom">
+          <button class="btn ghost" type="button" data-act="cancel">${esc(t("dev_cancel"))}</button>
+          <p class="fine">${esc(keepDash(t("dev_fine")))}</p>
+        </div>
+      </div>`;
+    const status = $("loginStatus"), pair = $("devPair");
+    let busy = false, over = false;
+    const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
+    const end = (heading, text, button) => {   // a «no» or a ticket that ran out: one way on, back to the log-in screen
+      over = true;
+      clearInterval(loginPoll);
+      keep.drop(DEVICE_WAIT_KEY);
+      haptic("error");
+      pair.classList.add("no");
+      view.querySelector(".login-device h1").textContent = t(heading);
+      view.querySelector(".login-device .login-lead").textContent = keepDash(t(text));
+      status.hidden = true;
+      $("devBottom").innerHTML = `<button class="btn" type="button" data-act="back">${esc(t(button))}</button>`;
+    };
+    const take = (answer) => {
+      if (answer.token) {
+        over = true;
+        clearInterval(loginPoll);
+        haptic("success");
+        pair.classList.add("ok");
+        say(t("login_done"), "good");
+        setTimeout(() => loggedIn(answer.token), 900);
+      } else if (answer.status === "no") end("dev_no_h", "dev_no", "login_back");
+      else if (answer.status === "cancelled") { over = true; clearInterval(loginPoll); keep.drop(DEVICE_WAIT_KEY); loginScreen(); }
+    };
+    const ask = async () => {
+      if (!view.contains(status)) { clearInterval(loginPoll); return; }
+      if (document.hidden || busy || over) return;
+      busy = true;
+      try { take(await api("login_device", { ticket: waiting.ticket })); }
+      catch (error) { if (error.status === 410 || error.status === 400) end("dev_h", "dev_gone", "login_btn"); }
+      busy = false;
+    };
+    loginPoll = setInterval(ask, 4000);
+    ask();
+    handlers = {
+      cancel: async () => {
+        if (over) return;
+        haptic("tap");
+        over = true;
+        clearInterval(loginPoll);
+        try { const answer = await api("login_device", { ticket: waiting.ticket, cancel: true }); if (answer.token) { take(answer); return; } }
+        catch (e) { /* it runs out on its own */ }
+        keep.drop(DEVICE_WAIT_KEY);
+        loginScreen();
+      },
+      back: () => { haptic("tap"); loginScreen(); },
+    };
+  }
+
+  /** The bot logged this device out: the person moved to a new one ("device"), or the teacher reset it ("reset").
+   *  Results still waiting here go out first (the bot takes them for a week), then the token goes. */
+  let loggingOut = false;
+  async function loggedOutHere(by) {
+    if (loggingOut) return;
+    loggingOut = true;
+    try { await flushOutbox(); } catch (e) { /* they stay in the outbox for the next login here */ }
+    session = null;
+    keep.drop(SESSION_KEY);
+    stack.length = 0;
+    loggingOut = false;
+    if (by === "device") movedScreen();
+    else loginScreen();
+  }
+
+  function movedScreen() {
+    document.body.classList.add("login-open");
+    view.className = "login-view";
+    clearInterval(loginPoll);
+    view.innerHTML = `<div class="login login-device">
+        ${devicePair("moved")}
+        <h1>${esc(t("rep_h"))}</h1>
+        <p class="login-lead">${esc(keepDash(t("rep_b")))}</p>
+        <div class="login-bottom">
+          <button class="btn ghost" type="button" data-act="again">${esc(t("rep_btn"))}</button>
+          <p class="fine">${esc(keepDash(t("rep_fine")))}</p>
+        </div>
+      </div>`;
+    handlers = { again: () => { haptic("tap"); loginScreen(); } };
+  }
+
   /** Settings → «Log out» (outside Telegram): the token ends on the bot too. The progress stays there. */
   function logOut() {
     confirmThen(t("login_out_q"), async () => {
+      try { await flushOutbox(); } catch (e) { /* kept here for the next login */ }
       try { await api("logout", {}); } catch (e) { /* it runs out on its own */ }
       session = null;
       keep.drop(SESSION_KEY);
@@ -5416,6 +5564,7 @@
       state.me = await api("start", { open: true, src: openSource() });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
+      if (error.status === 401 && error.data && error.data.error === "replaced") return;   // api() went to loggedOutHere
       if (error.status === 401 && session) {   // the token ran out or was logged out elsewhere: log in again
         session = null;
         keep.drop(SESSION_KEY);
@@ -5485,11 +5634,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.5a57ce0`;
+      style.href = `${file}.css?v=${version}.6994bd7`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.5a57ce0`;
+      script.src = `${file}.js?v=${version}.6994bd7`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
