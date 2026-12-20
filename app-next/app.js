@@ -527,9 +527,14 @@
   }
   function tab(name) { stack.length = 0; go(name); }
   // The Android app's back button: a screen back, then from another tab to the home tab, then out (P.back.onAndroid).
-  // On the log-in screens there is nothing to go back to.
+  // On the log-in screens it is their own «Back» where there is one (the code, «not open yet»), else out.
   P.back.onAndroid(() => {
-    if (document.body.classList.contains("login-open") || !stack.length) return false;
+    if (document.body.classList.contains("login-open")) {
+      const button = view.querySelector(".login-back");
+      if (button) { button.click(); return true; }
+      return false;
+    }
+    if (!stack.length) return false;
     if (stack.length > 1) { back(); return true; }
     if (current().view !== "home") { tab("home"); return true; }
     return false;
@@ -5477,6 +5482,7 @@
       if (document.hidden || busy || done || sent) return;
       try {
         const answer = await api("login_wait", { nonce: pending.nonce });
+        if (answer.closed && !busy && !done) { done = true; clearInterval(loginPoll); keep.drop(LOGIN_KEY); loginClosed(); return; }
         if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); haptic("tap"); input.focus(); }
       } catch (e) { /* the next try */ }
       if (!sent && !busy && !done && Date.now() - started > 40000 && !status.classList.contains("bad")) say(t("login_nocode"));
@@ -5486,6 +5492,29 @@
     handlers = {
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },
+    };
+  }
+
+  /** The bot said the code login isn't open for this person yet (app_login.open_for: teacher only until
+   * docs/app_plan/SHIP.md phase 2): no code is coming, so say so calmly and open the app in Telegram. */
+  function loginClosed() {
+    document.body.classList.add("login-open");
+    view.className = "login-view";
+    clearInterval(loginPoll);
+    haptic("tap");
+    view.innerHTML = `<div class="login login-closed">
+        <button class="login-back" type="button" data-act="back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("login_back"))}</button>
+        <span class="login-mark">${DEUS_MARK}</span>
+        <h1>${esc(t("login_closed_h"))}</h1>
+        <p class="login-lead">${esc(keepDash(t("login_closed_b")))}</p>
+        <div class="login-bottom">
+          <button class="btn" type="button" data-act="tg">${esc(t("gate_open"))}</button>
+          <p class="fine">${esc(keepDash(t("login_closed_fine")))}</p>
+        </div>
+      </div>`;
+    handlers = {
+      tg: () => { haptic("tap"); P.openTelegramLink(`https://t.me/${CFG.bot}?startapp`); },
+      back: () => { haptic("tap"); loginScreen(); },
     };
   }
 
@@ -5721,11 +5750,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.c518fef`;
+      style.href = `${file}.css?v=${version}.45a920f`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.c518fef`;
+      script.src = `${file}.js?v=${version}.45a920f`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
