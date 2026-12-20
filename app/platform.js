@@ -27,6 +27,14 @@
       return true;
     } catch (e) { return false; }
   };
+  /** The same, as a promise of its answer (rejects outside the app or in an older app without that method). */
+  const nativeAsk = (method, options) => {
+    try {
+      const native = window.Capacitor;
+      const plugin = native.Plugins && native.Plugins.DeusScreen;
+      return Promise.resolve(plugin ? plugin[method](options) : native.nativePromise("DeusScreen", method, options));
+    } catch (e) { return Promise.reject(e); }
+  };
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
 
   const platform = {
@@ -76,6 +84,8 @@
         const call = bars.setStyle({ style: light ? "LIGHT" : "DARK" });
         if (call && call.catch) call.catch(() => {});
       });
+      // ... and the colour behind the page, kept for the next start (no cream flash in the dark theme; 0.1.6)
+      nativeCall("setBackground", { color: String(color).trim() });
     },
 
     /** Telegram's own back button. `available` false: the app shows its own (#back). */
@@ -149,8 +159,25 @@
       return true;
     },
     /** Save a file. True when it was handed over (Telegram's download, 8.0, needs https; a browser's
-     *  download link); false when neither works - the caller sends it into the chat instead. */
+     *  download link); false when neither works - the caller sends it into the chat instead.
+     *  `done(answer)`: Telegram - true / false (the person's choice); the Android app - "saved" (in the gallery),
+     *  "shared" (the share sheet, Android 9 and older) or "failed" (an older app, no internet: the caller sends it
+     *  into the chat). The app can't use a download link: the WebView hands another host to the browser. */
     download(url, name, done) {
+      const answer = (value) => { if (done) done(value); };
+      if (nativeApp) {
+        fetch(url)
+          .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
+          .then((blob) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          }))
+          .then((data) => nativeAsk("saveImage", { data, name }))
+          .then((result) => answer(result && result.shared ? "shared" : "saved"), () => answer("failed"));
+        return true;
+      }
       if (!inTelegram) {
         const a = document.createElement("a");
         a.href = url;

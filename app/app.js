@@ -3614,13 +3614,24 @@
   }
 
   /** Download the certificate: Telegram's own download (8.0 and later) from the function's URL; in a
-   * browser a plain link; where neither works, into the chat, to save from there. */
+   * browser a plain link; in the Android app into the gallery (0.1.6; the share sheet on Android 9 and older);
+   * where none of that works, into the chat, to save from there. */
   async function sprCertDownload(node) {
     node.disabled = true;
     try {
       const link = await api("spr_cert_dl");
       const url = `${FILES}cert/${link.token}.png`;
-      if (!P.download(url, link.file, (accepted) => { if (accepted) haptic("success"); })) {
+      let answered;
+      const answer = new Promise((resolve) => { answered = resolve; });
+      const handed = P.download(url, link.file, answered);
+      if (handed && P.nativeApp) {   // the app saves it itself: the button waits for that (no second copy)
+        const result = await answer;
+        if (result === "failed") throw new Error("not saved");
+        haptic("success");
+        if (result === "saved") toast(t("sc_dl_saved"));
+      } else if (handed) {
+        answer.then((accepted) => { if (accepted) haptic("success"); });
+      } else {
         await api("spr_cert_send");
         toast(t("sc_dl_chat"));
       }
