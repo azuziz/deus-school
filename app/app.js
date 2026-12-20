@@ -824,7 +824,7 @@
   const tile = (act, icon, name, sub, done, total, locked, lockIcon) => `<button class="tile ${locked ? "locked" : ""}" type="button" data-act="${act}">
       ${locked ? `<span class="tile-lock" aria-hidden="true">${lockIcon || "🔒"}</span>` : ""}
       <span class="tile-icon">${icon}</span>
-      <b>${esc(name)}</b>
+      <b>${esc(name).replace(/([a-zäöüß])([A-ZÄÖÜ])/g, "$1<wbr>$2")}</b>
       <small>${esc(sub)}</small>
       ${total ? `<span class="tile-meter">${bar(done, total)}<em>${done}/${total}</em></span>` : ""}
     </button>`;
