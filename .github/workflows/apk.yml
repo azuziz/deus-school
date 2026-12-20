@@ -5,6 +5,13 @@
 # nothing changes for students.
 # Signing: the release key from the Actions secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Without them the APK is signed with a debug key (the summary says so).
+#
+# The students' build (calendar-bot docs/app_plan/SHIP.md phase 3) is only ever made by hand: «Run workflow» with
+# target «live». It loads https://deus-school.com/app/ instead, is named 1.0.<run> and goes to the release «android»
+# (a stable link: releases/download/android/DEUS-Lernen.apk). It refuses while app/ on main is still the app from
+# before the ship (no platform.js: it couldn't log in outside Telegram). versionCode is the run number for both
+# builds, so any newer build installs over any older one on the teacher's phone. A live build sends nothing to
+# anyone: posting it in the groups stays the owner's step.
 name: apk
 
 on:
@@ -12,6 +19,12 @@ on:
     branches: [app-next]
     paths: ["apk/**", ".github/workflows/apk.yml"]
   workflow_dispatch:
+    inputs:
+      target:
+        description: "preview (the teacher's, /app-next/) or live (the students', /app/)"
+        type: choice
+        options: [preview, live]
+        default: preview
 
 concurrency:
   group: apk
@@ -29,6 +42,22 @@ jobs:
         working-directory: apk
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Which build
+        working-directory: .
+        run: |
+          if [ "${{ inputs.target }}" = "live" ]; then
+            if ! git show origin/main:app/index.html | grep -q 'platform.js'; then
+              echo "::error::app/ on main is still the app from before the ship (SHIP.md phase 1 first)"; exit 1
+            fi
+            { echo "APP_URL=https://deus-school.com/app/"; echo "VERSION=1.0.${{ github.run_number }}"
+              echo "TAG=android"; echo "TITLE=DEUS Lernen 1.0.${{ github.run_number }}"; echo "WHO=for students"; } >> "$GITHUB_ENV"
+          else
+            { echo "APP_URL=https://deus-school.com/app-next/"; echo "VERSION=0.1.${{ github.run_number }}"
+              echo "TAG=preview"; echo "TITLE=DEUS Lernen preview 0.1.${{ github.run_number }}"; echo "WHO=for the teacher's tests"; } >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/setup-node@v5
         with:
@@ -43,6 +72,8 @@ jobs:
 
       - name: Web shell and Android project
         run: |
+          sed -i "s#https://deus-school.com/app-next/#${APP_URL}#" capacitor.config.json www/index.html www/offline.html
+          grep -q "\"url\": \"${APP_URL}\"" capacitor.config.json
           npm ci --no-audit --no-fund
           npx cap sync android
 
@@ -64,7 +95,7 @@ jobs:
           DEUS_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           DEUS_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           DEUS_VERSION_CODE: ${{ github.run_number }}
-          DEUS_VERSION_NAME: 0.1.${{ github.run_number }}
+          DEUS_VERSION_NAME: ${{ env.VERSION }}
         working-directory: apk/android
         run: |
           chmod +x gradlew
@@ -81,20 +112,21 @@ jobs:
 
       - uses: actions/upload-artifact@v5
         with:
-          name: DEUS-Lernen-0.1.${{ github.run_number }}
+          name: DEUS-Lernen-${{ env.VERSION }}
           path: DEUS-Lernen.apk
 
-      - name: Pre-release «preview»
+      - name: Release «preview» or «android»
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="DEUS Lernen 0.1.${{ github.run_number }} for the teacher's tests (opens deus-school.com/app-next/). Commit ${GITHUB_SHA::7}, signed with the ${SIGNED}."
-          if gh release view preview >/dev/null 2>&1; then
-            gh release edit preview --title "DEUS Lernen preview 0.1.${{ github.run_number }}" --notes "$NOTES" --prerelease
+          NOTES="${TITLE} ${WHO} (opens ${APP_URL}). Commit ${GITHUB_SHA::7}, signed with the ${SIGNED}."
+          KIND=$([ "$TAG" = preview ] && echo --prerelease || echo --latest)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" $KIND
           else
-            gh release create preview --target app-next --title "DEUS Lernen preview 0.1.${{ github.run_number }}" --notes "$NOTES" --prerelease
+            gh release create "$TAG" --target "${GITHUB_SHA}" --title "$TITLE" --notes "$NOTES" $KIND
           fi
-          gh release upload preview DEUS-Lernen.apk --clobber
-          echo "### DEUS Lernen 0.1.${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Signed with the ${SIGNED}. https://github.com/${GITHUB_REPOSITORY}/releases/download/preview/DEUS-Lernen.apk" >> "$GITHUB_STEP_SUMMARY"
+          gh release upload "$TAG" DEUS-Lernen.apk --clobber
+          echo "### ${TITLE}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Signed with the ${SIGNED}. https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/DEUS-Lernen.apk" >> "$GITHUB_STEP_SUMMARY"
