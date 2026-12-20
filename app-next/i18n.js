@@ -735,6 +735,7 @@ window.DEUS_I18N = {
   sc_again: ["Send it to my chat again", "Nochmal in meinen Chat schicken", "Отправить в чат ещё раз", "Chatga yana yuborish"],
   sc_sent: ["Sent to your chat", "In deinen Chat geschickt", "Отправлено в чат", "Chatingizga yuborildi"],
   sc_download: ["⬇️ Download", "⬇️ Herunterladen", "⬇️ Скачать", "⬇️ Yuklab olish"],
+  sc_dl_saved: ["Saved in your gallery ✓", "In deiner Galerie gespeichert ✓", "Сохранено в галерее ✓", "Galereyangizga saqlandi ✓"],
   sc_dl_chat: ["Downloading doesn't work here – we've sent it to your chat, save it from there.", "Herunterladen geht hier nicht – wir haben es dir in den Chat geschickt, speichere es von dort.", "Здесь скачать не получается — мы отправили его тебе в чат, сохрани оттуда.", "Bu yerda yuklab bo'lmadi — uni chatingizga yubordik, o'sha yerdan saqlang."],
   sc_zoom: ["Tap to enlarge", "Tippen zum Vergrößern", "Нажми, чтобы увеличить", "Kattalashtirish uchun bosing"],
   sc_name: ["Your name as it should appear on the certificate", "Dein Name, wie er auf dem Zertifikat stehen soll", "Твоё имя так, как оно будет на сертификате", "Sertifikatda yoziladigan ismingiz"],
