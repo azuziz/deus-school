@@ -824,7 +824,7 @@
   const tile = (act, icon, name, sub, done, total, locked, lockIcon) => `<button class="tile ${locked ? "locked" : ""}" type="button" data-act="${act}">
       ${locked ? `<span class="tile-lock" aria-hidden="true">${lockIcon || "🔒"}</span>` : ""}
       <span class="tile-icon">${icon}</span>
-      <b>${esc(name)}</b>
+      <b>${esc(name).replace(/([a-zäöüß])([A-ZÄÖÜ])/g, "$1<wbr>$2")}</b>
       <small>${esc(sub)}</small>
       ${total ? `<span class="tile-meter">${bar(done, total)}<em>${done}/${total}</em></span>` : ""}
     </button>`;
@@ -5750,11 +5750,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.45a920f`;
+      style.href = `${file}.css?v=${version}.d5452a4`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.45a920f`;
+      script.src = `${file}.js?v=${version}.d5452a4`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
