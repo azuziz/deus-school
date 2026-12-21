@@ -961,6 +961,8 @@ body.deck-open { overflow: hidden; }
 .tour-x { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #1c1c1e; color: #a1a1a6; transition: transform .15s, background .2s; }
 .tour-x:active { transform: scale(.9); background: #2c2c2e; }
 .tour-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 26px 28px; }
+/* the list fades out under the top bar and above the button instead of being cut; at rest only the padding is faded */
+.tour-scroll { padding-top: 14px; -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 32px), transparent); }
 .tour-hero, .tour-list { width: 100%; max-width: 460px; margin: 0 auto; }
 .tour-hero { display: grid; gap: 14px; padding: 18px 0 30px; }
 .tour-mark { width: 60px; height: 60px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px #2c2c2e, 0 12px 40px rgba(227, 164, 20, .16); }
