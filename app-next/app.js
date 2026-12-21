@@ -556,16 +556,54 @@
     }
   }
 
-  /** Draw `html` now; run `load()`, then `draw(result)` if the student is still on this screen. */
-  async function loading(entry, load, draw) {
-    view.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
+  // ---- waiting for the bot. A screen shows its own shape in soft grey (a list, an exercise card, the
+  // statistics) - only after a moment, so a quick answer never flickers. After LOAD_SLOW a calm line says the
+  // connection is slow; after LOAD_GIVE_UP the screen offers «try again», and still draws the answer if it
+  // comes after all. Back online on that screen, it tries again by itself.
+  const LOAD_SLOW = 6000, LOAD_GIVE_UP = 25000;
+  const skelLine = (width, cls) => `<i class="sk${cls ? ` ${cls}` : ""}" style="width:${width}"></i>`;
+  const skelRow = (k) => `<div class="sk-row"><i class="sk sk-dot"></i><span>${skelLine(["58%", "44%", "66%", "50%", "40%"][k % 5], "sk-b")}${skelLine(["34%", "52%", "28%", "40%", "46%"][k % 5])}</span></div>`;
+  const SKELETONS = {
+    list: () => `<div class="sk-text">${skelLine("92%")}${skelLine("64%")}</div><div class="sk-box sk-list">${[0, 1, 2, 3, 4].map(skelRow).join("")}</div>`,
+    card: () => `<i class="sk sk-bar"></i><div class="sk-box sk-card">${skelLine("26%")}${skelLine("62%", "sk-h")}${skelLine("44%")}</div>
+      <div class="sk-pills">${[0, 1, 2, 3].map(() => `<i class="sk sk-pill"></i>`).join("")}</div>`,
+    stats: () => `<div class="sk-tiles">${[0, 1, 2].map(() => `<div class="sk-box sk-tile">${skelLine("50%", "sk-h")}${skelLine("70%")}</div>`).join("")}</div>
+      <div class="sk-box sk-chart">${[46, 70, 38, 84, 58, 92, 64].map((h) => `<i class="sk" style="height:${h}%"></i>`).join("")}</div>
+      <div class="sk-box sk-list">${[0, 1].map(skelRow).join("")}</div>`,
+  };
+  const skeleton = (shape) => `<div class="skel" aria-busy="true">${(SKELETONS[shape] || SKELETONS.list)()}
+    <p class="skel-slow" role="status" hidden>${esc(t("load_slow"))}</p></div>`;
+  const NET_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19.5a23 23 0 0 1 32 0M14 26a14 14 0 0 1 20 0M20 32.5a5.5 5.5 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="38.5" r="2.6" fill="currentColor"/><path d="M9 8.5l30 31" fill="none" stroke="var(--bg-alt)" stroke-width="7" stroke-linecap="round"/><path d="M9 8.5l30 31" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+  let loadNow = null;   // the newest loading(): older ones never draw over it
+
+  /** The screen when the bot can't be reached (or the Telegram signature ran out: err_auth). */
+  function loadFailed(error) {
+    const auth = error.status === 401;
+    view.innerHTML = `<div class="load-err"${auth ? "" : " data-net"}>${auth ? "" : `<span class="load-err-icon">${NET_ICON}</span>`}
+      <p>${esc(t(auth ? "err_auth" : "err_net"))}</p>
+      <button class="btn" type="button" data-act="retry">${esc(t("retry"))}</button></div>`;
+    handlers = { retry: (tapped) => { if (tapped) haptic("tap"); show(); } };
+  }
+  // back online: the same as «try again», without the tap's vibration
+  window.addEventListener("online", () => { if (view.querySelector(".load-err[data-net]") && handlers.retry) handlers.retry(); });
+
+  /** Show the screen's shape ("list", "card" or "stats"), run `load()`, then `draw(result)` if the student is
+   *  still on this screen. */
+  async function loading(entry, load, draw, shape) {
+    const token = {};
+    loadNow = token;
+    view.innerHTML = skeleton(shape);
+    const mine = () => loadNow === token && current() === entry;
+    const slow = setTimeout(() => { const line = mine() && view.querySelector(".skel-slow"); if (line) line.hidden = false; }, LOAD_SLOW);
+    const giveUp = setTimeout(() => { if (mine() && view.querySelector(".skel")) loadFailed({}); }, LOAD_GIVE_UP);
     try {
       const result = await load();
-      if (current() === entry) draw(result);
+      if (mine()) draw(result);
     } catch (error) {
-      if (current() !== entry) return;
-      view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" data-act="retry">${esc(t("retry"))}</button></div>`;
-      handlers = { retry: show };
+      if (mine()) loadFailed(error);
+    } finally {
+      clearTimeout(slow);
+      clearTimeout(giveUp);
     }
   }
 
@@ -1123,7 +1161,7 @@
         return;
       }
       draw();
-    });
+    }, "card");
   };
 
   // Typing: the three things the real test asks for, graded by the same code as the chat's test.
@@ -1204,7 +1242,7 @@
       };
 
       ask();
-    });
+    }, "card");
   };
 
   // ---- articles and prepositions: tap the right answer; a missed one comes back.
@@ -1280,7 +1318,7 @@
         next: advance,
       };
       draw();
-    });
+    }, "card");
   };
 
   // ---- grammar
@@ -1406,7 +1444,7 @@
       };
       if (!tasks.length) { back(); return; }
       draw();
-    });
+    }, "card");
   };
 
   // ---- Artikel and Präpositionen on the level ladder (src/ladder.py): A1 to C2, rounds played in
@@ -1532,7 +1570,7 @@
       };
       keys = choiceKeys;
       draw();
-    });
+    }, "card");
   };
 
   /** The badges to collect: one per level of each ladder game. */
@@ -2338,7 +2376,7 @@
       else if (final) { const items = wkFinalItems(words, info.german); questions(items, false, wkMinutes(items.length) * 60); }
       else if (info.german) questions(shuffle([...wkPick(wkKolItems(words), 3), ...wkPick(wkPrepItems(words), 3), ...wkPick(wkGapItems(words), 4), ...wkPick(wkLinkItems(words), 2), ...wkPick(wkArticleItems(words), 2), ...wkPick(wkTypeItems(words), 3), ...wkPick(wkMeaningItems(words), 6)].slice(0, 15)), false, WK_TEST_SECONDS);
       else questions(shuffle([...wkPick(wkMeaningItems(words), 4), ...wkPick(wkArticleItems(words), 4), ...wkPick(wkLinkItems(words), 3), ...wkPick(wkTypeItems(words), 4)]), false, WK_TEST_SECONDS);
-    });
+    }, "card");
   };
 
   // ---- home: the level the student is in, and about how many days to the next one at their pace.
@@ -2788,7 +2826,7 @@
         <div class="people">${data.people.map(person).join("") || `<p class="fine">${esc(t("stats_none"))}</p>`}</div>
         <p class="fine">${esc(t("stats_note"))}</p>`;
       handlers = { days: (d) => swap("stats", { days: Number(d.n), who }), who: (d) => swap("stats", { days, who: d.w }) };
-    });
+    }, "stats");
   };
 
   // ---- огоньки and sparks (gamify.py): how the streak works. Opened from the 🔥/🧊 at the top,
@@ -5673,7 +5711,19 @@
       loginScreen();
       return;
     }
-    view.innerHTML = `<div class="loading"><i></i><i></i><i></i></div>`;
+    // The DEUS mark while the bot answers (after a moment, so a quick start shows nothing); a slow line after
+    // LOAD_SLOW, and after LOAD_GIVE_UP «try again» (a fresh start: the first one may still be on its way).
+    view.className = "center";
+    view.innerHTML = `<div class="boot" aria-busy="true"><span class="boot-mark">${DEUS_MARK}</span>
+      <p class="skel-slow" role="status" hidden>${esc(t("load_slow"))}</p>
+      <button class="btn ghost boot-again" type="button" hidden>${esc(t("retry"))}</button></div>`;
+    const bootSlow = setTimeout(() => { const line = view.querySelector(".boot .skel-slow"); if (line) line.hidden = false; }, LOAD_SLOW);
+    const bootLate = setTimeout(() => {
+      const again = view.querySelector(".boot-again");
+      if (!again) return;
+      again.hidden = false;
+      again.addEventListener("click", () => { haptic("tap"); location.reload(); });
+    }, LOAD_GIVE_UP);
     const saved = readPlace(); // read while the bot answers
     const savedTiles = readTiles();
     try {
@@ -5687,10 +5737,16 @@
         loginScreen();
         return;
       }
-      view.innerHTML = `<div class="empty"><p>${esc(error.status === 401 ? t("err_auth") : t("err_net"))}</p><button class="btn" id="again">${esc(t("retry"))}</button></div>`;
-      $("again").addEventListener("click", start);
+      clearTimeout(bootSlow);
+      clearTimeout(bootLate);
+      view.className = "center";
+      loadFailed(error);
+      handlers = { retry: (tapped) => { if (tapped) haptic("tap"); start(); } };
       return;
     }
+    clearTimeout(bootSlow);
+    clearTimeout(bootLate);
+    view.className = "";
     setLanguage(state.me.language);
     await loadCourses(state.me);
     place = (await saved) || place;
@@ -5750,11 +5806,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.d5452a4`;
+      style.href = `${file}.css?v=${version}.3509d8a`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.d5452a4`;
+      script.src = `${file}.js?v=${version}.3509d8a`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
