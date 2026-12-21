@@ -20,9 +20,10 @@
 .kk-top { display: grid; gap: 10px; }
 .kk-msg { padding: 12px 14px; border-radius: 16px; background: var(--gold-soft); font-size: 15px; font-weight: 700; line-height: 1.4; }
 .kk-msg.late { background: var(--red-soft); color: var(--red); }
-.kk-top-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+/* the steps stay in one piece and go under the day when both don't fit (Uzbek at 360 px) */
+.kk-top-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
 .kk-top-row b { font: 700 18px/1.25 Unbounded, Manrope, sans-serif; }
-.kk-top-row em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kk-top-row em { white-space: nowrap; font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .kk-week { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .kk-week .pill { text-transform: none; letter-spacing: 0; }
 .kk-tips { display: grid; gap: 8px; padding: 16px 18px; border-radius: var(--radius); background: var(--gold-soft); }

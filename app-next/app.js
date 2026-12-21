@@ -540,7 +540,20 @@
     return false;
   });
   function swap(name, params) { stack.pop(); go(name, params); }
-  function title(text) { $("title").textContent = text; }
+  // A title that doesn't fit (German and Uzbek ones are long: «Themen für den Sprachclub») steps
+  // down to a smaller size before it gets cut with «…».
+  function title(text) {
+    $("title").textContent = text;
+    fitTitle();
+  }
+  function fitTitle() {
+    const node = $("title");
+    node.classList.remove("long");
+    if (node.scrollWidth > node.clientWidth + 1) node.classList.add("long");
+  }
+  // measured again when the bar around it changes (the streak chip appears, the phone turns); the
+  // smaller size doesn't change the title's box, so this can't loop
+  if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe($("title"));
 
   // The streak at the top: 🧊 while today has no exercise yet, 🔥 once it has. A tap explains it.
   function drawStreak() {
@@ -578,9 +591,11 @@
 
   /** The screen when the bot can't be reached (or the Telegram signature ran out: err_auth). */
   function loadFailed(error) {
-    const auth = error.status === 401;
-    view.innerHTML = `<div class="load-err"${auth ? "" : " data-net"}>${auth ? "" : `<span class="load-err-icon">${NET_ICON}</span>`}
-      <p>${esc(t(auth ? "err_auth" : "err_net"))}</p>
+    // no status: no answer at all (the phone's internet); a status: the server answered, so the internet
+    // is fine and the Wi-Fi sign would send the student to fix the wrong thing
+    const net = !error.status, auth = error.status === 401;
+    view.innerHTML = `<div class="load-err"${net ? " data-net" : ""}>${net ? `<span class="load-err-icon">${NET_ICON}</span>` : ""}
+      <p>${esc(t(net ? "err_net" : auth ? "err_auth" : "err_server"))}</p>
       <button class="btn" type="button" data-act="retry">${esc(t("retry"))}</button></div>`;
     handlers = { retry: (tapped) => { if (tapped) haptic("tap"); show(); } };
   }
@@ -2486,15 +2501,30 @@
       </section>`;
   }
 
+  // Not every phone knows Uzbek dates: Android's WebView (Chromium) writes "M12 21" for 21 December,
+  // so Uzbek months and weekdays are written out by hand, with the names the bot's messages use
+  // (texts.MONTHS / WEEKDAYS, the class schedule and the Kaskade do the same).
+  const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+  const UZ_MONTHS_SHORT = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
+  const UZ_WEEKDAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];   // Monday first
+
+  /** A day and its month in the app's language: "21 декабря", "21-dekabr", "21. Dezember", "December 21";
+   *  `short` for "21 дек.", "21-dek". `at` is seconds (the server's times), shown in the phone's time zone. */
+  function dayMonth(at, short) {
+    const date = new Date(at * 1000);
+    if (state.lang === "uz") return `${date.getDate()}-${(short ? UZ_MONTHS_SHORT : UZ_MONTHS)[date.getMonth()]}`;
+    try { return date.toLocaleDateString(state.lang, { day: "numeric", month: short ? "short" : "long" }); } catch (e) { return date.toISOString().slice(0, 10); }
+  }
+
   /** This month as a calendar: 🔥 days with an exercise, ✨ days a spark covered (gamify.calendar). */
   function calendarCard(month) {
     if (!month) return "";
     const [year, number] = month.month.split("-").map(Number);
-    const locale = state.lang === "uz" ? "uz-Latn" : state.lang;
     let name = "";
-    try { name = new Date(Date.UTC(year, number - 1, 1)).toLocaleDateString(locale, { month: "long", timeZone: "UTC" }); } catch (e) { name = month.month; }
-    const weekdays = [...Array(7)].map((_, i) => {
-      try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(locale, { weekday: "narrow", timeZone: "UTC" }); } catch (e) { return ""; }
+    if (state.lang === "uz") name = UZ_MONTHS[number - 1];
+    else try { name = new Date(Date.UTC(year, number - 1, 1)).toLocaleDateString(state.lang, { month: "long", timeZone: "UTC" }); } catch (e) { name = month.month; }
+    const weekdays = state.lang === "uz" ? UZ_WEEKDAYS : [...Array(7)].map((_, i) => {
+      try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(state.lang, { weekday: "narrow", timeZone: "UTC" }); } catch (e) { return ""; }
     });
     const cells = [...Array(month.first_weekday)].map(() => `<span class="cal-day empty"></span>`);
     for (let day = 1; day <= month.days; day += 1) {
@@ -3075,7 +3105,7 @@
     const p = data.program;
     const daysLeft = p.week_ends ? Math.max(1, Math.ceil((p.week_ends - data.now) / 86400)) : 0;
     const done = p.done >= p.target;
-    const nextWeek = p.week_ends ? new Date(p.week_ends * 1000).toLocaleDateString(undefined, { day: "numeric", month: "long" }) : "";
+    const nextWeek = p.week_ends ? dayMonth(p.week_ends) : "";
     return `<section class="spr-week">
         <div class="spr-week-top"><p class="kicker">${esc(t("spr_week", { w: p.week, n: p.weeks }))}</p>${daysLeft && !p.finished ? `<small>${esc(t("spr_days_left", { n: daysLeft }))}</small>` : ""}</div>
         <b>${esc(done && !p.finished && p.week < p.weeks ? t("spr_week_done", { date: nextWeek }) : t("spr_week_goal", { done: p.done, n: p.target }))}</b>
@@ -3366,8 +3396,7 @@
   // offer: the 7 free days - everyone's, guests too (sprechen_trial.py) - or 4 weeks for a price.
   const sprZone = (value) => (value >= 80 ? "good" : value >= 60 ? "mid" : "low");
   const SPR_ZONE_ICON = { good: "✓", mid: "↗", low: "!" };
-  const sxLocale = () => (state.lang === "uz" ? "uz-Latn" : state.lang);   // dates in the app's language, as in the class schedule
-  const sxDate = (at) => new Date(at * 1000).toLocaleDateString(sxLocale(), { day: "numeric", month: "long" });
+  const sxDate = (at) => dayMonth(at);   // dates in the app's language, as in the class schedule
 
   /** A score line as SVG: the zones under it (red under 60 %, gold to 79 %, green from 80 %), the
    * talks evenly spaced. `main`: the big one, with its axis, the goal (the level's mark), the last value
@@ -3462,7 +3491,7 @@
         const value = document.createElement("b");
         value.textContent = `${item.scores.gesamt} %`;
         const what = document.createElement("span");
-        what.textContent = `${item.topic} · ${new Date(item.at * 1000).toLocaleDateString(sxLocale(), { day: "numeric", month: "short" })}`;
+        what.textContent = `${item.topic} · ${dayMonth(item.at, true)}`;
         tip.replaceChildren(value, what);
         tip.style.left = `${Math.max(116, Math.min(outer.width - 116, left))}px`;   // the whole box inside the card
         tip.style.top = `${top}px`;
@@ -3947,10 +3976,9 @@
   const FX_WEEK = ["f", "f", "f", "f", "f", "f", "f"];
   const FX_MONTH = "fffff.ffffffsfffffffffff".split("");   // 24 days: 🔥, ✨ (a spark covered it), · (nothing yet)
   function fxWeekdays() {
-    if (state.lang === "uz") return ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];   // phones often lack Uzbek day names
-    const locale = state.lang === "uz" ? "uz-Latn" : state.lang;
+    if (state.lang === "uz") return UZ_WEEKDAYS;   // phones often lack Uzbek day names
     return [...Array(7)].map((_, i) => {
-      try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }).replace(/\.$/, ""); } catch (e) { return ""; }
+      try { return new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(state.lang, { weekday: "short", timeZone: "UTC" }).replace(/\.$/, ""); } catch (e) { return ""; }
     });
   }
   TOUR_SLIDES.fire = (item) => {
@@ -5228,7 +5256,7 @@
   VIEWS.settings = () => {
     title(t("settings"));
     const me = state.me, s = me.settings || { nudge: true, nudge_time: "" };
-    const segment = (act, items, on) => `<div class="segment">${items.map(([code, label]) => `<button class="${code === on ? "on" : ""}" data-act="${act}" data-code="${code}">${esc(label)}</button>`).join("")}</div>`;
+    const segment = (act, items, on) => `<div class="segment ${act}">${items.map(([code, label]) => `<button class="${code === on ? "on" : ""}" data-act="${act}" data-code="${code}">${esc(label)}</button>`).join("")}</div>`;
     view.innerHTML = `
       <h3 class="section">${esc(t("set_design"))}</h3>
       ${segment("theme", [["auto", t("theme_auto")], ["light", t("theme_light")], ["dark", t("theme_dark")]], themeChoice)}
@@ -5779,7 +5807,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 5], kaskade: ["kaskade/kaskade", 3], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -5791,7 +5819,7 @@
     core: {
       state, view, esc, t, shuffle, haptic, toast, api, loading, go, back, backTo, swap, title, row, bar,
       show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher, confirmThen,
-      current, loadContent, mistakeReview,   // the screen on top; the verbs and the rest (the Kaskade); a test's mistakes
+      current, loadContent, mistakeReview, dayMonth,   // the screen on top; the verbs and the rest (the Kaskade); a test's mistakes
       platform: P,   // platform.js: Telegram or not, links, downloads - a course never calls Telegram itself
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
@@ -5806,11 +5834,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.3509d8a`;
+      style.href = `${file}.css?v=${version}.ef1a324`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.3509d8a`;
+      script.src = `${file}.js?v=${version}.ef1a324`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);

@@ -39,7 +39,7 @@
 
   async function loadData() {
     if (data) return data;
-    const get = (name) => fetch(`lid/${name}.json?v=${DATA}.3509d8a`).then((response) => {
+    const get = (name) => fetch(`lid/${name}.json?v=${DATA}.ef1a324`).then((response) => {
       if (!response.ok) { const error = new Error(`HTTP ${response.status}`); error.status = response.status; throw error; }
       return response.json();
     });
@@ -158,13 +158,13 @@
           <button class="lid-star ${saved ? "on" : ""}" type="button" data-act="star" aria-label="☆">${saved ? "★" : "☆"}</button>
         </div>
         <p class="lid-text">${marked(q.text, words)}</p>
-        ${q.image ? `<img class="lid-img" src="lid/${esc(q.image)}?v=${DATA}.3509d8a" alt="">` : ""}
+        ${q.image ? `<img class="lid-img" src="lid/${esc(q.image)}?v=${DATA}.ef1a324" alt="">` : ""}
         ${q.credit ? `<small class="lid-credit">${esc(q.credit)}</small>` : ""}
       </div>
       <div class="lid-opts ${pics ? "pics" : ""}">
         ${q.options.map((option, i) => `<button class="lid-opt ${cls(i)} ${picked !== null && picked !== undefined ? "chosen" : ""}" type="button" data-act="pick" data-i="${i}">
           <span class="lid-letter">${"ABCD"[i]}</span>
-          ${pics ? `<img src="lid/${esc(pics[i])}?v=${DATA}.3509d8a" alt="${esc(option)}">` : `<span class="lid-o">${marked(option, words)}</span>`}
+          ${pics ? `<img src="lid/${esc(pics[i])}?v=${DATA}.ef1a324" alt="${esc(option)}">` : `<span class="lid-o">${marked(option, words)}</span>`}
         </button>`).join("")}
       </div>
       ${tr.en && !plain ? trBlock(tr, !pics) : ""}`;
@@ -670,7 +670,7 @@
       const rules = mine.exam || { pass: 17, size: 33 };
       const exams = mine.exams.slice().reverse();
       const ready = exams.length >= 3 && exams.slice(0, 3).every((exam) => exam.right >= rules.pass);
-      const date = (at) => new Date(at * 1000).toLocaleDateString(state.lang === "uz" ? "uz-UZ" : state.lang, { day: "numeric", month: "short" });
+      const date = (at) => (C.dayMonth ? C.dayMonth(at, true) : new Date(at * 1000).toLocaleDateString(state.lang, { day: "numeric", month: "short" }));
       const line = (name, done, total) => `<div class="lid-stat"><div><b>${esc(name)}</b><em>${done}/${total}</em></div>${bar(done, total, true)}</div>`;
       view.innerHTML = `
         <section class="lid-stats">
