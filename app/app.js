@@ -540,7 +540,20 @@
     return false;
   });
   function swap(name, params) { stack.pop(); go(name, params); }
-  function title(text) { $("title").textContent = text; }
+  // A title that doesn't fit (German and Uzbek ones are long: «Themen für den Sprachclub») steps
+  // down to a smaller size before it gets cut with «…».
+  function title(text) {
+    $("title").textContent = text;
+    fitTitle();
+  }
+  function fitTitle() {
+    const node = $("title");
+    node.classList.remove("long");
+    if (node.scrollWidth > node.clientWidth + 1) node.classList.add("long");
+  }
+  // measured again when the bar around it changes (the streak chip appears, the phone turns); the
+  // smaller size doesn't change the title's box, so this can't loop
+  if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe($("title"));
 
   // The streak at the top: 🧊 while today has no exercise yet, 🔥 once it has. A tap explains it.
   function drawStreak() {
