@@ -591,9 +591,11 @@
 
   /** The screen when the bot can't be reached (or the Telegram signature ran out: err_auth). */
   function loadFailed(error) {
-    const auth = error.status === 401;
-    view.innerHTML = `<div class="load-err"${auth ? "" : " data-net"}>${auth ? "" : `<span class="load-err-icon">${NET_ICON}</span>`}
-      <p>${esc(t(auth ? "err_auth" : "err_net"))}</p>
+    // no status: no answer at all (the phone's internet); a status: the server answered, so the internet
+    // is fine and the Wi-Fi sign would send the student to fix the wrong thing
+    const net = !error.status, auth = error.status === 401;
+    view.innerHTML = `<div class="load-err"${net ? " data-net" : ""}>${net ? `<span class="load-err-icon">${NET_ICON}</span>` : ""}
+      <p>${esc(t(net ? "err_net" : auth ? "err_auth" : "err_server"))}</p>
       <button class="btn" type="button" data-act="retry">${esc(t("retry"))}</button></div>`;
     handlers = { retry: (tapped) => { if (tapped) haptic("tap"); show(); } };
   }

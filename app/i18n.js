@@ -9,6 +9,7 @@ window.DEUS_I18N = {
   err_auth: ["Please open the app again from the chat with Sophie.", "Bitte öffne die App noch einmal aus dem Chat mit Sophie.", "Пожалуйста, открой приложение ещё раз из чата с Sophie.", "Iltimos, ilovani Sophie bilan chatdan qayta oching."],
   err_net: ["No connection. Please try again.", "Keine Verbindung. Bitte versuch es noch einmal.", "Нет соединения. Попробуй ещё раз.", "Aloqa yo'q. Qayta urinib ko'ring."],
   load_slow: ["Slow connection – just a moment more…", "Langsames Internet – einen Moment noch…", "Медленный интернет — ещё немного…", "Internet sekin — yana biroz kuting…"],
+  err_server: ["Something went wrong on our side. Please try again in a moment.", "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch einmal.", "У нас что-то пошло не так. Попробуй ещё раз чуть позже.", "Bizda nimadir xato ketdi. Birozdan keyin qayta urinib ko'ring."],
   err_save: ["Couldn't save this. Check your connection.", "Das konnte nicht gespeichert werden. Prüf deine Verbindung.", "Не удалось сохранить. Проверь соединение.", "Saqlab bo'lmadi. Aloqani tekshiring."],
   retry: ["Try again", "Noch einmal", "Повторить", "Qayta urinish"],
   lvl_never: ["Beginner", "Anfänger", "С нуля", "Boshlovchi"],
