@@ -670,7 +670,7 @@
       const rules = mine.exam || { pass: 17, size: 33 };
       const exams = mine.exams.slice().reverse();
       const ready = exams.length >= 3 && exams.slice(0, 3).every((exam) => exam.right >= rules.pass);
-      const date = (at) => new Date(at * 1000).toLocaleDateString(state.lang === "uz" ? "uz-UZ" : state.lang, { day: "numeric", month: "short" });
+      const date = (at) => (C.dayMonth ? C.dayMonth(at, true) : new Date(at * 1000).toLocaleDateString(state.lang, { day: "numeric", month: "short" }));
       const line = (name, done, total) => `<div class="lid-stat"><div><b>${esc(name)}</b><em>${done}/${total}</em></div>${bar(done, total, true)}</div>`;
       view.innerHTML = `
         <section class="lid-stats">
