@@ -321,6 +321,7 @@ form.typing { gap: 10px; }
 .sk { display: block; height: 12px; border-radius: 6px; background: var(--bg-alt); position: relative; overflow: hidden; }
 .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: sk-pass 1.6s ease-in-out infinite; }
+:root[data-theme="dark"] .sk { background: #25282f; }
 :root[data-theme="dark"] .sk::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .05), transparent); }
 @keyframes sk-pass { 60%, 100% { transform: translateX(100%); } }
 .sk-b { height: 14px; }

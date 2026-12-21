@@ -573,7 +573,7 @@
   };
   const skeleton = (shape) => `<div class="skel" aria-busy="true">${(SKELETONS[shape] || SKELETONS.list)()}
     <p class="skel-slow" role="status" hidden>${esc(t("load_slow"))}</p></div>`;
-  const NET_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19.5a23 23 0 0 1 32 0M14 26a14 14 0 0 1 20 0M20 32.5a5.5 5.5 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="38.5" r="2.6" fill="currentColor"/></svg>`;
+  const NET_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19.5a23 23 0 0 1 32 0M14 26a14 14 0 0 1 20 0M20 32.5a5.5 5.5 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="38.5" r="2.6" fill="currentColor"/><path d="M9 8.5l30 31" fill="none" stroke="var(--bg-alt)" stroke-width="7" stroke-linecap="round"/><path d="M9 8.5l30 31" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
   let loadNow = null;   // the newest loading(): older ones never draw over it
 
   /** The screen when the bot can't be reached (or the Telegram signature ran out: err_auth). */
