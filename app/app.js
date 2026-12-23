@@ -1443,7 +1443,7 @@
       level: (data) => { params.level = data.level; haptic("tap"); draw(); notePlace(true); },
       lockedLevel: (data) => {
         const before = grammar.levels[grammar.levels.indexOf(data.level) - 1];
-        toast(t("gl_locked", { level: before, n: GUEST_PASS }));
+        toast(t("gl_locked", { level: before, need: Math.ceil((grammarPassed(state.me, before).total * GUEST_PASS) / 100), n: GUEST_PASS }));
       },
       topic: (data) => go("topic", { id: data.id }),
     };
