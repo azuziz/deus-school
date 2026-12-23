@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Turns what the iPhones brought back into something to look at: small pictures, one overview per iPhone, and a README
-with a table of results. Run by .github/workflows/ios-test.yml:  python3 tools/ios/results.py shots  (needs Pillow)."""
+with a table of results:  python3 tools/ios/results.py RAW SHOTS  (needs Pillow). RAW is what tools/ios/run.sh collects, one
+folder per iPhone; SHOTS is written anew each time."""
 
 import os
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(sys.argv[1])
+RAW, ROOT = Path(sys.argv[1]), Path(sys.argv[2])
 SCALE = 0.5            # of the phone's own pixels: 603 x 1311 for an iPhone 17 Pro, enough to read every word
 ROW = 760              # height of a picture in the overview
 
@@ -47,35 +49,38 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
 
 
+def copy_log(file: Path, folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / file.name).write_bytes(file.read_bytes()[-400_000:])   # the end says what happened
+
+
 def one_phone(source: Path) -> list[str]:
-    name = source.name.removeprefix("shots-")
-    folder = ROOT / name
-    source.rename(folder)
-    log = read(folder / "test.log")
-    lines = [f"## {name}: {read(folder / 'phone.txt').strip() or 'no iPhone'}", ""]
+    name, folder = source.name, ROOT / source.name
+    folder.mkdir(parents=True)
+    log = "\n".join(read(file) for file in sorted(source.glob("test-*.log"), key=lambda file: file.stat().st_mtime))
+    lines = [f"## {name}: {read(source / 'phone.txt').strip() or 'no iPhone'}", ""]
     walks = re.findall(r"Test Case '-\[\w+\.(\w+) (\w+)\]' (passed|failed|skipped) \(([\d.]+) seconds\)", log)
     errors = re.findall(r"(\w+\.swift):(\d+): error: -\[\w+\.(\w+) (\w+)\] : (.*)", log)
     if walks:
+        signs = {"passed": "✅", "failed": "❌", "skipped": "–"}
         lines += ["| Walk | Result | Seconds |", "|---|---|---|"]
-        lines += [f"| {group} {walk} | { {'passed': '✅', 'failed': '❌'}.get(result, '–') } {result} | {float(seconds):.0f} |" for group, walk, result, seconds in walks]
+        lines += [f"| {group} {walk} | {signs[result]} {result} | {float(seconds):.0f} |" for group, walk, result, seconds in walks]
     else:
         lines += ["No walk ran: see `log/`."]
     lines += [""] + [f"- ❌ {file}:{line} {text}" for file, line, _, _, text in dict.fromkeys(errors)]
     lines += [f"- {note}" for note in dict.fromkeys(re.findall(r"^NOTE (.*)$", log, re.M))]
 
     pictures = []
-    for file in sorted(folder.glob("*.png")):
-        image = Image.open(file).convert("RGB")
-        small = file.with_suffix(".jpg")
+    for file in sorted(source.glob("*.png")):
+        try:
+            image = Image.open(file).convert("RGB")
+        except OSError:
+            continue   # cut off in the middle of writing
+        small = folder / f"{file.stem}.jpg"
         image.resize((round(image.width * SCALE), round(image.height * SCALE)), Image.LANCZOS).save(small, quality=84)
-        file.unlink()
         pictures.append(small)
-    logs = folder / "log"
-    logs.mkdir(exist_ok=True)
-    for file in list(folder.glob("*.txt")) + list(folder.glob("*.log")):
-        if file.stat().st_size > 400_000:   # the end says what happened
-            file.write_bytes(file.read_bytes()[-400_000:])
-        shutil.move(str(file), logs / file.name)
+    for file in [*source.glob("*.txt"), *source.glob("*.log")]:
+        copy_log(file, folder / "log")
     if pictures:
         overview(pictures, folder / "overview.jpg")
         lines += ["", f"![{name}]({name}/overview.jpg)", "", " · ".join(f"[{p.stem}]({name}/{p.name})" for p in pictures)]
@@ -85,9 +90,14 @@ def one_phone(source: Path) -> list[str]:
 def main() -> None:
     branch, sha = os.environ.get("GITHUB_REF_NAME", "?"), os.environ.get("GITHUB_SHA", "")[:7]
     run = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    shutil.rmtree(ROOT, ignore_errors=True)
+    ROOT.mkdir(parents=True)
     page = [f"# DEUS Lernen on an iPhone: {branch} {sha}", "",
-            f"Simulator with Apple's own Safari and Home Screen, made-up data ([run]({run})). A simulator is not a real iPhone: no Telegram app, no real network, no real speed.", ""]
-    for source in sorted(ROOT.glob("shots-*")):
+            f"The app of {read(RAW / 'app.txt').strip()}. {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC, [run]({run}).", "",
+            "Simulator with Apple's own Safari and Home Screen, made-up data. A simulator is not a real iPhone: no Telegram app, no real network, no real speed.", ""]
+    for file in RAW.glob("*.log"):
+        copy_log(file, ROOT / "log")
+    for source in sorted((folder for folder in RAW.iterdir() if folder.is_dir()), key=lambda folder: folder.stat().st_ctime):
         page += one_phone(source)
     (ROOT / "README.md").write_text("\n".join(page), encoding="utf-8")
     print("\n".join(line for line in page if not line.startswith("![")))

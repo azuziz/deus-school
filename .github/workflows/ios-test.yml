@@ -1,13 +1,14 @@
-# Looks at DEUS Lernen on a real iPhone simulator: real Safari engine, real screen sizes, made-up data (tools/mock).
-# Runs on every push to a lane or to app-next that changes the app, and by hand. The repo is public, so the Macs cost
-# nothing. The pictures and a table of results go to the branch «ios-shots», one folder per branch:
+# Looks at DEUS Lernen on a real iPhone simulator: Apple's own Safari and Home Screen, real screen sizes, made-up data
+# (tools/mock), and the native app of apk/ios next to it. The repo is public, so the Macs cost nothing. Runs on a push to
+# lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
+# The pictures and a table of results go to the branch «ios-shots», one folder per branch, after every group of walks:
 #   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
 name: ios-test
 
 on:
   push:
     branches: [lane/ios, lane/iphone, app-next]
-    paths: ["app/**", "apk/ios/**", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
+    paths: ["app/**", "apk/ios/**", "apk/capacitor.config.json", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
   workflow_dispatch:
 
 # One run per branch; a newer push replaces the older run.
@@ -20,41 +21,21 @@ permissions:
 
 jobs:
   look:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { phone: large, language: en }
-          - { phone: small, language: ru }
-    name: ${{ matrix.phone }} iPhone, ${{ matrix.language }}
-    runs-on: macos-26
-    timeout-minutes: 30
+    runs-on: macos-26   # one Mac for everything: they are in short supply, a second job often finds none
+    timeout-minutes: 60
+    env:
+      # lane/ios has no app of its own: it looks at the one lane A is building
+      APP_REF: ${{ github.ref_name == 'lane/ios' && 'lane/iphone' || '' }}
+      GH_TOKEN: ${{ github.token }}
+      AFTER: bash tools/ios/publish.sh shots
     steps:
       - uses: actions/checkout@v5
-      - name: An iPhone, the stand-in for the bot, the walks
-        run: tools/ios/run.sh ${{ matrix.phone }} ${{ matrix.language }} shots
+      - run: python3 -m pip install --quiet --break-system-packages pillow
+      - name: iPhones, the stand-in for the bot, the walks
+        run: tools/ios/run.sh shots large:en small:ru
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: shots-${{ matrix.phone }}-${{ matrix.language }}
+          name: shots
           path: shots
           retention-days: 7
-
-  publish:
-    needs: look
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with:
-          pattern: shots-*
-          path: shots
-      - name: Pictures and results to the branch «ios-shots»
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pip install --quiet --break-system-packages pillow
-          python3 tools/ios/results.py shots
-          bash tools/ios/publish.sh shots

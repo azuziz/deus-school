@@ -12,8 +12,7 @@ final class Shell: Look {
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        try XCTSkipIf(Given.all["SHELL"] != "yes", "the native app was not built")
-        mock("page=app")
+        try XCTSkipIf(Given.all["NATIVE"] != "yes", "the native app was not built")
     }
 
     /// iOS's own question («… would like to access the microphone»): a picture, then yes. The last button is the yes.
@@ -46,6 +45,7 @@ final class Shell: Look {
         // 3. out to Telegram and back: the code screen has to wait here
         press("login_btn", in: app)
         shot("shell-05-to-telegram", after: 5)
+        answerAlert("shell-05-no-telegram", in: app)
         XCTAssertNotEqual(app.state, .notRunning, "the app has died")
         note("after «log in with Telegram»: app \(app.state.rawValue), Safari \(safari.state.rawValue) (4 = in front, 3 = behind)")
         app.activate()

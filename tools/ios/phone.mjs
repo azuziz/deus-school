@@ -30,5 +30,10 @@ writeFileSync(`${folder}/.GlobalPreferences.plist`, `<?xml version="1.0" encodin
 <key>AppleLocale</key><string>${lang}_${region}</string>
 </dict></plist>
 `);
+// ... and the keyboard already knows how to slide: its lesson would cover the page at the first text field
+writeFileSync(`${folder}/com.apple.keyboard.preferences.plist`, `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>DidShowContinuousPathIntroduction</key><true/></dict></plist>
+`);
 console.error(`${type.name}, iOS ${runtime.version} (${runtime.buildversion}), ${lang}`);
 console.log(id);
