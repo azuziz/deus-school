@@ -1,0 +1,84 @@
+/* The install guide on an iPhone (install.js; design: docs/app_plan/design/iphone.html in the bot's repo). The colours
+   are the app's own (app.css). Everything that matters stands in the upper half: Safari's menus, its share sheet and a
+   tip of its own cover the lower one while the student follows the steps. */
+#view.ip-view { padding: max(10px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+.ip { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+.ip h1 { font: 800 26px/1.14 Manrope, sans-serif; letter-spacing: -.022em; text-wrap: balance; }
+.ip-main { display: flex; flex-direction: column; align-items: center; }
+.ip-lead { margin-top: 10px; max-width: 30ch; color: var(--muted); font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.ip-i { width: 24px; height: 24px; flex: none; }
+.ip-i.in { width: 1.25em; height: 1.25em; vertical-align: -.28em; color: var(--blue); }
+
+/* the language: one small button, the four names after a tap */
+.ip-lang { display: flex; justify-content: flex-end; min-height: 36px; margin: 0 -6px 0 0; }
+.ip-lang button { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 8px; border-radius: 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.ip-lang button .ip-i { width: 16px; height: 16px; }
+.ip-lang.open { justify-content: center; margin: 0; }
+.ip-lang.open button { font-size: 14px; padding: 0 10px; }
+.ip-lang.open button.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1.5px var(--line); }
+
+.ip-mark { width: 56px; height: 56px; margin-bottom: 14px; border-radius: 14px; box-shadow: 0 18px 40px -16px rgba(22, 24, 29, .55); }
+.ip-mark svg { display: block; width: 100%; height: 100%; }
+:root[data-theme="dark"] .ip-mark { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 18px 40px -16px rgba(0, 0, 0, .8); }
+
+/* a little home screen with the icon on it */
+.ip-art { width: min(172px, 25vh); aspect-ratio: 1; margin: clamp(6px, 3vh, 26px) auto clamp(18px, 3vh, 26px); padding: 11.6%; padding: min(20px, 2.9vh); border-radius: 34px; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: min(13px, 1.9vh);
+  background: linear-gradient(160deg, #f3d99a, #d98a5a 55%, #8f4a63); box-shadow: 0 22px 44px -22px rgba(22, 24, 29, .6); }
+.ip-art i { min-width: 0; min-height: 0; border-radius: 10px; background: rgba(255, 255, 255, .32); }
+.ip-art .on { background: none; box-shadow: 0 0 0 4px rgba(255, 255, 255, .55), 0 10px 20px -6px rgba(0, 0, 0, .5); transform: scale(1.28); animation: ip-land .9s .15s cubic-bezier(.2, 1.3, .4, 1) both; }
+.ip-art .on svg { display: block; width: 100%; height: 100%; border-radius: 10px; }
+@keyframes ip-land { from { opacity: 0; transform: scale(.4); } }
+
+/* the three steps light up one after the other */
+.ip-steps { width: 100%; display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; }
+.ip-step { display: flex; align-items: center; gap: 13px; padding: 11px 14px; border-radius: 18px; border: 1.5px solid transparent; animation: ip-on 8.4s calc(var(--i) * 2.8s - 8.4s) infinite; }
+.ip-step > span:last-child { min-width: 0; }
+.ip-n { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--blue); font-weight: 800; font-size: 17px; }
+.ip-step b { display: block; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.ip-step small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.ip-name { color: var(--ink); font-weight: 700; }
+.ip-steps.still .ip-step { animation: none; }
+@keyframes ip-on {
+  0%, 29% { background: var(--card); border-color: var(--line); box-shadow: 0 8px 24px rgba(22, 24, 29, .07); }
+  33%, 96% { background: transparent; border-color: transparent; box-shadow: none; }
+  100% { background: var(--card); border-color: var(--line); box-shadow: 0 8px 24px rgba(22, 24, 29, .07); }
+}
+
+.ip-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 10px; }
+.ip-quiet { min-height: 44px; padding: 0 6px; color: var(--muted); font-weight: 600; font-size: 14.5px; }
+.ip-bottom { display: grid; gap: 12px; width: 100%; margin-top: auto; padding-top: 24px; }
+.ip-bottom .btn { text-align: center; text-decoration: none; }
+.ip-bottom .fine { max-width: 36ch; justify-self: center; text-align: center; }
+
+/* «Start here» sits right above Safari's own button; the page only knows where its own lower edge is */
+.ip-point { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); padding: 9px 14px; border-radius: 14px; background: var(--gold); color: #16181d; font-weight: 800; font-size: 14px; animation: ip-nod 2.8s ease-in-out infinite; pointer-events: none; }
+.ip-point::after { content: ""; position: absolute; bottom: -6px; width: 14px; height: 14px; border-radius: 3px; background: var(--gold); transform: rotate(45deg); }
+.dots .ip-point { right: 30px; }
+.dots .ip-point::after { right: 21px; }   /* its middle 58 px from the right edge, like the ··· */
+.lines .ip-point { left: 82px; }
+.lines .ip-point::after { left: 25px; }   /* 114 px from the left edge, like the ≡ */
+.share .ip-point { left: 50%; margin-left: -90px; width: 180px; text-align: center; }
+.share .ip-point::after { left: 83px; }
+@keyframes ip-nod { 50% { transform: translateY(5px); } }
+#view.ip-safari { padding-bottom: 66px; }
+
+/* which bar is yours */
+.ip-bars { width: 100%; display: grid; gap: 12px; margin-top: 22px; }
+.ip-bar { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 12px; border-radius: 20px; background: var(--bg-alt); border: 1.5px solid var(--line); color: var(--ink); transition: transform .15s; }
+.ip-bar:active { transform: scale(.98); }
+.ip-bar .ip-i { width: 21px; height: 21px; }
+.ip-bar .dot, .ip-bar .ip-address, .ip-bar .wide { height: 44px; border-radius: 22px; background: var(--card); box-shadow: 0 4px 14px rgba(22, 24, 29, .1); }
+.ip-bar .dot { flex: none; width: 44px; display: grid; place-items: center; }
+.ip-bar .ip-address { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.ip-address em { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-size: 14px; color: var(--muted); text-align: center; }
+.ip-bar .wide { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+.ip-bar .hit { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--blue); box-shadow: 0 0 0 3px var(--gold); }
+
+/* low screens (an iPhone SE inside Safari): first the pictures give way, then the big type */
+@media (max-height: 620px) { .ip-safari .ip-mark, .ip-which .ip-mark { display: none; } .ip-steps { margin-top: 14px; } }
+@media (max-height: 520px) { .ip h1 { font-size: 22px; } .ip-step { padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ip-art .on, .ip-point { animation: none; }
+  .ip-step { animation: none; }
+  .ip-step:first-child { background: var(--card); border-color: var(--line); }
+}

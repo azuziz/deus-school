@@ -5950,6 +5950,7 @@
       show, doneScreen, showReward, drawStreak, choiceKeys, ROUND_GAP_BAD, saveResult, writeTeacher, confirmThen,
       current, loadContent, mistakeReview, dayMonth,   // the screen on top; the verbs and the rest (the Kaskade); a test's mistakes
       platform: P,   // platform.js: Telegram or not, links, downloads - a course never calls Telegram itself
+      language: setLanguage,   // the install guide's switch, before anyone is logged in
       on: (map) => { handlers = map; },        // the current screen's buttons (data-act)
       onKeys: (handler) => { keys = handler; }, // the current screen's keyboard, cleared on every render
       onLeave: (handler) => { leaving = handler; }, // runs once when the next screen is drawn
