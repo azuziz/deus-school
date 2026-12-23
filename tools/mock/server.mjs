@@ -209,7 +209,11 @@ function adapt(file, data) {
   return data;
 }
 
+/** What the phone itself wants and not the page: the icon, the app's name, the launch pictures. Who fetches them, and when? */
+const PHONES_OWN = /\/(icons\/|manifest\.webmanifest$)/;
+
 function page(request, response, url) {
+  if (PHONES_OWN.test(url.pathname)) response.on("finish", () => say(`[file] ${new Date().toISOString().slice(11, 19)} ${response.statusCode} ${url.pathname}   ${(request.headers["user-agent"] || "?").slice(0, 70)}`));
   if (url.pathname === "/") { response.writeHead(302, { Location: "/app/" }); response.end(); return; }
   if (url.pathname.startsWith("/files/")) {   // the certificate's download
     response.writeHead(200, { "Content-Type": "image/png", "Access-Control-Allow-Origin": "*" });

@@ -38,6 +38,7 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=ok                            all is well again
     /mock/set?watch=on                             the page says which taps reach it, where the focus goes, what the clipboard
                                                    answers and how long it stood still: here as «[page] …», and in /mock/log
+    (always: «[file] …» says who fetches the icon, the manifest and the launch pictures, and when)
     /mock/set?page=phone&then=/app/                in the app's place a page with buttons: what can this phone do? (haptics,
                                                    saving a picture, microphone, service worker, screenshots off, links out;
                                                    plus what app/platform.js thinks it is running in). page=app: the app again
