@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Puts a folder of pictures on the branch «ios-shots», as the folder of the branch that was tested (lane/ios -> lane-ios).
+# Puts the pictures on the branch «ios-shots», in the folder of the branch that was tested (lane/ios -> lane-ios), one folder
+# per iPhone in it. An iPhone that wasn't in this run keeps its older pictures; its part of the page says how old they are.
 # The branch is always one commit without history; folders of other branches stay, folders of deleted branches go.
 # Two runs can finish at the same moment: the push only counts if nobody else pushed in between, otherwise again.
 set -euo pipefail
@@ -22,7 +23,12 @@ for try in 1 2 3 4 5; do
     LIVE=$(git ls-remote --heads "$URL" | sed 's#.*refs/heads/##; s#/#-#g')
     for d in */; do grep -qx "${d%/}" <<< "$LIVE" || rm -rf "$d"; done
   fi
-  rm -rf "${FOLDER:?}"; cp -R "$SHOTS" "$FOLDER"
+  mkdir -p "$FOLDER"
+  for phone in "$SHOTS"/*/; do name=$(basename "$phone"); rm -rf "${FOLDER:?}/$name"; cp -R "$phone" "$FOLDER/$name"; done
+  find "$FOLDER" -mindepth 1 -maxdepth 1 | while read -r old; do [ -f "$old/page.md" ] || rm -rf "$old"; done   # nothing without its page
+  { echo "# DEUS Lernen on iPhones: $GITHUB_REF_NAME"; echo
+    echo "Simulators with Apple's own Safari and Home Screen, made-up data. Not real iPhones: no Telegram app, no real network, no real speed."; echo
+    cat "$FOLDER"/*/page.md; } > "$FOLDER.md" && mv "$FOLDER.md" "$FOLDER/README.md"
   git add -A
   NEW=$(git commit-tree "$(git write-tree)" -m "iPhone pictures: ${GITHUB_REF_NAME} ${GITHUB_SHA::7}")
   if git push -q --force-with-lease="$REF:$OLD" "$URL" "$NEW:$REF"; then

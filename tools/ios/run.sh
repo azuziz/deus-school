@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # iPhones in the simulator, one after the other, each from its very first start to a folder of pictures. For a Mac with Xcode
 # (GitHub's runners do):
-#   tools/ios/run.sh shots large:en small:ru        where the pictures go; then size:language of each iPhone
+#   tools/ios/run.sh shots large:en small:ru        where the pictures go; then size:language of each iPhone (phone.mjs)
 # The app runs under its real address, https://deus-school.com/app/: this Mac sends that name to the stand-in for the bot
 # (tools/mock) with a throwaway certificate that only these simulators trust. Nothing reaches the real bot.
 #   APP_REF=lane/iphone   looks at the website of another branch instead of this one's
 #   AFTER="command"       runs after each group of walks (the workflow puts the pictures online then)
+#   WITHOUT_NATIVE=1      only the website, not the native app
 #   BUILT=folder          keeps the built tests and the built native app there; what is already in it isn't built again
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -34,7 +35,8 @@ tests() { ls "$BUILT"/tests/*.xctestrun 2>/dev/null | head -1; }
 
 # The native app (apk/ios) is built once, while the first iPhone walks through the website.
 NATIVE=""; SHELL_BUILD=""
-if [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"
+if [ -n "${WITHOUT_NATIVE:-}" ]; then NATIVE=no
+elif [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"
 else tools/ios/shell.sh "$BUILT/native" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!; fi
 native_app() {
   [ -n "$NATIVE" ] && return

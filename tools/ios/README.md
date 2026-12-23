@@ -5,10 +5,14 @@ with made-up data from `tools/mock`. It is not a real iPhone: no Telegram app, n
 notifications.
 
 **Start:** push to `lane/ios`, `lane/iphone` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`). `[skip ci]` in the
-commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones and languages (without it: `large:en
-small:ru`). A newer push replaces the older run. Macs are in short supply: a run can wait ten minutes for one.
+commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones and languages; without it
+`large:en small:ru old:ru`. A newer push replaces the older run. Macs are in short supply: a run can wait ten minutes for one.
 
-**Results:** on the branch `ios-shots`, one folder per branch, renewed after every group of walks:
+`large` is the newest Pro Max and `small` the SE, both with the newest iOS. `old` is an XR or 11 with iOS 18: it can't have iOS 26, and its
+Safari has the Share button in the middle of the bar below. It runs on another kind of Mac (`macos-15`) and only through the website.
+
+**Results:** on the branch `ios-shots`, one folder per branch and in it one per iPhone, renewed after every group of walks. An iPhone that
+wasn't in the last run keeps its older pictures (the page says from when they are):
 
     git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md          # the table
     git show origin/ios-shots:lane-ios/large-en/overview.jpg > overview.jpg              # all pictures on one sheet
@@ -18,7 +22,7 @@ small:ru`). A newer push replaces the older run. Macs are in short supply: a run
 | File | |
 |---|---|
 | `run.sh` | everything on the Mac: the stand-in as https://deus-school.com, each iPhone from its first start, the walks |
-| `phone.mjs` | a fresh iPhone in a language, `small` (SE) or `large` (Pro Max), newest iOS on that Mac |
+| `phone.mjs` | a fresh iPhone in a language: `small`, `large` or `old` |
 | `hand.mjs` | what only the Mac can do to the phone: light and dark, text size, clipboard |
 | `certificate.sh` | a throwaway certificate for deus-school.com that only these simulators trust |
 | `texts.mjs` | the app's texts in the phone's language, so that a changed text needs no change in a walk |

@@ -13,8 +13,8 @@ on:
   workflow_dispatch:
     inputs:
       iphones:
-        description: "size:language of each iPhone (small, large; ru, uz, de, en)"
-        default: large:en small:ru
+        description: "size:language of each iPhone (small, large, old; ru, uz, de, en)"
+        default: large:en small:ru old:ru
 
 # One run per branch; a newer push replaces the older run.
 concurrency:
@@ -25,8 +25,32 @@ permissions:
   contents: write   # the branch «ios-shots»
 
 jobs:
+  # which iPhones, on which Mac: they are in short supply, so one Mac takes all it can
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macs: ${{ steps.plan.outputs.macs }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        env:
+          WANTED: ${{ inputs.iphones }}
+        run: |
+          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z: ')
+          new=""; old=""
+          for phone in ${WANTED:-large:en small:ru old:ru}; do case $phone in old:*) old="$old $phone";; *) new="$new $phone";; esac; done
+          jq -nc --arg new "${new# }" --arg old "${old# }" \
+            '[{mac: "macos-26", iphones: $new, without: ""}, {mac: "macos-15", iphones: $old, without: "1"}] | map(select(.iphones != "")) | "macs=\(.)"' -r >> "$GITHUB_OUTPUT"
+
   look:
-    runs-on: macos-26   # one Mac for everything: they are in short supply, a second job often finds none
+    needs: plan
+    name: ${{ matrix.iphones }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.macs) }}   # macos-26: the newest iOS; macos-15 still has iOS 18, with Safari's old buttons
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     env:
       # lane/ios has no app of its own: it looks at the one lane A is building
@@ -34,6 +58,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       AFTER: bash tools/ios/publish.sh shots
       BUILT: ${{ github.workspace }}/built
+      WITHOUT_NATIVE: ${{ matrix.without }}
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m pip install --quiet --break-system-packages pillow
@@ -42,22 +67,18 @@ jobs:
         id: tests
         with:
           path: built/tests
-          key: ios-tests-xcode26-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
+          key: ios-tests-${{ matrix.mac }}-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
       - uses: actions/cache/restore@v4
         id: native
         with:
           path: built/native
-          key: ios-native-xcode26-${{ hashFiles('apk/ios/**', 'apk/www/**', 'apk/package-lock.json', 'apk/capacitor.config.json', 'tools/ios/shell.sh') }}
+          key: ios-native-${{ matrix.mac }}-${{ hashFiles('apk/ios/**', 'apk/www/**', 'apk/package-lock.json', 'apk/capacitor.config.json', 'tools/ios/shell.sh') }}
       - name: iPhones, the stand-in for the bot, the walks
-        env:
-          WANTED: ${{ inputs.iphones }}
-        run: |
-          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z: ')
-          tools/ios/run.sh shots ${WANTED:-large:en small:ru}
+        run: tools/ios/run.sh shots ${{ matrix.iphones }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: shots
+          name: shots-${{ matrix.mac }}
           path: shots
           retention-days: 7
       - uses: actions/cache/save@v4
