@@ -97,6 +97,8 @@
     return [os, browser].filter(Boolean).join(" · ") || "Browser";
   }
   const who = () => (session ? { initData: "", session } : { initData: P.initData() });
+  /** Android app, iPhone app or browser, for the statistics (errors.js); inside Telegram the bot knows it anyway. */
+  const runsWhere = () => (session && window.DEUS_ERRORS ? DEUS_ERRORS.place() : {});
 
   async function api(action, body) {
     const response = await fetch(API + action, {
@@ -401,7 +403,7 @@
     usage.pending = {};
     const ev = evQueue.splice(0);
     if (!Object.keys(sections).length && !ev.length) return;
-    const report = ev.length ? { sections, ev } : { sections };
+    const report = { ...(ev.length ? { sections, ev } : { sections }), ...runsWhere() };
     if (leaving && navigator.sendBeacon) {
       const body = JSON.stringify({ ...who(), ...report });
       if (navigator.sendBeacon(API + "usage", new Blob([body], { type: "text/plain" }))) return;
@@ -476,6 +478,7 @@
 
   function render(forward) {
     const entry = current();
+    if (window.DEUS_ERRORS) DEUS_ERRORS.screen = entry.view;
     if (leaving) {
       const last = leaving;
       leaving = null;
@@ -5824,6 +5827,7 @@
     stack.length = 0;
     loggingOut = false;
     if (by === "device") movedScreen();
+    else if (by === "closed") loginClosed();   // the owner closed it again: «opens soon», not a log-in that leads nowhere
     else loginScreen();
   }
 
@@ -5888,7 +5892,7 @@
     const saved = readPlace(); // read while the bot answers
     const savedTiles = readTiles();
     try {
-      state.me = await api("start", { open: true, src: openSource() });
+      state.me = await api("start", { open: true, src: openSource(), ...runsWhere() });
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
       if (error.status === 401 && error.data && error.data.error === "replaced") return;   // api() went to loggedOutHere
