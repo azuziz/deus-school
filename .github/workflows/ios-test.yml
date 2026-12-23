@@ -1,0 +1,83 @@
+# Looks at DEUS Lernen on a real iPhone simulator: real Safari engine, real screen sizes, made-up data (tools/mock).
+# Runs on every push to a lane or to app-next that changes the app, and by hand. The repo is public, so the Macs cost
+# nothing. The pictures and a table of results go to the branch «ios-shots», one folder per branch:
+#   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
+name: ios-test
+
+on:
+  push:
+    branches: ["lane/**", app-next]
+    paths: ["app/**", "apk/ios/**", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
+  workflow_dispatch:
+
+# One run per branch; a newer push replaces the older run.
+concurrency:
+  group: ios-test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # the branch «ios-shots»
+
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, xcode-27]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: What is on this Mac
+        run: |
+          sw_vers; uname -m; sysctl -n hw.ncpu hw.memsize; df -h / | tail -1
+          xcodebuild -version; ls -d /Applications/Xcode*.app
+          xcrun simctl list runtimes
+          xcrun simctl list devicetypes | grep -i iphone
+          xcrun simctl list devices available | grep -iE "^--|iphone"
+          node --version; which xcodegen idb ffmpeg magick || true
+
+      - name: The stand-in for the bot
+        run: |
+          nohup node tools/mock/server.mjs > "$RUNNER_TEMP/mock.log" 2>&1 &
+          for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8793/app/ && break; sleep 0.5; done
+          curl -sf http://localhost:8793/app/ | head -5
+
+      - name: An iPhone, Safari, one picture
+        run: |
+          mkdir -p shots
+          ID=$(xcrun simctl list devices available -j | node -e '
+            const all = JSON.parse(require("fs").readFileSync(0)).devices;
+            const runs = Object.keys(all).filter(r => /iOS/.test(r) && all[r].some(d => /iPhone/.test(d.name)))
+              .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+            const last = runs[runs.length - 1], d = all[last].find(d => /iPhone/.test(d.name));
+            console.error(last, d.name); console.log(d.udid);')
+          time xcrun simctl boot "$ID"
+          time xcrun simctl bootstatus "$ID" -b | tail -3
+          time xcrun simctl openurl "$ID" "http://localhost:8793/app/?login"
+          sleep 15; xcrun simctl io "$ID" screenshot shots/safari-1.png
+          sleep 15; xcrun simctl io "$ID" screenshot shots/safari-2.png
+          ls -l shots; cat "$RUNNER_TEMP/mock.log" | tail -20
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: shots-${{ matrix.mac }}
+          path: shots
+
+  publish:
+    needs: look
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: shots-*
+          path: shots
+      - name: Pictures to the branch «ios-shots»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/ios/publish.sh shots
