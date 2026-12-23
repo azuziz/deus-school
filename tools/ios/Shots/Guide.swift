@@ -12,7 +12,9 @@ final class Guide: Look {
     func test1_ThreeStepsAndWhatIsBehindThem() {
         safari.launch()
         open(Given.app)
-        see("ip_h", in: safari, 60)
+        // a walk before this one may have left Safari already: then the page first asks whether the icon is there
+        if first(of: ["ip_h", "ip_back_h"], in: safari, 90) == "ip_back_h" { press("ip_again", in: safari) }
+        see("ip_h", in: safari)
         shot("guide-01-first-visit", after: 3)   // a new Safari puts its own bubble over the lower part
         closeSafarisTip()
         shot("guide-02-steps", after: 1)
@@ -57,7 +59,9 @@ final class Guide: Look {
         tree("guide-09-paste", of: safari)
         let bubble = any(["Paste", "Einsetzen", "Einfügen", "Вставить"], in: safari)
         if bubble.waitForExistence(timeout: 2) { note("Safari asks before pasting: «\(bubble.label)»"); press(bubble) }
-        see("ip_paste_none", in: safari, 8)
+        // «nothing copied yet», or «that didn't work» when the phone refuses or its clipboard hangs: but never silence
+        if let said = first(of: ["ip_paste_none", "ip_paste_no"], in: safari, 14) { note("after «Paste the code»: \(said)") }
+        else { lost("ip_paste_none", in: safari); XCTFail("«Paste the code» says nothing") }
         shot("guide-10-no-code")
         press(safari.webViews.textFields.firstMatch)
         shot("guide-11-keyboard", after: 2.5)

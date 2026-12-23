@@ -5707,11 +5707,14 @@
       paste: () => {   // the phone may ask by itself whether we may read it; «no», or something else in it: type then
         if (busy || done) return;
         haptic("tap");
+        const waits = () => !busy && !done && view.contains(status);
+        const silent = setTimeout(() => { if (waits()) say(t("ip_paste_no")); }, 8000);   // no answer at all; a late one still counts
         P.clipboard.read().then((text) => {
-          if (busy || done || !view.contains(status)) return;
+          clearTimeout(silent);
+          if (!waits()) return;
           const code = sixDigits(text);
           if (code) fill(code); else say(t("ip_paste_none"));
-        }, () => { if (!busy && !done && view.contains(status)) say(t("ip_paste_no")); });
+        }, () => { clearTimeout(silent); if (waits()) say(t("ip_paste_no")); });
       },
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },
