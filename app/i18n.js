@@ -1230,7 +1230,7 @@ window.DEUS_I18N = {
   ip_tg_stuck: ["Telegram didn't open? Tap here", "Telegram ging nicht auf? Tippe hier", "Telegram не открылся? Нажми сюда", "Telegram ochilmadimi? Shu yerni bosing"],
   ip_save: ["Save the picture", "Bild sichern", "Сохранить картинку", "Rasmni saqlash"],
   ip_name_note: ["Your name runs across the test, so nobody passes it around.", "Dein Name läuft über den Test, damit ihn niemand weitergibt.", "Твоё имя видно на тесте, чтобы его никто не пересылал.", "Testda ismingiz ko'rinib turadi — uni hech kim tarqatmasin deb."],
-  ip_stay_note: ["This browser is then your device for DEUS Lernen.", "Dann ist dieser Browser dein Gerät für DEUS Lernen.", "Тогда твоё устройство для DEUS Lernen — этот браузер.", "Unda DEUS Lernen uchun qurilmangiz — shu brauzer."],
+  ip_stay_note: ["DEUS Lernen works on one device per person – yours will be this browser.", "DEUS Lernen läuft auf einem Gerät pro Person – deins ist dann dieser Browser.", "DEUS Lernen работает на одном устройстве — твоим станет этот браузер.", "DEUS Lernen bitta qurilmada ishlaydi — sizniki shu brauzer bo'ladi."],
   ip_stay: ["Stay in the browser", "Im Browser bleiben", "Остаться в браузере", "Brauzerda qolish"],
   ip_out_h: ["DEUS Lernen on your iPhone", "DEUS Lernen auf deinem iPhone", "DEUS Lernen на твоём iPhone", "DEUS Lernen iPhone'ingizda"],
   ip_out_b: ["Open this page in Safari. From there the app goes onto your Home Screen.", "Öffne diese Seite in Safari. Von dort kommt die App auf deinen Home-Bildschirm.", "Открой эту страницу в Safari: оттуда приложение ставится на экран «Домой».", "Bu sahifani Safari'da oching: ilova ekraningizga o'sha yerdan qo'yiladi."],
