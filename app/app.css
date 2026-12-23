@@ -1580,3 +1580,30 @@ body.login-open #bar { display: none; }
 .pay-account { text-align: center; margin-top: 2px; }
 .pay-declined { background: var(--red-soft); border-color: transparent; }
 .pay-declined p { color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+/* ---- Outside Telegram as an app of its own (lane A). platform.js puts «ios» (an iPhone or iPad) and «in-app» (the
+   Home Screen, the Android app) on <html>, and only outside Telegram, so nothing here can change the Mini App. */
+:root.in-app { overscroll-behavior-y: none; }   /* no rubber band behind the fixed bars: iOS asks <html>, not <body> */
+:root.ios { -webkit-text-size-adjust: 100%; touch-action: manipulation; }   /* two quick taps are two taps, not a zoom */
+:root.ios input:not([type="checkbox"]), :root.ios textarea, :root.ios select { font-size: max(16px, 1em); }   /* smaller, and iOS zooms in on a tap */
+:root.ios button, :root.ios .btn, :root.in-app button, :root.in-app .btn, :root.in-app #bar, :root.in-app #tabs {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:root.in-app img, :root.in-app svg { -webkit-touch-callout: none; }
+
+/* the log-in there: paste the code, Telegram didn't open, staying in the browser, room for the keyboard */
+.login-paste { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px 0 14px; border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 700; font-size: 15px; transition: transform .15s; }
+.login-paste:active { transform: scale(.97); }
+.login-paste svg { flex: none; }
+.login-paste + .login-status { margin-top: 6px; }
+.login-tg { justify-self: center; min-height: 40px; display: inline-flex; align-items: center; color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+.login-tg[hidden] { display: inline-flex !important; visibility: hidden; }   /* its place is kept: nothing jumps when it shows */
+.login-stay { justify-self: center; max-width: 34ch; padding: 10px 14px; border-radius: 14px; background: var(--ice-soft); color: var(--ink); font-size: 14px; line-height: 1.4; font-weight: 600; }
+.login:not(.login-code) { position: relative; }
+#view.login-view.keys { padding-top: 12px; padding-bottom: 12px; }
+#view.login-view.keys .login-mark, #view.login-view.keys .login-lead { display: none; }
+#view.login-view.keys .login h1 { font-size: 22px; margin-top: 44px; }
+#view.login-view.keys .otp { margin-top: 16px; }
+#view.login-view.keys .otp-cells i { height: 50px; }
+#view.login-view.keys .login-paste { margin-top: 12px; }
+#view.login-view.keys .login-bottom { padding-top: 8px; }
+

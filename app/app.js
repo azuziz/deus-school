@@ -5551,7 +5551,7 @@
         ${P.clipboard.can ? `<button class="login-paste" type="button" data-act="paste"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 4.5V4a1.2 1.2 0 0 1 1.2-1.2h3.6A1.2 1.2 0 0 1 15 4v.5a1.7 1.7 0 0 1-1.7 1.7h-2.6A1.7 1.7 0 0 1 9 4.5zM9 11.5h6M9 15.3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("ip_paste"))}</button>` : ""}
         <p class="login-status" id="loginStatus" role="status"><span class="login-dots"><i></i><i></i><i></i></span>${esc(t("login_wait"))}</p>
         <div class="login-bottom">
-          <a class="login-tg" id="loginTg" href="${loginLink(pending.nonce)}" target="_blank" rel="noopener" hidden>${esc(t("ip_tg_stuck"))}</a>
+          ${P.iphone && P.standalone ? `<a class="login-tg" id="loginTg" href="${loginLink(pending.nonce)}" target="_blank" rel="noopener" hidden>${esc(t("ip_tg_stuck"))}</a>` : ""}
           <button class="btn ghost" type="button" data-act="again">${esc(t("login_again"))}</button>
         </div>
       </div>`;

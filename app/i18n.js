@@ -1223,4 +1223,10 @@ window.DEUS_I18N = {
   rep_btn: ["Use this device again", "Wieder dieses Gerät nutzen", "Вернуться на это устройство", "Shu qurilmaga qaytish"],
   rep_fine: ["Then we'll ask your teacher again.", "Dann fragen wir deine Lehrkraft noch einmal.", "Тогда мы снова спросим учителя.", "Unda o'qituvchidan yana so'raymiz."],
   login_out_q: ["Log out of DEUS Lernen on this device?", "Auf diesem Gerät von DEUS Lernen abmelden?", "Выйти из DEUS Lernen на этом устройстве?", "Bu qurilmada DEUS Lernen'dan chiqasizmi?"],
+  // Lane A: the iPhone app - the log-in on the Home Screen, the way there (install.js), tests with the name across
+  ip_paste: ["Paste the code", "Code einfügen", "Вставить код", "Kodni qo'yish"],
+  ip_paste_none: ["No code copied yet. Copy it in Telegram, or type it here.", "Noch kein Code kopiert. Kopier ihn in Telegram oder tipp ihn hier ein.", "Код ещё не скопирован. Скопируй его в Telegram или набери здесь.", "Kod hali nusxalanmagan. Telegramda nusxalang yoki shu yerga yozing."],
+  ip_paste_no: ["That didn't work. Just type the six digits.", "Das hat nicht geklappt. Tipp die sechs Ziffern einfach ein.", "Вставить не вышло. Просто набери шесть цифр.", "Qo'yib bo'lmadi. Olti raqamni o'zingiz yozing."],
+  ip_tg_stuck: ["Telegram didn't open? Tap here", "Telegram ging nicht auf? Tipp hier", "Telegram не открылся? Нажми сюда", "Telegram ochilmadimi? Shu yerni bosing"],
+  ip_stay_note: ["This browser is then your device for DEUS Lernen.", "Dann ist dieser Browser dein Gerät für DEUS Lernen.", "Тогда твоё устройство для DEUS Lernen — этот браузер.", "Unda DEUS Lernen uchun qurilmangiz — shu brauzer."],
 };

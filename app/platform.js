@@ -299,5 +299,11 @@
     },
   };
 
+  // For the styles that only count outside Telegram (the last part of app.css)
+  if (!inTelegram) {
+    if (iphone) document.documentElement.classList.add("ios");
+    if (platform.inApp) document.documentElement.classList.add("in-app");
+  }
+
   window.DEUS_PLATFORM = platform;
 })();
