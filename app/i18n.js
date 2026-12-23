@@ -1228,5 +1228,7 @@ window.DEUS_I18N = {
   ip_paste_none: ["No code copied yet. Copy it in Telegram, or type it here.", "Noch kein Code kopiert. Kopier ihn in Telegram oder tipp ihn hier ein.", "Код ещё не скопирован. Скопируй его в Telegram или набери здесь.", "Kod hali nusxalanmagan. Telegramda nusxalang yoki shu yerga yozing."],
   ip_paste_no: ["That didn't work. Just type the six digits.", "Das hat nicht geklappt. Tipp die sechs Ziffern einfach ein.", "Вставить не вышло. Просто набери шесть цифр.", "Qo'yib bo'lmadi. Olti raqamni o'zingiz yozing."],
   ip_tg_stuck: ["Telegram didn't open? Tap here", "Telegram ging nicht auf? Tipp hier", "Telegram не открылся? Нажми сюда", "Telegram ochilmadimi? Shu yerni bosing"],
+  ip_save: ["Save the picture", "Bild sichern", "Сохранить картинку", "Rasmni saqlash"],
+  ip_name_note: ["Your name runs across the test, so nobody passes it around.", "Dein Name läuft über den Test, damit ihn niemand weitergibt.", "Твоё имя видно на тесте, чтобы его никто не пересылал.", "Testda ismingiz ko'rinib turadi — uni hech kim tarqatmasin deb."],
   ip_stay_note: ["This browser is then your device for DEUS Lernen.", "Dann ist dieser Browser dein Gerät für DEUS Lernen.", "Тогда твоё устройство для DEUS Lernen — этот браузер.", "Unda DEUS Lernen uchun qurilmangiz — shu brauzer."],
 };

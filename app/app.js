@@ -430,12 +430,31 @@
   const NO_SHOT_FOR = () => Boolean(state.me && state.me.teacher);
   let secured = false;
 
+  /** On an iPhone's Home Screen nobody can switch screenshots off, so there the test opens with the student's name and
+   * the time running faintly across the whole screen: easy to read on a passed-on picture, not in the way of the test. */
+  function nameAcross(on) {
+    const old = $("nameAcross");
+    if (old) old.remove();
+    if (!on) return;
+    const now = new Date(), two = (n) => String(n).padStart(2, "0");
+    const line = `${state.me.name || t("dev_h")} · ${two(now.getDate())}.${two(now.getMonth() + 1)}. ${two(now.getHours())}:${two(now.getMinutes())}`;
+    const wide = 60 + line.length * 10;
+    const layer = document.createElement("div");
+    layer.id = "nameAcross";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = `<svg width="100%" height="100%"><defs><pattern id="nameTile" width="${wide}" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+        <text x="10" y="45">${esc(line)}</text><text x="${10 - wide / 2}" y="120">${esc(line)}</text><text x="${10 + wide / 2}" y="120">${esc(line)}</text></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#nameTile)"/></svg>`;
+    document.body.appendChild(layer);
+    toast(t("ip_name_note"));
+  }
+
   /** True when this screen is a no-screenshot task that can't be done here: the «only in the app» screen is drawn. */
   function noShot(entry) {
     const rule = NO_SHOT[entry.view];
     const protect = Boolean(rule && rule(entry.params || {}) && NO_SHOT_FOR());
-    if (protect !== secured) { secured = protect; P.secureScreen(protect); }
-    if (!protect || P.nativeApp) return false;
+    if (protect !== secured) { secured = protect; P.secureScreen(protect); nameAcross(protect && P.standalone); }
+    if (!protect || P.inApp) return false;
     title("DEUS Lernen");
     view.className = "noshot-view";
     view.innerHTML = `<div class="noshot">
@@ -3723,17 +3742,24 @@
   }
 
   /** Download the certificate: Telegram's own download (8.0 and later) from the function's URL; in a
-   * browser a plain link; in the Android app into the gallery (0.1.6; the share sheet on Android 9 and older);
+   * browser a plain link; in the Android app into the gallery (0.1.6; the share sheet on Android 9 and older); on an
+   * iPhone outside Telegram its share sheet with the picture;
    * where none of that works, into the chat, to save from there. */
+  let certShare = null;   // an iPhone that wants a fresh tap for its share sheet: the next tap is that one
   async function sprCertDownload(node) {
+    if (certShare) { const share = certShare; certShare = null; node.textContent = t("sc_download"); share(); return; }
     node.disabled = true;
     try {
       const link = await api("spr_cert_dl");
       const url = `${FILES}cert/${link.token}.png`;
       let answered;
       const answer = new Promise((resolve) => { answered = resolve; });
-      const handed = P.download(url, link.file, answered);
-      if (handed && P.nativeApp) {   // the app saves it itself: the button waits for that (no second copy)
+      const handed = P.download(url, link.file, (value, share) => { if (share) certShare = share; answered(value); });
+      if (handed && P.iphone && !IN_TELEGRAM) {   // the picture sits in the phone's share sheet: «Save Image»
+        const result = await answer;
+        if (result === "failed") throw new Error("not shared");
+        if (result === "tap") { node.textContent = t("ip_save"); haptic("tap"); }
+      } else if (handed && P.nativeApp) {   // the app saves it itself: the button waits for that (no second copy)
         const result = await answer;
         if (result === "failed") throw new Error("not saved");
         haptic("success");
@@ -5525,6 +5551,7 @@
   // so whoever logs in inside Safari and opens the icon later is a second device for the bot and waits for the teacher.
   const BROWSER_KEY = "deus.browser";   // «Stay in the browser» was tapped: this browser is their device
   const GUIDE_V = 1;                    // install.js and install.css: raise it when they change
+  const IPHONE_V = 1;                   // iphone.js: the same
   const guideFirst = () => P.iphone && !P.inApp && !IN_TELEGRAM && !keep.get(BROWSER_KEY) && !loginPending() && !deviceWaiting();
   let guide = null;
   function installGuide() {
@@ -5947,12 +5974,13 @@
     })));
   }
 
-  /** A file pair of ours that is needed only now and then (install.js + install.css): both loaded, then it runs. */
-  function loadFiles(file, version) {
+  /** A file of ours that only some need, with its styles where it has some (install.js, iphone.js). */
+  function loadFiles(file, version, plain) {
     const load = (node) => new Promise((resolve, reject) => { node.onload = resolve; node.onerror = reject; document.head.appendChild(node); });
-    const style = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${file}.css?v=${version}` });
-    return Promise.all([load(style), load(Object.assign(document.createElement("script"), { src: `${file}.js?v=${version}` }))]);
+    const style = plain ? null : load(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${file}.css?v=${version}` }));
+    return Promise.all([style, load(Object.assign(document.createElement("script"), { src: `${file}.js?v=${version}` }))]);
   }
+  if (P.standalone && P.iphone) loadFiles("iphone", IPHONE_V, true).catch(() => {});   // the swipe back and such: nice to have, never in the way
 
   start();
 })();

@@ -1607,3 +1607,6 @@ body.login-open #bar { display: none; }
 #view.login-view.keys .login-paste { margin-top: 12px; }
 #view.login-view.keys .login-bottom { padding-top: 8px; }
 
+/* a test on the Home Screen: the student's name across it (nameAcross in app.js) */
+#nameAcross { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: .1; }
+#nameAcross text { font: 700 15px Manrope, sans-serif; fill: var(--ink); }
