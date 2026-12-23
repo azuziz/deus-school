@@ -68,7 +68,7 @@
   let safe = false;
   on("protect", () => { safe = !safe; say("protect", `${P.secureScreen(safe) ? "" : "not here, "}${safe ? "on" : "off"}`); });
   on("telegram", () => P.openTelegramLink("https://t.me/telegram"));
-  on("web", () => P.openLink("https://deus-school.com/privacy/"));
+  on("web", () => P.openLink("https://deus-school.com/kurse/"));
 
   const facts = {};
   for (const [key, value] of Object.entries(P)) if (["string", "boolean", "number"].includes(typeof value) || value === null) facts[key] = value;
