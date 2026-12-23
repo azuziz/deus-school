@@ -2037,7 +2037,8 @@
     const nextTask = tasks.find((step) => mine.best[step] == null);
     const numbers = info.lessons.map((item) => item.n);
     const nextLesson = info.lessons.find((item) => item.n === numbers[numbers.indexOf(lesson) + 1]);
-    const cheer = wkCheer(done.length, tasks.length);
+    // (the first task's praise says «your fire is on»: only on a day it is)
+    const cheer = done.length > 1 || (state.me.progress || {}).practised_today ? wkCheer(done.length, tasks.length) : "";
     const before = wkNeighbor(level, lesson, -1), after = wkNeighbor(level, lesson, 1);
     const arrow = (to, act, dir) => (to ? `<button class="wk-arrow ${dir} ${to.open ? "" : "locked"}" type="button" data-act="${act}">
         ${dir === "prev" ? "‹ " : ""}${to.open ? "" : "🔒 "}${esc(to.short)}${dir === "next" ? " ›" : ""}</button>` : "<span></span>");
