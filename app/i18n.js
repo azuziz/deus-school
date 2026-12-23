@@ -313,7 +313,7 @@ window.DEUS_I18N = {
   about_next: ["Next", "Weiter", "Дальше", "Keyingi"],
   about_back: ["Back", "Zurück", "Назад", "Orqaga"],
   about_level_q: ["{name}, what's your German level now?", "{name}, wie gut ist dein Deutsch gerade?", "{name}, какой у тебя сейчас уровень немецкого?", "{name}, hozir nemis tilingiz qaysi darajada?"],
-  about_goal_q: ["Which level do you want to reach?", "Welches Niveau willst du erreichen?", "Какой уровень хочешь достичь?", "Qaysi darajaga erishmoqchisiz?"],
+  about_goal_q: ["Which level do you want to reach?", "Welches Niveau willst du erreichen?", "Какого уровня хочешь достичь?", "Qaysi darajaga erishmoqchisiz?"],
   about_goal_note: ["Under «Progress» you'll see which levels are already behind you.", "Unter «Fortschritt» siehst du, welche Level schon hinter dir liegen.", "В «Прогрессе» будет видно, какие уровни уже позади.", "«Natijalar»da qaysi darajalar ortda qolgani ko'rinadi."],
   about_saved: ["Saved – let's go!", "Gespeichert – los geht's!", "Сохранено — вперёд!", "Saqlandi — oldinga!"],
   stats: ["Statistics", "Statistik", "Статистика", "Statistika"],
