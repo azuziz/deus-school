@@ -49,9 +49,19 @@ async function logIn() {
     await inTelegram();
     await backFromTelegram();
   }
-  await page.tap("#otp");
-  await phone.type(bot.code);
-  await page.waitFor(".tiles", { timeout: 20000 });
+  // typed again when the digits didn't arrive: a slow phone loses keys while the window is still opening
+  const there = () => page.eval(`(() => { const field = document.getElementById("otpInput"); return !field || field.value.replace(/\\D/g, "").length >= 6; })()`);
+  await until("the code in its field", async () => {
+    if (await there()) return true;
+    await page.eval(`(() => { const field = document.getElementById("otpInput"); field.value = ""; field.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+    await sleep(500);
+    await page.tap("#otp");
+    await sleep(500);
+    await phone.type(bot.code);
+    await sleep(1000);
+    return there();
+  }, { timeout: 40000 });
+  await page.waitFor(".tiles", { timeout: 25000 });
 }
 const inTelegram = () => until("Telegram", async () => { const front = await phone.front(); return /TelegramStandIn/.test(front.activity) && front.window === APP; }, { timeout: 25000 });
 /** One «back», and time for a slow phone; a key pressed while a window is just opening gets lost, so then once more. */
@@ -100,7 +110,7 @@ async function coldStart(label, dark) {
   await phone.home();
   await sleep(800);
   const before = edge(await phone.pixels()).join();
-  const frames = await phone.film(() => phone.open(), phone.sdk < 31 ? 26 : 16);
+  const frames = await phone.film(() => phone.open(), phone.sdk < 31 ? 30 : 24);
   phone.strip(label, frames);
   const colours = frames.map(edge), first = colours.findIndex((colour) => colour.join() !== before && (dark ? isDark(colour) : isLight(colour)));
   check(first >= 0, `the app never showed its ${dark ? "dark" : "light"} background: ${colours.map((c) => c.join("/")).join(" ")}`);
@@ -161,9 +171,12 @@ step("launch", "The start without a flash, light and dark", async () => {
   await page.tap('[data-act="settings"]');
   await page.tap('[data-act="theme"][data-code="dark"]');   // dark in the app while the phone is light: the harder case
   await until("the dark theme", () => page.eval(`document.documentElement.dataset.theme === "dark"`));
-  await sleep(800);
+  await sleep(8000);   // the WebView writes the choice to the phone only after some seconds
   let dark;
-  try { dark = await coldStart("06-start-dark", true); }
+  try {
+    dark = await coldStart("06-start-dark", true);
+    check(await page.eval(`document.documentElement.dataset.theme === "dark"`), "the app has forgotten its dark theme");
+  }
   finally {
     await atHome();
     await page.tap("#tabs [data-tab=school]");
@@ -258,7 +271,7 @@ step("bigtext", "Text at 130 %", async () => {
 });
 
 /** A round of verb cards from the home screen; `begun` runs when the first card is there. Gives what the app says at the end. */
-async function verbCards(part, begun = async () => {}) {
+async function verbCards(part, begun = async () => {}, said = true) {
   await page.tap('[data-act="verbs"]');
   await sleep(500);
   if (await page.eval(`!document.querySelector('[data-act="part"]')`)) await page.tap("#back");
@@ -270,7 +283,7 @@ async function verbCards(part, begun = async () => {}) {
     await page.tap('.session-bottom [data-act="reveal"]');
     await page.tap('[data-act="rate"][data-r="good"]');
   }
-  return page.waitFor("#toast:not([hidden])", { timeout: 25000 });
+  return said ? page.waitFor("#toast:not([hidden])", { timeout: 25000 }) : "";
 }
 step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
   await atHome();
@@ -440,17 +453,8 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
   await phone.open();
   await sleep(700);
   await page.tap('[data-act="go"]');
-  let how = "and it records";
-  await until("the recorder to run", recording, { timeout: 15000 }).catch(async (error) => {
-    if (chrome > 100) throw error;   // the WebView of 2019 only notices after the next start of the app
-    await phone.kill();
-    await phone.open();
-    page = await phone.page();
-    await page.tap('[data-act="go"]');
-    await until("the recorder to run", recording, { timeout: 15000 });
-    how = `and this old WebView (${chrome}) records after the next start of the app`;
-  });
-  return `«${said}», then the settings of the app, there ${way}, ${how}`;
+  await until("the recorder to run", recording, { timeout: 15000 });
+  return `«${said}», then the settings of the app, there ${way}, and it records`;
 });
 
 /** Does the app keep the screen on? Chrome itself does as long as somebody watches the page as this test does, so it lets go for the look. */
@@ -643,16 +647,18 @@ step("update", "A new version: a line and one quiet hint, a full page only when 
 step("over", "The new version is installed over the old one: still logged in, a waiting exercise goes out", async () => {
   await atHome();
   const before = bot.results.length;
-  await verbCards(3, () => phone.internet(false));
+  await verbCards(3, () => phone.internet(false), false);
+  await until("the exercise to wait on the phone", () => page.eval(`JSON.parse(localStorage.getItem("deus.outbox") || "[]").length === 1`), { timeout: 5000 });
   await phone.adb("install", "-r", args.apk);
   await phone.internet(true);
   await phone.open();
   page = await phone.page();
-  await page.waitFor(".tiles", { timeout: 30000 });
+  await until("the app to be up", () => page.eval(`Boolean(document.querySelector("#view").children.length && !document.querySelector(".boot"))`), { timeout: 40000 });
+  check(!(await page.eval(`document.body.classList.contains("login-open")`)), "the new version asks for the log-in again");
   await until("the result to arrive", () => bot.results.length > before, { timeout: 25000 });
   await sleep(1500);
   check(bot.results.length === before + 1, `the bot has it ${bot.results.length - before} times`);
-  return "home screen without a new log-in, the exercise from before is stored once";
+  return "no new log-in, the exercise from before is stored once";
 });
 
 step("crash", "The page's own process dies: the app loads it again by itself", async () => {
@@ -767,6 +773,7 @@ step("no-webview", "A phone without a WebView: a page that says what to do", asy
     }
     await phone.shot("36-no-webview");
     const here = `on the screen: ${words.join(" | ").slice(0, 160) || `nothing; the start said: ${said.replace(/\s+/g, " ").slice(0, 200)}`} (switched off: ${packages.join(", ")})`;
+    if (/Привет|Глаголы/.test(words.join(" "))) return "NOT CHECKED: this Android doesn't let its WebView be switched off, the app simply runs";
     if (phone.sdk < 29) {   // up to Android 9 another one steps in for Chrome: too old in this image
       check(/WebView/.test(words.join(" ")), here);
       return `another old WebView steps in here: «${words[1]}»`;
