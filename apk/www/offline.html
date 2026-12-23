@@ -41,6 +41,16 @@
     de: ["Keine Verbindung", "DEUS Lernen braucht Internet. Dein ganzer Fortschritt ist gespeichert – prüf die Verbindung und versuch es noch einmal.", "Noch einmal versuchen"],
     en: ["No connection", "DEUS Lernen needs the internet. All your progress is saved – check your connection and try again.", "Try again"]
   };
+  // The same page for a WebView that is too old for the web app (capacitor.config.json, minWebViewVersion).
+  var OLD = {
+    ru: ["Обнови один компонент", "DEUS Lernen работает на компоненте «Android System WebView», а на этом телефоне он слишком старый. Обновление бесплатное и займёт минуту. Весь твой прогресс сохранён.", "Обновить"],
+    uz: ["Bitta qismni yangilang", "DEUS Lernen «Android System WebView» qismi orqali ishlaydi, bu telefonda esa u juda eski. Yangilash bepul va bir daqiqa oladi. Barcha natijalaringiz saqlangan.", "Yangilash"],
+    de: ["Ein Baustein ist zu alt", "DEUS Lernen läuft auf dem Android-Baustein «Android System WebView», und der ist auf diesem Handy zu alt. Das Update ist kostenlos und dauert eine Minute. Dein ganzer Fortschritt ist gespeichert.", "Aktualisieren"],
+    en: ["One part needs an update", "DEUS Lernen runs on a part of Android called “Android System WebView”, and the one on this phone is too old. The update is free and takes a minute. All your progress is saved.", "Update"]
+  };
+  var chrome = Number((/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1]) || 0, android = Number((/Android (\d+)/.exec(navigator.userAgent) || [])[1]) || 0;
+  var old = chrome > 0 && chrome < 73;
+  if (old) TEXT = OLD;
   var lang = (navigator.language || "ru").slice(0, 2);
   var words = TEXT[lang] || TEXT[lang === "uk" || lang === "be" || lang === "kk" ? "ru" : "en"];
   document.documentElement.lang = TEXT[lang] ? lang : "en";
@@ -50,8 +60,10 @@
   again.textContent = words[2];
   var APP = "https://deus-school.com/app-next/";
   function go() { document.body.classList.add("busy"); location.replace(APP); }
-  again.addEventListener("click", go);
-  window.addEventListener("online", go);
+  // up to Android 9 the page runs in Chrome, from 10 on in the WebView: that is the one to update in Google Play
+  function update() { location.href = "https://play.google.com/store/apps/details?id=" + (android && android < 10 ? "com.android.chrome" : "com.google.android.webview"); }
+  again.addEventListener("click", old ? update : go);
+  if (!old) window.addEventListener("online", go);
   window.addEventListener("deusback", function () {   // the back button here: out to the home screen
     try { window.Capacitor.Plugins.DeusScreen.toBackground(); } catch (e) { /* nothing to do */ }
   });
