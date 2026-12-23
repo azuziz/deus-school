@@ -67,7 +67,9 @@ final class Shell: Look {
         XCTAssertFalse(thing(text("login_btn"), in: app).exists, "logged out after closing the app")
         shot("shell-11-again-dark", after: 2)
         note("native app closed and opened again: still logged in")
-        light()
+        XCUIDevice.shared.press(.home)
+        shot("shell-12-icon-dark", after: 2)
+        light(); shot("shell-13-icon", after: 2)
     }
 
     func test2_WhatThePhoneCanDo() {
