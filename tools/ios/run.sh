@@ -15,6 +15,10 @@ WORK=$(mktemp -d); RAW="$WORK/raw"; mkdir -p "$RAW"; FAILED=0; KILL=""
 trap 'kill $KILL 2>/dev/null' EXIT
 step() { echo "::group::$1 ($(date +%T))"; }; done_() { echo "::endgroup::"; }
 
+step "This Mac"
+sw_vers -productVersion; xcodebuild -version | tr '\n' ' '; echo; ls -d /Applications/Xcode*.app | tr '\n' ' '; echo; xcrun simctl list runtimes | grep iOS
+done_
+
 step "The website and the stand-in for the bot, as https://deus-school.com"
 SITE=$PWD
 if [ -n "${APP_REF:-}" ]; then
