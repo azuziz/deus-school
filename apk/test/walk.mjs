@@ -241,21 +241,25 @@ step("bigtext", "Text at 130 %", async () => {
   check(!found.length, `sticks out: ${found.join(" | ")}`);
 });
 
-step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
-  await atHome();
-  const before = bot.results.length;
+/** A round of verb cards from the home screen; `begun` runs when the first card is there. Gives what the app says at the end. */
+async function verbCards(part, begun = async () => {}) {
   await page.tap('[data-act="verbs"]');
   await sleep(500);
   if (await page.eval(`!document.querySelector('[data-act="part"]')`)) await page.tap("#back");
-  await page.tap('[data-act="part"][data-part="2"]');
+  await page.tap(`[data-act="part"][data-part="${part}"]`);
   await page.tap('[data-act="cards"]');
   await page.waitFor(".card");
-  await phone.internet(false);
+  await begun();
   for (let i = 0; i < 4; i++) {
     await page.tap('.session-bottom [data-act="reveal"]');
     await page.tap('[data-act="rate"][data-r="good"]');
   }
-  const said = await page.waitFor("#toast:not([hidden])", { timeout: 25000 });
+  return page.waitFor("#toast:not([hidden])", { timeout: 25000 });
+}
+step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
+  await atHome();
+  const before = bot.results.length;
+  const said = await verbCards(2, () => phone.internet(false));
   await phone.shot("14-offline-middle");
   check(bot.results.length === before, "the bot can't have it yet");
   const waiting = await page.eval(`JSON.parse(localStorage.getItem("deus.outbox") || "[]").length`);
@@ -303,6 +307,31 @@ async function startWithout(label, kept) {
 }
 step("offline-start", "Start without internet, the page still kept from the last time", () => startWithout("15-offline-start", true));
 step("offline-empty", "Start without internet, nothing kept", () => startWithout("16-offline-empty", false));
+
+step("offline-learn", "Practising with no internet from the start (the web app's service worker in the WebView)", async () => {
+  if (!fs.existsSync(path.join(home, "app/sw.js"))) return "NOT CHECKED: this branch has no service worker yet (app/sw.js, lane B)";
+  await atHome();
+  await until("the service worker", () => page.eval("navigator.serviceWorker.ready.then(() => true)"), { timeout: 20000 });
+  await sleep(5000);   // it keeps what the next start needs
+  await atHome();
+  check(await page.eval("Boolean(navigator.serviceWorker.controller)"), "the worker is there, but the page doesn't come through it");
+  const before = bot.results.length;
+  await phone.kill();
+  await phone.internet(false);
+  try {
+    await phone.open();
+    page = await phone.page();
+    await page.waitFor(".tiles", { timeout: 20000 });
+    await phone.shot("17-offline-home");
+    await verbCards(3);
+    await phone.shot("17-offline-done");
+    check(bot.results.length === before, "the bot can't have it yet");
+  } finally { await phone.internet(true); }
+  await until("the result to arrive without a tap", () => bot.results.length > before, { timeout: 30000 });
+  await sleep(1500);
+  check(bot.results.length === before + 1, `the bot has it ${bot.results.length - before} times`);
+  return "home screen and an exercise without internet, stored once when it was back, without a tap";
+});
 
 step("protected", "A protected test: the screenshot is black, elsewhere it isn't", async () => {
   bot.teacher = true;   // for now only the teacher has protected tests (NO_SHOT_FOR in app.js)
