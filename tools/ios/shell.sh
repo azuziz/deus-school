@@ -5,9 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../apk"
 [ -d ios/App ] || { echo "no native app on this branch"; exit 0; }
-mkdir -p "$1"; TO=$(cd "$1" && pwd)
+mkdir -p "$1"; TO=$(cd "$1" && pwd); BUILD=$(mktemp -d)
 npm ci --no-audit --no-fund
 npx cap sync ios
 xcodebuild build -quiet -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination "generic/platform=iOS Simulator" \
-  -derivedDataPath "$TO/build" ONLY_ACTIVE_ARCH=YES ARCHS=arm64
-cp -R "$TO/build/Build/Products/Debug-iphonesimulator/App.app" "$TO/"
+  -derivedDataPath "$BUILD" ONLY_ACTIVE_ARCH=YES ARCHS=arm64
+cp -R "$BUILD/Build/Products/Debug-iphonesimulator/App.app" "$TO/"

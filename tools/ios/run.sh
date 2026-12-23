@@ -5,7 +5,8 @@
 # The app runs under its real address, https://deus-school.com/app/: this Mac sends that name to the stand-in for the bot
 # (tools/mock) with a throwaway certificate that only these simulators trust. Nothing reaches the real bot.
 #   APP_REF=lane/iphone   looks at the website of another branch instead of this one's
-#   AFTER="command"       runs after each iPhone (the workflow puts the pictures online then)
+#   AFTER="command"       runs after each group of walks (the workflow puts the pictures online then)
+#   BUILT=folder          keeps the built tests and the built native app there; what is already in it isn't built again
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 mkdir -p "$1"; SHOTS=$(cd "$1" && pwd); shift
@@ -28,13 +29,18 @@ for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8793/app/ && break
 curl -sf --cacert "$WORK/cert/ca.pem" https://deus-school.com/app/config.js | grep -E "api:|files:" || { echo "::error::the stand-in does not answer as deus-school.com"; cat "$RAW/mock.log"; exit 1; }
 done_
 
+mkdir -p "${BUILT:=$WORK/built}"; BUILT=$(cd "$BUILT" && pwd)
+tests() { ls "$BUILT"/tests/*.xctestrun 2>/dev/null | head -1; }
+
 # The native app (apk/ios) is built once, while the first iPhone walks through the website.
-tools/ios/shell.sh "$WORK/shell" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!
-NATIVE=""
+NATIVE=""; SHELL_BUILD=""
+if [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"
+else tools/ios/shell.sh "$BUILT/native" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!; fi
 native_app() {
   [ -n "$NATIVE" ] && return
-  wait $SHELL_BUILD; echo "native app built ($?) $(date +%T)"; NATIVE=no
-  if [ -d "$WORK/shell/App.app" ]; then NATIVE=yes
+  if [ -n "$SHELL_BUILD" ]; then wait "$SHELL_BUILD"; echo "native app built ($?) $(date +%T)"; fi   # a bare «wait» would wait for the stand-in too
+  NATIVE=no
+  if [ -d "$BUILT/native/App.app" ]; then NATIVE=yes
   elif [ -d apk/ios/App ]; then
     echo "::error::the native app does not build"; FAILED=1
     grep -E "error:" "$RAW/shell-build.log" | sort -u | head -40; tail -15 "$RAW/shell-build.log"
@@ -54,7 +60,7 @@ walk() {   # walks (names of the test classes): the pictures of each group go on
   curl -s "http://localhost:8793/mock/reset" > /dev/null
   TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_TEXTS="$WORK/texts.json" TEST_RUNNER_NATIVE="$NATIVE" \
   TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_HAND_URL="https://deus-school.com:8444" \
-    xcodebuild test-without-building -project tools/ios/Shots.xcodeproj -scheme Shots -destination "id=$ID" -derivedDataPath "$WORK/build" \
+    xcodebuild test-without-building -xctestrun "$(tests)" -destination "id=$ID" -derivedDataPath "$WORK/runs" \
     -collect-test-diagnostics never $only > "$log" 2>&1 || FAILED=1
   done_
   grep -E "^Test Case .*(passed|failed|skipped)|error:|^NOTE |^LOST " "$log" | sort -u | head -90
@@ -67,11 +73,11 @@ one_iphone() {   # size language
   ID=$(node tools/ios/phone.mjs "$1" "$2" 2> "$OUT/phone.txt") || { cat "$OUT/phone.txt"; return 1; }
   cat "$OUT/phone.txt"
   xcrun simctl boot "$ID"
-  if [ ! -d "$WORK/build" ]; then
+  if [ -z "$(tests)" ]; then
     xcodebuild build-for-testing -quiet -project tools/ios/Shots.xcodeproj -scheme Shots -destination "generic/platform=iOS Simulator" \
       -derivedDataPath "$WORK/build" ONLY_ACTIVE_ARCH=YES ARCHS=arm64 > "$RAW/build.log" 2>&1 \
       || { grep -E "error:" "$RAW/build.log" | sort -u | head -40; tail -20 "$RAW/build.log"; echo "::error::the UI tests do not build"; return 1; }
-    echo "tests built $(date +%T)"
+    mkdir -p "$BUILT/tests" && cp -R "$WORK/build/Build/Products/" "$BUILT/tests/" && echo "tests built $(date +%T): $(tests)"
   fi
   xcrun simctl bootstatus "$ID" -b | tail -1; echo "phone ready $(date +%T)"
   xcrun simctl keychain "$ID" add-root-cert "$WORK/cert/ca.pem"
@@ -83,7 +89,7 @@ one_iphone() {   # size language
   walk web HomeScreen SafariWalk
   native_app
   if [ "$NATIVE" = yes ]; then
-    xcrun simctl install "$ID" "$WORK/shell/App.app"
+    xcrun simctl install "$ID" "$BUILT/native/App.app"
     walk native Shell
   fi
   kill $hand; xcrun simctl shutdown "$ID"

@@ -1,6 +1,7 @@
 # Looks at DEUS Lernen on a real iPhone simulator: Apple's own Safari and Home Screen, real screen sizes, made-up data
 # (tools/mock), and the native app of apk/ios next to it. The repo is public, so the Macs cost nothing. Runs on a push to
 # lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
+# Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message.
 # The pictures and a table of results go to the branch «ios-shots», one folder per branch, after every group of walks:
 #   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
 name: ios-test
@@ -10,6 +11,10 @@ on:
     branches: [lane/ios, lane/iphone, app-next]
     paths: ["app/**", "apk/ios/**", "apk/capacitor.config.json", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
   workflow_dispatch:
+    inputs:
+      iphones:
+        description: "size:language of each iPhone (small, large; ru, uz, de, en)"
+        default: large:en small:ru
 
 # One run per branch; a newer push replaces the older run.
 concurrency:
@@ -28,14 +33,40 @@ jobs:
       APP_REF: ${{ github.ref_name == 'lane/ios' && 'lane/iphone' || '' }}
       GH_TOKEN: ${{ github.token }}
       AFTER: bash tools/ios/publish.sh shots
+      BUILT: ${{ github.workspace }}/built
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m pip install --quiet --break-system-packages pillow
+      # built once, then used until something of it changes: saves about five minutes a run
+      - uses: actions/cache/restore@v4
+        id: tests
+        with:
+          path: built/tests
+          key: ios-tests-xcode26-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
+      - uses: actions/cache/restore@v4
+        id: native
+        with:
+          path: built/native
+          key: ios-native-xcode26-${{ hashFiles('apk/ios/**', 'apk/www/**', 'apk/package-lock.json', 'apk/capacitor.config.json', 'tools/ios/shell.sh') }}
       - name: iPhones, the stand-in for the bot, the walks
-        run: tools/ios/run.sh shots large:en small:ru
+        env:
+          WANTED: ${{ inputs.iphones }}
+        run: |
+          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z: ')
+          tools/ios/run.sh shots ${WANTED:-large:en small:ru}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: shots
           path: shots
           retention-days: 7
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.tests.outputs.cache-hit != 'true' && hashFiles('built/tests/*.xctestrun') != '' }}
+        with:
+          path: built/tests
+          key: ${{ steps.tests.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.native.outputs.cache-hit != 'true' && hashFiles('built/native/App.app/Info.plist') != '' }}
+        with:
+          path: built/native
+          key: ${{ steps.native.outputs.cache-primary-key }}

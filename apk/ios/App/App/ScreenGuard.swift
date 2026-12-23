@@ -52,10 +52,10 @@ final class ScreenGuard {
 
     private func show(_ words: String?) {
         guard let window = page?.window else { return }
-        cover?.removeFromSuperview()
-        let cover = LaunchCover(color: Backdrop.saved, words: words)
-        cover.cover(window)
-        self.cover = cover
+        hide()
+        let shade = LaunchCover(color: Backdrop.saved, words: words)
+        shade.cover(window)
+        cover = shade
     }
 
     private func hide() { cover?.removeFromSuperview(); cover = nil }
@@ -64,20 +64,20 @@ final class ScreenGuard {
         guard let page else { return }
         if on {
             guard field == nil, let outside = page.layer.superlayer else { return }
-            let field = UITextField()
-            field.isSecureTextEntry = true
-            field.isUserInteractionEnabled = false
-            guard let hidden = field.layer.sublayers?.first else { return }   // another iOS, another build of the field: leave the page alone
-            field.layer.frame = outside.bounds
-            hidden.frame = field.layer.bounds
-            outside.addSublayer(field.layer)
+            let password = UITextField()
+            password.isSecureTextEntry = true
+            password.isUserInteractionEnabled = false
+            guard let hidden = password.layer.sublayers?.first else { return }   // another iOS, another build of the field: leave the page alone
+            password.layer.frame = outside.bounds
+            hidden.frame = password.layer.bounds
+            outside.addSublayer(password.layer)
             hidden.addSublayer(page.layer)
-            self.field = field
+            field = password
             home = outside
-        } else if let field {
+        } else if let password = field {
             home?.addSublayer(page.layer)
-            field.layer.removeFromSuperlayer()
-            self.field = nil
+            password.layer.removeFromSuperlayer()
+            field = nil
         }
     }
 }
