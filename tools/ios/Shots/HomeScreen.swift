@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// The real thing for 1.0: the page goes onto the Home Screen from Safari and is opened from its icon.
@@ -103,7 +104,12 @@ final class HomeScreen: Look {
         note("Safari's own name for it: «\(entry.label)»")
         shot("home-05-entry", after: 0.3)
         press(entry)
-        shot("home-06-dialog", after: 3)
+        // iOS 26 shows an empty dialog first and asks our page for the name and the icon then. Nobody taps «Add» on an empty dialog
+        let opened = Date(), name = safari.tables.textFields.firstMatch
+        shot("home-06-dialog", after: 1)
+        let filled = name.waitForExistence(timeout: 60)
+        note("the dialog \(filled ? "is filled in" : "is still empty") after \(Int(Date().timeIntervalSince(opened))) s, name: «\(filled ? name.value as? String ?? "" : "")»")
+        shot("home-06-dialog-full", after: 4)
         tree("home-06-dialog", of: safari)
         let ok = any(confirm, in: safari, .button)
         guard ok.waitForExistence(timeout: 6) else { lost("add", in: safari); return XCTFail("no «Add»") }
@@ -118,6 +124,7 @@ final class HomeScreen: Look {
         note("icon on the Home Screen: «\(iconOnHomeScreen.label)»")
         for _ in 0..<3 where !iconOnHomeScreen.isHittable { springboard.swipeLeft(); pause(0.8) }
         shot("home-09-icon")
+        note("the icon on the Home Screen is our own: \(iconIsOurs)")
         openFromIcon("home-10")
         see("login_btn", in: icon, 40)
         shot("home-11-login", after: 1.5)
@@ -175,6 +182,25 @@ final class HomeScreen: Look {
         home(); openFromIcon("home-23")
         shot("home-24-large-text", after: 3)
         hand("text?large")
+
+        // 9. the picture of the icon, last: a wrong one is no reason to leave out the rest
+        home(); icon.terminate(); pause(1)
+        for _ in 0..<3 where !iconOnHomeScreen.isHittable { springboard.swipeLeft(); pause(0.8) }
+        shot("home-25-icon-later")
+        XCTAssertTrue(iconIsOurs, "the icon on the Home Screen is not ours, but iOS's own letter")
+    }
+
+    /// Ours has a red bar. iOS's makeshift is a white letter on grey or black.
+    private var iconIsOurs: Bool {
+        let side = 60
+        guard let picture = iconOnHomeScreen.screenshot().image.cgImage,
+              let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return false }
+        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return false }
+        let red = stride(from: 0, to: side * side * 4, by: 4).filter { dots[$0] > 170 && dots[$0 + 1] < 90 && dots[$0 + 2] < 90 }.count
+        note("red dots in the icon: \(red) of \(side * side)")
+        return red > side * side / 100
     }
 
     /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app. By day, then twice on a
