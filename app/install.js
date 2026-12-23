@@ -81,15 +81,16 @@
 
   // ---- 1. Not in Safari: over there first
   const here = location.href.split("#")[0];
+  const link = new URL(`get/${location.search}`, here).href;   // to copy: the page that leads here from any phone
   let copied = false, stuck = false;
   async function copy() {
     haptic("tap");
-    try { await navigator.clipboard.writeText(here); copied = true; } catch (e) {   // an older built-in browser
-      const field = Object.assign(document.createElement("textarea"), { value: here, readOnly: true });
+    try { await navigator.clipboard.writeText(link); copied = true; } catch (e) {   // an older built-in browser
+      const field = Object.assign(document.createElement("textarea"), { value: link, readOnly: true });
       field.style.cssText = "position: fixed; top: 0; opacity: 0; font-size: 16px";
       document.body.appendChild(field);
       field.select();
-      field.setSelectionRange(0, here.length);
+      field.setSelectionRange(0, link.length);
       try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
       field.remove();
     }
@@ -204,7 +205,7 @@
 
   window.DEUS.install = (how) => {
     stay = how.stay;
-    if (location.hash === "#safari") history.replaceState(null, "", here);   // our own mark (platform.js), read by now
+    if (/^#(get|safari)$/.test(location.hash)) history.replaceState(null, "", here);   // our own marks (platform.js, app.js), read by now
     document.removeEventListener("visibilitychange", seen);
     document.addEventListener("visibilitychange", seen);
     first();

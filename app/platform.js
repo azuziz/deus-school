@@ -86,6 +86,8 @@
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
   const chosenLanguage = () => {
     if (inTelegram) return "";
+    const asked = (/[?&]lang=(en|de|ru|uz)\b/.exec(location.search) || [])[1];   // the bot's link knows the student's language
+    if (asked) return asked;
     try { return (/(?:^|; )deus_lang=(en|de|ru|uz)(?:;|$)/.exec(document.cookie) || [])[1] || ""; } catch (e) { return ""; }
   };
 

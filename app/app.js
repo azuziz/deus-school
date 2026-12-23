@@ -5552,15 +5552,18 @@
   const BROWSER_KEY = "deus.browser";   // «Stay in the browser» was tapped: this browser is their device
   const GUIDE_V = 1;                    // install.js and install.css: raise it when they change
   const IPHONE_V = 1;                   // iphone.js: the same
-  const guideFirst = () => P.iphone && !P.inApp && !IN_TELEGRAM && !keep.get(BROWSER_KEY) && !loginPending() && !deviceWaiting();
+  let guideAsked = /^#(get|safari)$/.test(location.hash);   // the link «Get the app» (get/) or our own «Open in Safari»: the guide, also for someone logged in here
+  const guideFirst = () => P.iphone && !P.inApp && !IN_TELEGRAM && (guideAsked || (!keep.get(BROWSER_KEY) && !loginPending() && !deviceWaiting()));
   let guide = null;
   function installGuide() {
     document.body.classList.add("login-open");
     view.className = "login-view";
     clearInterval(loginPoll);
-    const stay = () => { keep.set(BROWSER_KEY, "1"); loginScreen(); };
+    guideAsked = false;
+    const on = () => { if (!session) { loginScreen(); return; } document.body.classList.remove("login-open"); start(); };
+    const stay = () => { keep.set(BROWSER_KEY, "1"); on(); };
     guide = guide || loadFiles("install", GUIDE_V);
-    guide.then(() => window.DEUS.install({ stay }), () => { guide = null; loginScreen(); });   // no file, no internet: the log-in at least
+    guide.then(() => window.DEUS.install({ stay }), () => { guide = null; on(); });   // no file, no internet: the log-in at least
   }
 
   /** The six digits from Telegram. It asks the bot every few seconds whether the code went out. */
@@ -5864,6 +5867,7 @@
     P.onTheme(applyTheme);
     P.back.onClick(back);
     title("DEUS Lernen");
+    if (guideAsked && guideFirst()) { installGuide(); return; }
     if ((!IN_TELEGRAM && !LOCAL && !session) || (LOCAL && !session && (P.standalone || new URLSearchParams(location.search).has("login")))) {
       if (guideFirst()) installGuide(); else loginScreen();
       return;
