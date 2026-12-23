@@ -93,7 +93,9 @@ final class HomeScreen: Look {
         guard shareButton.waitForExistence(timeout: 6) else { lost("share", in: safari); return XCTFail("no «Share»") }
         note("Safari's own name for it: «\(shareButton.label)»")
         press(shareButton)
-        shot("home-03-share", after: 3)
+        // the sheet's contents come from another program: on a busy Mac it stays empty for a while
+        if !safari.cells.matching(identifier: "actionGroupCell").firstMatch.waitForExistence(timeout: 90) { note("the share sheet is still empty after a minute and a half") }
+        shot("home-03-share", after: 1.5)
         tree("home-03-share", of: safari)
 
         // 3. «Add to Home Screen»
