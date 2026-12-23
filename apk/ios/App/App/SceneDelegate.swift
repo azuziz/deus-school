@@ -9,6 +9,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
         window.backgroundColor = Backdrop.saved
+        if Backdrop.isFixed { window.overrideUserInterfaceStyle = Backdrop.isDark(Backdrop.saved, in: window.traitCollection) ? .dark : .light }
         window.rootViewController = DeusViewController()
         window.makeKeyAndVisible()
         self.window = window
