@@ -5,14 +5,3 @@ android/.gradle/
 android/local.properties
 *.apk
 *.jks
-
-# the iPhone app (ios/README.md): made by «cap sync ios» and Xcode
-ios/App/App/public/
-ios/App/App/capacitor.config.json
-ios/App/App/config.xml
-ios/App/build/
-ios/DerivedData/
-ios/capacitor-cordova-ios-plugins/
-xcuserdata/
-*.ipa
-*.xcarchive/

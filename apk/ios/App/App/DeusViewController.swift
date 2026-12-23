@@ -41,7 +41,8 @@ class DeusViewController: CAPBridgeViewController {
         let launch = LaunchCover(color: Backdrop.saved)
         launch.cover(view)
         self.launch = launch
-        // The page's own first word is setBackground. The offline page and a page that never gets that far: when loading ends.
+        // The page says so itself (`ready`, or setBackground a moment before). The offline page and a page that never gets that
+        // far: when loading ends.
         loading = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
             if !webView.isLoading { self?.pageIsThere() }
         }
@@ -54,6 +55,13 @@ class DeusViewController: CAPBridgeViewController {
         self.launch = nil
         loading = nil
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { launch.fade() }
+    }
+
+    /// Light or dark chosen in the app counts for everything around the page too (the keyboard, questions, the share sheet);
+    /// without a choice all of it follows the phone.
+    func dress(fixed: Bool) {
+        let wanted: UIUserInterfaceStyle = !fixed ? .unspecified : Backdrop.isDark(Backdrop.saved, in: traitCollection) ? .dark : .light
+        if let window = view.window, window.overrideUserInterfaceStyle != wanted { window.overrideUserInterfaceStyle = wanted }
     }
 
     func paint(_ color: UIColor) {

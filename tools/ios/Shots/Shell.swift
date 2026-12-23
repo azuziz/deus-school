@@ -12,8 +12,7 @@ final class Shell: Look {
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        try XCTSkipIf(Given.all["SHELL"] != "yes", "the native app was not built")
-        mock("page=app")
+        try XCTSkipIf(Given.all["NATIVE"] != "yes", "the native app was not built")
     }
 
     /// iOS's own question («… would like to access the microphone»): a picture, then yes. The last button is the yes.
@@ -46,6 +45,7 @@ final class Shell: Look {
         // 3. out to Telegram and back: the code screen has to wait here
         press("login_btn", in: app)
         shot("shell-05-to-telegram", after: 5)
+        answerAlert("shell-05-no-telegram", in: app)
         XCTAssertNotEqual(app.state, .notRunning, "the app has died")
         note("after «log in with Telegram»: app \(app.state.rawValue), Safari \(safari.state.rawValue) (4 = in front, 3 = behind)")
         app.activate()
@@ -67,7 +67,9 @@ final class Shell: Look {
         XCTAssertFalse(thing(text("login_btn"), in: app).exists, "logged out after closing the app")
         shot("shell-11-again-dark", after: 2)
         note("native app closed and opened again: still logged in")
-        light()
+        XCUIDevice.shared.press(.home)
+        shot("shell-12-icon-dark", after: 2)
+        light(); shot("shell-13-icon", after: 2)
     }
 
     func test2_WhatThePhoneCanDo() {
@@ -89,6 +91,14 @@ final class Shell: Look {
             note("question's buttons: \(question.buttons.allElementsBoundByIndex.map(\.label).joined(separator: ", "))")
             press(question.buttons.element(boundBy: question.buttons.count - 1)); pause(0.8)
         } else { lost("shell-question", in: app) }
+        // the second copy of finished exercises: closed right after it was written, is it still there?
+        press(button("Keep a copy")); pause(0.4)
+        app.terminate(); app.launch()
+        guard button("Keep a copy").waitForExistence(timeout: 30) else { lost("shell-again", in: app); return XCTFail("the page did not come back") }
+        press(button("Keep a copy")); pause(1.5)
+        let copy = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'keep: '")).firstMatch
+        XCTAssertTrue(copy.exists && !copy.label.contains("«»"), "the copy did not survive closing the app: \(copy.exists ? copy.label : "no answer")")
+
         press(button("Service worker")); pause(3)
         press(button("Save picture"))
         allow("shell-22-photos"); pause(2)
@@ -106,6 +116,18 @@ final class Shell: Look {
         note("a t.me link: app \(app.state.rawValue), Safari \(safari.state.rawValue) (4 = in front, 3 = behind)")
         app.activate()
         XCTAssertTrue(button("Haptics").waitForExistence(timeout: 15), "the page is gone after a link to Telegram")
+
+        // another page of our own site: also outside, inside the app it would have no way back
+        press(button("Web link"))
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), "a page of the website did not open in Safari")
+        app.activate()
+        XCTAssertTrue(button("Haptics").waitForExistence(timeout: 15), "the page is gone after a link to the website")
+
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        press(button("Phone settings"))
+        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 15), "the phone's settings did not open")
+        shot("shell-27-settings", after: 2)
+        app.activate()
         mock("page=app")
     }
 

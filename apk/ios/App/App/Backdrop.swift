@@ -5,19 +5,25 @@ import UIKit
 enum Backdrop {
 
     private static let key = "deus.background"
+    private static let fixedKey = "deus.background.fixed"
 
-    /// The last colour the web app asked for, else the launch screen's (cream, dark at night).
+    /// The colour for the start: the one chosen in the app; without a choice the phone's own light or dark (the launch
+    /// screen's colour), which may have changed since the last start.
     static var saved: UIColor {
-        guard let kept = UserDefaults.standard.string(forKey: key), let color = color(kept) else {
+        guard isFixed, let kept = UserDefaults.standard.string(forKey: key), let color = color(kept) else {
             return UIColor(named: "LaunchBackground") ?? .systemBackground
         }
         return color
     }
 
+    /// Light or dark was chosen in the app, whatever the phone says.
+    static var isFixed: Bool { UserDefaults.standard.bool(forKey: fixedKey) }
+
     /// Keeps "#f6f3ec" for the next start; nil when it isn't a colour.
-    static func keep(_ text: String) -> UIColor? {
+    static func keep(_ text: String, fixed: Bool) -> UIColor? {
         guard let color = color(text) else { return nil }
         UserDefaults.standard.set(text, forKey: key)
+        UserDefaults.standard.set(fixed, forKey: fixedKey)
         return color
     }
 

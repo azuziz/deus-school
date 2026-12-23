@@ -28,6 +28,8 @@
   <button id="mic">Microphone</button>
   <button id="worker">Service worker</button>
   <button id="protect">Protect</button>
+  <button id="keep">Keep a copy</button>
+  <button id="settings">Phone settings</button>
   <button id="telegram">Telegram link</button>
   <button id="web">Web link</button>
 </div>
@@ -42,6 +44,10 @@
   const on = (id, run) => $(id).addEventListener("click", async () => { try { await run(); } catch (e) { say(id, `error ${e.name || ""} ${e.message || e}`); } });
 
   P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen) {
+    const { ready, awake } = window.Capacitor.Plugins.DeusScreen;
+    if (ready) ready({}).then(() => awake({ on: true })).then(() => awake({ on: false })).then(() => say("ready, awake", "answered"), (e) => say("ready, awake", `error ${e.message || e}`));
+  }
 
   on("haptic", async () => {
     const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen;
@@ -65,10 +71,20 @@
     say("worker", await (await fetch("phone-worker-answer")).text());
     await entry.unregister();
   });
+  // What lane D's app asks the native app for (app/native.js), here without it: the same calls straight to the plugin.
+  const native = () => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen) || {};
+  on("keep", async () => {   // the copy from the last time, then a new one: also after the app was closed at once
+    if (!native().keep) return say("keep", "not here");
+    const before = (await native().kept({ key: "phone.check" })).value;
+    const now = new Date().toISOString().slice(11, 19);
+    await native().keep({ key: "phone.check", value: now });
+    say("keep", `before «${before}», now «${(await native().kept({ key: "phone.check" })).value}»`);
+  });
+  on("settings", async () => { if (!native().settings) return say("settings", "not here"); await native().settings({}); say("settings", "opened"); });
   let safe = false;
   on("protect", () => { safe = !safe; say("protect", `${P.secureScreen(safe) ? "" : "not here, "}${safe ? "on" : "off"}`); });
   on("telegram", () => P.openTelegramLink("https://t.me/telegram"));
-  on("web", () => P.openLink("https://deus-school.com/privacy/"));
+  on("web", () => P.openLink("https://deus-school.com/kurse/"));
 
   const facts = {};
   for (const [key, value] of Object.entries(P)) if (["string", "boolean", "number"].includes(typeof value) || value === null) facts[key] = value;

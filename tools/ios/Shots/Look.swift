@@ -9,6 +9,8 @@ enum Given {
     static let app = all["APP_URL"] ?? "http://localhost:8793/app/?login"
     /// The stand-in itself, for its switches (/mock/set?...).
     static let mock = all["MOCK_URL"] ?? "http://localhost:8793"
+    /// The Mac's hand on this phone (tools/ios/hand.mjs): light and dark, text size, clipboard.
+    static let hand = all["HAND_URL"]
     /// The app's texts in the phone's language, by key (written from app/i18n.js, so a changed text needs no change here).
     static let texts: [String: String] = {
         guard let path = all["TEXTS"], let data = FileManager.default.contents(atPath: path) else { return [:] }
@@ -25,9 +27,8 @@ class Look: XCTestCase {
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
         light()
-        mock("answer=ok&wait=1&login=open")
+        mock("answer=ok&for=api&wait=1&login=open&page=app")
     }
 
     // ---- pictures
@@ -53,8 +54,14 @@ class Look: XCTestCase {
 
     func pause(_ seconds: Double) { if seconds > 0 { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) } }
 
-    func light() { XCUIDevice.shared.appearance = .light }
-    func dark() { XCUIDevice.shared.appearance = .dark }
+    func light() { hand("look?light") }
+    func dark() { hand("look?dark") }
+
+    /// Something only the Mac can do to this phone, see tools/ios/hand.mjs.
+    func hand(_ order: String) {
+        guard let address = Given.hand else { return note("no hand for \(order)") }
+        fetch("\(address)/\(order)")
+    }
 
     // ---- the app's texts
 
@@ -93,14 +100,17 @@ class Look: XCTestCase {
     // ---- the stand-in for the bot
 
     /// Its switches, see tools/mock/README.md: answer=ok|slow|error|silent|down, seconds, login=open|closed ...
-    func mock(_ switches: String) {
-        guard let url = URL(string: "\(Given.mock)/mock/set?\(switches)") else { return }
-        let done = expectation(description: "mock \(switches)")
+    func mock(_ switches: String) { fetch("\(Given.mock)/mock/set?\(switches)") }
+
+    private func fetch(_ address: String) {
+        guard let url = URL(string: address) else { return }
+        let done = expectation(description: address)
         URLSession.shared.dataTask(with: url) { _, answer, error in
-            if (answer as? HTTPURLResponse)?.statusCode != 200 { print("NOTE the stand-in did not answer: \(String(describing: error))") }
+            let status = (answer as? HTTPURLResponse)?.statusCode ?? 0
+            if status != 200 { print("NOTE no answer from \(address): \(status) \(error?.localizedDescription ?? "")") }
             done.fulfill()
         }.resume()
-        wait(for: [done], timeout: 20)
+        wait(for: [done], timeout: 30)
     }
 
     // ---- Safari
@@ -110,9 +120,47 @@ class Look: XCTestCase {
         XCUIDevice.shared.system.open(url)
     }
 
-    /// A new Safari explains its «···» button in a bubble over the page, exactly where our button is.
+    /// A new Safari explains its «···» button in a bubble over the page, exactly where our button is. (By its hidden name:
+    /// the «×» that stops a loading page is called «Close» as well.)
     func closeSafarisTip() {
-        let close = any(["Close", "Schließen", "Закрыть"], in: safari, .button)
-        if close.waitForExistence(timeout: 4) { press(close); pause(0.6) }
+        let close = safari.buttons["xmark.circle.fill"].firstMatch
+        if close.waitForExistence(timeout: 4) { shot("safaris-tip", after: 0); press(close); pause(0.6) }
+    }
+
+    /// The page in Safari, once it is really there: the way onto the Home Screen (app/install.js) or, in an app without it,
+    /// the login. Says which.
+    @discardableResult
+    func arrive(in app: XCUIApplication, _ seconds: Double = 90) -> String {
+        guard let found = first(of: ["ip_h", "ip_back_h", "login_btn", "login_code_h", "tab_progress"], in: app, seconds) else {
+            lost("page", in: app)
+            XCTFail("the page did not open")
+            return ""
+        }
+        return found
+    }
+
+    /// The first of these texts that shows up; nil when none does in time.
+    func first(of keys: [String], in app: XCUIApplication, _ seconds: Double) -> String? {
+        let end = Date().addingTimeInterval(seconds)
+        repeat {
+            for key in keys where Given.texts[key] != nil { if thing(text(key), in: app).exists { return key } }
+            pause(0.5)
+        } while Date() < end
+        return nil
+    }
+
+    /// Whatever a phone puts over the app («Safari cannot open the page …», a permission): a picture, its words, the last button.
+    @discardableResult
+    func answerAlert(_ name: String, in app: XCUIApplication, _ seconds: Double = 3) -> Bool {
+        for place in [app, springboard] {
+            let alert = place.alerts.firstMatch
+            guard alert.waitForExistence(timeout: seconds) else { continue }
+            shot(name, after: 0.4)
+            note("\(name): \(alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")) [\(alert.buttons.allElementsBoundByIndex.map(\.label).joined(separator: ", "))]")
+            press(alert.buttons.element(boundBy: max(0, alert.buttons.count - 1)))
+            pause(1)
+            return true
+        }
+        return false
     }
 }

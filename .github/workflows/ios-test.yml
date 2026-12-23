@@ -1,14 +1,20 @@
-# Looks at DEUS Lernen on a real iPhone simulator: real Safari engine, real screen sizes, made-up data (tools/mock).
-# Runs on every push to a lane or to app-next that changes the app, and by hand. The repo is public, so the Macs cost
-# nothing. The pictures and a table of results go to the branch «ios-shots», one folder per branch:
+# Looks at DEUS Lernen on a real iPhone simulator: Apple's own Safari and Home Screen, real screen sizes, made-up data
+# (tools/mock), and the native app of apk/ios next to it. The repo is public, so the Macs cost nothing. Runs on a push to
+# lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
+# Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message.
+# The pictures and a table of results go to the branch «ios-shots», one folder per branch, after every group of walks:
 #   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
 name: ios-test
 
 on:
   push:
     branches: [lane/ios, lane/iphone, app-next]
-    paths: ["app/**", "apk/ios/**", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
+    paths: ["app/**", "apk/ios/**", "apk/capacitor.config.json", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
   workflow_dispatch:
+    inputs:
+      iphones:
+        description: "size:language of each iPhone (small, large, old; ru, uz, de, en)"
+        default: large:en small:ru old:ru
 
 # One run per branch; a newer push replaces the older run.
 concurrency:
@@ -19,42 +25,69 @@ permissions:
   contents: write   # the branch «ios-shots»
 
 jobs:
+  # which iPhones, on which Mac: they are in short supply, so one Mac takes all it can
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macs: ${{ steps.plan.outputs.macs }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        env:
+          WANTED: ${{ inputs.iphones }}
+        run: |
+          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z: ')
+          new=""; old=""
+          for phone in ${WANTED:-large:en small:ru old:ru}; do case $phone in old:*) old="$old $phone";; *) new="$new $phone";; esac; done
+          jq -nc --arg new "${new# }" --arg old "${old# }" \
+            '[{mac: "macos-26", iphones: $new, without: ""}, {mac: "macos-15", iphones: $old, without: "1"}] | map(select(.iphones != "")) | "macs=\(.)"' -r >> "$GITHUB_OUTPUT"
+
   look:
+    needs: plan
+    name: ${{ matrix.iphones }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { phone: large, language: en }
-          - { phone: small, language: ru }
-    name: ${{ matrix.phone }} iPhone, ${{ matrix.language }}
-    runs-on: macos-26
-    timeout-minutes: 30
+        include: ${{ fromJSON(needs.plan.outputs.macs) }}   # macos-26: the newest iOS; macos-15 still has iOS 18, with Safari's old buttons
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 60
+    env:
+      # lane/ios has no app of its own: it looks at the one lane A is building
+      APP_REF: ${{ github.ref_name == 'lane/ios' && 'lane/iphone' || '' }}
+      GH_TOKEN: ${{ github.token }}
+      AFTER: bash tools/ios/publish.sh shots
+      BUILT: ${{ github.workspace }}/built
+      WITHOUT_NATIVE: ${{ matrix.without }}
     steps:
       - uses: actions/checkout@v5
-      - name: An iPhone, the stand-in for the bot, the walks
-        run: tools/ios/run.sh ${{ matrix.phone }} ${{ matrix.language }} shots
+      - run: python3 -m pip install --quiet --break-system-packages pillow
+      # built once, then used until something of it changes: saves about five minutes a run
+      - uses: actions/cache/restore@v4
+        id: tests
+        with:
+          path: built/tests
+          key: ios-tests-${{ matrix.mac }}-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
+      - uses: actions/cache/restore@v4
+        id: native
+        with:
+          path: built/native
+          key: ios-native-${{ matrix.mac }}-${{ hashFiles('apk/ios/**', 'apk/www/**', 'apk/package-lock.json', 'apk/capacitor.config.json', 'tools/ios/shell.sh') }}
+      - name: iPhones, the stand-in for the bot, the walks
+        run: tools/ios/run.sh shots ${{ matrix.iphones }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: shots-${{ matrix.phone }}-${{ matrix.language }}
+          name: shots-${{ matrix.mac }}
           path: shots
           retention-days: 7
-
-  publish:
-    needs: look
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.tests.outputs.cache-hit != 'true' && hashFiles('built/tests/*.xctestrun') != '' }}
         with:
-          pattern: shots-*
-          path: shots
-      - name: Pictures and results to the branch «ios-shots»
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pip install --quiet --break-system-packages pillow
-          python3 tools/ios/results.py shots
-          bash tools/ios/publish.sh shots
+          path: built/tests
+          key: ${{ steps.tests.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.native.outputs.cache-hit != 'true' && hashFiles('built/native/App.app/Info.plist') != '' }}
+        with:
+          path: built/native
+          key: ${{ steps.native.outputs.cache-primary-key }}

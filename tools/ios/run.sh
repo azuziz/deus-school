@@ -1,47 +1,107 @@
 #!/usr/bin/env bash
-# One iPhone in the simulator, from its first start to a folder of pictures. For a Mac with Xcode (GitHub's runners do):
-#   tools/ios/run.sh small ru shots/small        small | large, the phone's language, where the pictures go
+# iPhones in the simulator, one after the other, each from its very first start to a folder of pictures. For a Mac with Xcode
+# (GitHub's runners do):
+#   tools/ios/run.sh shots large:en small:ru        where the pictures go; then size:language of each iPhone (phone.mjs)
 # The app runs under its real address, https://deus-school.com/app/: this Mac sends that name to the stand-in for the bot
-# (tools/mock) with a throwaway certificate that only this simulator trusts. Nothing reaches the real bot.
+# (tools/mock) with a throwaway certificate that only these simulators trust. Nothing reaches the real bot.
+#   APP_REF=lane/iphone   looks at the website of another branch instead of this one's
+#   AFTER="command"       runs after each group of walks (the workflow puts the pictures online then)
+#   WITHOUT_NATIVE=1      only the website, not the native app
+#   BUILT=folder          keeps the built tests and the built native app there; what is already in it isn't built again
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-SIZE=${1:-small}; SPEAK=${2:-ru}; mkdir -p "${3:-shots}"; OUT=$(cd "${3:-shots}" && pwd)
-WORK=$(mktemp -d); FAILED=0
+mkdir -p "$1"; SHOTS=$(cd "$1" && pwd); shift
+WORK=$(mktemp -d); RAW="$WORK/raw"; mkdir -p "$RAW"; FAILED=0; KILL=""
+trap 'kill $KILL 2>/dev/null' EXIT
 step() { echo "::group::$1 ($(date +%T))"; }; done_() { echo "::endgroup::"; }
 
-step "The stand-in for the bot, as https://deus-school.com"
+step "This Mac"
+sw_vers -productVersion; xcodebuild -version | tr '\n' ' '; echo; ls -d /Applications/Xcode*.app | tr '\n' ' '; echo; xcrun simctl list runtimes | grep iOS
+done_
+
+step "The website and the stand-in for the bot, as https://deus-school.com"
+SITE=$PWD
+if [ -n "${APP_REF:-}" ]; then
+  git fetch -q --depth 1 origin "$APP_REF" && git worktree add -q --detach "$WORK/site" FETCH_HEAD && SITE="$WORK/site"
+fi
+echo "${APP_REF:-${GITHUB_REF_NAME:-this branch}} $(git -C "$SITE" log -1 --format='%h, %s')" | tee "$RAW/app.txt"
 tools/ios/certificate.sh "$WORK/cert"
+PAPER="--cert $WORK/cert/site.pem --key $WORK/cert/site.key"
 grep -q "deus-school.com" /etc/hosts || printf '127.0.0.1 deus-school.com\n::1 deus-school.com\n' | sudo tee -a /etc/hosts > /dev/null
 sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true
-node tools/mock/server.mjs --host :: --port 8793 --secure 443 --cert "$WORK/cert/site.pem" --key "$WORK/cert/site.key" > "$OUT/mock.log" 2>&1 &
-MOCK=$!; trap 'kill $MOCK 2>/dev/null' EXIT
+node tools/mock/server.mjs --host :: --port 8793 --secure 443 $PAPER --root "$SITE" > "$RAW/mock.log" 2>&1 & KILL="$KILL $!"
 for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8793/app/ && break; sleep 0.5; done
-curl -sf --cacert "$WORK/cert/ca.pem" https://deus-school.com/app/config.js | grep -E "api|files" || { echo "::error::the stand-in does not answer as deus-school.com"; cat "$OUT/mock.log"; exit 1; }
-node tools/ios/texts.mjs "$SPEAK" > "$WORK/texts.json"
+curl -sf --cacert "$WORK/cert/ca.pem" https://deus-school.com/app/config.js | grep -E "api:|files:" || { echo "::error::the stand-in does not answer as deus-school.com"; cat "$RAW/mock.log"; exit 1; }
 done_
 
-step "The iPhone starts, the tests are built"
-ID=$(node tools/ios/phone.mjs "$SIZE" "$SPEAK" 2> "$OUT/phone.txt") || { cat "$OUT/phone.txt"; exit 1; }
-cat "$OUT/phone.txt"
-xcrun simctl boot "$ID"
-( xcrun simctl bootstatus "$ID" -b | tail -1; echo "phone ready $(date +%T)" ) & BOOT=$!
-( tools/ios/shell.sh "$WORK/shell" > "$OUT/shell-build.log" 2>&1; echo "native app built ($?) $(date +%T)" ) & SHELL_BUILD=$!
-xcodebuild build-for-testing -quiet -project tools/ios/Shots.xcodeproj -scheme Shots -destination "generic/platform=iOS Simulator" \
-  -derivedDataPath "$WORK/build" > "$OUT/build.log" 2>&1 || { grep -E "error:|warning: .*Shots" "$OUT/build.log" | sort -u | head -40; tail -20 "$OUT/build.log"; echo "::error::the UI tests do not build"; exit 1; }
-echo "tests built $(date +%T)"
-wait $BOOT $SHELL_BUILD
-NATIVE=no
-if [ -d "$WORK/shell/App.app" ]; then xcrun simctl install "$ID" "$WORK/shell/App.app" && NATIVE=yes
-elif [ -d apk/ios ]; then echo "::error::the native app does not build"; grep -E "error:" "$OUT/shell-build.log" | sort -u | head -40; tail -15 "$OUT/shell-build.log"; FAILED=1; fi
-xcrun simctl keychain "$ID" add-root-cert "$WORK/cert/ca.pem"
-xcrun simctl status_bar "$ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-done_
+mkdir -p "${BUILT:=$WORK/built}"; BUILT=$(cd "$BUILT" && pwd)
+tests() { ls "$BUILT"/tests/*.xctestrun 2>/dev/null | head -1; }
 
-step "The walks"
-TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_TEXTS="$WORK/texts.json" TEST_RUNNER_SHELL="$NATIVE" \
-  xcodebuild test-without-building -project tools/ios/Shots.xcodeproj -scheme Shots -destination "id=$ID" -derivedDataPath "$WORK/build" \
-  -resultBundlePath "$WORK/result.xcresult" > "$OUT/test.log" 2>&1 || FAILED=1
-done_
-grep -E "^Test Case .*(passed|failed|skipped)|error:|^NOTE |^LOST " "$OUT/test.log" | sort -u | head -80
-ls "$OUT"
+# The native app (apk/ios) is built once, while the first iPhone walks through the website.
+NATIVE=""; SHELL_BUILD=""
+if [ -n "${WITHOUT_NATIVE:-}" ]; then NATIVE=no
+elif [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"
+else tools/ios/shell.sh "$BUILT/native" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!; fi
+native_app() {
+  [ -n "$NATIVE" ] && return
+  if [ -n "$SHELL_BUILD" ]; then wait "$SHELL_BUILD"; echo "native app built ($?) $(date +%T)"; fi   # a bare «wait» would wait for the stand-in too
+  NATIVE=no
+  if [ -d "$BUILT/native/App.app" ]; then NATIVE=yes
+  elif [ -d apk/ios/App ]; then
+    echo "::error::the native app does not build"; FAILED=1
+    grep -E "error:" "$RAW/shell-build.log" | sort -u | head -40; tail -15 "$RAW/shell-build.log"
+  fi
+}
+
+results() {
+  step "Pictures and results"
+  python3 tools/ios/results.py "$RAW" "$SHOTS" && [ -n "${AFTER:-}" ] && bash -c "$AFTER"
+  done_
+}
+
+walk() {   # walks (names of the test classes): the pictures of each group go online before the next one starts
+  local log="$OUT/test-$1.log" only="" name; shift
+  for name in "$@"; do only="$only -only-testing:Shots/$name"; done
+  step "$PHONE: $*"
+  curl -s "http://localhost:8793/mock/reset" > /dev/null
+  TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_TEXTS="$WORK/texts.json" TEST_RUNNER_NATIVE="$NATIVE" \
+  TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_HAND_URL="https://deus-school.com:8444" \
+    xcodebuild test-without-building -xctestrun "$(tests)" -destination "id=$ID" -derivedDataPath "$WORK/runs" \
+    -collect-test-diagnostics never $only > "$log" 2>&1 || FAILED=1
+  done_
+  grep -E "^Test Case .*(passed|failed|skipped)|error:|^NOTE |^LOST " "$log" | sort -u | head -90
+  results
+}
+
+one_iphone() {   # size language
+  PHONE="$1, $2"; OUT="$RAW/$1-$2"; mkdir -p "$OUT"
+  step "$PHONE: the iPhone starts"
+  ID=$(node tools/ios/phone.mjs "$1" "$2" 2> "$OUT/phone.txt") || { cat "$OUT/phone.txt"; return 1; }
+  cat "$OUT/phone.txt"
+  xcrun simctl boot "$ID"
+  if [ -z "$(tests)" ]; then
+    xcodebuild build-for-testing -quiet -project tools/ios/Shots.xcodeproj -scheme Shots -destination "generic/platform=iOS Simulator" \
+      -derivedDataPath "$WORK/build" ONLY_ACTIVE_ARCH=YES ARCHS=arm64 > "$RAW/build.log" 2>&1 \
+      || { grep -E "error:" "$RAW/build.log" | sort -u | head -40; tail -20 "$RAW/build.log"; echo "::error::the UI tests do not build"; return 1; }
+    mkdir -p "$BUILT/tests" && cp -R "$WORK/build/Build/Products/" "$BUILT/tests/" && echo "tests built $(date +%T): $(tests)"
+  fi
+  xcrun simctl bootstatus "$ID" -b | tail -1; echo "phone ready $(date +%T)"
+  xcrun simctl keychain "$ID" add-root-cert "$WORK/cert/ca.pem"
+  xcrun simctl status_bar "$ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+  node tools/ios/texts.mjs "$2" "$SITE/app/i18n.js" > "$WORK/texts.json"
+  node tools/ios/hand.mjs "$ID" "$OUT" $PAPER > "$OUT/hand.log" 2>&1 & local hand=$!; KILL="$KILL $hand"
+  done_
+
+  walk web $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vx Shell)   # every class but the native app's
+  native_app
+  if [ "$NATIVE" = yes ]; then
+    xcrun simctl install "$ID" "$BUILT/native/App.app"
+    walk native Shell
+  fi
+  kill $hand; xcrun simctl shutdown "$ID"
+}
+
+for phone in "$@"; do
+  one_iphone "${phone%:*}" "${phone#*:}" || { FAILED=1; results; }
+done
 exit $FAILED
