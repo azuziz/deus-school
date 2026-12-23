@@ -581,7 +581,7 @@
       node.style.overflowWrap = "normal";   // unbroken, the longest word sets the width (the card grows with it)
       // measured before zooming: until Chrome 128 (and in Safari) a zoomed element tells its width in its own, zoomed pixels
       const wide = node.getBoundingClientRect().width;
-      if (wide > room + 1) node.style.zoom = Math.max(0.6, Math.floor((20 * room) / wide) / 20).toFixed(2);
+      if (wide > room + 1) node.style.zoom = Math.max(0.6, Math.floor((20 * (room - 1)) / wide) / 20).toFixed(2);
       node.style.overflowWrap = "";
     }
   }
@@ -5794,6 +5794,7 @@
   }
   P.onOpen((name) => {
     if (!state.me || !stack.length || current().view === "about" || stack.some((item) => item.view === name)) return;   // there already: stay
+    if (stack.some((item) => item.rec || item.recTake || item.recSending)) return;   // a talk is being recorded or waits to be sent: nothing may end it
     const path = openPath(name);
     if (path) { stack.length = 0; stack.push(...path); show(); }
   });

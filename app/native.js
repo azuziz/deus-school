@@ -1,4 +1,4 @@
-/* DEUS Lernen - what only the Android app needs (apk/). platform.js loads this file there and nowhere else, so
+/* DEUS Lernen - what only the installed app needs (apk/). platform.js loads this file there and nowhere else, so
    Telegram and browsers never see it. Everything the shell can do natively is behind platform.js (P.*); texts are the
    nat_ keys at the end of i18n.js.
 
@@ -103,7 +103,7 @@
   }
 
   fetch("shell.json", { cache: "no-cache" }).then((response) => (response.ok ? response.json() : null)).then((file) => {
-    const news = file && file.android;
+    const news = file && file[window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : "android"];   // an iPhone has its own entry, or none
     if (!news || !/^https:\/\//.test(news.url || "") || !parts(P.shellVersion).some(Boolean)) return;
     if (news.min && older(P.shellVersion, news.min)) { mustUpdate(news.url); return; }
     if (!news.latest || !older(P.shellVersion, news.latest)) return;
