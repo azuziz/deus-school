@@ -132,9 +132,8 @@ class Look: XCTestCase {
     /// A new Safari explains its «···» button in a bubble over the page, exactly where our button is. (By its hidden name:
     /// the «×» that stops a loading page is called «Close» as well.)
     func closeSafarisTip() {
-        let question = safari.alerts.firstMatch   // in some countries a new Safari first asks for the search engine
-        if question.exists {
-            note("Safari asks at its first start: \(question.label)")
+        for question in [springboard.alerts.firstMatch, safari.alerts.firstMatch] where question.exists {   // in some countries a new Safari first asks for the search engine
+            note("asked at Safari's first start: \(question.label)")
             shot("safaris-question", after: 0)
             press(question.buttons.element(boundBy: max(0, question.buttons.count - 1))); pause(1)
         }
