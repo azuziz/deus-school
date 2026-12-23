@@ -16,10 +16,6 @@ final class SafariWalk: Look {
             pause(3)
             closeSafarisTip()
             shot("safari-00-guide")
-            if thing(text("ip_other"), in: safari, .button).exists {
-                press("ip_other", in: safari); shot("safari-00-other-bars", after: 1)
-                safari.swipeDown()
-            }
             press("ip_stay", in: safari)
         }
         see("login_btn", in: safari, 60)
