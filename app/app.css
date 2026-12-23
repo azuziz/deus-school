@@ -526,7 +526,7 @@ form.typing { gap: 10px; }
 .chat-msg.typing p { color: var(--muted); font-weight: 800; letter-spacing: 2px; }
 .chat-ask { position: sticky; bottom: 8px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
 .chat-ask textarea { flex: 1; min-height: 44px; max-height: 140px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; font-size: 15px; }
-.chat-ask .btn { padding: 10px 16px; }
+.chat-ask .btn { flex: none; width: auto; padding: 10px 16px; }   /* .btn alone is as wide as the row and leaves nothing for the text */
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .spr-attempt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .spr-attempt-top em { font-style: normal; font-weight: 800; color: var(--gold); }

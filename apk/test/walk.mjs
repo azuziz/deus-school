@@ -586,7 +586,8 @@ step("keyboard", "The keyboard: the field and its button stay in sight above it,
     await phone.type(text.replace(/ /g, "%s"));
     await sleep(900);
     await phone.shot(label);
-    const after = await room(), out = await page.eval(`[...document.querySelectorAll(${JSON.stringify(`${field}, ${act}`)})].map((el) => { const r = el.getBoundingClientRect(), v = window.visualViewport; return { what: el.id || el.dataset.act, top: Math.round(r.top - v.offsetTop), bottom: Math.round(r.bottom - v.offsetTop) }; })`);
+    const after = await room(), out = await page.eval(`[...document.querySelectorAll(${JSON.stringify(`${field}, ${act}`)})].map((el) => { const r = el.getBoundingClientRect(), v = window.visualViewport; return { what: el.id || el.dataset.act, wide: Math.round(r.width), top: Math.round(r.top - v.offsetTop), bottom: Math.round(r.bottom - v.offsetTop) }; })`);
+    check(out[0].wide > 200, `the field is only ${out[0].wide} wide`);
     check(after < before - 150, `the page doesn't make room for the keyboard: ${before} > ${after}`);
     for (const part of out) check(part.top >= 0 && part.bottom <= after + 1, `behind the keyboard: ${part.what} ${part.top}-${part.bottom} of ${after}`);
     check((await page.eval(`document.querySelector(${JSON.stringify(field)}).value`)).includes(text.split(" ")[0]), "the typed text isn't in the field");
