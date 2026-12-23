@@ -2749,7 +2749,7 @@
         </section>`).join("")}`;
       handlers = {
         copy: async (d) => {
-          try { await navigator.clipboard.writeText(d.text); toast(t("rm_copied")); haptic("tap"); } catch (e) { /* no clipboard here */ }
+          if (await P.copy(d.text)) { toast(t("rm_copied")); haptic("tap"); }
         },
       };
     });
@@ -3357,7 +3357,7 @@
         <p class="fine">* ${esc(t("premium_som_note"))}</p>`;
       handlers = {
         write: writeToTeacher,
-        copy: async () => { try { await navigator.clipboard.writeText(data.card); toast(t("rm_copied")); haptic("tap"); } catch (e) { /* no clipboard */ } },
+        copy: async () => { if (await P.copy(data.card)) { toast(t("rm_copied")); haptic("tap"); } },
         sent: async (d, node) => {
           node.disabled = true;
           try {

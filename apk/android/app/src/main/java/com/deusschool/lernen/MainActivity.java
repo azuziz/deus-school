@@ -3,6 +3,7 @@ package com.deusschool.lernen;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -10,6 +11,7 @@ import android.os.SystemClock;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
 import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
@@ -25,6 +27,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(() -> !drawn);
+        // up to Android 11 it can only be as light or dark as the phone; with the other theme chosen in the app it goes at once
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && DeusScreenPlugin.savedBackground(this) != ContextCompat.getColor(this, R.color.deus_background)) pageDrawn();
         new Handler(Looper.getMainLooper()).postDelayed(this::pageDrawn, LAUNCH_MAX_MS);
         registerPlugin(DeusScreenPlugin.class);   // the app's own native part (no-screenshot tasks, back button, links)
         super.onCreate(savedInstanceState);

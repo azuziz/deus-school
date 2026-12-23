@@ -108,14 +108,14 @@ class Page {
     return this.eval(`(() => {
       // until Chrome 128 a zoomed element (fitWords in app.js) gives its place in its own, zoomed pixels
       const before128 = (Number((/Chrome\\/(\\d+)/.exec(navigator.userAgent) || [])[1]) || 999) < 128;
-      const place = (el) => { const r = el.getBoundingClientRect(); let z = 1; if (before128) for (let p = el; p; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1; return { left: r.left * z, right: r.right * z, width: r.width, height: r.height }; };
+      const place = (el) => { const r = el.getBoundingClientRect(); let z = 1; if (before128) for (let p = el; p; p = p.parentElement) z *= parseFloat(p.style.zoom) || 1; return { left: r.left * z, right: r.right * z, width: r.width, height: r.height }; };
       const boxed = (el) => { const s = getComputedStyle(el); return s.overflowX === "visible" && (s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderLeftWidth) > 0); };
       const spills = [...document.body.querySelectorAll("#view *, #tabs *")].filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 2 && el.getClientRects().length && boxed(el))
         .slice(0, 3).map((el) => "out of its card (" + el.scrollWidth + " > " + el.clientWidth + "): " + (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 40));
       const width = document.documentElement.clientWidth;
       const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible" && p !== document.body && p !== document.documentElement) return true; } return false; };
       return spills.concat([...document.body.querySelectorAll("*")].filter((el) => { const r = place(el); return r.width && r.height && (r.right > width + 1 || r.left < -1) && !scrolls(el) && getComputedStyle(el).visibility !== "hidden"; })
-        .slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? "." + String(el.className).trim().split(/\\s+/).join(".") : "") + " " + (el.textContent || "").trim().slice(0, 30)));
+        .slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? "." + String(el.className).trim().split(/\\s+/).join(".") : "") + " " + (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 30)));
     })()`);
   }
 

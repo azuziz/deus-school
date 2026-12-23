@@ -13,5 +13,6 @@
         android:gravity="center" android:text="@string/webview_head" android:textColor="?android:attr/textColorPrimary" android:textSize="24sp" android:textStyle="bold" />
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"
         android:gravity="center" android:text="@string/webview_body" android:textColor="?android:attr/textColorSecondary" android:textSize="16sp" />
-    <Button android:id="@+id/webview_get" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/webview_get" />
+    <Button android:id="@+id/webview_get" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="24dp"
+        android:backgroundTint="?android:attr/textColorPrimary" android:text="@string/webview_get" android:textAllCaps="false" android:textColor="@color/deus_background" android:textSize="16sp" android:textStyle="bold" />
 </LinearLayout>

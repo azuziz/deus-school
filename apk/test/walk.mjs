@@ -87,14 +87,16 @@ async function coldStart(label, dark) {
   await phone.home();
   await sleep(800);
   const before = edge(await phone.pixels()).join();
-  const frames = await phone.film(() => phone.open());
+  const frames = await phone.film(() => phone.open(), phone.sdk < 31 ? 26 : 16);
   phone.strip(label, frames);
   const colours = frames.map(edge), first = colours.findIndex((colour) => colour.join() !== before && (dark ? isDark(colour) : isLight(colour)));
   check(first >= 0, `the app never showed its ${dark ? "dark" : "light"} background: ${colours.map((c) => c.join("/")).join(" ")}`);
-  const wrong = colours.slice(0).filter((colour, i) => colour.join() !== before && (dark ? isLight(colour) : isDark(colour)));
+  const other = (list) => list.filter((colour) => colour.join() !== before && (dark ? isLight(colour) : isDark(colour)));
+  const allowed = phone.sdk < 31 ? other(colours.slice(0, first)).length : 0;   // up to Android 11 the launch screen can only follow the phone
+  const wrong = other(phone.sdk < 31 ? colours.slice(first) : colours);
   check(!wrong.length, `a flash of ${wrong.length} pictures: ${colours.map((c) => c.join("/")).join(" ")}`);
   page = await phone.page();
-  return `${frames.length - first} pictures of the start, no flash`;
+  return `${frames.length - first} pictures of the start, no flash${allowed ? ` (before them ${allowed} of the launch screen in the phone's own light: this Android can't do better)` : ""}`;
 }
 
 step("start", "First start: the log-in screen", async () => {
@@ -387,11 +389,25 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
   return `«${said}», then the settings of the app, allowed there, ${how}`;
 });
 
+/** Does the app keep the screen on? Chrome itself does as long as somebody watches the page as this test does, so it lets go for the look. */
+async function awake() {
+  page.close();
+  await sleep(1200);
+  const on = /KEEP_SCREEN_ON/.test(await phone.flags());
+  page = await phone.page();
+  return on;
+}
 step("mic", "Microphone: the phone asks at the first recording, after «allow» the talk is recorded and sent", async () => {
   await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
   await phone.shell(`pm clear-permission-flags ${APP} android.permission.RECORD_AUDIO user-set user-fixed`, { quiet: true });
   check(!(await allowed()), "allowed before anyone asked");
-  await beginTalk();
+  bot.talk = "prep";
+  bot.talkStart = 0;
+  await atHome();
+  await page.tap('[data-act="spr"]');
+  await page.waitFor('[data-act="ready"]');
+  check(!(await awake()), `the screen stays on before anything is recorded: ${await phone.flags()}`);
+  await page.tap('[data-act="ready"]');
   let question = null;
   try { question = await askedForMic(); }
   catch (error) { throw new Error(`the phone never asks for the microphone; the app says «${(await page.text("#sprRecNote")).trim()}»`); }
@@ -400,7 +416,6 @@ step("mic", "Microphone: the phone asks at the first recording, after «allow» 
   check(allow, `no «allow» in the question: ${words.join(" | ")}`);
   await phone.tap(allow.x, allow.y);
   await until("the recorder to run", recording, { timeout: 20000 });
-  const awake = async () => /KEEP_SCREEN_ON/.test(await phone.flags());
   const stays = await awake();
   await sleep(2500);
   await phone.shot("23-mic-recording");
@@ -507,13 +522,9 @@ step("shortcuts", "Long press on the icon: three sections in the phone's languag
   await sleep(1200);
   const icon = async () => (await phone.ui()).find((node) => node.pkg !== APP && /^DEUS Lernen\b/.test(node.desc || node.text) && node.right - node.left < 400);
   let spot = await icon();   // in the dock it may be a guess of the launcher («suggested app: …»): that one has another menu
-  if (!spot) {   // all apps
-    await phone.swipe(360, 980, 360, 150, 180);
-    await sleep(1500);
-    spot = await icon();
-  }
-  if (!spot) {
-    await phone.shell("am start -a android.intent.action.ALL_APPS", { quiet: true });
+  const allApps = [() => phone.swipe(360, 1300, 360, 300, 250), () => phone.swipe(360, 980, 360, 150, 180), () => phone.shell("am start -a android.intent.action.ALL_APPS", { quiet: true })];
+  while (!spot && allApps.length) {   // every launcher has its own way to the list of all apps
+    await allApps.shift()();
     await sleep(1500);
     spot = await icon();
   }
@@ -630,10 +641,18 @@ step("abilities", "Sound without a tap, copying, a picture into the gallery", as
   const sound = await page.eval(`(() => { const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (at, text) => [...text].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)));
     w(0, "RIFF"); b.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, "data"); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
     return new Audio(URL.createObjectURL(new Blob([b.buffer], { type: "audio/wav" }))).play().then(() => "plays", (error) => error.name); })()`);
-  await page.eval(`(() => { const b = document.createElement("button"); b.id = "tryCopy"; b.textContent = "copy"; b.style.cssText = "position:fixed;z-index:99;left:40px;right:40px;top:40%;height:80px"; b.onclick = () => navigator.clipboard.writeText("DEUS Lernen").then(() => { window.__copied = "copies"; }, (error) => { window.__copied = error.name; }); document.body.appendChild(b); })()`);
+  await page.eval(`(() => { const b = document.createElement("button"); b.id = "tryCopy"; b.textContent = "copy"; b.style.cssText = "position:fixed;z-index:99;left:40px;right:40px;top:40%;height:80px"; b.onclick = () => window.DEUS_PLATFORM.copy("DEUS Lernen").then((there) => { window.__copied = there ? "copies" : "refused"; b.outerHTML = '<textarea id="tryPaste" style="' + b.style.cssText + '"></textarea>'; }); document.body.appendChild(b); })()`);
   await page.tap("#tryCopy");
-  const copied = await until("an answer about copying", () => page.eval("window.__copied || null"), { timeout: 8000 }).catch(() => "no answer");
-  await page.eval(`document.getElementById("tryCopy").remove()`);
+  let copied = await until("an answer about copying", () => page.eval("window.__copied || null"), { timeout: 8000 }).catch(() => "no answer");
+  if (copied === "copies") {   // is it really there? put it into a field
+    await page.tap("#tryPaste");
+    await sleep(500);
+    await phone.key(279);
+    await sleep(500);
+    const pasted = await page.eval(`document.getElementById("tryPaste").value`);
+    if (pasted !== "DEUS Lernen") copied = `says it copied, but the field gets «${pasted}»`;
+  }
+  await page.eval(`document.querySelectorAll("#tryCopy, #tryPaste").forEach((el) => el.remove())`);
   const saved = await savePicture();
   check(sound === "plays", `sound without a tap: ${sound}`);
   check(copied === "copies", `copying: ${copied}`);
@@ -666,8 +685,14 @@ step("no-webview", "A phone without a WebView: a page that says what to do", asy
     await sleep(2500);
     const words = (await phone.ui()).filter((node) => node.pkg === APP).map((node) => node.text).filter(Boolean);
     await phone.shot("36-no-webview");
-    check(words.length >= 3 && /WebView/.test(words.join(" ")), `on the screen: ${words.join(" | ").slice(0, 160) || "nothing"} (switched off: ${packages.join(", ")})`);
-    return `«${words[0]}», button «${words[words.length - 1]}»`;
+    const here = `on the screen: ${words.join(" | ").slice(0, 160) || "nothing"} (switched off: ${packages.join(", ")})`;
+    if (phone.sdk < 29) {   // up to Android 9 another one steps in for Chrome: too old in this image
+      check(/WebView/.test(words.join(" ")), here);
+      return `another old WebView steps in here: «${words[1]}»`;
+    }
+    check(/Не хватает одной части Android|Android.ning bir qismi yetishmayapti|Ein Teil von Android fehlt|One part of Android is missing/.test(words.join(" ")), here);
+    check(words.length === 3, here);
+    return `«${words[0]}», button «${words[2]}»`;
   } finally {
     for (const name of packages) await phone.shell(`pm enable ${name}`, { quiet: true });
     await sleep(2500);
@@ -726,13 +751,11 @@ step("old", "A WebView that is too old: a page that says what to do", async () =
   const said = (await page.text("body")).replace(/\s+/g, " ").trim(), out = await page.sticksOut();
   check(/WebView/.test(said), `the page says: ${said.slice(0, 120)}`);
   check(!out.length, `sticks out: ${out.join(" | ")}`);
-  const saved = phone.sdk < 29 ? await savePicture() : "";   // the share sheet of Android 9 and older can only be seen here
-  await sleep(800);
   await page.tap("#again");
   await until("the way to the update", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 10000 });
   await sleep(1500);
   await phone.shot("02-old-webview-update");
-  return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}${saved ? `; ${saved}` : ""}`;
+  return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}`;
 });
 
 // ------------------------------------------------------------------ the run

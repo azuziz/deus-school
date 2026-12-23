@@ -177,6 +177,18 @@
       tg.openInvoice(link, done);
       return true;
     },
+    /** Puts a text on the clipboard; true when it is there. An old WebView refuses navigator.clipboard: a selected field does it. */
+    async copy(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* the old way, then */ }
+      const box = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(box);
+      box.select();
+      let there = false;
+      try { there = document.execCommand("copy"); } catch (e) { /* no clipboard here */ }
+      box.remove();
+      return there;
+    },
     /** Save a file. True when it was handed over (Telegram's download, 8.0, needs https; a browser's
      *  download link); false when neither works - the caller sends it into the chat instead.
      *  `done(answer)`: Telegram - true / false (the person's choice); the Android app - "saved" (in the gallery),
