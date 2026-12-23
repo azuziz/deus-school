@@ -30,6 +30,9 @@ takes pictures (`.github/workflows/ios-test.yml`, `tools/ios/`, results on the b
   in the same way as in the Android workflow.
 - `WKAppBoundDomains` in `Info.plist`: only the site and the offline page may run in the app's web view. That is what lets a
   service worker run there. A new address inside the app has to be added (ten at most).
+- The address in `capacitor.config.json` stands in two parts for Android (`url`, `appStartPath`). On an iPhone Capacitor also looks for
+  the second part among the app's own files and ends the app at the start when it isn't there. `DeusViewController.instanceDescriptor()`
+  joins them. Whoever changes the address: start the app once in the simulator (`tools/ios`), a build alone doesn't show it.
 - The app calls itself `DEUSLernenApp/ios` in the user agent, not a number: the web app's «new version» page is for the Android
   file and stays quiet that way. An iPhone app is updated by Apple.
 - Not here yet, but in the Android app: shortcuts on a long press of the icon, and links to deus-school.com/app/ that open the app
