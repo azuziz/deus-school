@@ -548,12 +548,25 @@
   }
   function fitTitle() {
     const node = $("title");
-    node.classList.remove("long");
+    node.classList.remove("long", "two");
     if (node.scrollWidth > node.clientWidth + 1) node.classList.add("long");
+    if (node.scrollWidth > node.clientWidth + 1) node.classList.add("two");   // a big font setting: two lines
   }
   // measured again when the bar around it changes (the streak chip appears, the phone turns); the
   // smaller size doesn't change the title's box, so this can't loop
   if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe($("title"));
+
+  // The language switch: four names in one row, or two rows of two when a name would be cut (a big font
+  // setting on Android). Two rows don't make a button narrower, so measuring again can't loop.
+  function fitSegment(node) {
+    if (!node) return;
+    const fit = () => {
+      node.classList.remove("two");
+      if ([...node.children].some((button) => button.scrollWidth > button.clientWidth + 1)) node.classList.add("two");
+    };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(node);
+  }
 
   // The streak at the top: 🧊 while today has no exercise yet, 🔥 once it has. A tap explains it.
   function drawStreak() {
@@ -5288,6 +5301,7 @@
         ${row("fb", {}, `💬 ${t("support_row")}`, t("fb_sub"))}
       </div>
       ${session ? `<div class="list">${row("logout", {}, t("login_out"), t("login_out_sub"))}</div>` : ""}`;
+    fitSegment(view.querySelector(".segment.lang"));
     handlers = {
       theme: (d) => { setTheme(d.code); haptic("tap"); show(); },
       lang: async (d) => {
