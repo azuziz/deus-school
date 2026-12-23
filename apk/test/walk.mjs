@@ -354,7 +354,9 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
     const no = button(question, "permission_deny_button", "permission_deny_and_dont_ask_again_button", "permission_no_upgrade_button");
     check(no, `no «don't allow» in the question: ${question.map((node) => node.text).filter(Boolean).join(" | ")}`);
     await phone.tap(no.x, no.y);
+    await until("the question to go", async () => !(await systemQuestion()).length && /MainActivity/.test((await phone.front()).activity), { timeout: 10000 });
     await page.waitFor('[data-act="phone"]', { timeout: 10000 });
+    await sleep(700);   // a tap while the question is still leaving gets lost
   };
   await deny("20-mic-question");
   await sleep(500);
@@ -504,9 +506,14 @@ step("shortcuts", "Long press on the icon: three sections in the phone's languag
   await phone.home();
   await sleep(1200);
   const icon = async () => (await phone.ui()).find((node) => node.pkg !== APP && /^DEUS Lernen\b/.test(node.desc || node.text) && node.right - node.left < 400);
-  let spot = await icon();
+  let spot = await icon();   // in the dock it may be a guess of the launcher («suggested app: …»): that one has another menu
   if (!spot) {   // all apps
-    await phone.swipe(360, 1300, 360, 300, 250);
+    await phone.swipe(360, 980, 360, 150, 180);
+    await sleep(1500);
+    spot = await icon();
+  }
+  if (!spot) {
+    await phone.shell("am start -a android.intent.action.ALL_APPS", { quiet: true });
     await sleep(1500);
     spot = await icon();
   }
