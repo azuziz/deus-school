@@ -8,7 +8,7 @@
         { "android": { "latest": "1.0.12", "min": "1.0.9", "url": "https://…" } }
       Older than `min`: a calm full page with one button, before anything else. Older than `latest`: a line in the
       settings (settingsRow) and one quiet hint, once per version. No file, no internet, a version the app can't
-      name: nothing happens.
+      name, the teacher's own build: nothing happens.
    3. A WebView before Chrome 84 puts everything in a flex box edge to edge: there the distance is made of margins. */
 (() => {
   "use strict";
@@ -105,6 +105,7 @@
   fetch("shell.json", { cache: "no-cache" }).then((response) => (response.ok ? response.json() : null)).then((file) => {
     const news = file && file[window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : "android"];   // an iPhone has its own entry, or none
     if (!news || !/^https:\/\//.test(news.url || "") || !parts(P.shellVersion).some(Boolean)) return;
+    if (/^0\./.test(P.shellVersion)) return;   // the teacher's build (0.1.9, app-next): the file counts the students' (1.0.9) and leads to theirs
     if (news.min && older(P.shellVersion, news.min)) { mustUpdate(news.url); return; }
     if (!news.latest || !older(P.shellVersion, news.latest)) return;
     ready = { latest: news.latest, url: news.url };
