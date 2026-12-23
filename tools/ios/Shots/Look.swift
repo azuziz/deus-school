@@ -4,7 +4,7 @@ import XCTest
 enum Given {
     static let all = ProcessInfo.processInfo.environment
     /// The folder on the Mac for the pictures (a simulator's app may write there).
-    static let shots = all["SHOTS"] ?? NSTemporaryDirectory()
+    static let shots = URL(fileURLWithPath: all["SHOTS"] ?? NSTemporaryDirectory())
     /// The app's address: the real one, answered by the stand-in for the bot (tools/mock).
     static let app = all["APP_URL"] ?? "http://localhost:8793/app/?login"
     /// The stand-in itself, for its switches (/mock/set?...).
@@ -34,22 +34,27 @@ class Look: XCTestCase {
 
     func shot(_ name: String, after seconds: Double = 0.8) {
         pause(seconds)
-        let png = XCUIScreen.main.screenshot().pngRepresentation
-        try? png.write(to: URL(fileURLWithPath: Given.shots).appendingPathComponent("\(name).png"))
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: Given.shots.appendingPathComponent("\(name).png"))
     }
 
-    /// What a test did not manage: a picture and the tree of the screen, so the log explains itself.
+    /// The screen as the phone describes it to a screen reader, as a text file next to the pictures.
+    func tree(_ name: String, of app: XCUIApplication) {
+        try? app.debugDescription.write(to: Given.shots.appendingPathComponent("\(name).tree.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// What a walk did not manage: a picture and the tree, so the result explains itself.
     func lost(_ what: String, in app: XCUIApplication) {
         shot("lost-\(what)")
-        print("LOST \(what)\n\(app.debugDescription)")
+        tree("lost-\(what)", of: app)
+        print("LOST \(what)")
     }
 
     func note(_ line: String) { print("NOTE \(line)") }
 
     func pause(_ seconds: Double) { if seconds > 0 { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) } }
 
-    func light() { if #available(iOS 15, *) { XCUIDevice.shared.appearance = .light } }
-    func dark() { if #available(iOS 15, *) { XCUIDevice.shared.appearance = .dark } }
+    func light() { XCUIDevice.shared.appearance = .light }
+    func dark() { XCUIDevice.shared.appearance = .dark }
 
     // ---- the app's texts
 
@@ -58,10 +63,15 @@ class Look: XCTestCase {
         return found
     }
 
-    /// Anything on the screen that carries this text (a long one by its beginning, a text with «{n}» up to it).
+    /// Anything on the screen that carries these words (a long text by its beginning, one with «{n}» up to it).
     func thing(_ words: String, in app: XCUIApplication, _ type: XCUIElement.ElementType = .any) -> XCUIElement {
-        let start = String((words.components(separatedBy: "{").first ?? words).prefix(60)).trimmingCharacters(in: .whitespaces)
+        let start = String((words.components(separatedBy: "{").first ?? words).prefix(50)).trimmingCharacters(in: .whitespaces)
         return app.descendants(matching: type).matching(NSPredicate(format: "label CONTAINS %@", start)).firstMatch
+    }
+
+    /// The first of Apple's own buttons that is called one of these words (or has it as its hidden name).
+    func any(_ words: [String], in app: XCUIApplication, _ type: XCUIElement.ElementType = .any) -> XCUIElement {
+        app.descendants(matching: type).matching(NSPredicate(format: "label IN %@ OR identifier IN %@", words, words)).firstMatch
     }
 
     @discardableResult
@@ -86,12 +96,23 @@ class Look: XCTestCase {
     func mock(_ switches: String) {
         guard let url = URL(string: "\(Given.mock)/mock/set?\(switches)") else { return }
         let done = expectation(description: "mock \(switches)")
-        URLSession.shared.dataTask(with: url) { _, _, _ in done.fulfill() }.resume()
-        wait(for: [done], timeout: 15)
+        URLSession.shared.dataTask(with: url) { _, answer, error in
+            if (answer as? HTTPURLResponse)?.statusCode != 200 { print("NOTE the stand-in did not answer: \(String(describing: error))") }
+            done.fulfill()
+        }.resume()
+        wait(for: [done], timeout: 20)
     }
+
+    // ---- Safari
 
     func open(_ address: String) {
         guard let url = URL(string: address) else { return XCTFail("bad address \(address)") }
         XCUIDevice.shared.system.open(url)
+    }
+
+    /// A new Safari explains its «···» button in a bubble over the page, exactly where our button is.
+    func closeSafarisTip() {
+        let close = any(["Close", "Schließen", "Закрыть"], in: safari, .button)
+        if close.waitForExistence(timeout: 4) { press(close); pause(0.6) }
     }
 }
