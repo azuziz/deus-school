@@ -3044,7 +3044,7 @@
   // it comes (lamejs, loaded when the preparation starts) - about 1 MB for 4 minutes, which the bot
   // sends to the student's chat and on to the grading (sprechen.take_audio). The same code on
   // Android and iPhone, where MediaRecorder would give different formats.
-  const LAME_URL = "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";
+  const LAME_URL = "vendor/lamejs/lame.min.js?v=1";   // our own copy (vendor/README.md)
   const REC_RATE = 16000;
   let lameLoading = null;
   const loadLame = () => {
