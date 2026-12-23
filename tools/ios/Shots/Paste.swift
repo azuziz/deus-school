@@ -25,9 +25,9 @@ final class Paste: Look {
         pause(3)
     }
 
-    private func tap(_ name: String) {
+    private func tap(_ name: String, at place: CGFloat? = nil) {
         shot("\(name)-before", after: 0)
-        press(page("ip_paste"))
+        if let place { finger(place) } else { press(page("ip_paste")) }
         shot("\(name)-tapped", after: 1.2)
         let bubble = any(bubbles, in: safari)
         let asks = bubble.exists
@@ -36,6 +36,15 @@ final class Paste: Look {
         note("paste \(name): iOS asks: \(asks), then: \(said ?? "nothing")")
         shot("\(name)-after", after: 0)
         if said == nil { XCTFail("«Paste the code» says nothing (\(name))") }
+    }
+
+    /// A finger on the page, so many points below its top. With the keyboard open the phone still describes the buttons at
+    /// their old places, so a tap on «the button» would go past it, and a real finger wouldn't.
+    private func finger(_ below: CGFloat) {
+        let screen = safari.frame.size
+        let top: CGFloat = screen.height < 700 ? 20 : screen.height < 900 ? 48 : 62   // SE, 11 and XR, Pro Max: the clock's line
+        note("the finger goes to \(Int(screen.width / 2)), \(Int(top + below)); the phone says the button is at \(page("ip_paste").frame)")
+        safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.width / 2, dy: top + below)).tap()
     }
 
     override func setUp() { super.setUp(); continueAfterFailure = true }
@@ -61,6 +70,15 @@ final class Paste: Look {
         tap("paste-4")
     }
 
+    /// The keyboard is open. The first thing a tap on the button does is to take the focus away from the field, and the page gets
+    /// its full height back: the button must still take the tap. 181 points: `#view.login-view.keys` in app.css puts it there.
+    func test5_WithTheKeyboard() {
+        codeScreen("wait=1"); hand("paste?hallo")
+        press(safari.webViews.textFields.firstMatch)
+        note("keyboard: \(safari.keyboards.firstMatch.waitForExistence(timeout: 6))"); pause(2)
+        tap("paste-5-keyboard", at: 181)
+    }
+
     /// The real code: it logs in.
-    func test5_TheCode() { codeScreen("wait=1"); hand("paste?123456"); tap("paste-5") }
+    func test6_TheCode() { codeScreen("wait=1"); hand("paste?123456"); tap("paste-6") }
 }
