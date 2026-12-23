@@ -40,6 +40,7 @@ const usual = () => ({
   for: option("for", "api"),                 // "api" (every question), "all" (the pages too: no internet at all), or names: "start,wk_result"
   login: option("login", "open"),            // "open", or "closed": the code login isn't there for this person yet
   wait: Number(option("wait", 2)),           // seconds until «the code is in Telegram»
+  page: option("page", "app"),               // "app", or "phone": what can this phone do (phone.html), in the app's place
 });
 let mode = usual();
 let students = new Map();     // device (or "" for a page opened without a login) -> Student
@@ -144,6 +145,11 @@ function fileFor(pathname) {
   return file === base || file.startsWith(base + path.sep) ? file : null;
 }
 
+const PHONE_WORKER = `self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (event) => { if (event.request.url.endsWith("/phone-worker-answer")) event.respondWith(new Response("a service worker answered")); });
+`;
+
 /** What the pages must not do here: count visitors, or reach the real bot from an address other than localhost. */
 function adapt(file, data) {
   if (file.endsWith(".html")) {
@@ -165,7 +171,12 @@ function page(request, response, url) {
     response.end(examplePicture());
     return;
   }
-  let file = fileFor(url.pathname);
+  if (/^\/app(-next)?\/phone-worker\.js$/.test(url.pathname)) {   // phone.html: does a service worker run here?
+    response.writeHead(200, { "Content-Type": TYPES.js, "Cache-Control": "no-store" });
+    response.end(PHONE_WORKER);
+    return;
+  }
+  let file = mode.page === "phone" && /^\/app(-next)?\/$/.test(url.pathname) ? path.join(HERE, "phone.html") : fileFor(url.pathname);
   let info = file && fs.statSync(file, { throwIfNoEntry: false });
   if (info && info.isDirectory()) {
     if (!url.pathname.endsWith("/")) { response.writeHead(301, { Location: `${url.pathname}/${url.search}` }); response.end(); return; }
@@ -193,6 +204,7 @@ function page(request, response, url) {
 
 // ---- the switches, by address so that a test (or a finger) can reach them:
 //   /mock/set?answer=slow&seconds=8&for=start&then=/app/     /mock/reset?then=/app/?login     /mock/log
+//   /mock/set?page=phone&then=/app/     (phone.html in the app's place: what can this phone do?)
 function control(response, url) {
   const ask = url.searchParams;
   const send = (value) => { response.writeHead(200, { "Content-Type": TYPES.json, "Cache-Control": "no-store" }); response.end(`${JSON.stringify(value, null, 1)}\n`); };
@@ -203,7 +215,7 @@ function control(response, url) {
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
     for (const key of ["seconds", "wait"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
-    for (const key of ["for", "login"]) if (ask.get(key)) mode[key] = ask.get(key);
+    for (const key of ["for", "login", "page"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
   say(`[mock] ${JSON.stringify(mode)}`);
   const then = ask.get("then");
