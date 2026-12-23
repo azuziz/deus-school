@@ -311,6 +311,12 @@ form.typing { gap: 10px; }
 .done-emoji { font-size: 54px; line-height: 1; margin-bottom: 4px; }
 .done p { color: var(--muted); max-width: 32ch; }
 .done .stack { width: 100%; }
+@media (max-height: 700px) {   /* a low phone: everything a little closer, so that the main button is in sight */
+  .done { gap: 4px; padding: 0; }
+  .done-emoji { font-size: 36px; margin-bottom: 0; }
+  .done p { line-height: 1.4; }
+  .reward { gap: 4px; padding: 10px 14px; margin-top: 4px; }
+}
 .empty { display: grid; gap: 14px; text-align: center; color: var(--muted); padding: 40px 10px; }
 .loading { display: flex; gap: 8px; justify-content: center; padding: 64px 0; }
 .loading i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite ease-in-out; }
