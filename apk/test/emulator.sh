@@ -10,6 +10,8 @@ SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/latest/bin/sdkmanager "$SDK"/cmdline-to
 AVDMANAGER="$(dirname "$SDKMANAGER")/avdmanager"
 ADB="$SDK/platform-tools/adb"
 LOG="${EMULATOR_LOG:-${RUNNER_TEMP:-/tmp}/emulator.log}"
+# without this avdmanager puts the phone below $XDG_CONFIG_HOME, where the emulator doesn't look for it
+export ANDROID_AVD_HOME="$HOME/.android/avd"
 
 case "${1:-}" in
   images)
@@ -20,16 +22,17 @@ case "${1:-}" in
     yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
     "$SDKMANAGER" --install emulator platform-tools "$image" 2>&1 | tr '\r' '\n' | grep -vE '^ *\[|^ *$' || true
     # the emulator needs a few system libraries that a bare runner may not have
-    missing="$(ldd "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless 2>/dev/null | awk '/not found/{print $1}' | sort -u | tr '\n' ' ')"
+    own="$(find "$SDK/emulator/lib64" -type d 2>/dev/null | tr '\n' ':')"
+    missing="$(LD_LIBRARY_PATH="$own" ldd "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless 2>/dev/null | awk '/not found/{print $1}' | sort -u | tr '\n' ' ')"
     if [ -n "$missing" ]; then
       echo "missing libraries: $missing"
       sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libpulse0 libnss3 libnspr4 libxkbfile1 libxcb-cursor0 libgl1 libasound2t64 >/dev/null
     fi
     "$SDK/emulator/emulator" -version | head -1
     "$SDK/emulator/emulator" -accel-check | tail -2 || true
+    mkdir -p "$ANDROID_AVD_HOME"
     echo no | "$AVDMANAGER" create avd --force --name deus --package "$image" >/dev/null
-    ini="${ANDROID_AVD_HOME:-$HOME/.android/avd}/deus.avd/config.ini"
-    [ -f "$ini" ] || ini="$(find "$HOME" -path '*deus.avd/config.ini' 2>/dev/null | head -1)"
+    ini="$ANDROID_AVD_HOME/deus.avd/config.ini"
     sed -i -E '/^(hw\.lcd\.|hw\.ramSize|hw\.cpu\.ncore|disk\.dataPartition\.size|hw\.keyboard|skin\.|showDeviceFrame|hw\.audioInput|vm\.heapSize)/d' "$ini"
     cat >> "$ini" <<INI
 hw.lcd.width=720

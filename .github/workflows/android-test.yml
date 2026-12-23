@@ -53,6 +53,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { name: "7", image: "system-images;android-24;google_apis;x86_64" }
+          - { name: "8", image: "system-images;android-26;google_apis;x86_64" }
+          - { name: "9", image: "system-images;android-28;google_apis;x86_64" }
+          - { name: "10", image: "system-images;android-29;google_apis;x86_64" }
+          - { name: "11", image: "system-images;android-30;google_apis;x86_64" }
+          - { name: "12", image: "system-images;android-31;google_apis;x86_64" }
           - { name: "14", image: "system-images;android-34;google_apis;x86_64" }
           - { name: "17", image: "system-images;android-37.2;google_apis;x86_64" }
     steps:
@@ -76,7 +82,10 @@ jobs:
           adb shell am start -W -n com.deusschool.lernen/.MainActivity
           sleep 15
           adb exec-out screencap -p > "shots/${{ matrix.name }}-start.png"
-          adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
+          for package in com.google.android.webview com.android.webview com.android.chrome; do
+            echo "$package: $(adb shell dumpsys package $package | grep -m1 versionName || echo none)"
+          done
+          adb shell dumpsys webviewupdate | head -12 || true
           adb logcat -d -t 400 | grep -iE "capacitor|chromium|AndroidRuntime" | tail -60 || true
       - uses: actions/upload-artifact@v5
         if: always()
@@ -102,7 +111,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd shots
+          mkdir -p shots && cd shots
           echo "Android test of ${GITHUB_REF_NAME} ${GITHUB_SHA::7}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" > README.md
           git init -q -b android-shots
           git config user.name "github-actions[bot]"
