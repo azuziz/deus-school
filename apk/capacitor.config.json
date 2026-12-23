@@ -4,12 +4,20 @@
   "webDir": "www",
   "appendUserAgent": "DEUSLernenApp/1",
   "server": {
-    "url": "https://deus-school.com/app-next/",
+    "url": "https://deus-school.com",
+    "appStartPath": "/app-next/",
     "androidScheme": "https",
     "errorPath": "offline.html"
   },
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "minWebViewVersion": 73
+  },
+  "ios": {
+    "appendUserAgent": "DEUSLernenApp/ios",
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "limitsNavigationsToAppBoundDomains": true
   },
   "plugins": {
     "SystemBars": {

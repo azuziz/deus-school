@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long press on the icon. `open` is a section the web app knows (openPath in app.js). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="wk" android:enabled="true" android:icon="@drawable/go_wk"
+        android:shortcutShortLabel="@string/go_wk" android:shortcutLongLabel="@string/go_wk">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.deusschool.lernen" android:targetClass="com.deusschool.lernen.ShortcutActivity">
+            <extra android:name="open" android:value="wk" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="verbs" android:enabled="true" android:icon="@drawable/go_verbs"
+        android:shortcutShortLabel="@string/go_verbs" android:shortcutLongLabel="@string/go_verbs">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.deusschool.lernen" android:targetClass="com.deusschool.lernen.ShortcutActivity">
+            <extra android:name="open" android:value="verbs" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="progress" android:enabled="true" android:icon="@drawable/go_progress"
+        android:shortcutShortLabel="@string/go_progress" android:shortcutLongLabel="@string/go_progress">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.deusschool.lernen" android:targetClass="com.deusschool.lernen.ShortcutActivity">
+            <extra android:name="open" android:value="progress" />
+        </intent>
+    </shortcut>
+</shortcuts>

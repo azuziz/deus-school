@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -22,7 +24,27 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- A link to the app's own page opens the app (with ?open=wk its section). Only this one address: the
+                 download page below it (/app/get/) and the rest of the site stay in the browser. Android trusts it
+                 because of /.well-known/assetlinks.json on the site. Host and path come from capacitor.config.json. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${appHost}" />
+                <data android:path="${appPath}" />
+                <data android:path="${appPathShort}" />
+            </intent-filter>
+
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+
+        <activity
+            android:name=".ShortcutActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.Nothing" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -38,6 +60,13 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- without it the WebView never tells the page that the internet is back («online»): it would wait for a tap -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- short haptic ticks on taps (app/platform.js haptic) -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- a talk in DEUS Sprechen, recorded in the app. Android asks the student at the first recording, not before; the
+         WebView wants both (the second one needs no question). A phone without a microphone may still have the app. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>

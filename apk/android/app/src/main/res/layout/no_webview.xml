@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown by Capacitor when the phone has no WebView at all (its own layout of this name says so in English only). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/deus_background"
+    android:fitsSystemWindows="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+    <ImageView android:layout_width="76dp" android:layout_height="76dp" android:src="@mipmap/ic_launcher" android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+        android:gravity="center" android:text="@string/webview_head" android:textColor="?android:attr/textColorPrimary" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:gravity="center" android:text="@string/webview_body" android:textColor="?android:attr/textColorSecondary" android:textSize="16sp" />
+    <Button android:id="@+id/webview_get" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="24dp"
+        android:backgroundTint="?android:attr/textColorPrimary" android:text="@string/webview_get" android:textAllCaps="false" android:textColor="@color/deus_background" android:textSize="16sp" android:textStyle="bold" />
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 and newer: the system shows the app's icon on this colour. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/deus_background</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+
+    <!-- The student chose light or dark in the app: the launch screen in that light, whatever the phone says
+         (DeusScreenPlugin.setBackground). -->
+    <style name="AppTheme.Launch.Light" parent="AppTheme.NoActionBarLaunch">
+        <item name="windowSplashScreenBackground">@color/deus_light</item>
+        <item name="android:windowSplashScreenBackground">@color/deus_light</item>
+    </style>
+    <style name="AppTheme.Launch.Dark" parent="AppTheme.NoActionBarLaunch">
+        <item name="windowSplashScreenBackground">@color/deus_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/deus_dark</item>
+    </style>
+</resources>

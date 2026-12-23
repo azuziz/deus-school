@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+// A stand-in for the bot, to open DEUS Lernen in a simulator, an emulator or a browser without the real one.
+//
+//   node tools/mock/server.mjs            then open http://localhost:8793/app/          (home, no login)
+//                                         or        http://localhost:8793/app/?login    (the log-in screen)
+//
+// Serves this repository like GitHub Pages does (/app/, /app-next/, /assets/ ...) and answers the app's questions
+// under /api/ with a made-up student. It never talks to the real bot, and the pages it hands out don't count in
+// the website's statistics. No packages needed. See README.md for the codes and the switches.
+import crypto from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import https from "node:https";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { Student, WHO, answer, examplePicture, newId } from "./student.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(`--${name}`);
+const option = (name, fallback) => { const at = args.indexOf(`--${name}`); return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback; };
+
+if (flag("help")) {
+  console.log(fs.readFileSync(path.join(HERE, "README.md"), "utf8"));
+  process.exit(0);
+}
+
+const PORT = Number(option("port", process.env.MOCK_PORT || 8793));
+const HOST = option("host", "127.0.0.1");                              // only this computer; an emulator reaches it through adb reverse
+const ROOT = path.resolve(option("root", path.join(HERE, "..", "..")));  // the repository: what the website serves
+const APP = path.resolve(option("app", path.join(ROOT, "app")));         // the folder behind /app/ and /app-next/
+const LANG = option("lang", "");                                        // else the browser's language
+const QUIET = flag("quiet");
+
+// ---- how the bot answers right now: /mock/set changes it while the server runs
+const MODES = ["ok", "slow", "error", "silent", "down"];
+const usual = () => ({
+  answer: MODES.includes(option("answer", "ok")) ? option("answer", "ok") : "ok",
+  seconds: Number(option("seconds", 8)),     // how late a slow answer is
+  for: option("for", "api"),                 // "api" (every question), "all" (the pages too: no internet at all), or names: "start,wk_result"
+  login: option("login", "open"),            // "open", or "closed": the code login isn't there for this person yet
+  wait: Number(option("wait", 2)),           // seconds until «the code is in Telegram»
+  page: option("page", "app"),               // "app", or "phone": what can this phone do (phone.html), in the app's place
+});
+let mode = usual();
+let students = new Map();     // device (or "" for a page opened without a login) -> Student
+let loggedOut = new Set();
+let logins = new Map();       // nonce -> { at, wrong }
+let tickets = new Map();      // a second device waiting for the teacher -> { at, allow, token }
+let calls = [];               // what was asked, for the tests: /mock/log
+
+const say = (...words) => { if (!QUIET) console.log(...words); };
+const affected = (action) => mode.for === "all" || mode.for === "api" || mode.for.split(",").includes(action);
+
+/** The language of a new student: --lang, else what the browser asks for. */
+function language(request) {
+  const wanted = LANG || String(request.headers["accept-language"] || "").slice(0, 2).toLowerCase();
+  return ["ru", "uz", "de", "en"].includes(wanted) ? wanted : "ru";
+}
+
+// ---- logging in outside Telegram. The code decides who comes in, so a test only has to type:
+const CODES = {
+  123456: { who: "student" },              // Dilnoza, in at once
+  111111: { who: "guest" },                // somebody who isn't a DEUS student
+  555555: { who: "new" },                  // the very first start: name, level, goal
+  999999: { who: "teacher" },
+  222222: { who: "student", second: true },   // already uses another phone; the teacher says yes after 6 seconds
+  333333: { who: "student", second: false },  // ... and no
+  404404: { gone: true },                  // the code has run out
+};
+const TEACHER_SECONDS = 6;
+const NONCE = /^[A-Za-z0-9_-]{16,48}$/, DEVICE = /^[A-Za-z0-9_-]{8,64}$/;
+const tokenFor = (who, device) => `mock.${who}.${device}`;   // says who it is, so a restart of this server logs nobody out
+
+const LOGIN = {
+  login_wait(body) {
+    if (!NONCE.test(String(body.nonce || ""))) return [400, { error: "bad request" }];
+    if (mode.login === "closed") return [200, { sent: false, closed: true }];
+    if (!logins.has(body.nonce)) logins.set(body.nonce, { at: Date.now(), wrong: 0 });
+    return [200, { sent: Date.now() - logins.get(body.nonce).at >= mode.wait * 1000 }];
+  },
+  login_code(body) {
+    if (!NONCE.test(String(body.nonce || "")) || !DEVICE.test(String(body.device || ""))) return [400, { error: "bad request" }];
+    const login = logins.get(body.nonce) || { at: Date.now(), wrong: 0 };
+    logins.set(body.nonce, login);
+    const code = String(body.code || "").replace(/\D/g, ""), row = Object.hasOwn(CODES, code) ? CODES[code] : null;
+    if (login.over || (row && row.gone)) return [410, { error: "expired" }];
+    if (!row) {
+      login.wrong += 1;
+      login.over = login.wrong >= 5;
+      return login.over ? [410, { error: "expired" }] : [400, { error: "wrong", left: 5 - login.wrong }];
+    }
+    login.over = true;   // a code works once
+    const token = tokenFor(row.who, body.device);
+    loggedOut.delete(token);
+    if (row.second === undefined) return [200, { token }];
+    const ticket = `${newId(8)}.${crypto.randomBytes(32).toString("base64url")}`;
+    tickets.set(ticket, { at: Date.now(), allow: row.second, token });
+    return [202, { pending: ticket }];
+  },
+  login_device(body) {
+    const waiting = tickets.get(body.ticket);
+    if (!waiting) return [410, { error: "expired" }];
+    if (body.cancel) { tickets.delete(body.ticket); return [200, { status: "cancelled" }]; }
+    if (Date.now() - waiting.at < TEACHER_SECONDS * 1000) return [200, { status: "wait" }];
+    tickets.delete(body.ticket);
+    return [200, waiting.allow ? { token: waiting.token } : { status: "no" }];
+  },
+  logout(body) { if (body.session) loggedOut.add(body.session); return [200, { ok: true }]; },
+};
+
+/** Whose question is it? The student behind the session token; without one the page's own student. */
+function studentFor(body, request) {
+  let key = "", who = option("who", "student");
+  if (body.session) {
+    const parts = /^mock\.([a-z]+)\.([A-Za-z0-9_-]{8,64})$/.exec(String(body.session));
+    if (!parts || !WHO.includes(parts[1]) || loggedOut.has(body.session)) return null;
+    [, who, key] = parts;
+  }
+  const id = `${who}:${key}`;
+  if (!students.has(id)) students.set(id, new Student(who, language(request)));
+  return students.get(id);
+}
+
+function api(action, body, request) {
+  if (Object.hasOwn(LOGIN, action)) return LOGIN[action](body);
+  const student = studentFor(body, request);
+  if (!student) return [401, { error: "log in" }];
+  return answer(student, action, body);
+}
+
+// ---- the pages
+const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json; charset=utf-8",
+  webmanifest: "application/manifest+json; charset=utf-8", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", ico: "image/x-icon",
+  woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", wasm: "application/wasm" };
+
+/** The file behind an address, or null: never outside the served folders, nothing hidden (.git). */
+function fileFor(pathname) {
+  let clean;
+  try { clean = decodeURIComponent(pathname); } catch (e) { return null; }
+  if (clean.includes("\0") || clean.split("/").some((part) => part.startsWith("."))) return null;
+  const inApp = /^\/app(?:-next)?(?=\/)/.exec(clean);
+  const base = inApp ? APP : ROOT;
+  const file = path.join(base, path.normalize(inApp ? clean.slice(inApp[0].length) : clean));
+  return file === base || file.startsWith(base + path.sep) ? file : null;
+}
+
+const PHONE_WORKER = `self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (event) => { if (event.request.url.endsWith("/phone-worker-answer")) event.respondWith(new Response("a service worker answered")); });
+`;
+
+/** What the pages must not do here: count visitors, or reach the real bot from an address other than localhost. */
+function adapt(file, data) {
+  if (file.endsWith(".html")) {
+    let html = data.toString("utf8").replace(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\s*/g, "");
+    // --hermetic: nothing from other sites at all (fonts, Telegram's script), for a computer without internet
+    if (flag("hermetic")) html = html.replace(/<script[^>]*\ssrc="https:[^>]*><\/script>\s*/g, "").replace(/<link[^>]*\shref="https:[^>]*>\s*/g, "");
+    return Buffer.from(html);
+  }
+  if (file === path.join(APP, "config.js")) {
+    return Buffer.from(data.toString("utf8").replace(/(\bapi:\s*)"[^"]*"/, '$1"/api/"').replace(/(\bfiles:\s*)"[^"]*"/, '$1"/files/"'));
+  }
+  return data;
+}
+
+function page(request, response, url) {
+  if (url.pathname === "/") { response.writeHead(302, { Location: "/app/" }); response.end(); return; }
+  if (url.pathname.startsWith("/files/")) {   // the certificate's download
+    response.writeHead(200, { "Content-Type": "image/png", "Access-Control-Allow-Origin": "*" });
+    response.end(examplePicture());
+    return;
+  }
+  if (/^\/app(-next)?\/phone-worker\.js$/.test(url.pathname)) {   // phone.html: does a service worker run here?
+    response.writeHead(200, { "Content-Type": TYPES.js, "Cache-Control": "no-store" });
+    response.end(PHONE_WORKER);
+    return;
+  }
+  let file = mode.page === "phone" && /^\/app(-next)?\/$/.test(url.pathname) ? path.join(HERE, "phone.html") : fileFor(url.pathname);
+  let info = file && fs.statSync(file, { throwIfNoEntry: false });
+  if (info && info.isDirectory()) {
+    if (!url.pathname.endsWith("/")) { response.writeHead(301, { Location: `${url.pathname}/${url.search}` }); response.end(); return; }
+    file = path.join(file, "index.html");
+    info = fs.statSync(file, { throwIfNoEntry: false });
+  }
+  if (!info || !info.isFile()) { response.writeHead(404, { "Content-Type": TYPES.txt }); response.end("not found"); return; }
+  const data = adapt(file, fs.readFileSync(file));
+  const headers = { "Content-Type": TYPES[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream",
+    "Cache-Control": "no-cache", ETag: `"${crypto.createHash("sha1").update(data).digest("base64url")}"`, "Accept-Ranges": "bytes" };
+  if (request.headers["if-none-match"] === headers.ETag) { response.writeHead(304, headers); response.end(); return; }
+  // Safari asks for sound and video in pieces and plays nothing without them.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || "");
+  if (range && (range[1] || range[2])) {
+    const from = range[1] ? Number(range[1]) : Math.max(0, data.length - Number(range[2]));
+    const to = range[1] && range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+    if (from > to || from >= data.length) { response.writeHead(416, { "Content-Range": `bytes */${data.length}` }); response.end(); return; }
+    response.writeHead(206, { ...headers, "Content-Range": `bytes ${from}-${to}/${data.length}`, "Content-Length": to - from + 1 });
+    response.end(request.method === "HEAD" ? undefined : data.subarray(from, to + 1));
+    return;
+  }
+  response.writeHead(200, { ...headers, "Content-Length": data.length });
+  response.end(request.method === "HEAD" ? undefined : data);
+}
+
+// ---- the switches, by address so that a test (or a finger) can reach them:
+//   /mock/set?answer=slow&seconds=8&for=start&then=/app/     /mock/reset?then=/app/?login     /mock/log
+//   /mock/set?page=phone&then=/app/     (phone.html in the app's place: what can this phone do?)
+function control(response, url) {
+  const ask = url.searchParams;
+  const send = (value) => { response.writeHead(200, { "Content-Type": TYPES.json, "Cache-Control": "no-store" }); response.end(`${JSON.stringify(value, null, 1)}\n`); };
+  if (url.pathname === "/mock/log") { send({ mode, calls, audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
+  if (url.pathname === "/mock/reset") {
+    mode = usual();
+    [students, loggedOut, logins, tickets, calls] = [new Map(), new Set(), new Map(), new Map(), []];
+  } else if (url.pathname === "/mock/set") {
+    if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
+    for (const key of ["seconds", "wait"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
+    for (const key of ["for", "login", "page"]) if (ask.get(key)) mode[key] = ask.get(key);
+  } else { response.writeHead(404); response.end("not found"); return; }
+  say(`[mock] ${JSON.stringify(mode)}`);
+  const then = ask.get("then");
+  if (then && /^\/(?!\/)/.test(then)) { response.writeHead(302, { Location: then, "Cache-Control": "no-store" }); response.end(); return; }
+  send(mode);
+}
+
+/** The answer, the way the bot is supposed to be right now. `write` sends it. */
+function weather(action, response, write) {
+  if (mode.answer === "ok" || !affected(action)) { write(); return; }
+  say(`[mock] ${action}: ${mode.answer}`);
+  if (mode.answer === "slow") setTimeout(write, mode.seconds * 1000);
+  else if (mode.answer === "error") { response.writeHead(500, { "Content-Type": TYPES.json, "Access-Control-Allow-Origin": "*" }); response.end('{"error": "server error"}'); }
+  else if (mode.answer === "down") response.destroy();   // the connection just ends: no internet
+  // "silent": nothing ever comes
+}
+
+function handle(request, response) {
+  const url = new URL(request.url, "http://localhost");
+  if (url.pathname.startsWith("/mock/")) { control(response, url); return; }
+  if (!url.pathname.startsWith("/api/")) {
+    if (request.method !== "GET" && request.method !== "HEAD") { response.writeHead(405); response.end(); return; }
+    if (mode.answer === "down" && mode.for === "all") { response.destroy(); return; }
+    page(request, response, url);
+    return;
+  }
+  const action = url.pathname.slice(5);
+  const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" };
+  if (request.method === "OPTIONS") { response.writeHead(204, cors); response.end(); return; }
+  if (request.method !== "POST") { response.writeHead(405, cors); response.end(); return; }
+  const parts = [];
+  let size = 0;
+  request.on("data", (part) => { size += part.length; if (size > 24e6) request.destroy(); else parts.push(part); });
+  request.on("end", () => {
+    let body = null;
+    try { body = JSON.parse(Buffer.concat(parts).toString("utf8") || "{}"); } catch (e) { /* answered below */ }
+    weather(action, response, () => {
+      let status = 400, data = { error: "invalid JSON body" };
+      if (body && typeof body === "object" && !Array.isArray(body)) {
+        try { [status, data] = api(action, body, request); }
+        catch (error) { console.error(error); [status, data] = [500, { error: String(error.message) }]; }
+      }
+      calls.push({ at: new Date().toISOString(), action, status, ...(body && body.rid ? { rid: body.rid } : {}), ...(body && body.step ? { step: body.step } : {}) });
+      if (calls.length > 2000) calls.shift();
+      if (action !== "usage") say(`${status} ${action}${status >= 400 ? ` ${JSON.stringify(data)}` : ""}`);
+      response.writeHead(status, { "Content-Type": TYPES.json, "Cache-Control": "no-store", ...cors });
+      response.end(JSON.stringify(data));
+    });
+  });
+}
+
+// https with your own certificate (--cert, --key): the app under its real address in a simulator. With --secure PORT it
+// comes next to the plain address, from the same student (--port stays http), without it --port itself is https.
+const paper = option("cert", "") && option("key", "") ? { cert: fs.readFileSync(option("cert")), key: fs.readFileSync(option("key")) } : null;
+const SECURE = Number(option("secure", 0));
+const fail = (error) => { console.error(`The stand-in can't start: ${error.message}`); process.exit(1); };
+const plain = !paper || SECURE;
+(plain ? http.createServer(handle) : https.createServer(paper, handle)).on("error", fail).listen(PORT, HOST, () => {
+  const at = `${plain ? "http" : "https"}://localhost:${PORT}`;
+  console.log(`DEUS Lernen with a stand-in for the bot: ${at}/app/   (the log-in screen: ${at}/app/?login, code 123456)`);
+});
+if (paper && SECURE) https.createServer(paper, handle).on("error", fail).listen(SECURE, HOST, () => console.log(`... and with your certificate on port ${SECURE}`));
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(0));

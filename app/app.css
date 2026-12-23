@@ -41,6 +41,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
+html { background: var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
@@ -93,7 +94,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 
 /* ---- daily goal and rewards */
 .goal { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1.5px dashed var(--gold); }
-.goal.done { border-style: solid; background: var(--gold-soft); border-color: transparent; }
+.goal.done { border-style: solid; background: var(--gold-soft); border-color: transparent; padding: 14px 16px; }
 .goal-flame { flex: none; display: grid; justify-items: center; font-size: 26px; line-height: 1; }
 .goal-flame b { font: 700 18px/1.2 Unbounded, Manrope, sans-serif; margin-top: 4px; }
 .goal-text { display: grid; gap: 3px; min-width: 0; }
@@ -109,7 +110,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 /* ---- home tiles */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tile {
-  display: flex; flex-direction: column; gap: 4px; min-height: 148px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 148px;   /* stretch: a button in a 2023 WebView says flex-start, and the bar had no width */
   padding: 14px; border-radius: var(--radius); background: var(--card);
   border: 1px solid var(--line); box-shadow: var(--shadow);
   transition: transform .12s ease;
@@ -322,7 +323,7 @@ form.typing { gap: 10px; }
 .skel { display: flex; flex-direction: column; gap: 16px; animation: skel-in .4s ease .18s both; }
 @keyframes skel-in { from { opacity: 0; } }
 .sk { display: block; height: 12px; border-radius: 6px; background: var(--bg-alt); position: relative; overflow: hidden; }
-.sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+.sk::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: sk-pass 1.6s ease-in-out infinite; }
 :root[data-theme="dark"] .sk { background: #25282f; }
 :root[data-theme="dark"] .sk::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .05), transparent); }
@@ -487,6 +488,7 @@ form.typing { gap: 10px; }
 .spr-clock.rec { background: var(--red-soft); }
 /* The talk recorded in the app: the clock big and first; past the allowed time it turns pale red. */
 .spr-rec { position: sticky; top: 8px; z-index: 2; display: grid; gap: 4px; justify-items: center; padding: 18px 16px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: background .6s, border-color .6s; }
+.spr-rec.err { position: static; }   /* what to do about the microphone is a long text: it mustn't lie over its buttons */
 .spr-rec.on { background: var(--gold-soft); border-color: transparent; }
 .spr-rec.over { background: var(--red-soft); border-color: transparent; }
 .spr-rec small { color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
@@ -525,7 +527,7 @@ form.typing { gap: 10px; }
 .chat-msg.typing p { color: var(--muted); font-weight: 800; letter-spacing: 2px; }
 .chat-ask { position: sticky; bottom: 8px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
 .chat-ask textarea { flex: 1; min-height: 44px; max-height: 140px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; font-size: 15px; }
-.chat-ask .btn { padding: 10px 16px; }
+.chat-ask .btn { flex: none; width: auto; padding: 10px 16px; }   /* .btn alone is as wide as the row and leaves nothing for the text */
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .spr-attempt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .spr-attempt-top em { font-style: normal; font-weight: 800; color: var(--gold); }
@@ -679,7 +681,7 @@ details[open] .spr-more::after { content: " ▴"; }
 .chip.locked { color: var(--muted); background: var(--bg-alt); border-style: dashed; }
 
 /* Home: the level card (tap: back into the lesson); Progress: the route of levels to the goal */
-.hl { display: grid; gap: 8px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); cursor: pointer; }
+.hl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); cursor: pointer; }
 .hl:active { transform: scale(.99); }
 .hl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .hl-top .kicker { margin: 0; }
@@ -829,13 +831,13 @@ details.sl-all .list { margin-top: 8px; }
 .sp-cert small { display: block; margin-top: 2px; color: var(--muted); font-weight: 600; font-size: 13px; }
 .sc-pic { display: block; width: 100%; padding: 0; background: none; border-radius: 14px; }
 .sc-img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 12px rgba(22, 24, 29, .2); }
-.sc-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0, 0, 0, .92); animation: hint-in .25s ease-out both; }
+.sc-zoom { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0, 0, 0, .92); animation: hint-in .25s ease-out both; }
 .sc-zoom img { max-width: 96vw; max-height: 96vh; border-radius: 6px; }
 @media (orientation: portrait) {   /* a phone held upright: the certificate turned sideways, as big as the screen allows */
   .sc-zoom img { max-width: none; max-height: none; width: min(94vh, 133vw); transform: rotate(90deg); }
 }
 .sc-mock { position: relative; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 26px 20px 86px; border-radius: 14px; background: #fffdf8; color: #16181d; box-shadow: 0 1px 2px rgba(22, 24, 29, .08), 0 12px 32px rgba(22, 24, 29, .12); overflow: hidden; }
-.sc-mock::before { content: ""; position: absolute; inset: 9px; border: 1.5px solid #d9b45a; border-radius: 9px; pointer-events: none; }
+.sc-mock::before { content: ""; position: absolute; top: 9px; right: 9px; bottom: 9px; left: 9px; border: 1.5px solid #d9b45a; border-radius: 9px; pointer-events: none; }
 .sc-mock small { color: #8a6d1f; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
 .sc-mock h3 { font-size: 19px; }
 .sc-mock b { font-size: 21px; font-weight: 800; margin-top: 6px; overflow-wrap: anywhere; }
@@ -847,7 +849,7 @@ details.sl-all .list { margin-top: 8px; }
 /* ---- the intro (VIEWS.sprIntro): full screen and dark, one slide at a time, like a product page */
 body.deck-open { overflow: hidden; }
 #view.deck-view { padding: 0; }
-.sx { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #050507; color: #f5f5f7; }
+.sx { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; flex-direction: column; background: #050507; color: #f5f5f7; }
 .sx-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))) 18px 4px; }
 .sx-brand { font: 700 13px/1 Unbounded, Manrope, sans-serif; color: #86868b; }
 .sx-track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -890,7 +892,7 @@ body.deck-open { overflow: hidden; }
 .sx-score .track { stroke: #1c1c1e; }
 .sx-score .fill { stroke: #30d158; stroke-dasharray: 0 100; }
 .sx-slide.on .sx-score .fill { animation: sx-ring 1.4s .35s cubic-bezier(.2, .7, .2, 1) forwards; }
-.sx-score > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.sx-score > div { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-content: center; text-align: center; }
 .sx-score b { font: 800 32px/1 Manrope, sans-serif; }
 .sx-score small { max-width: 104px; margin: 5px auto 0; color: #30d158; font-weight: 800; font-size: 12px; line-height: 1.2; }
 .sx-bars { display: grid; gap: 8px; }
@@ -1026,7 +1028,7 @@ body.deck-open { overflow: hidden; }
 .sx-slide.on .wkx-bar i { transform: none; }
 
 .wkx-card { position: relative; display: block; width: 100%; height: 236px; perspective: 1100px; color: inherit; -webkit-tap-highlight-color: transparent; }
-.wkx-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 20px; border-radius: 22px; text-align: center;
+.wkx-face { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 20px; border-radius: 22px; text-align: center;
   background: #1c1c1e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 50px -24px rgba(255, 154, 92, .45);
   backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .wkx-face b { font: 700 28px/1.15 Unbounded, Manrope, sans-serif; }
@@ -1510,7 +1512,7 @@ body.login-open #bar { display: none; }
 .login-mark.small { width: 64px; height: 64px; margin-bottom: 22px; border-radius: 17px; }
 .login-mark.small svg { border-radius: 17px; }
 .otp { position: relative; display: block; width: 100%; max-width: 336px; margin-top: 30px; cursor: text; }
-.otp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: transparent; caret-color: transparent; border: 0; background: transparent; }
+.otp input { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; color: transparent; caret-color: transparent; border: 0; background: transparent; }
 .otp-cells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; pointer-events: none; }
 .otp-cells i { display: grid; place-items: center; height: 58px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line);
   font: 800 26px/1 Manrope, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); transition: border-color .2s, transform .2s, background .3s; }
@@ -1580,3 +1582,56 @@ body.login-open #bar { display: none; }
 .pay-account { text-align: center; margin-top: 2px; }
 .pay-declined { background: var(--red-soft); border-color: transparent; }
 .pay-declined p { color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+/* ---- Outside Telegram as an app of its own (lane A). platform.js puts «ios» (an iPhone or iPad) and «in-app» (the
+   Home Screen, the Android app) on <html>, and only outside Telegram, so nothing here can change the Mini App. */
+:root.in-app { overscroll-behavior-y: none; }   /* no rubber band behind the fixed bars: iOS asks <html>, not <body> */
+:root.ios { -webkit-text-size-adjust: 100%; touch-action: manipulation; }   /* two quick taps are two taps, not a zoom */
+:root.ios input:not([type="checkbox"]), :root.ios textarea, :root.ios select { font-size: max(16px, 1em); }   /* smaller, and iOS zooms in on a tap */
+:root.ios button, :root.ios .btn, :root.in-app button, :root.in-app .btn, :root.in-app #bar, :root.in-app #tabs {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:root.in-app img, :root.in-app svg { -webkit-touch-callout: none; }
+
+/* the log-in there: paste the code, Telegram didn't open, staying in the browser, room for the keyboard */
+.login-paste { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px 0 14px; border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 700; font-size: 15px; transition: transform .15s; }
+.login-paste:active { transform: scale(.97); }
+.login-paste svg { flex: none; }
+.login-paste + .login-status { margin-top: 6px; }
+.login-tg { justify-self: center; min-height: 40px; display: inline-flex; align-items: center; color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; }
+.login-tg[hidden] { display: inline-flex !important; visibility: hidden; }   /* its place is kept: nothing jumps when it shows */
+.login-stay { justify-self: center; max-width: 34ch; padding: 10px 14px; border-radius: 14px; background: var(--ice-soft); color: var(--ink); font-size: 14px; line-height: 1.4; font-weight: 600; }
+.login:not(.login-code) { position: relative; }
+:root.ios .login:not(.login-code) .login-bottom { position: sticky; bottom: 0; background: var(--bg); }   /* big type may scroll, the button stays in sight */
+#view.login-view.keys { flex: none; padding-top: 12px; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 12px; }   /* as high as what the keyboard leaves (fitKeyboard) */
+#view.login-view.keys .login-mark, #view.login-view.keys .login-lead { display: none; }
+#view.login-view.keys .login h1 { font-size: 22px; margin-top: 44px; }
+#view.login-view.keys .otp { margin-top: 16px; }
+#view.login-view.keys .otp-cells i { height: 50px; }
+#view.login-view.keys .login-paste { margin-top: 12px; }
+#view.login-view.keys .login-bottom { padding-top: 8px; }
+
+/* a test on the Home Screen: the student's name across it (nameAcross in app.js) */
+#nameAcross { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: .1; }
+#nameAcross text { font: 700 15px Manrope, sans-serif; fill: var(--ink); }
+
+/* Older WebViews (a phone without Google Play gets no newer one). A rule with a function they don't know is dropped as a
+   whole: before Chrome 79 the page had no padding at all. What they miss between flex items is in native.js. */
+@supports not (padding: max(1px, 2px)) {
+  :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+  #bar { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .sx-top { padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 4px; }
+  .bvx-words { max-height: 200px; }
+  #view.login-view { padding-top: 24px; padding-bottom: 24px; }
+}
+@supports not (aspect-ratio: 1) {   /* before 88: squares keep a height of their own; before 83 a button can't be a grid */
+  #tabs button, #back, .segment button, .flag, .round, .tour-x, .fx-chip, .fmx-btn, .cl-arrow, .cl-cell, .cl-mark, .cl-slot, .fam-play, .fam-mini, .fam-star-btn { text-align: center; }
+  #tabs svg, #back svg { display: block; margin: 0 auto; }
+  .cal-day, .cl-cell, .lid-cell { min-height: 38px; }
+  .fx-c { min-height: 26px; }
+  .lidx-grid i { min-height: 16px; }
+  .sp-cert-pic { height: 74px; }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {   /* before 111 */
+  .sl-dots i { border: 2px solid var(--muted); }
+  .sl-bonus { background: var(--card); }
+}

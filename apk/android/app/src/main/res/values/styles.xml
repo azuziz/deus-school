@@ -16,10 +16,21 @@
     </style>
 
 
-    <!-- The launch screen: the app's own background (cream, or dark at night) with the DEUS icon. -->
-    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
+    <!-- The launch screen: the app's own background (cream, or dark at night) with the DEUS icon. It stays until the page
+         has drawn something (MainActivity). Android 12 and newer show the app's icon by themselves (values-v31); older
+         ones need it named here: the three bars on their dark ground. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen.IconBackground">
         <item name="windowSplashScreenBackground">@color/deus_background</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
+
+    <!-- Used from Android 12 on only (values-v31). -->
+    <style name="AppTheme.Launch" parent="AppTheme.NoActionBarLaunch" />
+    <style name="AppTheme.Launch.Light" />
+    <style name="AppTheme.Launch.Dark" />
+
+    <!-- The icon's shortcuts pass through ShortcutActivity: nothing of it is ever seen. -->
+    <style name="AppTheme.Nothing" parent="android:Theme.NoDisplay" />
 </resources>

@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- What can this phone do? A page of the stand-in for the bot (tools/mock), for tests only: it is shown in the app's place
+     after /mock/set?page=phone, and goes through the app's own platform.js. Each button writes its answer into the list. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Phone check</title>
+<style>
+  :root { --bg: #f6f3ec; --ink: #16181d; --muted: #5d6068; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121317; --ink: #f1eee6; --muted: #a3a3a8; --card: #1d1f25; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.35 system-ui, sans-serif; padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 18px; margin-bottom: 8px; }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+  button { min-height: 42px; border: 0; border-radius: 11px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 600; }
+  #answers p, #facts p { background: var(--card); border-radius: 8px; padding: 5px 9px; margin-top: 4px; overflow-wrap: anywhere; }
+  #facts { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Phone check</h1>
+<div class="buttons">
+  <button id="haptic">Haptics</button>
+  <button id="ask">Question</button>
+  <button id="save">Save picture</button>
+  <button id="mic">Microphone</button>
+  <button id="worker">Service worker</button>
+  <button id="protect">Protect</button>
+  <button id="keep">Keep a copy</button>
+  <button id="settings">Phone settings</button>
+  <button id="telegram">Telegram link</button>
+  <button id="web">Web link</button>
+</div>
+<div id="answers"></div>
+<div id="facts"></div>
+<div style="position: fixed; left: 0; top: 0; width: env(safe-area-inset-left); height: env(safe-area-inset-top)" id="inset"></div>
+<div style="position: fixed; left: 0; bottom: 0; width: 1px; height: env(safe-area-inset-bottom)" id="foot"></div>
+<script src="platform.js"></script>
+<script>
+  const P = window.DEUS_PLATFORM, $ = (id) => document.getElementById(id);
+  const say = (name, words) => { const p = document.createElement("p"); p.textContent = `${name}: ${words}`; $("answers").append(p); };
+  const on = (id, run) => $(id).addEventListener("click", async () => { try { await run(); } catch (e) { say(id, `error ${e.name || ""} ${e.message || e}`); } });
+
+  P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen) {
+    const { ready, awake } = window.Capacitor.Plugins.DeusScreen;
+    if (ready) ready({}).then(() => awake({ on: true })).then(() => awake({ on: false })).then(() => say("ready, awake", "answered"), (e) => say("ready, awake", `error ${e.message || e}`));
+  }
+
+  on("haptic", async () => {
+    const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen;
+    for (const kind of ["tap", "success", "warning", "error"]) P.haptic(kind);
+    if (!plugin || !plugin.haptic) return say("haptic", navigator.vibrate ? "navigator.vibrate" : "none here");
+    await plugin.haptic({ kind: "success" });
+    say("haptic", "answered");
+  });
+  on("ask", () => { let yes = false; P.confirm("Finish the test now?", () => { yes = true; }); say("ask", yes ? "yes" : "no"); });
+  on("save", () => P.download("/files/certificate.png", "DEUS certificate.png", (answer) => say("save", answer)));
+  on("mic", async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    say("mic", `${stream.getAudioTracks().length} track, ${stream.getAudioTracks()[0].label}`);
+    stream.getTracks().forEach((track) => track.stop());
+  });
+  on("worker", async () => {
+    if (!navigator.serviceWorker) return say("worker", "not here");
+    const entry = await navigator.serviceWorker.register("phone-worker.js");
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise((ready) => navigator.serviceWorker.addEventListener("controllerchange", ready, { once: true }));
+    say("worker", await (await fetch("phone-worker-answer")).text());
+    await entry.unregister();
+  });
+  // What lane D's app asks the native app for (app/native.js), here without it: the same calls straight to the plugin.
+  const native = () => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.DeusScreen) || {};
+  on("keep", async () => {   // the copy from the last time, then a new one: also after the app was closed at once
+    if (!native().keep) return say("keep", "not here");
+    const before = (await native().kept({ key: "phone.check" })).value;
+    const now = new Date().toISOString().slice(11, 19);
+    await native().keep({ key: "phone.check", value: now });
+    say("keep", `before «${before}», now «${(await native().kept({ key: "phone.check" })).value}»`);
+  });
+  on("settings", async () => { if (!native().settings) return say("settings", "not here"); await native().settings({}); say("settings", "opened"); });
+  let safe = false;
+  on("protect", () => { safe = !safe; say("protect", `${P.secureScreen(safe) ? "" : "not here, "}${safe ? "on" : "off"}`); });
+  on("telegram", () => P.openTelegramLink("https://t.me/telegram"));
+  on("web", () => P.openLink("https://deus-school.com/kurse/"));
+
+  const facts = {};
+  for (const [key, value] of Object.entries(P)) if (["string", "boolean", "number"].includes(typeof value) || value === null) facts[key] = value;
+  requestAnimationFrame(() => {
+    Object.assign(facts, {
+      language: navigator.language, languages: (navigator.languages || []).join(" "), standalone: navigator.standalone,
+      "display-mode standalone": matchMedia("(display-mode: standalone)").matches, screen: `${screen.width} x ${screen.height}, window ${innerWidth} x ${innerHeight}`,
+      insets: `top ${$("inset").offsetHeight}, bottom ${$("foot").offsetHeight}`, "text size": getComputedStyle(document.documentElement).webkitTextSizeAdjust,
+      "service worker": "serviceWorker" in navigator, microphone: Boolean(navigator.mediaDevices), capacitor: window.Capacitor ? window.Capacitor.getPlatform() : "no",
+      address: location.href, browser: navigator.userAgent });
+    for (const [name, value] of Object.entries(facts)) { const p = document.createElement("p"); p.textContent = `${name} = ${value}`; $("facts").append(p); }
+  });
+  window.addEventListener("deusfont", () => say("text size", getComputedStyle(document.documentElement).webkitTextSizeAdjust));
+</script>
+</body>
+</html>

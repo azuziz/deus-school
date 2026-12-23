@@ -2,4 +2,7 @@
 <resources>
     <!-- The web app's background colour (bg in app/app.css), so nothing flashes between the launch screen and the app. -->
     <color name="deus_background">#F6F3EC</color>
+    <!-- the same two, for a theme chosen in the app -->
+    <color name="deus_light">#F6F3EC</color>
+    <color name="deus_dark">#121317</color>
 </resources>

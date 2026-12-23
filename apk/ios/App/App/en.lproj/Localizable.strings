@@ -1,0 +1,5 @@
+/* The buttons under the web app's questions, and the cover over a test while the screen is being recorded. */
+"ok" = "OK";
+"yes" = "OK";
+"no" = "Cancel";
+"recorded" = "Your screen is being recorded or shared. The test comes back as soon as that stops.";
