@@ -20,9 +20,17 @@ const ORDERS = {
 https.createServer({ cert: readFileSync(option("cert")), key: readFileSync(option("key")) }, (request, response) => {
   const url = new URL(request.url, "https://localhost"), order = ORDERS[url.pathname.slice(1)];
   if (!order) { response.writeHead(404); response.end("unknown"); return; }
-  const [command, input] = order(decodeURIComponent(url.search.slice(1)));
-  const child = spawn("xcrun", ["simctl", ...command], { stdio: ["pipe", "inherit", "inherit"] });
-  child.on("error", (error) => { response.writeHead(500); response.end(String(error)); });
-  child.on("close", (code) => { response.writeHead(code ? 500 : 200); response.end(code ? `simctl ${code}` : "done"); });
+  const [command, input] = order(decodeURIComponent(url.search.slice(1))), start = Date.now();
+  const child = spawn("xcrun", ["simctl", ...command], { stdio: ["pipe", "inherit", "inherit"], timeout: 12000 });   // a busy Mac can hang here
+  let answered = false;
+  const answer = (code, text) => {
+    if (answered) return;
+    answered = true;
+    console.log(new Date().toTimeString().slice(0, 8), url.pathname + url.search, text, `${Date.now() - start} ms`);
+    response.writeHead(code); response.end(text);
+  };
+  child.on("error", (error) => answer(500, String(error)));
+  child.on("close", (code) => answer(code === 0 ? 200 : 500, code === 0 ? "done" : `simctl ${code ?? "took too long"}`));
+  child.stdin.on("error", () => {});
   child.stdin.end(input || "");
 }).listen(Number(option("port", 8444)), "::");

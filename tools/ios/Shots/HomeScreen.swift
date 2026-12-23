@@ -10,8 +10,10 @@ final class HomeScreen: Look {
     private let done = ["Done", "Fertig", "Готово"]
     private let paste = ["Paste", "Einsetzen", "Einfügen", "Вставить", "Allow Paste", "Einsetzen erlauben", "Разрешить вставку"]
 
-    /// The app behind the icon: iOS runs Home Screen web apps in a program of their own.
-    private let icon = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+    /// The app behind the icon: iOS runs Home Screen web apps in a program of their own. Should another iOS do it differently,
+    /// `openFromIcon` finds the one that is in front.
+    private var icon = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+    private let programs = ["com.apple.webapp", "com.apple.SafariViewService", "com.apple.mobilesafari"]
 
     private var iconOnHomeScreen: XCUIElement {
         springboard.icons.matching(NSPredicate(format: "label CONTAINS 'DEUS'")).firstMatch
@@ -25,29 +27,42 @@ final class HomeScreen: Look {
         guard iconOnHomeScreen.exists else { lost("icon", in: springboard); return XCTFail("no DEUS icon on the Home Screen") }
         press(iconOnHomeScreen)
         shot("\(name)-opening", after: 0.3)
-        if !icon.wait(for: .runningForeground, timeout: 25) { lost("webapp", in: springboard); XCTFail("the app behind the icon does not run") }
+        let end = Date().addingTimeInterval(25)
+        repeat {
+            for program in programs where XCUIApplication(bundleIdentifier: program).state == .runningForeground {
+                if icon.state != .runningForeground { icon = XCUIApplication(bundleIdentifier: program); note("the app behind the icon runs as \(program)") }
+                return
+            }
+            pause(0.5)
+        } while Date() < end
+        lost("webapp", in: springboard)
+        XCTFail("no program known to us is in front after a tap on the icon")
     }
 
-    /// «Add to Home Screen» in the share sheet. It can be hidden behind a round «More» button or further down.
+    /// «Add to Home Screen» in the share sheet: since iOS 26 only after the round «View More», before that further down the list.
+    /// Looked for in the sheet's own cells, because our guide on the page behind it says the same words.
     private func addEntry() -> XCUIElement? {
         let named = NSPredicate(format: "label CONTAINS 'Home Screen' OR label CONTAINS 'Home-Bildschirm' OR label CONTAINS '«Домой»'")
-        let hidden = NSPredicate(format: "(label CONTAINS 'More' OR label CONTAINS 'Mehr' OR label CONTAINS 'Weitere' OR label CONTAINS 'Ещё' OR label CONTAINS 'Еще' OR label CONTAINS[c] 'больше') AND identifier != 'MoreMenuButton'")
-        for round in 0..<8 {
-            for kind in [XCUIElement.ElementType.cell, .button] {
-                let entry = safari.descendants(matching: kind).matching(named).firstMatch
+        let actions = safari.cells.matching(identifier: "actionGroupCell")
+        var opened = false
+        for round in 0..<9 {
+            for entries in [safari.cells.matching(named), safari.cells.staticTexts.matching(named), safari.collectionViews.buttons.matching(named)] {
+                let entry = entries.firstMatch
                 if entry.exists && entry.isHittable { return entry }
             }
-            if round == 1 || round == 4 {
-                for kind in [XCUIElement.ElementType.button, .cell] {
-                    let button = safari.descendants(matching: kind).matching(hidden).firstMatch
-                    guard button.exists && button.isHittable else { continue }
-                    note("«Add to Home Screen» is behind «\(button.label)» in the share sheet")
-                    press(button)
-                    shot("home-04-share-more", after: 1.5)
-                    tree("home-04-share-more", of: safari)
-                    break
-                }
-            } else if round > 1 { safari.swipeUp() }
+            let count = actions.count
+            if !opened, round > 0, (2...5).contains(count) {   // only the round buttons: the last of them opens the list
+                opened = true
+                let button = actions.element(boundBy: count - 1)
+                note("«Add to Home Screen» is behind the round button «\(button.staticTexts.firstMatch.label)»")
+                press(button)
+                shot("home-04-share-more", after: 1.5)
+                tree("home-04-share-more", of: safari)
+            } else if round > 0 {   // a list, as before iOS 26: further down
+                let list = safari.collectionViews["activityCollectionView"].firstMatch
+                if list.exists { list.swipeUp() } else { safari.swipeUp() }
+                if round == 1 { shot("home-04-share-down", after: 1) }
+            }
             pause(1)
         }
         return nil

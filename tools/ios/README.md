@@ -6,7 +6,9 @@ notifications.
 
 **Start:** push to `lane/ios`, `lane/iphone` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`). `[skip ci]` in the
 commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones and languages; without it
-`large:en small:ru old:ru`. A newer push replaces the older run. Macs are in short supply: a run can wait ten minutes for one.
+`large:en small:ru@macos-15 old:ru`. Every iPhone gets a Mac of its own; a newer push replaces the older run of the same iPhone.
+Macs are in short supply: after 15 minutes without one a job is dropped («cancelled»), then push again. `macos-26` has the newest
+iOS and is the scarcest; `macos-15` comes sooner and has iOS 26.2 and 18.5. The Home Screen walk comes first, its pictures too.
 
 `large` is the newest Pro Max and `small` the SE, both with the newest iOS. `old` is an XR or 11 with iOS 18: it can't have iOS 26, and its
 Safari has the Share button in the middle of the bar below. It runs on another kind of Mac (`macos-15`) and only through the website.

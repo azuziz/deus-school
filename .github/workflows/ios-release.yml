@@ -15,9 +15,6 @@
 name: ios-release
 
 on:
-  push:   # only while it is being built on lane/ios; goes away with the next commit
-    branches: [lane/ios]
-    paths: [".github/workflows/ios-release.yml"]
   workflow_dispatch:
     inputs:
       target:
