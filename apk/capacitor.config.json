@@ -11,6 +11,11 @@
   "android": {
     "allowMixedContent": false
   },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "limitsNavigationsToAppBoundDomains": true
+  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "css",

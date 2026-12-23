@@ -1,0 +1,3 @@
+/* What iOS shows when the app asks for the first time. «Start recording» and «Download» are the app's own buttons (app/i18n.js spr_rec_start, sc_download). */
+"NSMicrophoneUsageDescription" = "When you tap «Start recording», DEUS Lernen records your talk so that Sophie can listen to it and give you feedback.";
+"NSPhotoLibraryAddUsageDescription" = "When you tap «Download», DEUS Lernen saves your certificate to your photos.";
