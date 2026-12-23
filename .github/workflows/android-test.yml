@@ -54,6 +54,7 @@ jobs:
       matrix:
         include:
           - { name: "14", image: "system-images;android-34;google_apis;x86_64" }
+          - { name: "17", image: "system-images;android-37.2;google_apis;x86_64" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -66,8 +67,6 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm; nproc; free -g | head -2
-      - name: Which Android images exist
-        run: apk/test/emulator.sh images | tail -60
       - name: Start the emulator
         run: apk/test/emulator.sh start "${{ matrix.image }}"
       - name: Install, start, one picture

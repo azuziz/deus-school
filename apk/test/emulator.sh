@@ -18,7 +18,15 @@ case "${1:-}" in
   start)
     image="${2:?which system image}"
     yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-    "$SDKMANAGER" --install emulator platform-tools "$image" 2>&1 | grep -vE '^\[|^$' || true
+    "$SDKMANAGER" --install emulator platform-tools "$image" 2>&1 | tr '\r' '\n' | grep -vE '^ *\[|^ *$' || true
+    # the emulator needs a few system libraries that a bare runner may not have
+    missing="$(ldd "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless 2>/dev/null | awk '/not found/{print $1}' | sort -u | tr '\n' ' ')"
+    if [ -n "$missing" ]; then
+      echo "missing libraries: $missing"
+      sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libpulse0 libnss3 libnspr4 libxkbfile1 libxcb-cursor0 libgl1 libasound2t64 >/dev/null
+    fi
+    "$SDK/emulator/emulator" -version | head -1
+    "$SDK/emulator/emulator" -accel-check | tail -2 || true
     echo no | "$AVDMANAGER" create avd --force --name deus --package "$image" >/dev/null
     ini="${ANDROID_AVD_HOME:-$HOME/.android/avd}/deus.avd/config.ini"
     [ -f "$ini" ] || ini="$(find "$HOME" -path '*deus.avd/config.ini' 2>/dev/null | head -1)"
@@ -38,11 +46,19 @@ INI
     # shellcheck disable=SC2086
     nohup "$SDK/emulator/emulator" -avd deus -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -noaudio \
       -camera-back none -camera-front none ${EMULATOR_FLAGS:-} >"$LOG" 2>&1 &
+    pid=$!
+    fail() { echo "::error::the emulator didn't start: $1"; echo "--- emulator log"; tail -60 "$LOG"; exit 1; }
     echo "emulator started, waiting for Android"
-    timeout 120 "$ADB" wait-for-device
+    for i in $(seq 1 60); do
+      kill -0 "$pid" 2>/dev/null || fail "it stopped by itself"
+      [ "$("$ADB" get-state 2>/dev/null)" = device ] && break
+      [ "$i" = 60 ] && fail "no answer from it after two minutes"
+      sleep 2
+    done
     for i in $(seq 1 180); do
       [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
-      [ "$i" = 180 ] && { echo "::error::the emulator didn't start"; tail -50 "$LOG"; exit 1; }
+      kill -0 "$pid" 2>/dev/null || fail "it stopped while Android was starting"
+      [ "$i" = 180 ] && fail "Android wasn't up after six minutes"
       sleep 2
     done
     # the launcher is there a little after «boot completed»
