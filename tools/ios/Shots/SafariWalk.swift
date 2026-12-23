@@ -6,18 +6,11 @@ final class SafariWalk: Look {
     func test1_LoginToHome() {
         safari.launch()
         open(Given.app)
-        var start = arrive(in: safari)
-        if start == "ip_back_h" {   // the walk to the Home Screen was here before
-            shot("safari-00-icon-there")
-            press("ip_again", in: safari)
-            start = arrive(in: safari)
-        }
-        if start == "ip_h" {
-            pause(3)
-            closeSafarisTip()
-            shot("safari-00-guide")
-            press("ip_stay", in: safari)
-        }
+        arrive(in: safari)
+        pause(3)
+        closeSafarisTip()
+        shot("safari-00-first-screen")   // after the walk to the Home Screen: is the icon there?
+        start(login: true)
         see("login_btn", in: safari, 60)
         closeSafarisTip()
         shot("safari-01-login", after: 1)

@@ -46,14 +46,18 @@ done_
 mkdir -p "${BUILT:=$WORK/built}"; BUILT=$(cd "$BUILT" && pwd)
 tests() { ls "$BUILT"/tests/*.xctestrun 2>/dev/null | head -1; }
 
-# The native app (apk/ios) is built once, while the first iPhone walks through the website.
+# The native app (apk/ios) is built once, beside the first iPhone's later walks. Not beside its Home Screen walk: on a busy Mac
+# Safari did not answer for a minute.
 NATIVE=""; SHELL_BUILD=""
-if [ -n "${WITHOUT_NATIVE:-}" ]; then NATIVE=no
-elif [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"
-else tools/ios/shell.sh "$BUILT/native" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!; fi
+build_native_app() {
+  [ -z "$NATIVE$SHELL_BUILD" ] || return 0
+  if [ -n "${WITHOUT_NATIVE:-}" ]; then NATIVE=no
+  elif [ -d "$BUILT/native/App.app" ]; then echo "the native app is already built"; SHELL_BUILD=done
+  else tools/ios/shell.sh "$BUILT/native" > "$RAW/shell-build.log" 2>&1 & SHELL_BUILD=$!; fi
+}
 native_app() {
   [ -n "$NATIVE" ] && return
-  if [ -n "$SHELL_BUILD" ]; then wait "$SHELL_BUILD"; echo "native app built ($?) $(date +%T)"; fi   # a bare «wait» would wait for the stand-in too
+  if [ "$SHELL_BUILD" != done ]; then wait "$SHELL_BUILD"; echo "native app built ($?) $(date +%T)"; fi   # a bare «wait» would wait for the stand-in too
   NATIVE=no
   if [ -d "$BUILT/native/App.app" ]; then NATIVE=yes
   elif [ -d apk/ios/App ]; then
@@ -108,6 +112,7 @@ one_iphone() {   # size language
   done_
 
   walk home HomeScreen   # first: nobody has been in this Safari yet, like a new student's
+  build_native_app
   local others; others=$(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen")
   walk web $others
   native_app

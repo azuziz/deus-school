@@ -153,14 +153,30 @@ class Look: XCTestCase {
         return found
     }
 
-    /// The first of these texts that shows up; nil when none does in time.
+    /// The first of these texts that shows up; nil when none does in time. A busy Mac can hang in one of these questions for a
+    /// minute, so there is always one more full round after the end.
     func first(of keys: [String], in app: XCUIApplication, _ seconds: Double) -> String? {
         let end = Date().addingTimeInterval(seconds)
-        repeat {
+        while true {
+            let last = Date() >= end
             for key in keys where Given.texts[key] != nil { if thing(text(key), in: app).exists { return key } }
+            if last { return nil }
             pause(0.5)
-        } while Date() < end
-        return nil
+        }
+    }
+
+    /// From wherever the walks before have left Safari to the page for new students («Three steps …») or, with `login`, on to
+    /// the login in the browser. An app without the guide has only the login.
+    func start(login: Bool) {
+        for _ in 0..<5 {
+            switch arrive(in: safari) {
+            case "ip_h": if !login { return }; press("ip_stay", in: safari)
+            case "ip_back_h": press("ip_again", in: safari)
+            case "login_code_h": press("login_back", in: safari)
+            default: return
+            }
+            pause(1.5)
+        }
     }
 
     /// Whatever a phone puts over the app («Safari cannot open the page …», a permission, a page's own question): a picture, its
