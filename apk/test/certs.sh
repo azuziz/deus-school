@@ -39,10 +39,36 @@ cat > "$debug/res/xml/network_security_config.xml" <<'XML'
     </debug-overrides>
 </network-security-config>
 XML
+# ... and a stand-in for the Telegram app: the walk switches it on, and it shows which link it was given
 cat > "$debug/AndroidManifest.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:networkSecurityConfig="@xml/network_security_config" />
+    <application android:networkSecurityConfig="@xml/network_security_config">
+        <activity android:name=".TelegramStandIn" android:enabled="false" android:exported="true" android:launchMode="singleInstance" android:taskAffinity="test.telegram" android:label="Telegram (stand-in)">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tg" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
 XML
+mkdir -p "$debug/java/com/deusschool/lernen"
+cat > "$debug/java/com/deusschool/lernen/TelegramStandIn.java" <<'JAVA'
+package com.deusschool.lernen;
+
+public class TelegramStandIn extends android.app.Activity {
+    @Override
+    protected void onCreate(android.os.Bundle state) {
+        super.onCreate(state);
+        android.widget.TextView text = new android.widget.TextView(this);
+        text.setTextSize(18);
+        text.setPadding(48, 240, 48, 48);
+        text.setText("Stand-in for the Telegram app (emulator test)\n\n" + getIntent().getData());
+        setContentView(text);
+    }
+}
+JAVA
 echo "test certificates for deus-school.com, $api, $files"

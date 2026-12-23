@@ -41,6 +41,15 @@ jobs:
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/deus-test.apk"
+      - name: The builds for the teacher and for students, looked into (built as in apk.yml, but without the release key; thrown away)
+        working-directory: apk
+        run: |
+          for url in https://deus-school.com/app-next/ https://deus-school.com/app/; do
+            ./address.sh "$url" && npx cap sync android >/dev/null
+            (cd android && ./gradlew assembleRelease -q)
+            echo "== $url"
+            test/finished.sh android/app/build/outputs/apk/release/app-release.apk "$url" any-key
+          done
       - uses: actions/upload-artifact@v5
         with:
           name: test-apk
@@ -55,7 +64,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "14", image: "system-images;android-34;google_apis;x86_64" }
+          - { name: "14", image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
+          - { name: "17", image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }   # the newest
+          - { name: "10", image: "system-images;android-29;google_apis;x86_64", language: de-DE }     # the oldest whose WebView can run the app
+          - { name: "8", image: "system-images;android-26;google_apis;x86_64", language: ru-RU }      # its WebView is too old: what does it say?
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -72,7 +84,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm; nproc; free -g | head -2
       - name: Start the emulator
-        run: apk/test/emulator.sh start "${{ matrix.image }}"
+        run: apk/test/emulator.sh start "${{ matrix.image }}" "${{ matrix.language }}"
       - name: Walk through the app
         run: node apk/test/walk.mjs --apk "$RUNNER_TEMP/out/deus-test.apk" --certs "$RUNNER_TEMP/out/certs" --name "${{ matrix.name }}" --shots shots
       - uses: actions/upload-artifact@v5

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # An Android emulator without a window, for .github/workflows/android-test.yml (a GitHub Ubuntu runner with KVM).
 #   emulator.sh images            the system images that exist, newest last
-#   emulator.sh start <package>   downloads that image, makes the phone «deus» and waits until it has started
+#   emulator.sh start <package> [ru-RU]   downloads that image, makes the phone «deus», waits until it has started and
+#                                 switches it to that language
 # The phone is a small, ordinary one: 720x1600 at 320 dpi = 360 dp wide.
 set -euo pipefail
 
@@ -66,11 +67,21 @@ INI
     done
     # the launcher is there a little after «boot completed»
     for i in $(seq 1 30); do "$ADB" shell pm path android >/dev/null 2>&1 && break; sleep 1; done
+    "$ADB" root >/dev/null 2>&1 || true
+    sleep 1; "$ADB" wait-for-device
+    if [ -n "${3:-}" ]; then
+      "$ADB" shell "setprop persist.sys.locale $3; stop; setprop sys.boot_completed 0; start"
+      for i in $(seq 1 90); do
+        [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && "$ADB" shell pm path android >/dev/null 2>&1 && break
+        [ "$i" = 90 ] && fail "Android wasn't back in $3 after three minutes"
+        sleep 2
+      done
+    fi
     "$ADB" shell settings put global window_animation_scale 0
     "$ADB" shell settings put global transition_animation_scale 0
     "$ADB" shell settings put global animator_duration_scale 0
     "$ADB" shell input keyevent 82 || true
     echo "Android $("$ADB" shell getprop ro.build.version.release | tr -d '\r') (API $("$ADB" shell getprop ro.build.version.sdk | tr -d '\r')) is up"
     ;;
-  *) sed -n '2,6p' "$0"; exit 2 ;;
+  *) sed -n '2,7p' "$0"; exit 2 ;;
 esac

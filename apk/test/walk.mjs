@@ -15,10 +15,10 @@ import { makeWorld } from "./world.mjs";
 const { values: args } = parseArgs({ options: {
   apk: { type: "string" }, certs: { type: "string" }, name: { type: "string", default: "phone" }, shots: { type: "string", default: "shots" }, only: { type: "string", default: "" },
 } });
-const root = path.resolve(import.meta.dirname, "../..");
+const home = path.resolve(import.meta.dirname, "../..");
 const adb = process.env.ANDROID_HOME ? path.join(process.env.ANDROID_HOME, "platform-tools/adb") : "adb";
 const phone = makePhone({ adb, shots: args.shots, name: args.name });
-const world = await makeWorld({ root, certs: path.resolve(args.certs) });
+const world = await makeWorld({ root: home, certs: path.resolve(args.certs) });
 const bot = world.bot;
 
 // ------------------------------------------------------------------ the steps
@@ -42,19 +42,58 @@ async function atHome({ fresh = true } = {}) {
   }
   await page.waitFor(".tiles");
 }
+/** As a student does it: the button opens Telegram (the stand-in of the test build), back to the app, the code. */
 async function logIn() {
   if (await page.eval(`Boolean(document.querySelector('[data-act="ask"]'))`)) {
-    // «open Telegram»: there is none on this phone, so the link's own path is tried in the step «links»
-    await page.eval(`localStorage.setItem("deus.login", JSON.stringify({ nonce: "nonce-for-the-emulator", at: Date.now() })), location.reload()`);
-    await sleep(800);
-    page = await phone.page();
+    await telegram(true);
+    await page.tap('[data-act="ask"]');
+    await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
+    await phone.back();
+    await until("the app again", async () => /MainActivity/.test((await phone.front()).activity), { timeout: 10000 });
   }
   await page.tap("#otp");
   await phone.type(bot.code);
   await page.waitFor(".tiles", { timeout: 20000 });
 }
+/** The stand-in for the Telegram app (certs.sh) installed or not. */
+const telegram = (there) => phone.shell(`pm ${there ? "enable" : "disable"} ${APP}/.TelegramStandIn`);
+/** Back in the app, and still the same page: nothing was loaded again. */
+async function comeBack() {
+  await phone.open();
+  await sleep(700);
+  check((await phone.front()).app === APP, "the app doesn't come back");
+  check(await page.eval(`window.__same`) === "yes", "the page was loaded again");
+}
+/** The home screen by itself, while nobody touches the phone. */
+async function byItself() {
+  const began = Date.now();
+  await until("the home screen without a tap", async () => {
+    if (!page || page.closed || !(await page.eval("location.host")).includes("deus-school.com")) page = await phone.page("deus-school.com", { timeout: 4000 });
+    return page.eval(`Boolean(document.querySelector(".tiles"))`);
+  }, { timeout: 40000 });
+  return Math.round((Date.now() - began) / 1000);
+}
 const systemQuestion = async () => (await phone.ui()).filter((node) => /permissioncontroller|packageinstaller/.test(node.pkg));
 const button = (nodes, ...ids) => nodes.find((node) => ids.some((id) => node.id.endsWith(`:id/${id}`)));
+
+/** The colour at the left edge, where every screen of the app shows its background, picture after picture. */
+const edge = (frame) => frame.at(5, frame.height * 0.62);
+const isLight = ([r, g, b]) => Math.min(r, g, b) > 200, isDark = ([r, g, b]) => Math.max(r, g, b) < 50;
+/** A cold start on film: from the first picture of the app on, no flash of the other light. */
+async function coldStart(label, dark) {
+  await phone.kill();
+  await phone.home();
+  await sleep(800);
+  const before = edge(await phone.pixels()).join();
+  const frames = await phone.film(() => phone.open());
+  phone.strip(label, frames);
+  const colours = frames.map(edge), first = colours.findIndex((colour) => colour.join() !== before && (dark ? isDark(colour) : isLight(colour)));
+  check(first >= 0, `the app never showed its ${dark ? "dark" : "light"} background: ${colours.map((c) => c.join("/")).join(" ")}`);
+  const wrong = colours.slice(0).filter((colour, i) => colour.join() !== before && (dark ? isLight(colour) : isDark(colour)));
+  check(!wrong.length, `a flash of ${wrong.length} pictures: ${colours.map((c) => c.join("/")).join(" ")}`);
+  page = await phone.page();
+  return `${frames.length - first} pictures of the start, no flash`;
+}
 
 step("start", "First start: the log-in screen", async () => {
   await phone.kill();
@@ -67,17 +106,50 @@ step("start", "First start: the log-in screen", async () => {
   const words = await page.text("h1");
   const out = await page.sticksOut();
   check(!out.length, `sticks out: ${out.join(" | ")}`);
-  return `«${words.replace(/\s+/g, " ")}», start ${(/TotalTime: (\d+)/.exec(said) || [])[1] || "?"} ms`;
+  const version = await page.eval("window.DEUS_PLATFORM.shellVersion");
+  return `«${words.replace(/\s+/g, " ")}», start ${(/TotalTime: (\d+)/.exec(said) || [])[1] || "?"} ms, the page knows the app's version: ${version}`;
 });
 
-step("login", "The code logs in, home screen", async () => {
+step("login", "«Log in with Telegram» opens Telegram, the code logs in", async () => {
+  await telegram(true);
+  await page.tap('[data-act="ask"]');
+  await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
+  await sleep(500);
+  await phone.shot("02-telegram-opened");
+  const link = (await phone.ui()).map((node) => node.text).find((text) => text.includes("tg://")) || "";
+  check(/tg:\/\/resolve\?domain=\w+&start=\w+/.test(link), `Telegram got: ${link}`);
+  await phone.back();
+  await page.waitFor("#otp");
+  await sleep(500);
+  await phone.shot("03-code");
   await logIn();
   await sleep(600);
-  await phone.shot("02-home");
+  await phone.shot("04-home");
   check(bot.devices.length === 1 && /^DEUS app · Android$/.test(bot.devices[0].name), `the bot sees the device as «${(bot.devices[0] || {}).name}»`);
   const out = await page.sticksOut();
   check(!out.length, `sticks out: ${out.join(" | ")}`);
-  return `the bot sees the device as «${bot.devices[0].name}»`;
+  return `${(/tg:\S+/.exec(link) || [""])[0].replace(/start=.*/, "start=…")}; the bot sees the device as «${bot.devices[0].name}»`;
+});
+
+step("launch", "The start without a flash, light and dark", async () => {
+  await atHome();
+  const light = await coldStart("05-start-light", false);
+  await atHome({ fresh: false });
+  await page.tap("#tabs [data-tab=school]");
+  await page.tap('[data-act="settings"]');
+  await page.tap('[data-act="theme"][data-code="dark"]');   // dark in the app while the phone is light: the harder case
+  await until("the dark theme", () => page.eval(`document.documentElement.dataset.theme === "dark"`));
+  await sleep(800);
+  let dark;
+  try { dark = await coldStart("06-start-dark", true); }
+  finally {
+    await atHome();
+    await page.tap("#tabs [data-tab=school]");
+    await page.tap('[data-act="settings"]');
+    await page.tap('[data-act="theme"][data-code="auto"]');
+    await sleep(500);
+  }
+  return `light: ${light}; dark in the app on a light phone: ${dark}`;
 });
 
 step("dark", "Dark theme", async () => {
@@ -93,7 +165,7 @@ step("dark", "Dark theme", async () => {
     await page.tap("#tabs [data-tab=home]");
   }
   await sleep(700);
-  await phone.shot("03-home-dark");
+  await phone.shot("07-home-dark");
   const image = await phone.pixels();
   const [r, g, b] = image.at(6, image.height * 0.5);
   check(Math.max(r, g, b) < 60, `the background is rgb(${r}, ${g}, ${b})`);
@@ -110,12 +182,12 @@ step("exercise", "An exercise is done and saved once", async () => {
   await page.tap('[data-act="cards"]');
   for (let i = 0; i < 4; i++) {
     await page.tap('.session-bottom [data-act="reveal"]');
-    if (i === 1) await phone.shot("04-card");
+    if (i === 1) await phone.shot("08-card");
     await page.tap('[data-act="rate"][data-r="good"]');
   }
   await page.waitFor("#reward:not([hidden])");
   await sleep(500);
-  await phone.shot("05-done");
+  await phone.shot("09-done");
   check(bot.results.length === before + 1, `the bot has ${bot.results.length - before} results instead of 1`);
   return "stored once";
 });
@@ -137,7 +209,7 @@ step("back", "Back button: screen by screen, then to the background, then open a
   await sleep(1200);
   const front = await phone.front();
   check(front.app !== APP, "back on the home screen doesn't leave the app");
-  await phone.shot("06-back-to-background");
+  await phone.shot("10-back-to-background");
   await phone.open();
   await sleep(1200);
   check((await phone.front()).app === APP, "the app doesn't come back");
@@ -150,13 +222,13 @@ step("bigtext", "Text at 130 %", async () => {
   await phone.fontScale("1.3");
   await sleep(1500);
   const found = [];
-  await phone.shot("07-home-130");
+  await phone.shot("11-home-130");
   found.push(...await page.sticksOut());
   await page.tap('[data-act="wk"]');
-  await sleep(600);
-  await page.tap('[data-act="level"]');
+  await sleep(700);
+  if (!(await page.eval(`Boolean(document.querySelector('[data-act="final"]'))`))) await page.tap('[data-act="level"]');
   await sleep(400);
-  await phone.shot("08-wortkiste-130");
+  await phone.shot("12-wortkiste-130");
   found.push(...await page.sticksOut());
   await phone.fontScale("1.0");
   await sleep(800);
@@ -178,29 +250,37 @@ step("offline-middle", "Internet gone in the middle: the exercise waits and is c
     await page.tap('[data-act="rate"][data-r="good"]');
   }
   const said = await page.waitFor("#toast:not([hidden])", { timeout: 25000 });
-  await phone.shot("09-offline-middle");
+  await phone.shot("14-offline-middle");
   check(bot.results.length === before, "the bot can't have it yet");
   const waiting = await page.eval(`JSON.parse(localStorage.getItem("deus.outbox") || "[]").length`);
   check(waiting === 1, `${waiting} results wait on the phone instead of 1`);
-  await phone.kill();   // the student closes the app; it must survive that
+  await page.eval(`localStorage.setItem("deus.test", "written just now")`);
+  await phone.kill();   // the student closes the app at once; the exercise must survive that
   await phone.internet(true);
-  await atHome();
-  await until("the result to arrive", () => bot.results.length > before, { timeout: 20000 });
+  await phone.open();
+  page = await phone.page();
+  await until("the result to arrive", () => bot.results.length > before, { timeout: 20000 }).catch(async (error) => {
+    throw new Error(`${error.message}; waiting on the phone after the start: ${await page.eval(`localStorage.getItem("deus.outbox")`)}`);
+  });
+  const forgot = await page.eval(`localStorage.getItem("deus.test")`) === null;
   await sleep(1500);
   check(bot.results.length === before + 1, `the bot has it ${bot.results.length - before} times`);
   check(await page.eval(`JSON.parse(localStorage.getItem("deus.outbox") || "[]").length`) === 0, "it still waits on the phone");
-  return `«${said}», then stored once after the next start`;
+  return `«${said}», the app closed at once${forgot ? " (the WebView's own storage had forgotten it)" : ""}, stored once after the next start`;
 });
 
-step("offline-start", "Start without internet: a calm page, then on by itself", async () => {
+/** `kept`: the WebView still has the page from the last time (ten minutes), else the app's own page comes. */
+async function startWithout(label, kept) {
   await atHome();
+  if (!kept) await page.send("Network.clearBrowserCache");
+  await sleep(500);
   await phone.kill();
   await phone.internet(false);
   await phone.open();
   page = await phone.page();
-  await sleep(2500);
-  await phone.shot("10-offline-start");
-  const said = (await page.text("body")).replace(/\s+/g, " ").trim();
+  await sleep(3000);
+  await phone.shot(label);
+  const said = (await page.text("body")).replace(/\s+/g, " ").trim(), host = await page.eval("location.host");
   check(said.length > 20, "an empty page");
   check(!/ERR_|Webpage not available|веб-страница/i.test(said), `the WebView's own error page: ${said.slice(0, 80)}`);
   await phone.back();
@@ -210,14 +290,13 @@ step("offline-start", "Start without internet: a calm page, then on by itself", 
   await phone.open();
   await sleep(500);
   await phone.internet(true);
-  await until("the app by itself", async () => {
-    page = await phone.page("deus-school.com", { timeout: 4000 });
-    return page.eval(`Boolean(document.querySelector("#tabs") && !document.querySelector(".boot") && document.querySelector("#view").children.length)`);
-  }, { timeout: 40000 });
-  await phone.shot("11-online-again");
+  const seconds = await byItself();
+  await phone.shot(`${label}-online-again`);
   check(left, `«${said.slice(0, 60)}…» comes, but the back button does nothing there`);
-  return `«${said.slice(0, 60)}…»`;
-});
+  return `«${said.slice(0, 70)}…» (${host}), back leaves the app, ${seconds} s after the internet is back the home screen is there without a tap`;
+}
+step("offline-start", "Start without internet, the page still kept from the last time", () => startWithout("15-offline-start", true));
+step("offline-empty", "Start without internet, nothing kept", () => startWithout("16-offline-empty", false));
 
 step("protected", "A protected test: the screenshot is black, elsewhere it isn't", async () => {
   bot.teacher = true;   // for now only the teacher has protected tests (NO_SHOT_FOR in app.js)
@@ -225,17 +304,17 @@ step("protected", "A protected test: the screenshot is black, elsewhere it isn't
     await atHome();
     const before = await phone.blackness();
     await page.tap('[data-act="wk"]');
-    await sleep(500);
-    await page.tap('[data-act="level"]');
+    await sleep(700);
+    if (!(await page.eval(`Boolean(document.querySelector('[data-act="final"]'))`))) await page.tap('[data-act="level"]');   // else already in the level
     await page.tap('[data-act="final"]');
     await page.waitFor(".card");
     await sleep(700);
-    await phone.shot("12-protected-test");
+    await phone.shot("18-protected-test");
     const during = await phone.blackness();
     const word = await page.text(".card-word");
     await phone.key(187);   // the recent apps
     await sleep(1500);
-    await phone.shot("13-protected-recents");
+    await phone.shot("19-protected-recents");
     await phone.open();
     await sleep(800);
     await phone.back();
@@ -258,33 +337,224 @@ async function beginTalk() {
 }
 const recording = () => page.eval(`Boolean(document.querySelector(".spr-rec.on"))`);
 
-step("mic", "Microphone: the phone asks, after «allow» the talk is recorded and sent", async () => {
+const askedForMic = (timeout = 12000) => until("the phone's question about the microphone", async () => { const nodes = await systemQuestion(); return nodes.length ? nodes : null; }, { timeout });
+const allowed = async () => /RECORD_AUDIO: granted=true/.test(await phone.shell(`dumpsys package ${APP}`));
+
+step("mic-refused", "Microphone, «don't allow»: the app says what to do, the button leads there", async () => {
   await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
-  check(!/RECORD_AUDIO: granted=true/.test(await phone.shell(`dumpsys package ${APP}`)), "allowed before anyone asked");
+  await phone.shell(`pm clear-permission-flags ${APP} android.permission.RECORD_AUDIO user-set user-fixed`, { quiet: true });
+  await beginTalk();
+  const deny = async (label) => {
+    const question = await askedForMic();
+    if (label) await phone.shot(label);
+    const no = button(question, "permission_deny_button", "permission_deny_and_dont_ask_again_button", "permission_no_upgrade_button");
+    check(no, `no «don't allow» in the question: ${question.map((node) => node.text).filter(Boolean).join(" | ")}`);
+    await phone.tap(no.x, no.y);
+    await page.waitFor('[data-act="phone"]', { timeout: 10000 });
+  };
+  await deny("20-mic-question");
+  await sleep(500);
+  await phone.shot("21-mic-refused");
+  const said = (await page.text("#sprRecNote")).trim(), out = await page.sticksOut();
+  check(!out.length, `sticks out: ${out.join(" | ")}`);
+  await page.tap('[data-act="go"]');   // asked again, refused again: from now on Android doesn't ask any more
+  const again = await askedForMic(6000).then(() => true, () => false);
+  if (again) await deny();
+  await page.tap('[data-act="phone"]');
+  await until("the phone's settings", async () => /settings/i.test((await phone.front()).app), { timeout: 10000 });
+  await sleep(900);
+  await phone.shot("22-mic-settings");
+  await phone.shell(`pm grant ${APP} android.permission.RECORD_AUDIO`);   // the student allows it there
+  await phone.open();
+  await sleep(700);
+  await page.tap('[data-act="go"]');
+  await until("the recorder to run", recording, { timeout: 15000 });
+  return `«${said}», then the settings of the app, allowed there, and it records`;
+});
+
+step("mic", "Microphone: the phone asks at the first recording, after «allow» the talk is recorded and sent", async () => {
+  await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
+  await phone.shell(`pm clear-permission-flags ${APP} android.permission.RECORD_AUDIO user-set user-fixed`, { quiet: true });
+  check(!(await allowed()), "allowed before anyone asked");
   await beginTalk();
   let question = null;
-  try { question = await until("the phone's question about the microphone", async () => { const nodes = await systemQuestion(); return nodes.length ? nodes : null; }, { timeout: 12000 }); }
-  catch (error) {
-    await phone.shot("14-mic-question");
-    throw new Error(`the phone never asks for the microphone; the app says «${(await page.text("#sprRecNote")).trim()}»`);
-  }
-  await phone.shot("14-mic-question");
+  try { question = await askedForMic(); }
+  catch (error) { throw new Error(`the phone never asks for the microphone; the app says «${(await page.text("#sprRecNote")).trim()}»`); }
   const words = question.map((node) => node.text).filter(Boolean);
   const allow = button(question, "permission_allow_foreground_only_button", "permission_allow_button", "permission_allow_one_time_button");
   check(allow, `no «allow» in the question: ${words.join(" | ")}`);
   await phone.tap(allow.x, allow.y);
   await until("the recorder to run", recording, { timeout: 20000 });
-  await sleep(5000);
-  await phone.shot("15-mic-recording");
-  const clock = await page.text("#sprClock");
+  const awake = async () => /KEEP_SCREEN_ON/.test(await phone.shell("dumpsys window | grep -E 'fl=.*KEEP_SCREEN_ON'", { quiet: true }));
+  const stays = await awake();
+  await sleep(2500);
+  await phone.shot("23-mic-recording");
+  await phone.turn(true);   // turning the phone doesn't stop it
+  const turned = await recording();
+  await phone.shot("24-mic-turned");
+  await phone.turn(false);
+  await sleep(1500);
+  const clock = (await page.text("#sprClock")).trim();
   await page.tap('[data-act="stop"]');
   const dialog = await until("the question before sending", async () => (await phone.ui()).find((node) => node.id === "android:id/button1"));
-  await phone.shot("16-mic-confirm");
+  await phone.shot("25-mic-confirm");
   await phone.tap(dialog.x, dialog.y);
   await until("the talk at the bot", () => bot.sent.length > 0, { timeout: 30000 });
+  await sleep(500);
   const talk = bot.sent[bot.sent.length - 1];
   check(talk.mp3 && talk.seconds >= 3, `what arrived: ${JSON.stringify(talk)}`);
-  return `«${words[0]}», clock at ${clock}, ${talk.seconds} s of mp3 (${Math.round(talk.bytes / 1024)} KB) arrived`;
+  check(turned, "turning the phone stopped the recording");
+  check(stays, "the screen may go dark while recording");
+  check(!(await awake()), "the screen still stays on after the recording");
+  return `«${words[0]}», clock at ${clock}, ${talk.seconds} s of mp3 (${Math.round(talk.bytes / 1024)} KB) arrived; goes on while the phone is turned, the screen stays on until the end, the buttons say «${dialog.text}»`;
+});
+
+step("turned", "Turned sideways and in a small window: the same page, nothing cut", async () => {
+  await atHome();
+  await page.eval(`window.__same = "yes"`);
+  await phone.turn(true);
+  await sleep(600);
+  await phone.shot("26-sideways");
+  const wide = await page.eval("innerWidth > innerHeight"), out = await page.sticksOut();
+  await phone.turn(false);
+  await phone.shell("wm size 720x960");   // the upper half of a split screen
+  phone.moved();
+  await sleep(1800);
+  await phone.shot("27-small-window");
+  out.push(...await page.sticksOut());
+  const same = await page.eval(`window.__same`);
+  await phone.shell("wm size reset");
+  phone.moved();
+  await sleep(1200);
+  check(wide, "it doesn't turn");
+  check(same === "yes", "the page was loaded again");
+  check(!out.length, `sticks out: ${out.join(" | ")}`);
+});
+
+step("links", "Links: Telegram opens Telegram (or the browser), the website the browser, and the app stays as it was", async () => {
+  await telegram(true);
+  await atHome();
+  await page.eval(`window.__same = "yes"`);
+  await page.tap("#tabs [data-tab=school]");
+  const opened = [];
+  const go = async (selector, label) => {
+    await page.tap(selector);
+    const front = await until("something in front of the app", async () => { const now = await phone.front(); return now.app && !/MainActivity/.test(now.activity) ? now : null; }, { timeout: 12000 });
+    await sleep(1200);
+    if (label) await phone.shot(label);
+    opened.push(`${selector.replace(/[^\w/ -]/g, " ").replace(/data-(act|path)/g, "").trim().replace(/\s+/g, " ")} > ${front.app === APP ? "Telegram" : front.app}`);
+    return front;
+  };
+  check(/TelegramStandIn/.test((await go('[data-act="channel"]')).activity), "the channel doesn't open Telegram");
+  const link = (await phone.ui()).map((node) => node.text).find((text) => text.includes("tg://")) || "";
+  await phone.back();
+  await comeBack();
+  await telegram(false);
+  check((await go('[data-act="channel"]', "28-no-telegram")).app !== APP, "without Telegram nothing opens");
+  await comeBack();
+  check((await go('[data-act="site"][data-path="/results/"]', "29-website")).app !== APP, "a page of the website stays in the app");
+  await comeBack();
+  await telegram(true);
+  return `${opened.join("; ")}; Telegram got ${(/tg:\S+/.exec(link) || ["?"])[0]}`;
+});
+
+step("app-links", "A link to the app opens the app at its section, the download page stays in the browser", async () => {
+  await phone.shell(phone.sdk >= 31 ? `pm set-app-links --package ${APP} 2 deus-school.com` : `pm set-app-link --user 0 ${APP} always`);   // what assetlinks.json on the site does by itself
+  const follow = (url) => phone.shell(`am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d '${url}'`);
+  await atHome();
+  await phone.kill();
+  await follow("https://deus-school.com/app-next/?open=wk");
+  check(/MainActivity/.test((await phone.front()).activity), "the app doesn't open");
+  page = await phone.page();
+  await page.waitFor("#title");
+  const cold = await until("Wortkiste", async () => { const text = await page.title(); return /Wortkiste/.test(text) ? text : null; });
+  await page.eval(`window.__same = "yes"`);
+  await follow("https://deus-school.com/app-next/?open=progress");
+  await until("the progress tab", () => page.eval(`Boolean(document.querySelector("#tabs button.on[data-tab=progress]"))`));
+  check(await page.eval(`window.__same`) === "yes", "an open app was loaded again");
+  const elsewhere = [];
+  for (const url of ["https://deus-school.com/app-next/get/", "https://deus-school.com/kurse/"]) {
+    await follow(url);
+    await sleep(700);
+    const front = await phone.front();
+    check(front.app !== APP, `${url} opens the app`);
+    elsewhere.push(front.app);
+  }
+  return `closed: «${cold}», open: the progress tab without loading again; /get/ and /kurse/ go to ${[...new Set(elsewhere)].join(", ")}`;
+});
+
+step("shortcuts", "Long press on the icon: three sections in the phone's language", async () => {
+  await atHome();
+  await phone.home();
+  await sleep(1200);
+  const icon = async () => (await phone.ui()).find((node) => node.pkg !== APP && /^DEUS Lernen\b/.test(node.desc || node.text) && node.right - node.left < 400);
+  let spot = await icon();
+  if (!spot) {   // all apps
+    await phone.swipe(360, 1300, 360, 300, 250);
+    await sleep(1500);
+    spot = await icon();
+  }
+  check(spot, "the icon is nowhere to be found");
+  await phone.press(spot.x, spot.y - 10, 1100);
+  await sleep(1200);
+  await phone.shot("30-shortcuts");
+  const words = (await phone.ui()).map((node) => node.text || node.desc).filter(Boolean);
+  const verbs = (await phone.ui()).find((node) => /^(Verbs|Verben|Глаголы|Fe'llar)$/.test(node.text || node.desc));
+  check(verbs, `after a long press: ${words.join(" | ").slice(0, 200)}`);
+  await phone.tap(verbs.x, verbs.y);
+  await until("the verbs", async () => (await phone.front()).app === APP && /Verb|Глаголы|Fe'llar|Уровень/.test(await page.title()), { timeout: 15000 });
+  return words.filter((word) => /^(Wortkiste|Verbs|Verben|Глаголы|Fe'llar|Progress|Fortschritt|Прогресс|Natijalar)$/.test(word)).join(", ");
+});
+
+step("update", "A new version: a line and one quiet hint, a full page only when the old one no longer works", async () => {
+  const file = (latest, min) => { const text = JSON.stringify({ android: { latest, min, url: "https://deus-school.com/new.apk" } }); for (const where of ["/app/shell.json", "/app-next/shell.json"]) world.files.set(where, text); };
+  try {
+    file("9.9.9", "0.0.1");
+    await atHome();
+    const hint = await page.waitFor(".nat-hint", { timeout: 12000 });
+    await sleep(500);
+    await phone.shot("31-update-hint");
+    await page.tap("#tabs [data-tab=school]");
+    await page.tap('[data-act="settings"]');
+    const line = await page.waitFor('[data-act="shell"]');
+    await sleep(400);
+    await phone.shot("32-update-line");
+    let out = await page.sticksOut();
+    await atHome();
+    await sleep(4500);
+    check(!(await page.eval(`Boolean(document.querySelector(".nat-hint"))`)), "the hint comes a second time");
+    file("9.9.9", "9.0.0");
+    await phone.kill();
+    await phone.open();
+    page = await phone.page();
+    const must = await page.waitFor(".nat-must", { timeout: 20000 });
+    await sleep(500);
+    await phone.shot("33-update-must");
+    out = out.concat(await page.sticksOut());
+    check(!out.length, `sticks out: ${out.join(" | ")}`);
+    await page.tap(".nat-must .btn");
+    await until("the browser with the download", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 10000 });
+    await phone.open();
+    await sleep(500);
+    await phone.back();
+    await sleep(1000);
+    check((await phone.front()).app !== APP, "back on that page does nothing");
+    return `«${hint}» once; «${String(line).replace(/\s+/g, " ")}»; «${String(must).split("\n")[0]}»`;
+  } finally { for (const where of ["/app/shell.json", "/app-next/shell.json"]) world.files.delete(where); }
+});
+
+step("crash", "The page's own process dies: the app loads it again by itself", async () => {
+  await atHome();
+  await page.tap('[data-act="verbs"]');
+  await sleep(1500);
+  const before = await page.title();
+  page.send("Page.crash").catch(() => {});
+  await sleep(2500);
+  check((await phone.front()).app === APP, "the whole app closed");
+  page = await phone.page("deus-school.com");
+  const after = await until("the page again", async () => (await page.eval(`Boolean(document.querySelector("#view").children.length && !document.querySelector(".boot"))`)) && page.title(), { timeout: 20000 });
+  check(after === before, `it was on «${before}», now it is on «${after}»`);
+  return `«${before}» again`;
 });
 
 step("backup", "The backup doesn't take the login to another phone", async () => {
@@ -305,10 +575,44 @@ step("backup", "The backup doesn't take the login to another phone", async () =>
   page = await phone.page();
   await until("the app to be up", () => page.eval(`Boolean(document.querySelector("#view").children.length && !document.querySelector(".boot"))`), { timeout: 40000 });
   await sleep(800);
-  await phone.shot("17-after-restore");
+  await phone.shot("34-after-restore");
   const inside = await page.eval(`Boolean(localStorage.getItem("deus.session"))`);
   check(!inside, `backup: «${result}»; a new installation is logged in by itself with the old session and device id`);
-  return `backup: «${result}»; a new installation starts at the log-in screen`;
+  let direct = "";
+  if (phone.sdk >= 31) {   // straight from the old phone to the new one: Android asks no «allowBackup» there
+    await logIn();
+    await phone.home();
+    const other = "com.google.android.gms/.backup.migrate.service.D2dTransport";
+    await phone.shell(`settings put secure backup_enable_d2d_test_mode 1; bmgr transport ${other}; bmgr init ${other}`, { quiet: true });
+    const told = await phone.shell(`bmgr backupnow ${APP}`, { timeout: 120000, quiet: true });
+    direct = (new RegExp(`Package ${APP} with result: (.*)`).exec(told) || [])[1] || told.split("\n").slice(-2).join(" ");
+    await phone.adb("uninstall", APP);
+    await phone.shell("bmgr transport com.google.android.gms/.backup.BackupTransportService", { quiet: true });
+    await install();
+    await phone.open();
+    page = await phone.page();
+    await until("the app to be up", () => page.eval(`Boolean(document.querySelector("#view").children.length && !document.querySelector(".boot"))`), { timeout: 40000 });
+    const moved = await page.eval(`Boolean(localStorage.getItem("deus.session"))`);
+    await phone.shell(`bmgr init ${other}; settings put secure backup_enable_d2d_test_mode 0; bmgr transport ${local}`, { quiet: true });
+    check(!moved, `from phone to phone: «${direct}»; the new phone is logged in by itself`);
+  }
+  return `backup: «${result}»${direct ? `, from phone to phone: «${direct}»` : ""}; a new installation starts at the log-in screen`;
+});
+
+step("old", "A WebView that is too old: a page that says what to do", async () => {
+  await phone.shell(`pm clear ${APP}`);
+  await phone.open();
+  page = await phone.page();
+  await sleep(2500);
+  await phone.shot("01-old-webview");
+  const said = (await page.text("body")).replace(/\s+/g, " ").trim(), out = await page.sticksOut();
+  check(/WebView/.test(said), `the page says: ${said.slice(0, 120)}`);
+  check(!out.length, `sticks out: ${out.join(" | ")}`);
+  await page.tap("#again");
+  await until("the way to the update", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 10000 });
+  await sleep(1500);
+  await phone.shot("02-old-webview-update");
+  return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}`;
 });
 
 // ------------------------------------------------------------------ the run
@@ -320,17 +624,20 @@ async function install() {
 const only = args.only.split(",").filter(Boolean);
 const results = [];
 let failed = 0;
+const root = await phone.root();
 phone.sdk = Number(await phone.prop("ro.build.version.sdk"));
 const about = { name: args.name, android: await phone.prop("ro.build.version.release"), sdk: phone.sdk, webview: "", language: "" };
 await phone.shell(`settings put global http_proxy 10.0.2.2:${world.proxyPort}`);
 await phone.adb("install", "-r", args.apk);
 const provider = await phone.shell("dumpsys webviewupdate | grep -E 'Current WebView package'", { quiet: true });
 about.webview = (/\(([^)]+)\)/.exec(provider) || [])[1] || (await phone.shell("dumpsys package com.google.android.webview com.android.webview com.android.chrome | grep -m1 versionName", { quiet: true })).trim();
+// the version of the WebView decides: below 73 the app itself can't run, there is one page that says so
+const chrome = Number((/(\d+)\.\d+\.\d+\.\d+/.exec(about.webview) || [])[1]) || 999, tooOld = chrome < 73;
 about.language = await phone.shell("getprop persist.sys.locale; getprop ro.product.locale", { quiet: true }).then((text) => text.split("\n").filter(Boolean)[0] || "");
-console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}`);
+console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}`);
 
 for (const { id, title, run } of steps) {
-  if (only.length && !only.includes(id)) continue;
+  if (only.length ? !only.includes(id) : (id === "old") !== tooOld) continue;
   const began = Date.now();
   phone.errors.length = 0;
   const result = { id, title, ok: true, detail: "", errors: [], seconds: 0 };

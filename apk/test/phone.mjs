@@ -6,6 +6,7 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 export const APP = "com.deusschool.lernen";
 export const ACTIVITY = `${APP}/.MainActivity`;
@@ -102,13 +103,16 @@ class Page {
     return spot;
   }
 
-  /** Does anything stick out sideways? The widest offenders, or an empty list. */
+  /** Does anything stick out of the screen sideways, or out of its own card? The widest offenders, or an empty list. */
   sticksOut() {
     return this.eval(`(() => {
+      const boxed = (el) => { const s = getComputedStyle(el); return s.overflowX === "visible" && (s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderLeftWidth) > 0); };
+      const spills = [...document.body.querySelectorAll("#view *, #tabs *")].filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 2 && el.getClientRects().length && boxed(el))
+        .slice(0, 3).map((el) => "out of its card (" + el.scrollWidth + " > " + el.clientWidth + "): " + (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 40));
       const width = document.documentElement.clientWidth;
       const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible" && p !== document.body && p !== document.documentElement) return true; } return false; };
-      return [...document.body.querySelectorAll("*")].filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.right > width + 1 || r.left < -1) && !scrolls(el) && getComputedStyle(el).visibility !== "hidden"; })
-        .slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? "." + String(el.className).trim().split(/\\s+/).join(".") : "") + " " + (el.textContent || "").trim().slice(0, 30));
+      return spills.concat([...document.body.querySelectorAll("*")].filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.right > width + 1 || r.left < -1) && !scrolls(el) && getComputedStyle(el).visibility !== "hidden"; })
+        .slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? "." + String(el.className).trim().split(/\\s+/).join(".") : "") + " " + (el.textContent || "").trim().slice(0, 30)));
     })()`);
   }
 
@@ -128,6 +132,8 @@ export function makePhone({ adb, shots, name }) {
 
   phone.shell = async (command, options) => (await run(["shell", command], options)).toString("utf8").replace(/\r/g, "").trim();
   phone.adb = async (...args) => (await run(args, { timeout: 180000 })).toString("utf8").replace(/\r/g, "").trim();
+  /** As the system itself: switching on the stand-in for Telegram, and the like. */
+  phone.root = async () => { await run(["root"], { quiet: true }); await sleep(1500); await run(["wait-for-device"], { quiet: true }); return /uid=0/.test(await phone.shell("id")); };
   phone.prop = (key) => phone.shell(`getprop ${key}`);
 
   // ---- the app
@@ -160,6 +166,7 @@ export function makePhone({ adb, shots, name }) {
   // ---- the finger
   phone.tap = (x, y) => phone.shell(`input tap ${Math.round(x)} ${Math.round(y)}`);
   phone.swipe = (x1, y1, x2, y2, ms = 200) => phone.shell(`input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
+  phone.press = (x, y, ms = 900) => phone.shell(`input swipe ${Math.round(x)} ${Math.round(y)} ${Math.round(x)} ${Math.round(y)} ${ms}`);
   phone.type = (text) => phone.shell(`input text ${text}`);
   phone.key = (code) => phone.shell(`input keyevent ${code}`);
   phone.back = () => phone.key(4);
@@ -183,11 +190,12 @@ export function makePhone({ adb, shots, name }) {
     return file;
   };
   /** The screen as pixels: { width, height, at(x, y) -> [r, g, b] }. */
-  phone.pixels = async () => {
-    const raw = await run(["exec-out", "screencap"]);
+  const exec = run;
+  const picture = (raw) => {
     const width = raw.readUInt32LE(0), height = raw.readUInt32LE(4), from = raw.length - width * height * 4;
     return { width, height, at: (x, y) => { const i = from + (Math.round(y) * width + Math.round(x)) * 4; return [raw[i], raw[i + 1], raw[i + 2]]; } };
   };
+  phone.pixels = async () => picture(await run(["exec-out", "screencap"]));
   /** Which part of the middle of the screen is black (1 = all of it); a protected screen comes out black. */
   phone.blackness = async () => {
     const image = await phone.pixels();
@@ -197,6 +205,33 @@ export function makePhone({ adb, shots, name }) {
       if (Math.max(...image.at(Math.floor(x), Math.floor(y))) < 6) black += 1;
     }
     return black / all;
+  };
+  /** The screen while `run` happens, picture after picture taken by the phone itself (through adb each takes too long). */
+  phone.film = async (run, count = 16) => {
+    const folder = "/data/local/tmp/deus-film";
+    const camera = phone.shell(`rm -rf ${folder}; mkdir -p ${folder}; i=10; while [ $i -lt ${10 + count} ]; do screencap ${folder}/$i.raw; i=$((i+1)); done`, { timeout: 90000 });
+    await sleep(400);
+    await run();
+    await camera;
+    const frames = [];
+    for (let i = 10; i < 10 + count; i++) {
+      const raw = await exec(["exec-out", `cat ${folder}/${i}.raw`]);
+      if (raw.length > 1000) frames.push(picture(raw));
+    }
+    await phone.shell(`rm -rf ${folder}`);
+    return frames;
+  };
+  /** Small copies of them side by side in one file, to look at. */
+  phone.strip = (label, frames, scale = 6) => {
+    const w = Math.floor(frames[0].width / scale), h = Math.floor(frames[0].height / scale), wide = frames.length * (w + 4);
+    const rows = Buffer.alloc((wide * 3 + 1) * h, 128);
+    for (let y = 0; y < h; y++) {
+      rows[y * (wide * 3 + 1)] = 0;
+      frames.forEach((frame, n) => { for (let x = 0; x < w; x++) { const [r, g, b] = frame.at(x * scale, y * scale), i = y * (wide * 3 + 1) + 1 + (n * (w + 4) + x) * 3; rows[i] = r; rows[i + 1] = g; rows[i + 2] = b; } });
+    }
+    const chunk = (type, data) => { const body = Buffer.concat([Buffer.from(type), data]), size = Buffer.alloc(4), sum = Buffer.alloc(4); size.writeUInt32BE(data.length); sum.writeUInt32BE(zlib.crc32(body)); return Buffer.concat([size, body, sum]); };
+    const head = Buffer.alloc(13); head.writeUInt32BE(wide, 0); head.writeUInt32BE(h, 4); head.set([8, 2, 0, 0, 0], 8);
+    fs.writeFileSync(path.join(shots, `${name}-${label}.png`), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", zlib.deflateSync(rows)), chunk("IEND", Buffer.alloc(0))]));
   };
   /** What is on the screen as Android sees it: system dialogs, buttons, other apps. */
   phone.ui = () => until("the screen's description", async () => {
@@ -214,8 +249,8 @@ export function makePhone({ adb, shots, name }) {
   /** The app in front («com.android.launcher3»). */
   phone.front = async () => {
     const text = await phone.shell("dumpsys activity activities | grep -E 'ResumedActivity|mFocusedActivity' ; dumpsys window | grep -E 'mCurrentFocus'", { quiet: true });
-    const focus = /mCurrentFocus=Window\{\S+ \S+ ([^/\s}]+)/.exec(text), resumed = /ResumedActivity[^{]*\{\S+ \S+ ([^/\s]+)\//.exec(text);
-    return { app: (resumed && resumed[1]) || (focus && focus[1]) || "", window: (focus && focus[1]) || "" };
+    const focus = /mCurrentFocus=Window\{\S+ \S+ ([^/\s}]+)/.exec(text), resumed = /ResumedActivity[^{]*\{\S+ \S+ ([^/\s]+)\/(\S+)/.exec(text);
+    return { app: (resumed && resumed[1]) || (focus && focus[1]) || "", window: (focus && focus[1]) || "", activity: (resumed && resumed[2]) || "" };
   };
 
   // ---- its settings
