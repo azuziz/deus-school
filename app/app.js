@@ -4743,7 +4743,7 @@
     document.body.classList.add("deck-open");
     const slides = 8;
     view.innerHTML = `<div class="sx" role="dialog" aria-label="DEUS Sprechen">
-        <div class="sx-top"><span class="sx-brand">DEUS Sprechen</span></div>
+        <div class="sx-top">${P.back.available ? "" : `<button class="sx-back" type="button" data-act="out" aria-label="${esc(t("done_back"))}">${$("back").innerHTML}</button>`}<span class="sx-brand">DEUS Sprechen</span></div>
         <div class="sx-track" id="sxTrack">${sxSlides(state.sprIntro || {})}</div>
         <div class="sx-bottom"><div class="sx-dots" id="sxDots">${Array.from({ length: slides }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
           <button class="sx-next" id="sxNext" type="button" data-act="next">${esc(t("sx_next"))}</button></div>
@@ -4793,6 +4793,7 @@
     });
     handlers = {
       next: () => goTo(Math.min(slides - 1, at + 1)),
+      out: () => { haptic("tap"); back(); },   // outside Telegram: this page covers the bar with #back, so it has its own
       ...sxOfferHandlers(entry, draw, close),
     };
   };
