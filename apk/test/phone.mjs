@@ -130,7 +130,7 @@ export function makePhone({ adb, shots, name }) {
       else resolve(out);
     });
   });
-  const phone = { name, run, errors: [], sdk: 0 };
+  const phone = { name, run, errors: [], inTheWay: new Set(), sdk: 0 };
   let frame = null, port = 0;
 
   phone.shell = async (command, options) => (await run(["shell", command], options)).toString("utf8").replace(/\r/g, "").trim();
@@ -141,7 +141,26 @@ export function makePhone({ adb, shots, name }) {
 
   // ---- the app
   /** As a tap on its icon does (or on the app in the recent list): no new start when it is still there. */
-  phone.open = () => phone.shell(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${ACTIVITY}`, { timeout: 25000, quiet: true });   // «-W» sometimes waits for a start that isn't one
+  phone.open = async () => {
+    const start = () => phone.shell(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${ACTIVITY}`, { timeout: 25000, quiet: true });   // «-W» sometimes waits for a start that isn't one
+    const said = await start();
+    for (let i = 0; i < 3; i++) {   // on a slow computer the old app keeps the front for a while, and the next key would go there
+      if (await until("the app in front", async () => (await phone.front()).window === APP, { timeout: 6000 }).then(() => true, () => false)) break;
+      await phone.clear();
+      await start();
+    }
+    return said;
+  };
+  /** A window of Android over everything («Pixel Launcher isn't responding») is put away; one about our app is an error. */
+  phone.clear = async () => {
+    const [, what, whose] = /(Application Not Responding|Application Error): ([\w.]+)/.exec(await phone.shell("dumpsys window | grep mCurrentFocus", { quiet: true })) || [];
+    if (!whose) return;
+    if (whose === APP) throw new Error(`Android says: ${what}: ${whose}`);
+    const way = (await phone.ui()).find((node) => /:id\/aerr_(wait|close)$/.test(node.id));
+    if (way) await phone.shell(`input tap ${Math.round(way.x)} ${Math.round(way.y)}`);
+    phone.inTheWay.add(`${what}: ${whose}`);
+    await sleep(700);
+  };
   /** The app may talk to the test computer and to nobody else: not even a wrong setting can lead it to the real bot. */
   phone.fence = async () => {
     const uid = (/uid:(\d+)/.exec(await phone.shell(`pm list packages -U ${APP}`, { quiet: true })) || /\b(?:userId|appId|uid)=(\d+)/.exec(await phone.shell(`dumpsys package ${APP}`)) || [])[1];
@@ -180,7 +199,7 @@ export function makePhone({ adb, shots, name }) {
   }, { timeout: 30000, every: 500, ...options });
 
   // ---- the finger
-  phone.tap = (x, y) => phone.shell(`input tap ${Math.round(x)} ${Math.round(y)}`);
+  phone.tap = async (x, y) => { await phone.clear(); return phone.shell(`input tap ${Math.round(x)} ${Math.round(y)}`); };
   phone.swipe = (x1, y1, x2, y2, ms = 200) => phone.shell(`input swipe ${x1} ${y1} ${x2} ${y2} ${ms}`);
   phone.press = (x, y, ms = 900) => phone.shell(`input swipe ${Math.round(x)} ${Math.round(y)} ${Math.round(x)} ${Math.round(y)} ${ms}`);
   phone.type = (text) => phone.shell(`input text ${text}`);

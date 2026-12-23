@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
@@ -20,6 +22,9 @@ public class MainActivity extends BridgeActivity {
 
     /** The launch screen goes when the page has drawn something (DeusScreen.ready), at the latest after this time. */
     private static final long LAUNCH_MAX_MS = 2500;
+    /** Our background lies over the page while it loads: the page is light until its script knows the chosen theme. */
+    private static final long COVER_MAX_MS = 10_000;
+    private View cover;
     private static long goneAt = 0;   // when the page's own process ended last (startAgain)
     private boolean drawn = false;
     private boolean created = false;
@@ -28,19 +33,23 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(() -> !drawn);
         // up to Android 11 it can only be as light or dark as the phone; with the other theme chosen in the app it goes at once
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && DeusScreenPlugin.savedBackground(this) != ContextCompat.getColor(this, R.color.deus_background)) pageDrawn();
-        new Handler(Looper.getMainLooper()).postDelayed(this::pageDrawn, LAUNCH_MAX_MS);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && DeusScreenPlugin.savedBackground(this) != ContextCompat.getColor(this, R.color.deus_background)) drawn = true;
+        new Handler(Looper.getMainLooper()).postDelayed(() -> drawn = true, LAUNCH_MAX_MS);
         registerPlugin(DeusScreenPlugin.class);   // the app's own native part (no-screenshot tasks, back button, links)
         super.onCreate(savedInstanceState);
         if (bridge == null) {   // no WebView on this phone at all: res/layout/no_webview.xml says what to do
             pageDrawn();
-            android.view.View button = findViewById(R.id.webview_get);
+            View button = findViewById(R.id.webview_get);
             if (button != null) button.setOnClickListener((view) -> DeusScreenPlugin.openOutside(this, Uri.parse(DeusScreenPlugin.WEBVIEW_IN_PLAY)));
             return;
         }
         // Behind the page: the web app's last background (its own light/dark theme), so a dark app doesn't flash
         // cream while the page loads (DeusScreen.setBackground keeps it).
         paint();
+        cover = new View(this);
+        cover.setBackgroundColor(DeusScreenPlugin.savedBackground(this));
+        addContentView(cover, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        new Handler(Looper.getMainLooper()).postDelayed(this::uncover, COVER_MAX_MS);
         followFontSize(getResources().getConfiguration());
         bridge.getWebView().setWebChromeClient(new DeusChrome(bridge));
         bridge.addWebViewListener(new WebViewListener() {
@@ -75,6 +84,23 @@ public class MainActivity extends BridgeActivity {
 
     void pageDrawn() {
         drawn = true;
+        uncover();
+    }
+
+    /** The page has its colours (DeusScreen.setBackground): the cover goes as soon as they are on the glass. */
+    void coloursSet() {
+        if (cover == null) return;
+        bridge.getWebView().postVisualStateCallback(0, new WebView.VisualStateCallback() {
+            @Override
+            public void onComplete(long id) {
+                uncover();
+            }
+        });
+    }
+
+    private void uncover() {
+        if (cover != null && cover.getParent() instanceof ViewGroup) ((ViewGroup) cover.getParent()).removeView(cover);
+        cover = null;
     }
 
     private void paint() {

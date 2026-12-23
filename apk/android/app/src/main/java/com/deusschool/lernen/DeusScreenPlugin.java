@@ -118,6 +118,7 @@ public class DeusScreenPlugin extends Plugin {
         activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(BG, color | 0xFF000000).putBoolean(BG_FIXED, fixed).apply();
         activity.runOnUiThread(() -> {
             paint(activity, bridge.getWebView(), color | 0xFF000000);
+            if (activity instanceof MainActivity) ((MainActivity) activity).coloursSet();
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {   // the next launch screen in the same light; 0: the phone's own
                 boolean dark = Color.luminance(color) < 0.3f;
                 activity.getSplashScreen().setSplashScreenTheme(!fixed ? 0 : dark ? R.style.AppTheme_Launch_Dark : R.style.AppTheme_Launch_Light);

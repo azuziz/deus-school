@@ -46,13 +46,26 @@ async function atHome({ fresh = true } = {}) {
 async function logIn() {
   if (await page.eval(`Boolean(document.querySelector('[data-act="ask"]'))`)) {
     await page.tap('[data-act="ask"]');
-    await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
-    await phone.back();
-    await until("the app again", async () => /MainActivity/.test((await phone.front()).activity), { timeout: 10000 });
+    await inTelegram();
+    await backFromTelegram();
   }
   await page.tap("#otp");
   await phone.type(bot.code);
   await page.waitFor(".tiles", { timeout: 20000 });
+}
+const inTelegram = () => until("Telegram", async () => { const front = await phone.front(); return /TelegramStandIn/.test(front.activity) && front.window === APP; }, { timeout: 25000 });
+/** One «back», and time for a slow phone; a key pressed while a window is just opening gets lost, so then once more. */
+async function backFromTelegram() {
+  for (let i = 0; i < 4; i++) {
+    await phone.back();
+    if (await until("the app again", async () => /MainActivity/.test((await phone.front()).activity), { timeout: 6000 }).then(() => true, () => false)) return;
+  }
+  throw new Error("no way back from Telegram to the app");
+}
+/** «Back», once: does the app leave the front? */
+async function backLeaves() {
+  await phone.back();
+  return until("the app to leave", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 8000 }).then(() => true, () => false);
 }
 /** The stand-in for the Telegram app (certs.sh) there or not. Android closes the app when this changes. */
 async function telegram(there) {
@@ -114,17 +127,20 @@ step("start", "First start: the log-in screen", async () => {
   const out = await page.sticksOut();
   check(!out.length, `sticks out: ${out.join(" | ")}`);
   const version = await page.eval("window.DEUS_PLATFORM.shellVersion");
+  // Capacitor's first try to write them can come before the page is there («Error injecting safe area CSS»); it writes them again
+  const top = await page.eval(`getComputedStyle(document.documentElement).getPropertyValue("--safe-area-inset-top").trim()`);
+  check(/^\d+px$/.test(top), `the page doesn't know the height of the status bar: «${top}»`);
   return `«${words.replace(/\s+/g, " ")}», start ${(/TotalTime: (\d+)/.exec(said) || [])[1] || "?"} ms, the page knows the app's version: ${version}`;
 });
 
 step("login", "«Log in with Telegram» opens Telegram, the code logs in", async () => {
   await page.tap('[data-act="ask"]');
-  await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
+  await inTelegram();
   await sleep(500);
   await phone.shot("02-telegram-opened");
   const link = (await phone.ui()).map((node) => node.text).find((text) => text.includes("tg://")) || "";
   check(/tg:\/\/resolve\?domain=\w+&start=\w+/.test(link), `Telegram got: ${link}`);
-  await phone.back();
+  await backFromTelegram();
   await page.waitFor("#otp");
   await sleep(500);
   await phone.shot("03-code");
@@ -241,21 +257,25 @@ step("bigtext", "Text at 130 %", async () => {
   check(!found.length, `sticks out: ${found.join(" | ")}`);
 });
 
-step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
-  await atHome();
-  const before = bot.results.length;
+/** A round of verb cards from the home screen; `begun` runs when the first card is there. Gives what the app says at the end. */
+async function verbCards(part, begun = async () => {}) {
   await page.tap('[data-act="verbs"]');
   await sleep(500);
   if (await page.eval(`!document.querySelector('[data-act="part"]')`)) await page.tap("#back");
-  await page.tap('[data-act="part"][data-part="2"]');
+  await page.tap(`[data-act="part"][data-part="${part}"]`);
   await page.tap('[data-act="cards"]');
   await page.waitFor(".card");
-  await phone.internet(false);
+  await begun();
   for (let i = 0; i < 4; i++) {
     await page.tap('.session-bottom [data-act="reveal"]');
     await page.tap('[data-act="rate"][data-r="good"]');
   }
-  const said = await page.waitFor("#toast:not([hidden])", { timeout: 25000 });
+  return page.waitFor("#toast:not([hidden])", { timeout: 25000 });
+}
+step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
+  await atHome();
+  const before = bot.results.length;
+  const said = await verbCards(2, () => phone.internet(false));
   await phone.shot("14-offline-middle");
   check(bot.results.length === before, "the bot can't have it yet");
   const waiting = await page.eval(`JSON.parse(localStorage.getItem("deus.outbox") || "[]").length`);
@@ -289,9 +309,7 @@ async function startWithout(label, kept) {
   const said = (await page.text("body")).replace(/\s+/g, " ").trim(), host = await page.eval("location.host");
   check(said.length > 20, "an empty page");
   check(!/ERR_|Webpage not available|веб-страница/i.test(said), `the WebView's own error page: ${said.slice(0, 80)}`);
-  await phone.back();
-  await sleep(1200);
-  const left = (await phone.front()).app !== APP;
+  const left = await backLeaves();
   if (!left) await phone.home();
   await phone.open();
   await sleep(500);
@@ -303,6 +321,33 @@ async function startWithout(label, kept) {
 }
 step("offline-start", "Start without internet, the page still kept from the last time", () => startWithout("15-offline-start", true));
 step("offline-empty", "Start without internet, nothing kept", () => startWithout("16-offline-empty", false));
+
+step("offline-learn", "Practising with no internet from the start (the web app's service worker in the WebView)", async () => {
+  if (!fs.existsSync(path.join(home, "app/sw.js"))) return "NOT CHECKED: this branch has no service worker yet (app/sw.js, lane B)";
+  await atHome();
+  await until("the service worker", () => page.eval("navigator.serviceWorker.ready.then(() => true)"), { timeout: 20000 });
+  await sleep(5000);   // it keeps what the next start needs
+  await atHome();
+  check(await page.eval("Boolean(navigator.serviceWorker.controller)"), "the worker is there, but the page doesn't come through it");
+  const before = bot.results.length;
+  await phone.kill();
+  await phone.internet(false);
+  try {
+    await phone.open();
+    page = await phone.page();
+    await page.waitFor(".tiles", { timeout: 20000 });
+    await phone.shot("17-offline-home");
+    // a WebView before about Chrome 83 gets Capacitor's bridge written into the page, and only when the page is asked for as text/html
+    check(await page.eval("DEUS_PLATFORM.nativeApp"), "the worker's copy of the page has no native bridge: it was fetched without «Accept: text/html»");
+    await verbCards(3);
+    await phone.shot("17-offline-done");
+    check(bot.results.length === before, "the bot can't have it yet");
+  } finally { await phone.internet(true); }
+  await until("the result to arrive without a tap", () => bot.results.length > before, { timeout: 30000 });
+  await sleep(1500);
+  check(bot.results.length === before + 1, `the bot has it ${bot.results.length - before} times`);
+  return "home screen and an exercise without internet, stored once when it was back, without a tap";
+});
 
 step("protected", "A protected test: the screenshot is black, elsewhere it isn't", async () => {
   bot.teacher = true;   // for now only the teacher has protected tests (NO_SHOT_FOR in app.js)
@@ -346,6 +391,23 @@ const recording = () => page.eval(`Boolean(document.querySelector(".spr-rec.on")
 const askedForMic = (timeout = 12000) => until("the phone's question about the microphone", async () => { const nodes = await systemQuestion(); return nodes.length ? nodes : null; }, { timeout });
 const allowed = async () => /RECORD_AUDIO: granted=true/.test(await phone.shell(`dumpsys package ${APP}`));
 
+/** The student's way through the phone's settings, by the words of our text: «Разрешения» > «Микрофон» > allow. */
+async function allowInSettings(words) {
+  for (const word of words) {
+    const node = await until(`«${word}» in the phone's settings`, async () => (await phone.ui()).find((item) => item.text === word), { timeout: 25000, every: 700 });
+    await phone.tap(node.x, node.y);
+    await sleep(1200);
+  }
+  const allow = await until("the choices for the microphone", async () => {
+    const nodes = await phone.ui();
+    return nodes.find((node) => /:id\/allow(_foreground_only)?_radio_button$/.test(node.id)) || nodes.find((node) => /RadioButton$/.test(node.cls));
+  }, { timeout: 20000 });
+  await phone.tap(allow.x, allow.y);
+  await until("the permission", allowed, { timeout: 10000 });
+  await phone.shot("22-mic-allowed");
+  return `«${words.join("» > «")}» > «${allow.text || "allow"}»`;
+}
+
 step("mic-refused", "Microphone, «don't allow»: the app says what to do, the button leads there", async () => {
   await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
   await phone.shell(`pm clear-permission-flags ${APP} android.permission.RECORD_AUDIO user-set user-fixed`, { quiet: true });
@@ -368,11 +430,13 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
   await page.tap('[data-act="go"]');   // asked again, refused again: from now on Android doesn't ask any more
   const again = await askedForMic(6000).then(() => true, () => false);
   if (again) await deny();
+  // what the text tells to tap, in the phone's own language
+  const words = [...(await page.eval(`window.DEUS_I18N.nat_mic_no[${Math.max(0, ["en", "de", "ru", "uz"].indexOf(about.language.slice(0, 2)))}]`)).matchAll(/[«“]([^»”]+)[»”]/g)].map((match) => match[1]);
   await page.tap('[data-act="phone"]');
-  await until("the phone's settings", async () => /settings/i.test((await phone.front()).app), { timeout: 10000 });
+  await until("the phone's settings", async () => /settings/i.test((await phone.front()).app), { timeout: 20000 });
   await sleep(900);
   await phone.shot("22-mic-settings");
-  await phone.shell(`pm grant ${APP} android.permission.RECORD_AUDIO`);   // the student allows it there
+  const way = await allowInSettings(words);
   await phone.open();
   await sleep(700);
   await page.tap('[data-act="go"]');
@@ -386,7 +450,7 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
     await until("the recorder to run", recording, { timeout: 15000 });
     how = `and this old WebView (${chrome}) records after the next start of the app`;
   });
-  return `«${said}», then the settings of the app, allowed there, ${how}`;
+  return `«${said}», then the settings of the app, there ${way}, ${how}`;
 });
 
 /** Does the app keep the screen on? Chrome itself does as long as somebody watches the page as this test does, so it lets go for the look. */
@@ -571,11 +635,24 @@ step("update", "A new version: a line and one quiet hint, a full page only when 
     await until("the browser with the download", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 10000 });
     await phone.open();
     await sleep(500);
-    await phone.back();
-    await sleep(1000);
-    check((await phone.front()).app !== APP, "back on that page does nothing");
+    check(await backLeaves(), "back on that page does nothing");
     return `«${hint}» once; «${String(line).replace(/\s+/g, " ")}»; «${String(must).split("\n")[0]}»`;
   } finally { for (const where of ["/app/shell.json", "/app-next/shell.json"]) world.files.delete(where); }
+});
+
+step("over", "The new version is installed over the old one: still logged in, a waiting exercise goes out", async () => {
+  await atHome();
+  const before = bot.results.length;
+  await verbCards(3, () => phone.internet(false));
+  await phone.adb("install", "-r", args.apk);
+  await phone.internet(true);
+  await phone.open();
+  page = await phone.page();
+  await page.waitFor(".tiles", { timeout: 30000 });
+  await until("the result to arrive", () => bot.results.length > before, { timeout: 25000 });
+  await sleep(1500);
+  check(bot.results.length === before + 1, `the bot has it ${bot.results.length - before} times`);
+  return "home screen without a new log-in, the exercise from before is stored once";
 });
 
 step("crash", "The page's own process dies: the app loads it again by itself", async () => {
@@ -681,11 +758,15 @@ step("no-webview", "A phone without a WebView: a page that says what to do", asy
   await sleep(1500);
   try {
     await phone.kill();
-    await phone.open();
-    await sleep(2500);
-    const words = (await phone.ui()).filter((node) => node.pkg === APP).map((node) => node.text).filter(Boolean);
+    await sleep(2500);   // Android also ends every app that had the WebView open
+    let words = [], said = "";
+    for (let i = 0; i < 3 && !words.length; i++) {
+      said = await phone.open();
+      await sleep(2500);
+      words = (await phone.ui()).filter((node) => node.pkg === APP).map((node) => node.text).filter(Boolean);
+    }
     await phone.shot("36-no-webview");
-    const here = `on the screen: ${words.join(" | ").slice(0, 160) || "nothing"} (switched off: ${packages.join(", ")})`;
+    const here = `on the screen: ${words.join(" | ").slice(0, 160) || `nothing; the start said: ${said.replace(/\s+/g, " ").slice(0, 200)}`} (switched off: ${packages.join(", ")})`;
     if (phone.sdk < 29) {   // up to Android 9 another one steps in for Chrome: too old in this image
       check(/WebView/.test(words.join(" ")), here);
       return `another old WebView steps in here: «${words[1]}»`;
@@ -698,6 +779,28 @@ step("no-webview", "A phone without a WebView: a page that says what to do", asy
     await sleep(2500);
     page = null;
   }
+});
+
+step("away", "The phone throws the app out while the student fetches the code in Telegram", async () => {
+  await phone.kill();
+  await phone.shell(`pm clear ${APP}`);
+  await phone.open();
+  page = await phone.page();
+  await page.waitFor('[data-act="ask"]', { timeout: 40000 });
+  await sleep(500);
+  await page.tap('[data-act="ask"]');
+  await inTelegram();
+  await sleep(6000);   // reading the message
+  await phone.home();
+  const pid = await phone.pid();
+  await phone.shell(`kill -9 ${pid}`, { quiet: true });   // what Android does when it needs the memory
+  await until("the app to be gone", async () => (await phone.pid()) !== pid, { timeout: 5000 });
+  await phone.open();
+  if (/TelegramStandIn/.test((await phone.front()).activity)) await backFromTelegram();   // the stand-in lives in the same app
+  page = await phone.page();
+  await page.waitFor("#otp", { timeout: 30000 });
+  await logIn();
+  return "the screen for the code is there again, the code logs in";
 });
 
 step("backup", "The backup doesn't take the login to another phone", async () => {
@@ -714,6 +817,7 @@ step("backup", "The backup doesn't take the login to another phone", async () =>
   await phone.adb("uninstall", APP);
   await install();
   await phone.shell(`bmgr restore ${APP}`, { quiet: true, timeout: 120000 });
+  await calm(20000);
   await phone.open();
   page = await phone.page();
   await until("the app to be up", () => page.eval(`Boolean(document.querySelector("#view").children.length && !document.querySelector(".boot"))`), { timeout: 40000 });
@@ -759,6 +863,16 @@ step("old", "A WebView that is too old: a page that says what to do", async () =
 });
 
 // ------------------------------------------------------------------ the run
+/** A phone that has just started is busy with itself; a student's isn't. */
+async function calm(limit) {
+  const times = async () => { const n = (await phone.shell("head -1 /proc/stat")).split(/\s+/).slice(1).map(Number); return [n[3] + n[4], n.reduce((sum, one) => sum + one, 0)]; };
+  for (const end = Date.now() + limit; Date.now() < end;) {
+    const [idle, all] = await times();
+    await sleep(2000);
+    const [idle2, all2] = await times();
+    if ((idle2 - idle) / (all2 - all) > 0.5) return;
+  }
+}
 async function install() {
   await phone.adb("install", "-r", "-g", args.apk).catch(() => phone.adb("install", "-r", args.apk));
   await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
@@ -782,6 +896,7 @@ const chrome = Number((/(\d+)\.\d+\.\d+\.\d+/.exec(about.webview) || [])[1]) || 
 about.language = await phone.shell("getprop persist.sys.locale; getprop ro.product.locale", { quiet: true }).then((text) => text.split("\n").filter(Boolean)[0] || "");
 console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}; the app can reach ${phone.fenced ? "only this computer" : "the internet through this computer's proxy only"}`);
 
+await calm(60000);
 for (const { id, title, run } of steps) {
   if (only.length ? !only.includes(id) : tooOld ? !["old", "no-webview"].includes(id) : id === "old") continue;
   const began = Date.now();
@@ -795,7 +910,8 @@ for (const { id, title, run } of steps) {
     failed += 1;
     await phone.shot(`${id}-FAILED`).catch(() => {});
     if (page && !page.closed) result.page = await page.text("body").then((text) => text.replace(/\s+/g, " ").slice(0, 300)).catch(() => "");
-    result.log = await phone.log("capacitor|chromium|AndroidRuntime|deusschool", 300).then((text) => text.split("\n").slice(-25)).catch(() => []);
+    result.log = await phone.log("capacitor|chromium: |AndroidRuntime: (FATAL|Process|java|\\sat)|MainActivity|ActivityManager.*deusschool|cr_|AudioRecord|AppOps", 1500)
+      .then((text) => text.split("\n").filter((line) => !/callback: |DisplayContent|WindowManager: |BufferQueue|InsetsController|ImeTracker|CoreBackPreview/.test(line)).slice(-30)).catch(() => []);
     await phone.internet(true).catch(() => {});
     await phone.fontScale("1.0").catch(() => {});
   }
@@ -810,7 +926,7 @@ for (const { id, title, run } of steps) {
 about.unknown = [...bot.unknown];
 about.refused = [...world.refused];
 fs.writeFileSync(path.join(args.shots, `${args.name}.json`), JSON.stringify({ about, results }, null, 1));
-console.log(`${results.length - failed} of ${results.length} steps fine; asked in vain: ${about.unknown.join(", ") || "nothing"}; hosts turned away: ${about.refused.join(", ") || "none"}`);
+console.log(`${results.length - failed} of ${results.length} steps fine; asked in vain: ${about.unknown.join(", ") || "nothing"}; put away: ${[...phone.inTheWay].join(", ") || "nothing"}; hosts turned away: ${about.refused.join(", ") || "none"}`);
 if (page) page.close();
 world.close();
 process.exit(failed ? 1 : 0);

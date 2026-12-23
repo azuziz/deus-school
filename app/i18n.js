@@ -1272,6 +1272,6 @@ window.DEUS_I18N = {
   nat_get: ["Get the new version", "Neue Version holen", "Скачать новую версию", "Yangi versiyani yuklab olish"],
   nat_how: ["Install it over this one – don't delete the old app first.", "Installiere sie über diese hier – lösche die alte App nicht vorher.", "Установи её поверх этой — старую удалять не нужно.", "Uni shuning ustiga o'rnating — eskisini o'chirish shart emas."],
   nat_row: ["A new version is ready", "Eine neue Version ist da", "Готова новая версия", "Yangi versiya tayyor"],
-  nat_row_sub: ["Usually there is nothing to do: news come by themselves. This one is a download.", "Normalerweise ist nichts zu tun: Neues kommt von selbst. Diese hier musst du laden.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
+  nat_row_sub: ["Usually there is nothing to do: new things arrive by themselves. This version has to be downloaded.", "Normalerweise musst du nichts tun: Neues kommt von selbst. Diese Version musst du herunterladen.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
   nat_hint: ["A new version of the app is ready", "Eine neue Version der App ist da", "Готова новая версия приложения", "Ilovaning yangi versiyasi tayyor"],
 };
