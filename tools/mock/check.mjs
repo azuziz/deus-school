@@ -26,6 +26,12 @@ try {
   check("nothing hidden or outside", (await get("/.git/config")).status === 404 && (await get("/app/%2e%2e/%2e%2e/etc/passwd")).status === 404);
   const piece = await get("/og.png", { Range: "bytes=0-99" });
   check("files in pieces (Safari's sound and video)", piece.status === 206 && (await piece.arrayBuffer()).byteLength === 100);
+  check("no ear in the page unless asked", !html.includes("/mock/heard"));
+  await get("/mock/set?watch=on");
+  check("a watched page", (await (await get("/app/")).text()).includes("/mock/heard"));
+  check("what it says arrives", (await fetch(`${base}/mock/heard`, { method: "POST", body: "1.00 click button[paste]" })).status === 204
+    && (await (await get("/mock/log")).json()).heard.some((entry) => entry.line === "1.00 click button[paste]"));
+  await get("/mock/set?watch=off");
 
   // logging in
   let key = nonce();
