@@ -101,11 +101,15 @@
   /** Android app, iPhone app or browser, for the statistics (errors.js); inside Telegram the bot knows it anyway. */
   const runsWhere = () => (session && window.DEUS_ERRORS ? DEUS_ERRORS.place() : {});
 
-  async function api(action, body) {
+  /** A question to the bot. Outside Telegram offline.js stands in between: a time limit, and the phone's copy of an answer. */
+  const api = (action, body) => (OFFLINE ? OFFLINE.api(action, body) : askBot(action, body));
+
+  async function askBot(action, body, signal) {
     const response = await fetch(API + action, {
       method: "POST",
       headers: { "Content-Type": "text/plain" }, // a "simple" request: no CORS preflight round trip
       body: JSON.stringify({ ...who(), ...(body || {}) }),
+      ...(signal ? { signal } : {}),
     });
     const data = await response.json().catch(() => ({}));
     if (response.status === 401 && data.error === "replaced" && session) loggedOutHere(data.by);
@@ -165,6 +169,7 @@
   /** Store a finished exercise. The bot's answer, or null when there is nothing new to show
    *  (kept for later, refused, or already stored before - then the app re-reads its progress). */
   async function saveResult(action, body) {
+    if (OFFLINE) return OFFLINE.save(action, body);
     const item = { action, body: { ...body, rid: newRid(), at: Math.floor(Date.now() / 1000) } };
     outboxWrite([...outboxRead(), item]);
     const sent = await sendResult(item);
@@ -181,12 +186,14 @@
   let flushing = false;
   /** Send what is still waiting, oldest first; stops at the first one that can't go yet. */
   async function flushOutbox() {
+    if (OFFLINE) return OFFLINE.flush();
     if (flushing) return 0;
     flushing = true;
     let stored = 0;
     try {
       const oldest = Date.now() / 1000 - OUTBOX_MAX_DAYS * 86400;
       for (const item of outboxRead()) {
+        if (item.acct && state.me && item.acct !== state.me.acct) continue;   // another account's, from this phone (offline.js)
         if (!item.body || !(item.body.at > oldest)) { outboxDrop(item.body && item.body.rid); continue; }
         const sent = await sendResult(item);
         if (sent.keep) break;
@@ -201,6 +208,7 @@
 
   /** Progress changed behind the app's back (a late result went through): read it again. */
   async function refreshMe() {
+    if (OFFLINE) return OFFLINE.refresh();
     try {
       const fresh = await api("start");
       Object.assign(state.me, fresh);
@@ -486,6 +494,29 @@
   }
 
   function show() { render(false); }
+
+  // Outside Telegram the app opens from the phone's copy of the last start answer (offline.js); the bot's own answer comes
+  // a moment later. These screens draw nothing but state.me, so they can be drawn again with it.
+  const DRAWN_FROM_ME = ["home", "progress", "school", "courses", "verbs", "wk", "wkLevel", "wkLesson"];
+  /** The same screen again, with newer numbers: nothing moves under a finger. */
+  function showQuietly() {
+    const at = [...view.querySelectorAll("[data-act]")].find((node) => node.getBoundingClientRect().bottom > innerHeight / 3);
+    const mark = at && JSON.stringify(at.dataset), top = at && at.getBoundingClientRect().top, y = window.scrollY;
+    show();
+    const same = at && [...view.querySelectorAll("[data-act]")].find((node) => JSON.stringify(node.dataset) === mark);
+    window.scrollTo(0, y + (same && y ? same.getBoundingClientRect().top + y - top : 0));
+  }
+  async function newMe(fresh) {
+    const entry = current(), before = entry && JSON.stringify([state.me, state.lang]);
+    Object.assign(state.me, fresh);
+    openBefore = openKeys(state.me);
+    if (state.me.language !== state.lang) setLanguage(state.me.language);
+    await loadCourses(state.me);
+    drawStreak();
+    if (!entry || JSON.stringify([state.me, state.lang]) === before || !DRAWN_FROM_ME.includes(entry.view)) return;
+    await OFFLINE.calm(500, true);
+    if (current() === entry) showQuietly();
+  }
 
   function render(forward) {
     const entry = current();
@@ -5752,7 +5783,8 @@
     keep.drop(LOGIN_KEY);
     keep.drop(DEVICE_WAIT_KEY);
     document.body.classList.remove("login-open");
-    start();
+    if (state.me && keep.get(SESSION_KEY) === session) location.reload();   // somebody was in here before: nothing of theirs stays on the screens
+    else start();
   }
 
   // ---- One device per person (ROADMAP step 12; app_login.py). A second device gets no token at once: the teacher
@@ -5845,12 +5877,17 @@
   /** The bot logged this device out: the person moved to a new one ("device"), or the teacher reset it ("reset").
    *  Results still waiting here go out first (the bot takes them for a week), then the token goes. */
   let loggingOut = false;
+  /** The token is no use any more: it goes, and with it what this phone has kept of the bot's answers. */
+  async function endSession() {
+    session = null;
+    keep.drop(SESSION_KEY);
+    if (OFFLINE) await OFFLINE.forget();
+  }
   async function loggedOutHere(by) {
     if (loggingOut) return;
     loggingOut = true;
     try { await flushOutbox(); } catch (e) { /* they stay in the outbox for the next login here */ }
-    session = null;
-    keep.drop(SESSION_KEY);
+    await endSession();
     stack.length = 0;
     loggingOut = false;
     if (by === "device") movedScreen();
@@ -5879,8 +5916,7 @@
     confirmThen(t("login_out_q"), async () => {
       try { await flushOutbox(); } catch (e) { /* kept here for the next login */ }
       try { await api("logout", {}); } catch (e) { /* it runs out on its own */ }
-      session = null;
-      keep.drop(SESSION_KEY);
+      await endSession();
       location.reload();
     });
   }
@@ -5936,14 +5972,26 @@
     if (P.nativeApp) await outboxRestore();
     const saved = readPlace(); // read while the bot answers
     const savedTiles = readTiles();
+    const asked = { open: true, src: openSource(), ...runsWhere() };
+    const early = OFFLINE && await OFFLINE.early();   // the last answer, kept on this phone: drawn at once, the bot's own follows
+    if (early) {
+      try {
+        state.me = early;
+        openBefore = openKeys(early);
+        await arrive(saved, savedTiles);
+        clearTimeout(bootSlow);
+        clearTimeout(bootLate);
+        OFFLINE.catchUp(asked);
+        return;
+      } catch (error) { state.me = null; OFFLINE.spoilt(); }   // made for another version of the app: as without a copy
+    }
     try {
-      state.me = await api("start", { open: true, src: openSource(), ...runsWhere() });
+      state.me = await api("start", asked);
       openBefore = openKeys(state.me);   // so the first result already tells what it opened
     } catch (error) {
       if (error.status === 401 && error.data && error.data.error === "replaced") return;   // api() went to loggedOutHere
       if (error.status === 401 && session) {   // the token ran out or was logged out elsewhere: log in again
-        session = null;
-        keep.drop(SESSION_KEY);
+        await endSession();
         loginScreen();
         return;
       }
@@ -5956,6 +6004,11 @@
     }
     clearTimeout(bootSlow);
     clearTimeout(bootLate);
+    await arrive(saved, savedTiles);
+  }
+
+  /** The start answer is here: the courses it opens, and the screen where the app was left. */
+  async function arrive(saved, savedTiles) {
     view.className = "";
     setLanguage(state.me.language);
     await loadCourses(state.me);
@@ -6010,8 +6063,10 @@
     },
   };
 
+  const loadedCourses = new Set();
   function loadCourses(me) {
-    return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
+    COURSES.splice(0, COURSES.length, ...COURSES.filter((course) => !(course.id in COURSE_FILES) || me[course.id]));   // closed since the phone's copy was made
+    return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key] && !loadedCourses.has(key) && loadedCourses.add(key)).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
       style.href = `${file}.css?v=${version}`;
@@ -6033,6 +6088,13 @@
   }
   if (P.standalone && P.iphone) loadFiles("iphone", IPHONE_V, true).catch(() => {});   // the swipe back and such: nice to have, never in the way
 
-  if (OFFLINE) OFFLINE.running();
+  if (OFFLINE) {
+    OFFLINE.begin({
+      state, api: API, ask: askBot, session: () => session, outbox: { read: outboxRead, write: outboxWrite }, newRid, shuffle, toast, t, esc, drawStreak,
+      reward: (reward) => showReward(reward, null, null), fresh: newMe,
+      expired: async () => { await endSession(); stack.length = 0; loginScreen(); },
+      lastLesson: () => (([...(place.paths.wk || [])].reverse().find((item) => item.view === "wkLesson") || {}).params),
+    });
+  }
   start();
 })();

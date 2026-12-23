@@ -1274,4 +1274,8 @@ window.DEUS_I18N = {
   nat_row: ["A new version is ready", "Eine neue Version ist da", "Готова новая версия", "Yangi versiya tayyor"],
   nat_row_sub: ["Usually there is nothing to do: new things arrive by themselves. This version has to be downloaded.", "Normalerweise musst du nichts tun: Neues kommt von selbst. Diese Version musst du herunterladen.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
   nat_hint: ["A new version of the app is ready", "Eine neue Version der App ist da", "Готова новая версия приложения", "Ilovaning yangi versiyasi tayyor"],
+
+  // ---- lane B: the app without internet (offline.js)
+  off_kept: ["Saved on this phone. It counts as soon as there is internet.", "Auf dem Handy gespeichert. Es zählt, sobald du wieder Internet hast.", "Сохранено на телефоне. Засчитаем, когда появится интернет.", "Telefonda saqlandi. Internet paydo bo'lganda hisoblaymiz."],
+  off_sent: ["It has arrived and counts.", "Angekommen und gezählt.", "Отправлено и засчитано.", "Yuborildi va hisoblandi."],
 };
