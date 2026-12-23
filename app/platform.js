@@ -94,6 +94,8 @@
   const platform = {
     inTelegram,
     nativeApp,
+    /** The Android app's own version, "1.0.12"; "" everywhere else. Builds from before 2026-12-23 only say "1". */
+    shellVersion: nativeApp ? (/DEUSLernenApp\/(\S+)/.exec(navigator.userAgent) || [])[1] || "1" : "",
     atLeast,
     /** "ios", "android", "tdesktop", "macos", "web" ... inside Telegram; "" outside. */
     name: inTelegram ? tg.platform || "" : "",
@@ -134,8 +136,9 @@
       if (inTelegram) quiet(() => tg.onEvent("themeChanged", handler));
       else quiet(() => window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", handler));
     },
-    /** The colour of Telegram's header and background; outside, the browser's theme-color. */
-    setColors(color) {
+    /** The colour of Telegram's header and background; outside, the browser's theme-color. `fixed`: light or dark was
+     *  chosen in the app, so the Android app starts in it whatever the phone says. */
+    setColors(color, fixed) {
       if (inTelegram) { quiet(() => { tg.setHeaderColor(color); tg.setBackgroundColor(color); }); return; }
       let meta = document.querySelector('meta[name="theme-color"]');
       if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
@@ -150,7 +153,7 @@
         if (call && call.catch) call.catch(() => {});
       });
       // ... and the colour behind the page, kept for the next start (no cream flash in the dark theme; 0.1.6)
-      nativeCall("setBackground", { color: String(color).trim() });
+      nativeCall("setBackground", { color: String(color).trim(), fixed: Boolean(fixed) });
     },
 
     /** Telegram's own back button. `available` false: the app shows its own (#back). */
@@ -162,11 +165,13 @@
       /** The Android app's back button (its MainActivity sends "deusback"): `handler` returns false when there is
        *  nowhere left to go back to - then the app goes to the background, like any Android app. */
       onAndroid(handler) {
-        if (nativeApp) window.addEventListener("deusback", () => { if (!handler()) platform.toBackground(); });
+        if (nativeApp) window.addEventListener("deusback", () => { if (platform.covered || !handler()) platform.toBackground(); });
       },
     },
     /** The Android app to the background (the home screen); nothing elsewhere. */
     toBackground() { nativeCall("toBackground", {}); },
+    /** A full page of native.js lies over the app («time for the new version»): back leaves the app. */
+    covered: false,
 
     /** Full screen on phones (Bot API 8.0): Telegram's header goes away. */
     fullscreen: {
@@ -232,6 +237,20 @@
       read: () => navigator.clipboard.readText(),
     },
 
+    // ---- only in the Android app (its DeusScreen plugin); nothing elsewhere
+    /** The page has drawn something: the launch screen can go (native.js). */
+    shellReady() { nativeCall("ready", {}); },
+    /** The screen stays on (a talk is being recorded) or may go dark again. */
+    keepAwake(on) { nativeCall("awake", { on: Boolean(on) }); },
+    /** The app's page in the phone's settings: where a refused microphone is allowed again. */
+    phoneSettings() { return nativeCall("settings", {}); },
+    /** A second copy of something that must not get lost (finished exercises), written to the phone at once: the WebView
+     *  writes localStorage seconds later, so an app closed right after an exercise would forget it. "" removes it. */
+    keep(key, value) { nativeCall("keep", { key, value: value || null }); },
+    kept: (key) => (nativeApp ? nativeAsk("kept", { key }).then((answer) => (answer && answer.value) || "").catch(() => "") : Promise.resolve("")),
+    /** A link to a section or a shortcut of the icon, tapped while the app is open: `handler(name)`. */
+    onOpen(handler) { if (nativeApp) window.addEventListener("deusopen", (event) => handler(event.open)); },
+
     // ---- questions and payments
     /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */
     confirm(text, then) {
@@ -244,6 +263,19 @@
       if (!has("openInvoice")) return false;
       tg.openInvoice(link, done);
       return true;
+    },
+    /** Puts a text on the clipboard; true when it is there. An old WebView refuses navigator.clipboard: a selected field does it. */
+    async copy(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* the old way, then */ }
+      const box = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";   // 16px: an iPhone doesn't zoom in on it
+      document.body.appendChild(box);
+      box.select();
+      box.setSelectionRange(0, text.length);   // an older iPhone selects nothing in a read-only field otherwise
+      let there = false;
+      try { there = document.execCommand("copy"); } catch (e) { /* no clipboard here */ }
+      box.remove();
+      return there;
     },
     /** Save a file. True when it was handed over (Telegram's download, 8.0, needs https; a browser's
      *  download link); false when neither works - the caller sends it into the chat instead.
@@ -308,4 +340,5 @@
   }
 
   window.DEUS_PLATFORM = platform;
+  if (nativeApp) document.head.appendChild(Object.assign(document.createElement("script"), { src: "native.js?v=1" }));
 })();

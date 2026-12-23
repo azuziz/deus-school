@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- long press on the icon (xml/shortcuts.xml) -->
+    <string name="go_verbs">Verben</string>
+    <string name="go_progress">Fortschritt</string>
+    <!-- a phone without a WebView (layout/no_webview.xml) -->
+    <string name="webview_head">Ein Teil von Android fehlt</string>
+    <string name="webview_body">DEUS Lernen läuft auf dem Android-Baustein «Android System WebView», und der fehlt auf diesem Handy oder ist ausgeschaltet. Er ist kostenlos. Dein Fortschritt ist gespeichert.</string>
+    <string name="webview_get">Installieren</string>
+</resources>

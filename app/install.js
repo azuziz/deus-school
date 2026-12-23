@@ -97,15 +97,7 @@
   let copied = false, stuck = false;
   async function copy() {
     haptic("tap");
-    try { await navigator.clipboard.writeText(link); copied = true; } catch (e) {   // an older built-in browser
-      const field = Object.assign(document.createElement("textarea"), { value: link, readOnly: true });
-      field.style.cssText = "position: fixed; top: 0; opacity: 0; font-size: 16px";
-      document.body.appendChild(field);
-      field.select();
-      field.setSelectionRange(0, link.length);
-      try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
-      field.remove();
-    }
+    copied = await P.copy(link);
     if (copied) { again(); clearTimeout(timer); timer = setTimeout(() => { copied = false; if (view.querySelector(".ip-out")) again(); }, 4000); }
   }
   const outside = () => ({

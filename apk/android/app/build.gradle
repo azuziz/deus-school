@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+// The one address the app opens (the students' build gets another path there from the workflow): links to it open the app.
+def shell = new groovy.json.JsonSlurper().parse(file('../../capacitor.config.json')).server
+def appPath = shell.appStartPath
+
 android {
     namespace = "com.deusschool.lernen"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -10,6 +14,7 @@ android {
         // The build workflow (deus-school .github/workflows/apk.yml) numbers each build: run 17 -> 17, "0.1.17".
         versionCode Integer.parseInt(System.getenv("DEUS_VERSION_CODE") ?: "1")
         versionName System.getenv("DEUS_VERSION_NAME") ?: "0.1-dev"
+        manifestPlaceholders = [appHost: new URI(shell.url).host, appPath: appPath, appPathShort: appPath.replaceAll('/$', '')]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

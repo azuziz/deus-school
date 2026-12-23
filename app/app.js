@@ -137,6 +137,16 @@
   function outboxWrite(list) {
     outboxMemory = list;
     try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(list)); } catch (e) { /* private mode: kept in memory */ }
+    P.keep(OUTBOX_KEY, list.length ? JSON.stringify(list) : "");   // the Android app's own copy
+  }
+
+  /** At the start of the Android app: what only its own copy still knows comes back (the bot counts an id once). */
+  async function outboxRestore() {
+    let kept = [];
+    try { kept = JSON.parse((await P.kept(OUTBOX_KEY)) || "[]"); } catch (e) { return; }
+    const here = outboxRead(), known = new Set(here.map((item) => item.body && item.body.rid));
+    const lost = Array.isArray(kept) ? kept.filter((item) => item && item.body && item.body.rid && !known.has(item.body.rid)) : [];
+    if (lost.length) outboxWrite([...lost, ...here].sort((a, b) => (a.body ? a.body.at : 0) - (b.body ? b.body.at : 0)));
   }
 
   const outboxDrop = (rid) => outboxWrite(outboxRead().filter((item) => !item.body || item.body.rid !== rid));
@@ -583,16 +593,18 @@
   // its line, instead of breaking in the middle of the word (a big font setting on Android makes this happen
   // with shorter words too). It scales by `zoom`, so it works the same whatever size the screen's CSS gives it;
   // a word that doesn't fit even at 60 % still breaks as before. Runs whenever the screen's content changes.
-  const FIT_WORDS = ".card-word, .typing-word, .card-de, .fam-show-de, .wkx-face b";
+  const FIT_WORDS = ".card-word, .typing-word, .card-de, .fam-show-de, .wkx-face b, .hl-name b";
   function fitWords() {
     for (const node of view.querySelectorAll(FIT_WORDS)) {
       node.style.zoom = "";
       const box = node.parentElement, css = getComputedStyle(box);
-      const room = box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      let room = box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      if (node.matches(".hl-name b")) room -= 30;   // the arrow next to the name of the level
       if (!node.clientWidth || room <= 0) continue;
       node.style.overflowWrap = "normal";   // unbroken, the longest word sets the width (the card grows with it)
-      let k = 1;
-      while (node.getBoundingClientRect().width > room + 1 && k > 0.62) { k -= 0.05; node.style.zoom = k.toFixed(2); }
+      // measured before zooming: until Chrome 128 (and in Safari) a zoomed element tells its width in its own, zoomed pixels
+      const wide = node.getBoundingClientRect().width;
+      if (wide > room + 1) node.style.zoom = Math.max(0.6, Math.floor((20 * room) / wide) / 20).toFixed(2);
       node.style.overflowWrap = "";
     }
   }
@@ -2760,7 +2772,7 @@
         </section>`).join("")}`;
       handlers = {
         copy: async (d) => {
-          try { await navigator.clipboard.writeText(d.text); toast(t("rm_copied")); haptic("tap"); } catch (e) { /* no clipboard here */ }
+          if (await P.copy(d.text)) { toast(t("rm_copied")); haptic("tap"); }
         },
       };
     });
@@ -3097,9 +3109,11 @@
       rec.node.connect(rec.ctx.destination);   // silent: nothing is written to the output
       rec.on = true;
       rec.began = Date.now();
+      P.keepAwake(true);   // nobody touches the phone while speaking: a dark screen would end the recording
     };
     rec.seconds = () => rec.samples / REC_RATE;
     rec.release = () => {
+      if (rec.on) P.keepAwake(false);
       rec.on = false;
       try { if (rec.node) rec.node.disconnect(); if (rec.source) rec.source.disconnect(); } catch (error) { /* gone already */ }
       if (rec.stream) rec.stream.getTracks().forEach((track) => track.stop());
@@ -3366,7 +3380,7 @@
         <p class="fine">* ${esc(t("premium_som_note"))}</p>`;
       handlers = {
         write: writeToTeacher,
-        copy: async () => { try { await navigator.clipboard.writeText(data.card); toast(t("rm_copied")); haptic("tap"); } catch (e) { /* no clipboard */ } },
+        copy: async () => { if (await P.copy(data.card)) { toast(t("rm_copied")); haptic("tap"); } },
         sent: async (d, node) => {
           node.disabled = true;
           try {
@@ -5038,18 +5052,21 @@
       const sending = Boolean(entry.recSending);
       const take = entry.recTake;
       const elapsed = on ? (Date.now() - rec.began) / 1000 : 0;
-      const status = entry.recError ? t("spr_rec_nomic") : sending ? t("spr_rec_sending") : take ? t("spr_rec_send_fail")
+      const status = entry.recError ? t(entry.recDenied ? "nat_mic_no" : "spr_rec_nomic") : sending ? t("spr_rec_sending") : take ? t("spr_rec_send_fail")
         : on ? t(session.strict ? "spr_rec_on_strict" : "spr_rec_on", { m: mmss(allowed) })
         : t(session.strict ? "spr_rec_strict" : "spr_rec_free", { n: session.info.minutes, m: mmss(allowed) });
       view.innerHTML = `
-        <div class="spr-rec ${elapsed > allowed ? "over" : ""} ${on ? "on" : ""}" id="sprRec">
+        <div class="spr-rec ${elapsed > allowed ? "over" : ""} ${on ? "on" : ""} ${entry.recError ? "err" : ""}" id="sprRec">
           <small>${on ? "🔴" : "🎙"} ${esc(session.topic.title)}</small>
           <b id="sprClock">${mmss(elapsed)}</b>
           <span class="spr-rec-of">/ ${mmss(allowed)}</span>
           ${on ? `<span class="spr-level"><i id="sprLevel"></i></span>` : ""}
           <p id="sprRecNote">${esc(status)}</p>
         </div>
-        ${entry.recError ? `<button class="btn" data-act="chat">${esc(t("spr_rec_to_chat"))}</button>`
+        ${entry.recError && entry.recDenied ? `<button class="btn" data-act="phone">${esc(t("nat_mic_open"))}</button>
+            <button class="btn ghost" data-act="go">● ${esc(t("spr_rec_start"))}</button>
+            <button class="link-btn" type="button" data-act="chat">${esc(t("spr_rec_in_chat"))}</button>`
+          : entry.recError ? `<button class="btn" data-act="chat">${esc(t("spr_rec_to_chat"))}</button>`
           : sending ? "" : take ? `<button class="btn" data-act="resend">${esc(t("spr_rec_resend"))}</button>`
           : on ? `<button class="btn bad" data-act="stop">■ ${esc(t("spr_rec_stop"))}</button>`
           : `<button class="btn" data-act="go">● ${esc(t("spr_rec_start"))}</button>`}
@@ -5059,12 +5076,13 @@
         ${on || sending || take || entry.recError ? "" : `<button class="link-btn" type="button" data-act="chat">${esc(t("spr_rec_in_chat"))}</button>`}
         ${sending ? "" : `<button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`}`;
     };
-    const fail = () => {
+    const fail = (error) => {
       if (entry.rec) entry.rec.release();
       entry.rec = null;
       entry.recError = true;
+      entry.recDenied = Boolean(P.nativeApp && error && error.name === "NotAllowedError");   // «don't allow» was tapped
       haptic("error");
-      if (current() === entry) draw();
+      if (current() === entry) { draw(); if (entry.recDenied) window.scrollTo(0, 0); }   // what to do is written at the top
     };
     const begin = async () => {
       entry.recGo = false;
@@ -5073,7 +5091,7 @@
       try {
         await entry.rec.start();
       } catch (error) {
-        fail();
+        fail(error);
         return;
       }
       haptic("success");
@@ -5108,6 +5126,7 @@
     };
     draw();
     handlers = {
+      phone: () => { haptic("tap"); P.phoneSettings(); },
       go: () => begin(),
       stop: () => confirmThen(t("spr_rec_stop_q"), send),
       resend: () => send(),
@@ -5323,10 +5342,12 @@
     title(t("settings"));
     const me = state.me, s = me.settings || { nudge: true, nudge_time: "" };
     const segment = (act, items, on) => `<div class="segment ${act}">${items.map(([code, label]) => `<button class="${code === on ? "on" : ""}" data-act="${act}" data-code="${code}">${esc(label)}</button>`).join("")}</div>`;
+    const shell = window.DEUS_NATIVE && window.DEUS_NATIVE.settingsRow();   // the Android app: a new version is ready
     view.innerHTML = `
+      ${shell ? `<div class="list">${row("shell", {}, shell.title, shell.sub)}</div>` : ""}
       <h3 class="section">${esc(t("set_design"))}</h3>
       ${segment("theme", [["auto", t("theme_auto")], ["light", t("theme_light")], ["dark", t("theme_dark")]], themeChoice)}
-      <p class="fine">${esc(t(IN_TELEGRAM ? "theme_note" : "ip_theme_note"))}</p>
+      <p class="fine">${esc(t(IN_TELEGRAM ? "theme_note" : "nat_theme"))}</p>
       ${canFullscreen ? `<div class="list">
         <button class="row" type="button" data-act="full">
           <span class="row-text"><b>⛶ ${esc(t("fs_row"))}</b><small>${esc(t("fs_note"))}</small></span>
@@ -5385,6 +5406,7 @@
         show();
       },
       notify: () => go("notify"),
+      shell: () => shell.open(),
       home: () => { if (IN_TELEGRAM) go("homescreen"); else { haptic("tap"); location.href = "get/"; } },   // outside Telegram «Get the app» knows the way for this phone
       full: () => { setFullscreen(fullChoice === "on" ? "off" : "on"); haptic("tap"); show(); },
       fb: () => go("fb", { from: "settings" }),
@@ -5479,7 +5501,7 @@
     const auto = P.dark();
     const dark = themeChoice === "dark" || (themeChoice === "auto" && auto);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+    P.setColors(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(), themeChoice !== "auto");
   }
 
   // ---- Logging in outside Telegram (docs/app_plan/ROADMAP.md steps 10-11; the bot's app_login.py). There is no
@@ -5858,6 +5880,22 @@
     });
   }
 
+  /** Where a link, a bot button or a shortcut of the Android icon leads (?open=wk): the screens from the home screen
+   *  to there, a section where it was left; null for a name nobody knows. */
+  function openPath(name) {
+    const to = (view) => ({ view, params: {} });
+    if (name === "progress") return [to("progress")];
+    if (name === "club" || name === "spr") return [to("home"), to(name)];
+    if (name === "wk" || name === "verbs") { const kept = keptPath(place.paths[name]); return [to("home"), ...(kept.length ? kept : [to(name)])]; }
+    const course = COURSES.find((item) => item.id === name && item.views[name]);
+    return course ? [to("home"), ...(name === "lid" ? [to("courses")] : []), to(name)] : null;
+  }
+  P.onOpen((name) => {
+    if (!state.me || !stack.length || current().view === "about" || stack.some((item) => item.view === name)) return;   // there already: stay
+    const path = openPath(name);
+    if (path) { stack.length = 0; stack.push(...path); show(); }
+  });
+
   async function start() {
     const guess = P.language();
     setLanguage(guess);
@@ -5889,6 +5927,7 @@
       again.hidden = false;
       again.addEventListener("click", () => { haptic("tap"); location.reload(); });
     }, LOAD_GIVE_UP);
+    if (P.nativeApp) await outboxRestore();
     const saved = readPlace(); // read while the bot answers
     const savedTiles = readTiles();
     try {
@@ -5920,13 +5959,9 @@
     stack.length = 0;
     // The first start: three short questions (name, level, goal) before anything else.
     // Where to open: t.me/<bot>?startapp=club, or a bot button's own address (…/app/?open=classes).
-    const opened = P.startParam() || new URLSearchParams(location.search).get("open");
-    const course = COURSES.find((item) => item.id === opened && item.views[opened]);
+    const opened = openPath(P.startParam() || new URLSearchParams(location.search).get("open"));
     if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
-    else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
-    else if (opened === "lid" && course) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
-    else if (opened === "spr") stack.push({ view: "home", params: {} }, { view: "spr", params: {} });
-    else if (course) stack.push({ view: "home", params: {} }, { view: course.id, params: {} });
+    else if (opened) stack.push(...opened);
     else stack.push({ view: "home", params: {} }, ...keptPath(place.open));
     show();
     // Results that couldn't be sent last time (no connection) go now; the screens catch up after.

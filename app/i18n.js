@@ -1229,7 +1229,6 @@ window.DEUS_I18N = {
   ip_paste_no: ["That didn't work. Just type the six digits.", "Das hat nicht geklappt. Tippe die sechs Ziffern einfach ein.", "Вставить не вышло. Просто набери шесть цифр.", "Qo'yib bo'lmadi. Olti raqamni o'zingiz yozing."],
   ip_tg_stuck: ["Telegram didn't open? Tap here", "Telegram ging nicht auf? Tippe hier", "Telegram не открылся? Нажми сюда", "Telegram ochilmadimi? Shu yerni bosing"],
   ip_save: ["Save the picture", "Bild sichern", "Сохранить картинку", "Rasmni saqlash"],
-  ip_theme_note: ["Auto looks like your phone.", "Auto sieht aus wie dein Handy.", "«Авто» — как на твоём телефоне.", "«Avto» — telefoningizdagidek."],
   ip_name_note: ["Your name runs across the test, so nobody passes it around.", "Dein Name läuft über den Test, damit ihn niemand weitergibt.", "Твоё имя видно на тесте, чтобы его никто не пересылал.", "Testda ismingiz ko'rinib turadi — uni hech kim tarqatmasin deb."],
   ip_stay_note: ["This browser is then your device for DEUS Lernen.", "Dann ist dieser Browser dein Gerät für DEUS Lernen.", "Тогда твоё устройство для DEUS Lernen — этот браузер.", "Unda DEUS Lernen uchun qurilmangiz — shu brauzer."],
   ip_stay: ["Stay in the browser", "Im Browser bleiben", "Остаться в браузере", "Brauzerda qolish"],
@@ -1263,4 +1262,16 @@ window.DEUS_I18N = {
   ip_back_h: ["Is the icon on your Home Screen?", "Ist das Symbol auf deinem Home-Bildschirm?", "Иконка уже на экране «Домой»?", "Belgi ekraningizda bormi?"],
   ip_back_b: ["Close Safari and open DEUS Lernen from there. You log in only once.", "Schließ Safari und öffne DEUS Lernen von dort. Anmelden musst du dich nur einmal.", "Закрой Safari и открой DEUS Lernen оттуда. Войти нужно только один раз.", "Safari'ni yopib, DEUS Lernen'ni o'sha yerdan oching. Faqat bir marta kirasiz."],
   ip_again: ["Show the steps again", "Schritte noch einmal zeigen", "Показать шаги ещё раз", "Qadamlarni yana ko'rsatish"],
+
+  // ---- lane D: the Android app (native.js, the refused microphone in DEUS Sprechen)
+  nat_mic_no: ["Your phone doesn't let DEUS Lernen use the microphone. Open the settings, tap “Permissions”, then “Microphone”, and allow it. Then start the recording again.", "Dein Handy lässt DEUS Lernen nicht ans Mikrofon. Öffne die Einstellungen, tippe auf «Berechtigungen», dann auf «Mikrofon», und erlaube es. Starte danach die Aufnahme noch einmal.", "Телефон не пускает DEUS Lernen к микрофону. Открой настройки, нажми «Разрешения», потом «Микрофон» и разреши его. После этого начни запись ещё раз.", "Telefoningiz DEUS Lernen'ga mikrofondan foydalanishga ruxsat bermayapti. Sozlamalarni oching, «Ruxsatlar», keyin «Mikrofon»ni bosing va ruxsat bering. Shundan so'ng yozishni qaytadan boshlang."],
+  nat_mic_open: ["Open the settings", "Einstellungen öffnen", "Открыть настройки", "Sozlamalarni ochish"],
+  nat_theme: ["Auto looks like the rest of your phone.", "Auto sieht aus wie dein Handy.", "«Авто» — как на всём телефоне.", "«Avto» — telefoningizdagidek."],
+  nat_must_h: ["Time for the new version", "Zeit für die neue Version", "Пора обновить приложение", "Ilovani yangilash vaqti keldi"],
+  nat_must_b: ["This version of DEUS Lernen is too old to go on. The new one takes a minute, and all your progress stays.", "Diese Version von DEUS Lernen ist zu alt, um weiterzumachen. Die neue dauert eine Minute, und dein ganzer Fortschritt bleibt.", "Эта версия DEUS Lernen слишком старая и дальше не работает. Новая ставится за минуту, а весь твой прогресс останется.", "DEUS Lernen'ning bu versiyasi juda eski va endi ishlamaydi. Yangisini o'rnatish bir daqiqa oladi, barcha natijalaringiz saqlanib qoladi."],
+  nat_get: ["Get the new version", "Neue Version holen", "Скачать новую версию", "Yangi versiyani yuklab olish"],
+  nat_how: ["Install it over this one – don't delete the old app first.", "Installiere sie über diese hier – lösche die alte App nicht vorher.", "Установи её поверх этой — старую удалять не нужно.", "Uni shuning ustiga o'rnating — eskisini o'chirish shart emas."],
+  nat_row: ["A new version is ready", "Eine neue Version ist da", "Готова новая версия", "Yangi versiya tayyor"],
+  nat_row_sub: ["Usually there is nothing to do: news come by themselves. This one is a download.", "Normalerweise ist nichts zu tun: Neues kommt von selbst. Diese hier musst du laden.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
+  nat_hint: ["A new version of the app is ready", "Eine neue Version der App ist da", "Готова новая версия приложения", "Ilovaning yangi versiyasi tayyor"],
 };
