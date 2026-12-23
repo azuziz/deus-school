@@ -255,13 +255,15 @@ function handle(request, response) {
   });
 }
 
-const secure = option("cert", "") && option("key", "");   // https with your own certificate: the app under its real address in a simulator
-const server = secure
-  ? https.createServer({ cert: fs.readFileSync(option("cert")), key: fs.readFileSync(option("key")) }, handle)
-  : http.createServer(handle);
-server.on("error", (error) => { console.error(`The stand-in can't start: ${error.message}`); process.exit(1); });
-server.listen(PORT, HOST, () => {
-  const at = `${secure ? "https" : "http"}://localhost:${PORT}`;
+// https with your own certificate (--cert, --key): the app under its real address in a simulator. With --secure PORT it
+// comes next to the plain address, from the same student (--port stays http), without it --port itself is https.
+const paper = option("cert", "") && option("key", "") ? { cert: fs.readFileSync(option("cert")), key: fs.readFileSync(option("key")) } : null;
+const SECURE = Number(option("secure", 0));
+const fail = (error) => { console.error(`The stand-in can't start: ${error.message}`); process.exit(1); };
+const plain = !paper || SECURE;
+(plain ? http.createServer(handle) : https.createServer(paper, handle)).on("error", fail).listen(PORT, HOST, () => {
+  const at = `${plain ? "http" : "https"}://localhost:${PORT}`;
   console.log(`DEUS Lernen with a stand-in for the bot: ${at}/app/   (the log-in screen: ${at}/app/?login, code 123456)`);
 });
+if (paper && SECURE) https.createServer(paper, handle).on("error", fail).listen(SECURE, HOST, () => console.log(`... and with your certificate on port ${SECURE}`));
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(0));

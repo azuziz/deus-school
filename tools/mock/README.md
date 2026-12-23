@@ -42,7 +42,7 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
 The same as options at the start: `--answer slow --seconds 8 --for start --login closed`, and also `--port 8793`,
 `--host 127.0.0.1`, `--who student|guest|new|teacher` (for the page without a login), `--lang ru|uz|de|en`,
 `--app DIR` (another copy of `app/`), `--hermetic` (leaves out fonts and scripts from other sites),
-`--cert FILE --key FILE` (https), `--quiet`.
+`--cert FILE --key FILE` (https instead of http; with `--secure 443` next to it), `--quiet`.
 
 ## From an emulator or a simulator
 - iPhone simulator: it uses the Mac's network, `http://localhost:8793/...` just works.
