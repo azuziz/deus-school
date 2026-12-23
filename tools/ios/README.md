@@ -21,7 +21,7 @@ wasn't in the last run keeps its older pictures (the page says from when they ar
     git show origin/ios-shots:lane-ios/large-en/overview.jpg > overview.jpg              # all pictures on one sheet
 
 `log/` next to the pictures has the test's own log, and `*.tree.txt`: what the phone calls the things on the screen. `mock.log` is what the
-app asked the stand-in; after `mock("watch=on")` also what reached the page (`[page] …`: taps, focus, clipboard, how long it stood still).
+app asked the stand-in, and when the phone fetched the icon and the launch pictures (`[file] …`); after `mock("watch=on")` also what reached the page (`[page] …`: taps, focus, clipboard, how long it stood still).
 
 | File | |
 |---|---|
@@ -31,7 +31,7 @@ app asked the stand-in; after `mock("watch=on")` also what reached the page (`[p
 | `certificate.sh` | a throwaway certificate for deus-school.com that only these simulators trust |
 | `texts.mjs` | the app's texts in the phone's language, so that a changed text needs no change in a walk |
 | `shell.sh` | builds the native app (`apk/ios`) for the simulator; every step has a time limit, so that a hanging one can't keep a Mac for an hour |
-| `Shots/HomeScreen.swift` | Safari, Share, «Add to Home Screen», the icon, the login behind it, closed and opened again, dark, large text |
+| `Shots/HomeScreen.swift` | Safari, Share, «Add to Home Screen», the icon (is it ours?), the login behind it, closed and opened again, dark, large text, the first seconds after a tap on the icon |
 | `Shots/Guide.swift` | the guide onto the Home Screen: its steps, the other ways, «Stay in the browser» |
 | `Shots/Paste.swift` | «Paste the code» in Safari, in the ways a student may come to it |
 | `Shots/SafariWalk.swift` | the guide, the login and home in Safari itself; `app/get/` |
