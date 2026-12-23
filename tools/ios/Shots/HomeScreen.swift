@@ -177,6 +177,23 @@ final class HomeScreen: Look {
         hand("text?large")
     }
 
+    /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app. By day, then twice on a
+    /// dark phone: does iOS take the dark launch picture at once, from the second time on, or never?
+    func test3_LaunchPictures() {
+        for (name, night) in [("start-1-day", false), ("start-2-night", true), ("start-3-night-again", true), ("start-4-day-again", false)] {
+            if night { dark() } else { light() }
+            icon.terminate()
+            home()
+            guard iconOnHomeScreen.waitForExistence(timeout: 10) else { lost("icon", in: springboard); return XCTFail("no DEUS icon on the Home Screen") }
+            for _ in 0..<3 where !iconOnHomeScreen.isHittable { springboard.swipeLeft(); pause(0.8) }
+            hand("burst?\(name)")
+            press(iconOnHomeScreen)
+            see("tab_progress", in: icon, 40)
+            pause(3)
+        }
+        light()
+    }
+
     /// What the app behind the icon can do, and what app/platform.js thinks it is running in (tools/mock/phone.html).
     func test2_WhatTheIconAppCanDo() {
         mock("page=phone")

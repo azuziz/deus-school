@@ -7,6 +7,7 @@
 #   APP_REF=lane/iphone   looks at the website of another branch instead of this one's
 #   AFTER="command"       runs after each group of walks (the workflow puts the pictures online then)
 #   WITHOUT_NATIVE=1      only the website, not the native app
+#   WALKS="Guide Shell"   only these walks (the classes in Shots/), not all of them
 #   BUILT=folder          keeps the built tests and the built native app there; what is already in it isn't built again
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -63,6 +64,7 @@ native_app() {
   elif [ -d apk/ios/App ]; then
     echo "::error::the native app does not build"; FAILED=1
     grep -E "error:" "$RAW/shell-build.log" | sort -u | head -40; tail -15 "$RAW/shell-build.log"
+    results   # its log goes online too
   fi
 }
 
@@ -111,10 +113,15 @@ one_iphone() {   # size language
   node tools/ios/hand.mjs "$ID" "$OUT" $PAPER > "$OUT/hand.log" 2>&1 & local hand=$!; KILL="$KILL $hand"
   done_
 
-  walk home HomeScreen   # first: nobody has been in this Safari yet, like a new student's
+  wanted() { [ -z "${WALKS:-}" ] || [[ " $WALKS " == *" $1 "* ]]; }
+  wanted HomeScreen && walk home HomeScreen   # first: nobody has been in this Safari yet, like a new student's
+  wanted Shell || NATIVE=no
   build_native_app
-  local others; others=$(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen")
-  walk web $others
+  local others="" name
+  for name in $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen"); do
+    wanted "$name" && others="$others $name"
+  done
+  [ -n "$others" ] && walk web $others
   native_app
   if [ "$NATIVE" = yes ]; then
     xcrun simctl install "$ID" "$BUILT/native/App.app"
