@@ -63,10 +63,15 @@
   // up to Android 9 the page runs in Chrome, from 10 on in the WebView: that is the one to update in Google Play
   function update() { location.href = "https://play.google.com/store/apps/details?id=" + (android && android < 10 ? "com.android.chrome" : "com.google.android.webview"); }
   again.addEventListener("click", old ? update : go);
-  if (!old) window.addEventListener("online", go);
-  window.addEventListener("deusback", function () {   // the back button here: out to the home screen
-    try { window.Capacitor.Plugins.DeusScreen.toBackground(); } catch (e) { /* nothing to do */ }
-  });
+  if (!old) {
+    window.addEventListener("online", go);
+    // the phone may think it is online all the time (a weak signal, a Wi-Fi without internet): ask the site now and then
+    setInterval(function () {
+      if (document.hidden || document.body.classList.contains("busy")) return;
+      fetch(APP + "shell.json", { mode: "no-cors", cache: "no-store" }).then(go, function () { /* not yet */ });
+    }, 4000);
+  }
+  // the back button leaves the app here (MainActivity)
   
 </script>
 </body>

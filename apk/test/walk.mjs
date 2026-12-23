@@ -45,7 +45,6 @@ async function atHome({ fresh = true } = {}) {
 /** As a student does it: the button opens Telegram (the stand-in of the test build), back to the app, the code. */
 async function logIn() {
   if (await page.eval(`Boolean(document.querySelector('[data-act="ask"]'))`)) {
-    await telegram(true);
     await page.tap('[data-act="ask"]');
     await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
     await phone.back();
@@ -55,8 +54,11 @@ async function logIn() {
   await phone.type(bot.code);
   await page.waitFor(".tiles", { timeout: 20000 });
 }
-/** The stand-in for the Telegram app (certs.sh) installed or not. */
-const telegram = (there) => phone.shell(`pm ${there ? "enable" : "disable"} ${APP}/.TelegramStandIn`);
+/** The stand-in for the Telegram app (certs.sh) there or not. Android closes the app when this changes. */
+async function telegram(there) {
+  await phone.shell(`pm ${there ? "enable" : "disable"} ${APP}/.TelegramStandIn`);
+  await sleep(800);
+}
 /** Back in the app, and still the same page: nothing was loaded again. */
 async function comeBack() {
   await phone.open();
@@ -98,9 +100,12 @@ async function coldStart(label, dark) {
 step("start", "First start: the log-in screen", async () => {
   await phone.kill();
   await phone.shell(`pm clear ${APP}`);
+  await telegram(true);
   const said = await phone.open();
-  page = await phone.page();
-  await page.waitFor('[data-act="ask"]', { timeout: 40000 });
+  await until("the log-in screen", async () => {   // Android may have started a moment before its network
+    if (!page || page.closed || !(await page.eval("location.host")).includes("deus-school.com")) page = await phone.page("", { timeout: 4000 });
+    return page.eval(`Boolean(document.querySelector('[data-act="ask"]'))`);
+  }, { timeout: 60000 });
   await sleep(900);
   await phone.shot("01-login");
   const words = await page.text("h1");
@@ -111,7 +116,6 @@ step("start", "First start: the log-in screen", async () => {
 });
 
 step("login", "«Log in with Telegram» opens Telegram, the code logs in", async () => {
-  await telegram(true);
   await page.tap('[data-act="ask"]');
   await until("Telegram", async () => /TelegramStandIn/.test((await phone.front()).activity), { timeout: 10000 });
   await sleep(500);
@@ -368,8 +372,17 @@ step("mic-refused", "Microphone, «don't allow»: the app says what to do, the b
   await phone.open();
   await sleep(700);
   await page.tap('[data-act="go"]');
-  await until("the recorder to run", recording, { timeout: 15000 });
-  return `«${said}», then the settings of the app, allowed there, and it records`;
+  let how = "and it records";
+  await until("the recorder to run", recording, { timeout: 15000 }).catch(async (error) => {
+    if (chrome > 100) throw error;   // the WebView of 2019 only notices after the next start of the app
+    await phone.kill();
+    await phone.open();
+    page = await phone.page();
+    await page.tap('[data-act="go"]');
+    await until("the recorder to run", recording, { timeout: 15000 });
+    how = `and this old WebView (${chrome}) records after the next start of the app`;
+  });
+  return `«${said}», then the settings of the app, allowed there, ${how}`;
 });
 
 step("mic", "Microphone: the phone asks at the first recording, after «allow» the talk is recorded and sent", async () => {
@@ -385,7 +398,7 @@ step("mic", "Microphone: the phone asks at the first recording, after «allow» 
   check(allow, `no «allow» in the question: ${words.join(" | ")}`);
   await phone.tap(allow.x, allow.y);
   await until("the recorder to run", recording, { timeout: 20000 });
-  const awake = async () => /KEEP_SCREEN_ON/.test(await phone.shell("dumpsys window | grep -E 'fl=.*KEEP_SCREEN_ON'", { quiet: true }));
+  const awake = async () => /KEEP_SCREEN_ON/.test(await phone.flags());
   const stays = await awake();
   await sleep(2500);
   await phone.shot("23-mic-recording");
@@ -405,7 +418,7 @@ step("mic", "Microphone: the phone asks at the first recording, after «allow» 
   check(talk.mp3 && talk.seconds >= 3, `what arrived: ${JSON.stringify(talk)}`);
   check(turned, "turning the phone stopped the recording");
   check(stays, "the screen may go dark while recording");
-  check(!(await awake()), "the screen still stays on after the recording");
+  check(!(await awake()), `the screen still stays on after the recording: ${await phone.flags()}`);
   return `«${words[0]}», clock at ${clock}, ${talk.seconds} s of mp3 (${Math.round(talk.bytes / 1024)} KB) arrived; goes on while the phone is turned, the screen stays on until the end, the buttons say «${dialog.text}»`;
 });
 
@@ -432,7 +445,6 @@ step("turned", "Turned sideways and in a small window: the same page, nothing cu
 });
 
 step("links", "Links: Telegram opens Telegram (or the browser), the website the browser, and the app stays as it was", async () => {
-  await telegram(true);
   await atHome();
   await page.eval(`window.__same = "yes"`);
   await page.tap("#tabs [data-tab=school]");
@@ -450,11 +462,15 @@ step("links", "Links: Telegram opens Telegram (or the browser), the website the 
   await phone.back();
   await comeBack();
   await telegram(false);
+  await atHome();
+  await page.eval(`window.__same = "yes"`);
+  await page.tap("#tabs [data-tab=school]");
   check((await go('[data-act="channel"]', "28-no-telegram")).app !== APP, "without Telegram nothing opens");
   await comeBack();
   check((await go('[data-act="site"][data-path="/results/"]', "29-website")).app !== APP, "a page of the website stays in the app");
   await comeBack();
   await telegram(true);
+  page = null;
   return `${opened.join("; ")}; Telegram got ${(/tg:\S+/.exec(link) || ["?"])[0]}`;
 });
 
@@ -494,7 +510,8 @@ step("shortcuts", "Long press on the icon: three sections in the phone's languag
     await sleep(1500);
     spot = await icon();
   }
-  check(spot, "the icon is nowhere to be found");
+  if (!spot) await phone.shot("30-no-icon");
+  check(spot, `the icon is nowhere to be found: ${(await phone.ui()).map((node) => node.desc || node.text).filter(Boolean).join(" | ").slice(0, 300)}`);
   await phone.press(spot.x, spot.y - 10, 1100);
   await sleep(1200);
   await phone.shot("30-shortcuts");
@@ -557,6 +574,99 @@ step("crash", "The page's own process dies: the app loads it again by itself", a
   return `«${before}» again`;
 });
 
+step("keyboard", "The keyboard: the field and its button stay in sight above it, «back» closes only the keyboard", async () => {
+  await phone.shell("settings put secure show_ime_with_hard_keyboard 1");
+  bot.judged = true;   // a talk has its feedback: the question to Sophie is written at the very bottom of the page
+  const said = [];
+  const above = async (label, field, act, text) => {
+    const room = () => page.eval(`Math.round(window.visualViewport.height)`);
+    const before = await room();
+    await page.tap(field);
+    await until("the phone's keyboard", phone.keyboard, { timeout: 12000 });
+    await phone.type(text.replace(/ /g, "%s"));
+    await sleep(900);
+    await phone.shot(label);
+    const after = await room(), out = await page.eval(`[...document.querySelectorAll(${JSON.stringify(`${field}, ${act}`)})].map((el) => { const r = el.getBoundingClientRect(), v = window.visualViewport; return { what: el.id || el.dataset.act, top: Math.round(r.top - v.offsetTop), bottom: Math.round(r.bottom - v.offsetTop) }; })`);
+    check(after < before - 150, `the page doesn't make room for the keyboard: ${before} > ${after}`);
+    for (const part of out) check(part.top >= 0 && part.bottom <= after + 1, `behind the keyboard: ${part.what} ${part.top}-${part.bottom} of ${after}`);
+    check((await page.eval(`document.querySelector(${JSON.stringify(field)}).value`)).includes(text.split(" ")[0]), "the typed text isn't in the field");
+    await phone.back();
+    await until("the keyboard to go", async () => !(await phone.keyboard()), { timeout: 8000 });
+    await sleep(600);
+    check(await page.eval(`Boolean(document.querySelector(${JSON.stringify(field)}))`), "«back» left the page as well");
+    check(Math.abs((await room()) - before) < 3, `the room doesn't come back: ${before} > ${await room()}`);
+    said.push(`${before} > ${after}`);
+  };
+  try {
+    await atHome();
+    await page.tap('[data-act="spr"]');
+    await page.tap('[data-act="talk"]');
+    await page.waitFor("#sprAsk");
+    await above("37-keyboard-question", "#sprAsk", '[data-act="ask"]', "Warum ein Beispiel");
+    await page.tap('[data-act="ask"]');
+    await until("Sophie's answer", () => page.eval(`document.querySelectorAll("#sprChat .chat-msg.sophie:not(.typing)").length === 2`), { timeout: 10000 });
+    await atHome({ fresh: false });
+    await page.tap('[data-act="fb"]');
+    await page.waitFor("#fbText");
+    await above("38-keyboard-feedback", "#fbText", '[data-act="send"]', "Alles gut");
+    return `both fields and their buttons above the keyboard (room ${said.join(", ")}), the question was answered`;
+  } finally {
+    bot.judged = false;
+    await phone.shell("settings put secure show_ime_with_hard_keyboard 0");
+  }
+});
+
+step("abilities", "Sound without a tap, copying, a picture into the gallery", async () => {
+  await atHome();
+  // half a second of silence as a wav, played by the page itself (the music in DEUS Familie, the words' sound)
+  const sound = await page.eval(`(() => { const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (at, text) => [...text].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)));
+    w(0, "RIFF"); b.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, "data"); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+    return new Audio(URL.createObjectURL(new Blob([b.buffer], { type: "audio/wav" }))).play().then(() => "plays", (error) => error.name); })()`);
+  await page.eval(`(() => { const b = document.createElement("button"); b.id = "tryCopy"; b.textContent = "copy"; b.style.cssText = "position:fixed;z-index:99;left:40px;right:40px;top:40%;height:80px"; b.onclick = () => navigator.clipboard.writeText("DEUS Lernen").then(() => { window.__copied = "copies"; }, (error) => { window.__copied = error.name; }); document.body.appendChild(b); })()`);
+  await page.tap("#tryCopy");
+  const copied = await until("an answer about copying", () => page.eval("window.__copied || null"), { timeout: 8000 }).catch(() => "no answer");
+  await page.eval(`document.getElementById("tryCopy").remove()`);
+  const saved = await savePicture();
+  check(sound === "plays", `sound without a tap: ${sound}`);
+  check(copied === "copies", `copying: ${copied}`);
+  return `sound ${sound}, ${copied}, ${saved}`;
+});
+/** The certificate's way out of the app: into the gallery (Android 10 and newer), else the phone's «share with …». */
+async function savePicture() {
+  const answer = await page.eval(`(() => { const c = document.createElement("canvas"); c.width = c.height = 40; c.getContext("2d").fillRect(0, 0, 40, 40);
+    return window.Capacitor.Plugins.DeusScreen.saveImage({ data: c.toDataURL("image/png").split(",")[1], name: "DEUS test.png" }).then((a) => JSON.stringify(a), (e) => "refused: " + e.message); })()`);
+  check(!/refused/.test(answer), `the picture: ${answer}`);
+  if (phone.sdk >= 29) {
+    const there = await phone.shell(`content query --uri content://media/external/images/media --projection _display_name:relative_path --where "_display_name LIKE 'DEUS test%'"`);
+    check(/DEUS Lernen/.test(there), `not in the gallery: ${there.slice(0, 120)}`);
+    return `the picture is in the gallery (${(/relative_path=([^,\n]*)/.exec(there) || [])[1]})`;
+  }
+  await until("«share with …»", async () => { const front = await phone.front(); return front.app && !/MainActivity/.test(front.activity); }, { timeout: 10000 });
+  await sleep(800);
+  await phone.shot("35-share");
+  await phone.back();
+  return "the phone offers to share the picture";
+}
+
+step("no-webview", "A phone without a WebView: a page that says what to do", async () => {
+  const packages = (await phone.shell("pm list packages")).split("\n").map((line) => line.replace("package:", "").trim()).filter((name) => /webview$/.test(name) || (phone.sdk < 29 && name === "com.android.chrome"));
+  for (const name of packages) await phone.shell(`pm disable ${name}`, { quiet: true });
+  await sleep(1500);
+  try {
+    await phone.kill();
+    await phone.open();
+    await sleep(2500);
+    const words = (await phone.ui()).filter((node) => node.pkg === APP).map((node) => node.text).filter(Boolean);
+    await phone.shot("36-no-webview");
+    check(words.length >= 3 && /WebView/.test(words.join(" ")), `on the screen: ${words.join(" | ").slice(0, 160) || "nothing"} (switched off: ${packages.join(", ")})`);
+    return `«${words[0]}», button «${words[words.length - 1]}»`;
+  } finally {
+    for (const name of packages) await phone.shell(`pm enable ${name}`, { quiet: true });
+    await sleep(2500);
+    page = null;
+  }
+});
+
 step("backup", "The backup doesn't take the login to another phone", async () => {
   await atHome();
   await phone.home();
@@ -608,17 +718,21 @@ step("old", "A WebView that is too old: a page that says what to do", async () =
   const said = (await page.text("body")).replace(/\s+/g, " ").trim(), out = await page.sticksOut();
   check(/WebView/.test(said), `the page says: ${said.slice(0, 120)}`);
   check(!out.length, `sticks out: ${out.join(" | ")}`);
+  const saved = phone.sdk < 29 ? await savePicture() : "";   // the share sheet of Android 9 and older can only be seen here
+  await sleep(800);
   await page.tap("#again");
   await until("the way to the update", async () => { const app = (await phone.front()).app; return app && app !== APP; }, { timeout: 10000 });
   await sleep(1500);
   await phone.shot("02-old-webview-update");
-  return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}`;
+  return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}${saved ? `; ${saved}` : ""}`;
 });
 
 // ------------------------------------------------------------------ the run
 async function install() {
   await phone.adb("install", "-r", "-g", args.apk).catch(() => phone.adb("install", "-r", args.apk));
   await phone.shell(`pm revoke ${APP} android.permission.RECORD_AUDIO`, { quiet: true });
+  await phone.fence();
+  await telegram(true);
 }
 
 const only = args.only.split(",").filter(Boolean);
@@ -629,15 +743,16 @@ phone.sdk = Number(await phone.prop("ro.build.version.sdk"));
 const about = { name: args.name, android: await phone.prop("ro.build.version.release"), sdk: phone.sdk, webview: "", language: "" };
 await phone.shell(`settings put global http_proxy 10.0.2.2:${world.proxyPort}`);
 await phone.adb("install", "-r", args.apk);
+await phone.fence();
 const provider = await phone.shell("dumpsys webviewupdate | grep -E 'Current WebView package'", { quiet: true });
-about.webview = (/\(([^)]+)\)/.exec(provider) || [])[1] || (await phone.shell("dumpsys package com.google.android.webview com.android.webview com.android.chrome | grep -m1 versionName", { quiet: true })).trim();
+about.webview = (/\(([^()]*\d[^()]*)\)\s*$/.exec(provider.trim()) || [])[1] || (await phone.shell("dumpsys package com.google.android.webview com.android.webview com.android.chrome | grep -m1 versionName", { quiet: true })).trim();
 // the version of the WebView decides: below 73 the app itself can't run, there is one page that says so
 const chrome = Number((/(\d+)\.\d+\.\d+\.\d+/.exec(about.webview) || [])[1]) || 999, tooOld = chrome < 73;
 about.language = await phone.shell("getprop persist.sys.locale; getprop ro.product.locale", { quiet: true }).then((text) => text.split("\n").filter(Boolean)[0] || "");
-console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}`);
+console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}; the app can reach ${phone.fenced ? "only this computer" : "the internet through this computer's proxy only"}`);
 
 for (const { id, title, run } of steps) {
-  if (only.length ? !only.includes(id) : (id === "old") !== tooOld) continue;
+  if (only.length ? !only.includes(id) : tooOld ? !["old", "no-webview"].includes(id) : id === "old") continue;
   const began = Date.now();
   phone.errors.length = 0;
   const result = { id, title, ok: true, detail: "", errors: [], seconds: 0 };

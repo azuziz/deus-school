@@ -106,12 +106,15 @@ class Page {
   /** Does anything stick out of the screen sideways, or out of its own card? The widest offenders, or an empty list. */
   sticksOut() {
     return this.eval(`(() => {
+      // until Chrome 128 a zoomed element (fitWords in app.js) gives its place in its own, zoomed pixels
+      const before128 = (Number((/Chrome\\/(\\d+)/.exec(navigator.userAgent) || [])[1]) || 999) < 128;
+      const place = (el) => { const r = el.getBoundingClientRect(); let z = 1; if (before128) for (let p = el; p; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1; return { left: r.left * z, right: r.right * z, width: r.width, height: r.height }; };
       const boxed = (el) => { const s = getComputedStyle(el); return s.overflowX === "visible" && (s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderLeftWidth) > 0); };
       const spills = [...document.body.querySelectorAll("#view *, #tabs *")].filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 2 && el.getClientRects().length && boxed(el))
         .slice(0, 3).map((el) => "out of its card (" + el.scrollWidth + " > " + el.clientWidth + "): " + (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 40));
       const width = document.documentElement.clientWidth;
       const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== "visible" && p !== document.body && p !== document.documentElement) return true; } return false; };
-      return spills.concat([...document.body.querySelectorAll("*")].filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.right > width + 1 || r.left < -1) && !scrolls(el) && getComputedStyle(el).visibility !== "hidden"; })
+      return spills.concat([...document.body.querySelectorAll("*")].filter((el) => { const r = place(el); return r.width && r.height && (r.right > width + 1 || r.left < -1) && !scrolls(el) && getComputedStyle(el).visibility !== "hidden"; })
         .slice(0, 3).map((el) => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? "." + String(el.className).trim().split(/\\s+/).join(".") : "") + " " + (el.textContent || "").trim().slice(0, 30)));
     })()`);
   }
@@ -138,7 +141,20 @@ export function makePhone({ adb, shots, name }) {
 
   // ---- the app
   /** As a tap on its icon does (or on the app in the recent list): no new start when it is still there. */
-  phone.open = () => phone.shell(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${ACTIVITY}`);
+  phone.open = () => phone.shell(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${ACTIVITY}`, { timeout: 25000, quiet: true });   // «-W» sometimes waits for a start that isn't one
+  /** The app may talk to the test computer and to nobody else: not even a wrong setting can lead it to the real bot. */
+  phone.fence = async () => {
+    const uid = (/userId=(\d+)/.exec(await phone.shell(`dumpsys package ${APP}`)) || [])[1];
+    if (!uid) throw new Error("the app isn't installed");
+    await phone.shell(`iptables -w -I OUTPUT -m owner --uid-owner ${uid} ! -o lo ! -d 10.0.2.2 -j REJECT; ip6tables -w -I OUTPUT -m owner --uid-owner ${uid} ! -o lo -j REJECT`, { quiet: true });
+    const rules = await phone.shell(`iptables -w -S OUTPUT; ip6tables -w -S OUTPUT`, { quiet: true });
+    phone.fenced = rules.split("\n").filter((line) => line.includes(`--uid-owner ${uid}`) && line.includes("REJECT")).length >= 2;
+    // an Android without these commands: then at least its proxy must be this computer
+    const proxy = await phone.shell("settings get global http_proxy");
+    if (!phone.fenced && !proxy.startsWith("10.0.2.2:")) throw new Error(`nothing keeps the app away from the internet: ${rules.slice(0, 200)} / ${proxy}`);
+  };
+  /** Is the on-screen keyboard there? (hw.keyboard=yes hides it until the setting below) */
+  phone.keyboard = async () => /mInputShown=true|mDecorViewVisible=true/.test(await phone.shell("dumpsys input_method | grep -E 'mInputShown|mDecorViewVisible'", { quiet: true }));
   phone.kill = async () => { await phone.shell(`am force-stop ${APP}`); frame = null; };
   phone.pid = async () => (await phone.shell(`pidof ${APP}`, { quiet: true })).split(" ")[0] || "";
   /** The app's page. `where`: a part of its address, when another one may still be leaving. */
@@ -185,8 +201,9 @@ export function makePhone({ adb, shots, name }) {
   // ---- the eyes
   phone.size = async () => { const text = await phone.shell("wm size"); const [, w, h] = /(\d+)x(\d+)\s*$/.exec(text); return [Number(w), Number(h)]; };
   phone.shot = async (label) => {
-    const file = path.join(shots, `${name}-${label}.png`);
-    fs.writeFileSync(file, await run(["exec-out", "screencap", "-p"]));
+    const file = path.join(shots, `${name}-${label}.png`), image = await run(["exec-out", "screencap", "-p"]);
+    if (image.length < 1000) return "";   // a protected screen up to Android 10: no picture at all
+    fs.writeFileSync(file, image);
     return file;
   };
   /** The screen as pixels: { width, height, at(x, y) -> [r, g, b] }. */
@@ -198,7 +215,9 @@ export function makePhone({ adb, shots, name }) {
   phone.pixels = async () => picture(await run(["exec-out", "screencap"]));
   /** Which part of the middle of the screen is black (1 = all of it); a protected screen comes out black. */
   phone.blackness = async () => {
-    const image = await phone.pixels();
+    const raw = await run(["exec-out", "screencap"], { quiet: true });
+    if (raw.length < 1000) return 1;   // Android 10 and older: no picture at all of a protected screen
+    const image = picture(raw);
     let black = 0, all = 0;
     for (let y = image.height * 0.12; y < image.height * 0.88; y += 7) for (let x = 4; x < image.width - 4; x += 7) {
       all += 1;
@@ -247,6 +266,11 @@ export function makePhone({ adb, shots, name }) {
     return nodes.length ? nodes : null;
   }, { timeout: 40000, every: 800 });
   /** The app in front («com.android.launcher3»). */
+  /** The switches of the app's own window («KEEP_SCREEN_ON», «SECURE» ...). */
+  phone.flags = async () => {
+    const windows = (await phone.shell("dumpsys window windows")).split(/^\s*Window #\d+ /m).filter((text) => /^Window\{\S+ \S+ com\.deusschool\.lernen\/\S*MainActivity\}/.test(text));
+    return ((/mAttrs=\{[\s\S]*?\bfl=([^\n]*)/.exec(windows[0] || "") || [])[1] || "").trim();
+  };
   phone.front = async () => {
     const text = await phone.shell("dumpsys activity activities | grep -E 'ResumedActivity|mFocusedActivity' ; dumpsys window | grep -E 'mCurrentFocus'", { quiet: true });
     const focus = /mCurrentFocus=Window\{\S+ \S+ ([^/\s}]+)/.exec(text), resumed = /ResumedActivity[^{]*\{\S+ \S+ ([^/\s]+)\/(\S+)/.exec(text);

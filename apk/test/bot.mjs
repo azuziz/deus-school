@@ -55,6 +55,8 @@ export function makeBot() {
     talk: "none",               // DEUS Sprechen: "none", "prep" (the 15 minutes before) or "recording"
     talkStart: 0,
     sent: [],                   // talks that came in: { seconds, bytes, at }
+    judged: false,              // true: a talk has its feedback, and Sophie can be asked about it
+    chat: [],                   // these questions and answers: { who, text }
     results: [],                // stored exercises: { action, rid, ... }
     learned: [],
     sessions: new Set(),        // tokens that are valid
@@ -104,7 +106,7 @@ export function makeBot() {
     };
     const topics = [{ id: "b1-demo", title: topic.title, level: "b1", done: bot.sent.length > 0 }, { id: "b1-demo2", title: "Sport und Freizeit", level: "b1", done: false }];
     return {
-      session, history: [], reminder: { focus: "", practice: 0, frequent: [] },
+      session, history: bot.judged ? [{ at: now() - 5 * 3600, level: "b1", topic: topic.title, scores: { gesamt: 71 }, focus: "", text: "" }] : [], reminder: { focus: "", practice: 0, frequent: [] },
       program: { started: now() - 2 * DAY, week: 1, weeks: 12, month: 1, target: 4, topics, done: bot.sent.length, week_ends: now() + 5 * DAY, finished: false, left: 80 },
       forecast: null,
       levels: {
@@ -160,6 +162,8 @@ export function makeBot() {
     spr_ready: () => { bot.talk = "recording"; bot.talkStart = now(); return [200, talkState()]; },
     spr_cancel: () => { bot.talk = "none"; return [200, talkState()]; },
     spr_to_chat: () => { bot.talk = "none"; return [200, talkState()]; },
+    spr_chat: () => [200, { feedback: { level: "b1", topic: topic.title, text: "Gut gemacht! Sprich beim nächsten Mal etwas langsamer und nenne mehr Beispiele." }, msgs: bot.chat, left: 10 - bot.chat.length / 2 }],
+    spr_chat_ask: (body) => { bot.chat.push({ who: "me", text: body.text }, { who: "sophie", text: "Eine gute Frage! Ein Beispiel macht deine Meinung klarer." }); return actions.spr_chat(); },
     spr_audio: (body) => {
       const audio = Buffer.from(String(body.audio || ""), "base64");
       bot.sent.push({ seconds: body.duration, bytes: audio.length, mp3: audio[0] === 0xff && (audio[1] & 0xe0) === 0xe0, at: now() });

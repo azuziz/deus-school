@@ -199,7 +199,7 @@ public class DeusScreenPlugin extends Plugin {
         try {
             activity.startActivity(new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return true;
-        } catch (ActivityNotFoundException | SecurityException e) {
+        } catch (RuntimeException e) {   // no app for it, or one that doesn't let us
             return false;
         }
     }

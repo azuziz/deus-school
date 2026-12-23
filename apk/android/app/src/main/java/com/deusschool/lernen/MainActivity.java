@@ -41,8 +41,8 @@ public class MainActivity extends BridgeActivity {
         bridge.getWebView().setWebChromeClient(new DeusChrome(bridge));
         bridge.addWebViewListener(new WebViewListener() {
             @Override
-            public void onPageLoaded(WebView web) {
-                pageDrawn();   // the offline page, or a web app that doesn't say «ready»
+            public void onPageLoaded(WebView web) {   // the app itself says when it has drawn; the pages inside the APK don't
+                if (!String.valueOf(web.getUrl()).startsWith(bridge.getAppUrl())) pageDrawn();
             }
 
             @Override
@@ -55,7 +55,13 @@ public class MainActivity extends BridgeActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                bridge.triggerWindowJSEvent("deusback");
+                // the page for «no internet» and a web app that hasn't started can't answer: then back simply leaves
+                String url = String.valueOf(bridge.getWebView().getUrl());
+                if (!url.startsWith(bridge.getAppUrl())) moveTaskToBack(true);
+                else bridge.eval("Boolean(window.DEUS_PLATFORM && window.Capacitor && window.Capacitor.triggerEvent)", (there) -> {
+                    if ("true".equals(there)) bridge.triggerWindowJSEvent("deusback");
+                    else moveTaskToBack(true);
+                });
             }
         });
         String open = section(getIntent());

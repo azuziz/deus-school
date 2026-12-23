@@ -579,8 +579,9 @@
       if (node.matches(".hl-name b")) room -= 30;   // the arrow next to the name of the level
       if (!node.clientWidth || room <= 0) continue;
       node.style.overflowWrap = "normal";   // unbroken, the longest word sets the width (the card grows with it)
-      let k = 1;
-      while (node.getBoundingClientRect().width > room + 1 && k > 0.62) { k -= 0.05; node.style.zoom = k.toFixed(2); }
+      // measured before zooming: until Chrome 128 (and in Safari) a zoomed element tells its width in its own, zoomed pixels
+      const wide = node.getBoundingClientRect().width;
+      if (wide > room + 1) node.style.zoom = Math.max(0.6, Math.floor((20 * room) / wide) / 20).toFixed(2);
       node.style.overflowWrap = "";
     }
   }

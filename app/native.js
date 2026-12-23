@@ -34,7 +34,7 @@
 
   // ---- 2. a new version
   const STYLE = `
-    .nat-must { position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: flex; background: var(--bg); color: var(--ink);
+    .nat-must { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 90; overflow-y: auto; display: flex; background: var(--bg); color: var(--ink);
       padding: calc(24px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 24px calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
     .nat-box { margin: auto; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
     .nat-mark svg { width: 76px; height: 76px; display: block; border-radius: 19px; }

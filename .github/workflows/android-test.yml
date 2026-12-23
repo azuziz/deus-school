@@ -51,7 +51,8 @@ jobs:
             test/finished.sh android/app/build/outputs/apk/release/app-release.apk "$url" any-key
           done
           echo "== the same look into the test build must find something"
-          if test/finished.sh "$RUNNER_TEMP/out/deus-test.apk" https://deus-school.com/app/ any-key | tee found.txt; then echo "::error::the check lets a test build through"; exit 1; fi
+          if test/finished.sh "$RUNNER_TEMP/out/deus-test.apk" https://deus-school.com/app/ any-key > found.txt; then echo "::error::the check lets a test build through"; exit 1; fi
+          sed 's/::error::/found: /' found.txt
           test "$(grep -c '::error::' found.txt)" -ge 4
       - uses: actions/upload-artifact@v5
         with:
