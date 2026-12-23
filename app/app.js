@@ -5600,7 +5600,7 @@
         ${loginBack("cancel")}
         <span class="login-mark small">${DEUS_MARK}</span>
         <h1>${esc(t("login_code_h"))}</h1>
-        <p class="login-lead">${esc(keepDash(t("login_code_b")))}</p>
+        <p class="login-lead" id="loginLead">${esc(keepDash(t("login_code_b")))}</p>
         <label class="otp" id="otp">
           <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" enterkeyhint="done" aria-label="${esc(t("login_code_h"))}">
           <span class="otp-cells" aria-hidden="true">${"<i></i>".repeat(6)}</span>
@@ -5654,6 +5654,8 @@
           keep.drop(LOGIN_KEY);
           clearInterval(loginPoll);
           say(t("login_expired"), "bad");
+          view.querySelector(".login-bottom .btn").classList.remove("ghost");   // «Get a new code» is the way on now, not «Paste»
+          view.querySelectorAll(".login-paste").forEach((button) => { button.style.visibility = "hidden"; });   // its place is kept: nothing jumps
         } else if (data.error === "wrong") {
           say(t("login_wrong", { n: data.left }), "bad");
         } else {
@@ -5688,21 +5690,22 @@
     // Has Sophie sent it? Asked every few seconds while this screen is in front.
     clearInterval(loginPoll);
     const started = Date.now();
+    let returned = 0;   // back from Telegram, and still no code: the button in the chat wasn't tapped
     const ask = async () => {
       if (!view.contains(status)) { clearInterval(loginPoll); return; }
       if (document.hidden || busy || done || sent) return;
       try {
         const answer = await api("login_wait", { nonce: pending.nonce });
         if (answer.closed && !busy && !done) { done = true; clearInterval(loginPoll); keep.drop(LOGIN_KEY); loginClosed(); return; }
-        if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); haptic("tap"); input.focus(); }
+        if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); $("loginLead").textContent = keepDash(t("g_code_here")); haptic("tap"); input.focus(); }
       } catch (e) { /* the next try */ }
-      if (!sent && !busy && !done && Date.now() - started > 40000 && !status.classList.contains("bad")) say(t("login_nocode"));
+      if (!sent && !busy && !done && (Date.now() - started > 40000 || (returned && Date.now() - returned > 5000)) && !status.classList.contains("bad")) say(t("login_nocode"));
     };
     loginPoll = setInterval(ask, 3000);
     ask();
     const front = () => {   // back from Telegram: ask at once, not at the next turn
       if (!view.contains(status)) document.removeEventListener("visibilitychange", front);
-      else if (!document.hidden) ask();
+      else if (!document.hidden) { returned = returned || Date.now(); ask(); }
     };
     document.addEventListener("visibilitychange", front);
     handlers = {

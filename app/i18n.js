@@ -1189,12 +1189,12 @@ window.DEUS_I18N = {
   login_h: ["Welcome to DEUS Lernen", "Willkommen bei DEUS Lernen", "Добро пожаловать в DEUS Lernen", "DEUS Lernen'ga xush kelibsiz"],
   login_b: ["Your streak, lessons and courses are waiting for you – the same as in Telegram.", "Deine Serie, Lektionen und Kurse warten auf dich – genau wie in Telegram.", "Твои огоньки, уроки и курсы уже ждут — всё как в Telegram.", "Olovlaringiz, darslaringiz va kurslaringiz kutmoqda — hammasi Telegramdagidek."],
   login_btn: ["Log in with Telegram", "Mit Telegram anmelden", "Войти через Telegram", "Telegram orqali kirish"],
-  login_how: ["Sophie sends you a code in Telegram – you type it in here.", "Sophie schickt dir in Telegram einen Code – den gibst du hier ein.", "Sophie пришлёт код в Telegram — ты введёшь его здесь.", "Sophie Telegramda kod yuboradi — uni shu yerga kiritasiz."],
+  login_how: ["In the chat with Sophie, tap the button at the bottom – and she sends you the code.", "Tippe im Chat mit Sophie unten auf den Knopf – und sie schickt dir den Code.", "Откроется чат с Sophie. Нажми кнопку внизу чата — и она пришлёт код.", "Sophie bilan chat ochiladi. Chat pastidagi tugmani bosing — Sophie kod yuboradi."],
   login_code_h: ["Enter the code from Telegram", "Gib den Code aus Telegram ein", "Введи код из Telegram", "Telegramdagi kodni kiriting"],
-  login_code_b: ["Sophie sends you a 6-digit code. It works for 5 minutes.", "Sophie schickt dir einen 6-stelligen Code. Er gilt 5 Minuten.", "Sophie пришлёт тебе код из 6 цифр. Он действует 5 минут.", "Sophie sizga 6 xonali kod yuboradi. U 5 daqiqa amal qiladi."],
+  login_code_b: ["Tap the button at the bottom of the chat with Sophie – the code comes.", "Tippe im Chat mit Sophie unten auf den Knopf – dann kommt der Code.", "Нажми кнопку внизу чата с Sophie — и придёт код из 6 цифр.", "Sophie bilan chat pastidagi tugmani bosing — 6 xonali kod keladi."],
   login_wait: ["Waiting for the code…", "Warte auf den Code …", "Ждём код…", "Kod kutilmoqda…"],
   login_sent: ["✓ The code is in Telegram", "✓ Der Code ist in Telegram", "✓ Код уже в Telegram", "✓ Kod Telegramga yuborildi"],
-  login_nocode: ["No code? Open the chat with Sophie and tap «Start».", "Kein Code? Öffne den Chat mit Sophie und tippe auf «Start».", "Нет кода? Открой чат с Sophie и нажми «Start».", "Kod kelmadimi? Sophie bilan chatni oching va «Start» tugmasini bosing."],
+  login_nocode: ["No code? Tap «Get a new code», then the button at the bottom of the chat.", "Kein Code? Tippe auf «Neuen Code holen» und dann im Chat unten auf den Knopf.", "Нет кода? Нажми «Получить новый код», а потом — кнопку внизу чата.", "Kod kelmadimi? «Yangi kod olish»ni, keyin chat pastidagi tugmani bosing."],
   login_checking: ["Checking…", "Wird geprüft …", "Проверяем…", "Tekshirilmoqda…"],
   login_wrong: ["Wrong code. Tries left: {n}", "Falscher Code. Versuche übrig: {n}", "Неверный код. Осталось попыток: {n}", "Kod noto'g'ri. Qolgan urinishlar: {n}"],
   login_expired: ["This code no longer works. Get a new one.", "Dieser Code gilt nicht mehr. Hol dir einen neuen.", "Этот код больше не действует. Получи новый.", "Bu kod endi ishlamaydi. Yangisini oling."],
@@ -1274,4 +1274,6 @@ window.DEUS_I18N = {
   nat_row: ["A new version is ready", "Eine neue Version ist da", "Готова новая версия", "Yangi versiya tayyor"],
   nat_row_sub: ["Usually there is nothing to do: new things arrive by themselves. This version has to be downloaded.", "Normalerweise musst du nichts tun: Neues kommt von selbst. Diese Version musst du herunterladen.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
   nat_hint: ["A new version of the app is ready", "Eine neue Version der App ist da", "Готова новая версия приложения", "Ilovaning yangi versiyasi tayyor"],
+  // ---- lane G: what the walk through a student's eyes changed (new texts only; the others were changed in their place)
+  g_code_here: ["Sophie has sent you a 6-digit code. It works for 5 minutes.", "Sophie hat dir einen 6-stelligen Code geschickt. Er gilt 5 Minuten.", "Sophie прислала тебе код из 6 цифр. Он действует 5 минут.", "Sophie sizga 6 xonali kod yubordi. U 5 daqiqa amal qiladi."],
 };
