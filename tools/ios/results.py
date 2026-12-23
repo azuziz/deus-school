@@ -11,11 +11,13 @@ import sys
 import time
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 RAW, ROOT = Path(sys.argv[1]), Path(sys.argv[2])
 SCALE = 0.5            # of the phone's own pixels: 603 x 1311 for an iPhone 17 Pro, enough to read every word
 ROW = 760              # height of a picture in the overview
+DARK = 110             # a picture called «dark» has to be darker than this on average (0 to 255; ours: 20 to 40, light ones over 190)
+light_ones = []        # called dark, but light: the phone did not change its look, so nothing is proven about dark mode
 
 
 def font(size: int):
@@ -74,7 +76,7 @@ def one_phone(source: Path) -> list[str]:
     lines += [""] + [f"- ❌ {file}:{line} {text}" for file, line, _, _, text in dict.fromkeys(errors)]
     lines += [f"- {note}" for note in dict.fromkeys(re.findall(r"^NOTE (.*)$", log, re.M))]
 
-    pictures = []
+    pictures, dark = [], []
     for file in sorted(source.glob("*.png")):
         try:
             image = Image.open(file).convert("RGB")
@@ -83,6 +85,15 @@ def one_phone(source: Path) -> list[str]:
         small = folder / f"{file.stem}.jpg"
         image.resize((round(image.width * SCALE), round(image.height * SCALE)), Image.LANCZOS).save(small, quality=84)
         pictures.append(small)
+        if "dark" in file.stem and "icon" not in file.stem:   # behind an icon is Apple's wallpaper
+            brightness = round(ImageStat.Stat(image.convert("L")).mean[0])
+            dark.append((file.stem, brightness))
+    wrong = [f"{stem} ({brightness})" for stem, brightness in dark if brightness > DARK]
+    light_ones.extend(wrong)
+    if wrong:
+        lines += [f"- ❌ called dark, but light (brightness of 255): {', '.join(wrong)}"]
+    if len(dark) > len(wrong):
+        lines += [f"- really dark (brightness of 255): {', '.join(f'{stem} ({brightness})' for stem, brightness in dark if brightness <= DARK)}"]
     for file in [*source.glob("*.txt"), *source.glob("*.log"), *RAW.glob("*.log")]:
         copy_log(file, folder / "log")
     if pictures:
@@ -102,3 +113,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    sys.exit(3 if light_ones else 0)   # run.sh: the pictures go online all the same, the run turns red

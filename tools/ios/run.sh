@@ -64,7 +64,13 @@ native_app() {
 
 results() {
   step "Pictures and results"
-  python3 tools/ios/results.py "$RAW" "$SHOTS" && [ -n "${AFTER:-}" ] && bash -c "$AFTER"
+  python3 tools/ios/results.py "$RAW" "$SHOTS"
+  case $? in
+    0) ;;
+    3) FAILED=1; echo "::error::pictures called dark are light" ;;
+    *) FAILED=1; done_; return ;;
+  esac
+  [ -n "${AFTER:-}" ] && bash -c "$AFTER"
   done_
 }
 
