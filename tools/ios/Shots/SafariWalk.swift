@@ -56,4 +56,18 @@ final class SafariWalk: Look {
         note("app/get/ on an iPhone shows: \(first(of: ["ip_h", "ip_back_h", "login_btn", "tab_progress"], in: safari, 20) ?? "something else")")
         shot("safari-11-get-later", after: 1)
     }
+
+    /// «Open in Safari» in Telegram's own browser (app/install.js): an address that begins with x-safari-https. A simulator
+    /// has no Telegram; that iOS knows the address, starts Safari with it and keeps its end (#safari) can be seen here.
+    func test3_OpenInSafariFromAnotherApp() throws {
+        try XCTSkipIf(Given.texts["ip_h"] == nil, "this app has no guide yet")
+        safari.terminate()
+        XCUIDevice.shared.press(.home); pause(1)
+        open("x-safari-\(Given.app)#safari")
+        answerAlert("safari-20-question", in: springboard)
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Safari did not open")
+        let found = arrive(in: safari)
+        shot("safari-20-from-another-app", after: 1.5)
+        note("x-safari-https opens Safari with: \(found)")
+    }
 }
