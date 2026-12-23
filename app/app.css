@@ -1599,6 +1599,7 @@ body.login-open #bar { display: none; }
 .login-tg[hidden] { display: inline-flex !important; visibility: hidden; }   /* its place is kept: nothing jumps when it shows */
 .login-stay { justify-self: center; max-width: 34ch; padding: 10px 14px; border-radius: 14px; background: var(--ice-soft); color: var(--ink); font-size: 14px; line-height: 1.4; font-weight: 600; }
 .login:not(.login-code) { position: relative; }
+:root.ios .login:not(.login-code) .login-bottom { position: sticky; bottom: 0; background: var(--bg); }   /* big type may scroll, the button stays in sight */
 #view.login-view.keys { padding-top: 12px; padding-bottom: 12px; }
 #view.login-view.keys .login-mark, #view.login-view.keys .login-lead { display: none; }
 #view.login-view.keys .login h1 { font-size: 22px; margin-top: 44px; }

@@ -55,6 +55,17 @@
   const LANG_NAMES = { ru: "Русский", uz: "O‘zbekcha", de: "Deutsch", en: "English" };
   let langOpen = false, again = null, stay = null, timer = 0;
 
+  /** Little room (a small phone, big type): the picture gives way first, then «Start here», which must never lie on
+   *  something to tap. Asked again when the bars of the browser move or the type has loaded. */
+  function fit() {
+    if (!view.querySelector(".ip")) return;
+    const point = view.querySelector(".ip-point"), links = view.querySelector(".ip-links");
+    const covered = () => Boolean(point && links) && point.getBoundingClientRect().top < links.getBoundingClientRect().bottom + window.scrollY + 4;
+    view.classList.remove("ip-tight", "ip-full");
+    if (covered() || document.documentElement.scrollHeight > window.innerHeight + 1) view.classList.add("ip-tight");
+    if (covered()) view.classList.add("ip-full");
+  }
+
   /** One screen of the guide. `draw` is kept, so that a change of the language can draw it once more. */
   function screen(draw) {
     again = () => screen(draw);
@@ -67,6 +78,7 @@
           : `<button type="button" data-act="langs" aria-label="${esc(t("language"))}">${esc(state.lang.toUpperCase())}${icon(I.down)}</button>`}</div>
         ${body}</div>`;
     window.scrollTo(0, 0);
+    fit();
     on({
       ...acts,
       langs: () => { haptic("tap"); langOpen = true; again(); },
@@ -111,7 +123,7 @@
         : `<a class="btn" data-act="safari" href="${esc(`x-safari-${here}#safari`)}">${esc(t("ip_out_btn"))}</a>
           <button class="btn ghost" type="button" data-act="copy">${esc(t(copied ? "ip_out_copied" : "ip_out_copy"))}</button>
           <p class="fine">${html(t("ip_out_fine"))}</p>`}
-        ${P.browser === "other" && "serviceWorker" in navigator ? quiet("stay", "ip_stay") : ""}
+        ${P.browser !== "telegram" && "serviceWorker" in navigator ? quiet("stay", "ip_stay") : ""}
       </div>`,
     acts: {
       copy,
@@ -146,10 +158,10 @@
             ${step(1, icon(I.plus), esc(apple("home", newer)), drawn(t(find)))}
             ${step(2, icon(I.check), esc(apple("add")), html(t("ip_3_s")))}
           </ol>
-          <div class="ip-links">${kind === "chrome" ? "" : quiet("which", "ip_other")}${quiet("stay", "ip_stay")}</div>
+          <div class="ip-links">${kind === "chrome" ? quiet("out", "ip_out_btn") : quiet("which", "ip_other")}${quiet("stay", "ip_stay")}</div>
         </div>
         ${point ? `<span class="ip-point" aria-hidden="true">${esc(t("ip_point"))}</span>` : ""}`,
-      acts: { which: () => { haptic("tap"); screen(which); } },
+      acts: { which: () => { haptic("tap"); screen(which); }, out: () => { haptic("tap"); screen(outside); } },
     };
   };
 
@@ -168,13 +180,17 @@
         <h1>${html(t("ip_which_h"))}</h1>
         <p class="ip-lead">${html(t("ip_which_b"))}</p>
         <div class="ip-bars">${BARS.map(([kind, bar]) => `<button class="ip-bar" type="button" data-act="bar" data-kind="${kind}" aria-label="${esc(t("ip_which_h"))}">${bar}</button>`).join("")}</div>
-        <div class="ip-links">${quiet("stay", "ip_stay")}</div>
+        <div class="ip-links">${quiet("out", "ip_which_no")}</div>
       </div>`,
-    acts: { bar: (d) => { haptic("tap"); chosen = d.kind; screen(steps(d.kind)); } },
+    acts: { out: () => { haptic("tap"); screen(outside); }, bar: (d) => { haptic("tap"); chosen = d.kind; screen(steps(d.kind)); } },
   });
   let chosen = "";
 
   // ---- 3. Back again. Adding the icon leads out of Safari; whoever returns here has it - or was only looking for it.
+  // Safari keeps the page open for weeks, so the question is also what a later visit begins with.
+  const BACK_KEY = "deus.guide";
+  const remember = (yes) => { try { if (yes) localStorage.setItem(BACK_KEY, "1"); else localStorage.removeItem(BACK_KEY); } catch (e) { /* private mode */ } };
+  const remembered = () => { try { return localStorage.getItem(BACK_KEY) === "1"; } catch (e) { return false; } };
   const back = () => ({
     body: `<div class="ip-main ip-back">
         ${art}
@@ -182,19 +198,20 @@
         <p class="ip-lead">${html(t("ip_back_b"))}</p>
       </div>
       <div class="ip-bottom"><button class="btn ghost" type="button" data-act="steps">${esc(t("ip_again"))}</button></div>`,
-    acts: { steps: () => { haptic("tap"); first(); } },
+    acts: { steps: () => { haptic("tap"); remember(false); first(); } },
   });
 
   let left = 0;
   function seen() {
     if (!view.querySelector(".ip")) { stop(); return; }   // another screen took over
     if (document.hidden) { left = Date.now(); return; }
-    if (left && Date.now() - left > 1200 && view.querySelector(".ip-steps:not(.still)")) screen(back);
+    if (left && Date.now() - left > 1200 && view.querySelector(".ip-steps:not(.still)")) { remember(true); screen(back); }
     left = 0;
   }
   function stop() {
     clearTimeout(timer);
     document.removeEventListener("visibilitychange", seen);
+    window.removeEventListener("resize", fit);
   }
 
   function first() {
@@ -205,9 +222,14 @@
 
   window.DEUS.install = (how) => {
     stay = how.stay;
-    if (/^#(get|safari)$/.test(location.hash)) history.replaceState(null, "", here);   // our own marks (platform.js, app.js), read by now
+    if (/^#(get|safari)$/.test(location.hash)) {   // our own marks (platform.js, app.js), read by now: the steps are wanted
+      history.replaceState(null, "", here);
+      remember(false);
+    }
     document.removeEventListener("visibilitychange", seen);
     document.addEventListener("visibilitychange", seen);
-    first();
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (remembered() && ["safari", "chrome"].includes(P.browser)) screen(back); else first();
   };
 })();

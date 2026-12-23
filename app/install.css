@@ -13,7 +13,7 @@
 .ip-lang { display: flex; justify-content: flex-end; min-height: 36px; margin: 0 -6px 0 0; }
 .ip-lang button { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 8px; border-radius: 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .ip-lang button .ip-i { width: 16px; height: 16px; }
-.ip-lang.open { justify-content: center; margin: 0; }
+.ip-lang.open { flex-wrap: wrap; justify-content: center; margin: 0; }
 .ip-lang.open button { font-size: 14px; padding: 0 10px; }
 .ip-lang.open button.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1.5px var(--line); }
 
@@ -46,7 +46,7 @@
 
 .ip-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 10px; }
 .ip-quiet { min-height: 44px; padding: 0 6px; color: var(--muted); font-weight: 600; font-size: 14.5px; }
-.ip-bottom { display: grid; gap: 12px; width: 100%; margin-top: auto; padding-top: 24px; }
+.ip-bottom { display: grid; gap: 12px; width: 100%; margin-top: auto; padding-top: 24px; position: sticky; bottom: 0; background: var(--bg); }   /* big type may scroll, the button stays in sight */
 .ip-bottom .btn { text-align: center; text-decoration: none; }
 .ip-bottom .fine { max-width: 36ch; justify-self: center; text-align: center; }
 
@@ -74,9 +74,16 @@
 .ip-bar .wide { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
 .ip-bar .hit { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--blue); box-shadow: 0 0 0 3px var(--gold); }
 
-/* low screens (an iPhone SE inside Safari): first the pictures give way, then the big type */
-@media (max-height: 620px) { .ip-safari .ip-mark, .ip-which .ip-mark { display: none; } .ip-steps { margin-top: 14px; } }
-@media (max-height: 520px) { .ip h1 { font-size: 22px; } .ip-step { padding: 8px 12px; } }
+/* little room (fit() in install.js): the pictures first, then «Start here» */
+.ip-tight .ip-mark { display: none; }
+.ip-tight .ip-art { width: 104px; margin: 2px auto 14px; padding: 12px; gap: 8px; border-radius: 22px; }
+.ip-tight .ip-art i, .ip-tight .ip-art .on svg { border-radius: 7px; }
+.ip-tight .ip-steps { margin-top: 12px; gap: 3px; }
+.ip-tight .ip-step { padding: 8px 12px; }
+.ip-tight .ip-bars { margin-top: 14px; }
+.ip-tight .ip-bottom { gap: 10px; padding-top: 12px; }
+.ip-tight .ip-links { margin-top: 2px; }
+.ip-full .ip-point { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ip-art .on, .ip-point { animation: none; }
   .ip-step { animation: none; }
