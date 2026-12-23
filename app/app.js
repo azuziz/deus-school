@@ -453,8 +453,9 @@
   function noShot(entry) {
     const rule = NO_SHOT[entry.view];
     const protect = Boolean(rule && rule(entry.params || {}) && NO_SHOT_FOR());
-    if (protect !== secured) { secured = protect; P.secureScreen(protect); nameAcross(protect && P.standalone); }
-    if (!protect || P.inApp) return false;
+    const named = P.iphone && P.standalone;
+    if (protect !== secured) { secured = protect; P.secureScreen(protect); nameAcross(protect && named); }
+    if (!protect || P.nativeApp || named) return false;
     title("DEUS Lernen");
     view.className = "noshot-view";
     view.innerHTML = `<div class="noshot">
@@ -3745,16 +3746,15 @@
    * browser a plain link; in the Android app into the gallery (0.1.6; the share sheet on Android 9 and older); on an
    * iPhone outside Telegram its share sheet with the picture;
    * where none of that works, into the chat, to save from there. */
-  let certShare = null;   // an iPhone that wants a fresh tap for its share sheet: the next tap is that one
   async function sprCertDownload(node) {
-    if (certShare) { const share = certShare; certShare = null; node.textContent = t("sc_download"); share(); return; }
+    if (node.share) { node.share(); node.share = null; node.textContent = t("sc_download"); return; }   // an iPhone that wanted a fresh tap for its share sheet: this is it
     node.disabled = true;
     try {
       const link = await api("spr_cert_dl");
       const url = `${FILES}cert/${link.token}.png`;
       let answered;
       const answer = new Promise((resolve) => { answered = resolve; });
-      const handed = P.download(url, link.file, (value, share) => { if (share) certShare = share; answered(value); });
+      const handed = P.download(url, link.file, (value, share) => { node.share = share || null; answered(value); });
       if (handed && P.iphone && !IN_TELEGRAM) {   // the picture sits in the phone's share sheet: «Save Image»
         const result = await answer;
         if (result === "failed") throw new Error("not shared");
@@ -5323,7 +5323,7 @@
     view.innerHTML = `
       <h3 class="section">${esc(t("set_design"))}</h3>
       ${segment("theme", [["auto", t("theme_auto")], ["light", t("theme_light")], ["dark", t("theme_dark")]], themeChoice)}
-      <p class="fine">${esc(t("theme_note"))}</p>
+      <p class="fine">${esc(t(IN_TELEGRAM ? "theme_note" : "ip_theme_note"))}</p>
       ${canFullscreen ? `<div class="list">
         <button class="row" type="button" data-act="full">
           <span class="row-text"><b>⛶ ${esc(t("fs_row"))}</b><small>${esc(t("fs_note"))}</small></span>
@@ -5382,7 +5382,7 @@
         show();
       },
       notify: () => go("notify"),
-      home: () => go("homescreen"),
+      home: () => { if (IN_TELEGRAM) go("homescreen"); else { haptic("tap"); location.href = "get/"; } },   // outside Telegram «Get the app» knows the way for this phone
       full: () => { setFullscreen(fullChoice === "on" ? "off" : "on"); haptic("tap"); show(); },
       fb: () => go("fb", { from: "settings" }),
       logout: () => { haptic("tap"); logOut(); },
