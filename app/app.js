@@ -8,6 +8,7 @@
   const P = window.DEUS_PLATFORM;   // every Telegram call goes through platform.js (it falls back outside Telegram)
   const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
   const IN_TELEGRAM = P.inTelegram;
+  const OFFLINE = window.DEUS_OFFLINE || null;   // offline.js: what the phone keeps for a start without internet; never inside Telegram
   const API = LOCAL ? "/api/" : CFG.api;
   const FILES = LOCAL ? "/files/" : CFG.files || "";   // certificate downloads (miniapp.file_response)
   const ROUND_GAP_BAD = 3;    // a card rated "didn't know" comes back after this many others
@@ -5973,6 +5974,7 @@
     if (outboxRead().length) flushOutbox().then((n) => { if (n) refreshMe(); });
     loadContent().catch(() => {}); // warm up the cards while the student looks at the home screen
     tourSeenLoad();
+    if (OFFLINE) OFFLINE.started();
   }
 
   // ---------------------------------------------------------- separate courses
@@ -6031,5 +6033,6 @@
   }
   if (P.standalone && P.iphone) loadFiles("iphone", IPHONE_V, true).catch(() => {});   // the swipe back and such: nice to have, never in the way
 
+  if (OFFLINE) OFFLINE.running();
   start();
 })();
