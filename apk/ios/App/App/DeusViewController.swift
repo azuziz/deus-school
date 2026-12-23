@@ -36,6 +36,17 @@ class DeusViewController: CAPBridgeViewController {
 
     // ---- the start
 
+    /// The address in capacitor.config.json comes in two parts (`url` and `appStartPath`), as Android wants it. On an iPhone
+    /// Capacitor looks for the second part among the app's own files as well, and ends the app when it isn't there. So: one address.
+    override func instanceDescriptor() -> InstanceDescriptor {
+        let descriptor = super.instanceDescriptor()
+        if let server = descriptor.serverURL, let path = descriptor.appStartPath, let page = URL(string: path, relativeTo: URL(string: server)) {
+            descriptor.serverURL = page.absoluteString
+            descriptor.appStartPath = nil
+        }
+        return descriptor
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()   // starts loading the page
         let launch = LaunchCover(color: Backdrop.saved)
