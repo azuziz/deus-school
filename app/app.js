@@ -578,7 +578,8 @@
   function title(text) {
     $("title").textContent = text;
     fitTitle();
-  }
+    requestAnimationFrame(fitTitle);   // again once the screen is drawn: the back button may come back after this, and
+  }                                    // the box then returns to its old size, which the ResizeObserver doesn't report
   function fitTitle() {
     const node = $("title");
     node.classList.remove("long", "two");
@@ -613,7 +614,7 @@
   new MutationObserver(fitSoon).observe(view, { childList: true, subtree: true, characterData: true });   // its own zoom is an attribute: no loop
   window.addEventListener("resize", fitSoon);
   window.addEventListener("deusfont", () => { fitSoon(); fitTitle(); });   // the Android app: the phone's font size changed
-  if (document.fonts) document.fonts.addEventListener("loadingdone", fitSoon);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", () => { fitSoon(); fitTitle(); });   // the title too: measured in the fallback font
 
   // The language switch: four names in one row, or two rows of two when a name would be cut (a big font
   // setting on Android). Two rows don't make a button narrower, so measuring again can't loop.
