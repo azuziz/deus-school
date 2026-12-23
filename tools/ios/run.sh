@@ -25,19 +25,23 @@ ID=$(node tools/ios/phone.mjs "$SIZE" "$SPEAK" 2> "$OUT/phone.txt") || { cat "$O
 cat "$OUT/phone.txt"
 xcrun simctl boot "$ID"
 ( xcrun simctl bootstatus "$ID" -b | tail -1; echo "phone ready $(date +%T)" ) & BOOT=$!
+( tools/ios/shell.sh "$WORK/shell" > "$OUT/shell-build.log" 2>&1; echo "native app built ($?) $(date +%T)" ) & SHELL_BUILD=$!
 xcodebuild build-for-testing -quiet -project tools/ios/Shots.xcodeproj -scheme Shots -destination "generic/platform=iOS Simulator" \
   -derivedDataPath "$WORK/build" > "$OUT/build.log" 2>&1 || { grep -E "error:|warning: .*Shots" "$OUT/build.log" | sort -u | head -40; tail -20 "$OUT/build.log"; echo "::error::the UI tests do not build"; exit 1; }
 echo "tests built $(date +%T)"
-wait $BOOT
+wait $BOOT $SHELL_BUILD
+NATIVE=no
+if [ -d "$WORK/shell/App.app" ]; then xcrun simctl install "$ID" "$WORK/shell/App.app" && NATIVE=yes
+elif [ -d apk/ios ]; then echo "::error::the native app does not build"; grep -E "error:" "$OUT/shell-build.log" | sort -u | head -40; tail -15 "$OUT/shell-build.log"; FAILED=1; fi
 xcrun simctl keychain "$ID" add-root-cert "$WORK/cert/ca.pem"
 xcrun simctl status_bar "$ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
 done_
 
 step "The walks"
-TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_TEXTS="$WORK/texts.json" \
+TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_TEXTS="$WORK/texts.json" TEST_RUNNER_SHELL="$NATIVE" \
   xcodebuild test-without-building -project tools/ios/Shots.xcodeproj -scheme Shots -destination "id=$ID" -derivedDataPath "$WORK/build" \
   -resultBundlePath "$WORK/result.xcresult" > "$OUT/test.log" 2>&1 || FAILED=1
 done_
-grep -E "^Test Case .*(passed|failed)|error:|^NOTE |^LOST " "$OUT/test.log" | sort -u | head -80
+grep -E "^Test Case .*(passed|failed|skipped)|error:|^NOTE |^LOST " "$OUT/test.log" | sort -u | head -80
 ls "$OUT"
 exit $FAILED

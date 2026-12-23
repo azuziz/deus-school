@@ -53,11 +53,11 @@ def one_phone(source: Path) -> list[str]:
     source.rename(folder)
     log = read(folder / "test.log")
     lines = [f"## {name}: {read(folder / 'phone.txt').strip() or 'no iPhone'}", ""]
-    walks = re.findall(r"Test Case '-\[\w+\.(\w+) (\w+)\]' (passed|failed) \(([\d.]+) seconds\)", log)
+    walks = re.findall(r"Test Case '-\[\w+\.(\w+) (\w+)\]' (passed|failed|skipped) \(([\d.]+) seconds\)", log)
     errors = re.findall(r"(\w+\.swift):(\d+): error: -\[\w+\.(\w+) (\w+)\] : (.*)", log)
     if walks:
         lines += ["| Walk | Result | Seconds |", "|---|---|---|"]
-        lines += [f"| {group} {walk} | {'✅' if result == 'passed' else '❌'} {result} | {float(seconds):.0f} |" for group, walk, result, seconds in walks]
+        lines += [f"| {group} {walk} | { {'passed': '✅', 'failed': '❌'}.get(result, '–') } {result} | {float(seconds):.0f} |" for group, walk, result, seconds in walks]
     else:
         lines += ["No walk ran: see `log/`."]
     lines += [""] + [f"- ❌ {file}:{line} {text}" for file, line, _, _, text in dict.fromkeys(errors)]
