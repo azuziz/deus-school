@@ -1984,6 +1984,7 @@
   function wkCheer(done, total) {
     if (!total || !done) return "";
     if (done >= total) return t("wk_cheer_all");
+    if (done > 1 && done === total - 1) return t("g_cheer_last");
     if (done * 2 >= total) return t("wk_cheer_half");
     return done === 1 ? t("wk_cheer_first") : "";
   }
