@@ -27,7 +27,7 @@ app asked the stand-in, and when the phone fetched the icon and the launch pictu
 |---|---|
 | `run.sh` | everything on the Mac: the stand-in as https://deus-school.com, each iPhone from its first start, the walks |
 | `phone.mjs` | a fresh iPhone in a language: `small`, `large` or `old` |
-| `hand.mjs` | what only the Mac can do to the phone: light and dark, text size, clipboard; `/burst?name` takes pictures for six seconds while the test goes on |
+| `hand.mjs` | what only the Mac can do to the phone: light and dark, text size, clipboard; `/burst?name` takes pictures for twelve seconds while the test goes on |
 | `certificate.sh` | a throwaway certificate for deus-school.com that only these simulators trust |
 | `texts.mjs` | the app's texts in the phone's language, so that a changed text needs no change in a walk |
 | `shell.sh` | builds the native app (`apk/ios`) for the simulator; every step has a time limit, so that a hanging one can't keep a Mac for an hour |

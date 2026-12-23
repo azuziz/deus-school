@@ -203,21 +203,24 @@ final class HomeScreen: Look {
         return red > side * side / 100
     }
 
-    /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app. By day, then twice on a
-    /// dark phone: does iOS take the dark launch picture at once, from the second time on, or never?
+    /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app's own start screen. By day,
+    /// then twice on a dark phone: does iOS take the dark launch picture at once, from the second time on, or never? The page and
+    /// the bot's answer come late, as on a slow line, so that each of them can be seen.
     func test3_LaunchPictures() {
+        mock("hold=3&answer=slow&for=start&seconds=3&watch=on")
         for (name, night) in [("start-1-day", false), ("start-2-night", true), ("start-3-night-again", true), ("start-4-day-again", false)] {
             if night { dark() } else { light() }
             icon.terminate()
             home()
             guard iconOnHomeScreen.waitForExistence(timeout: 10) else { lost("icon", in: springboard); return XCTFail("no DEUS icon on the Home Screen") }
             for _ in 0..<3 where !iconOnHomeScreen.isHittable { springboard.swipeLeft(); pause(0.8) }
-            hand("burst?\(name)")
+            hand("burst?\(name)"); pause(3)   // the Mac's first picture takes a while
             press(iconOnHomeScreen)
             see("tab_progress", in: icon, 40)
-            pause(3)
+            pause(4)
         }
         light()
+        mock("hold=0&answer=ok&for=api&watch=off")
     }
 
     /// What the app behind the icon can do, and what app/platform.js thinks it is running in (tools/mock/phone.html).

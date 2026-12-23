@@ -31,7 +31,7 @@ final class Paste: Look {
         shot("\(name)-tapped", after: 1.2)
         let bubble = any(bubbles, in: safari)
         let asks = bubble.exists
-        if asks { press(bubble) }
+        if asks { touch(bubble) }
         let said = first(of: ["ip_paste_none", "ip_paste_no", "login_done", "tab_progress"], in: safari, 11)
         note("paste \(name): iOS asks: \(asks), then: \(said ?? "nothing")")
         shot("\(name)-after", after: 0)
@@ -47,6 +47,12 @@ final class Paste: Look {
         safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.width / 2, dy: top + below)).tap()
     }
 
+    /// The page stands still until iOS's «Paste» is answered, and Apple's test tool waits a minute for the page before it taps on an
+    /// element. A tap on the place doesn't wait.
+    private func touch(_ element: XCUIElement) {
+        safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: element.frame.midX, dy: element.frame.midY)).tap()
+    }
+
     override func setUp() { super.setUp(); continueAfterFailure = true }
 
     /// Sophie's code is there, the page has put the cursor into the field by itself.
@@ -55,10 +61,10 @@ final class Paste: Look {
     /// The code isn't there yet: nobody has touched the field.
     func test2_CodeIsNotThereYet() { codeScreen("wait=600"); hand("paste?hallo"); tap("paste-2"); tap("paste-2b") }
 
-    /// Somebody has tapped on the page before.
+    /// Somebody has tapped on the page before, so the keyboard is gone already.
     func test3_AfterAnotherTap() {
         codeScreen("wait=1"); hand("paste?hallo")
-        press(thing(text("login_code_b"), in: safari)); pause(1)
+        press(thing(text("login_code_h"), in: safari)); pause(2)
         tap("paste-3")
     }
 
