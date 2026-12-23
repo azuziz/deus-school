@@ -89,14 +89,16 @@
     line.type = "button";
     line.className = "nat-hint";
     line.textContent = t("nat_hint");
-    const gone = () => line.remove();
+    let leaving = 0;
+    const gone = () => { clearInterval(leaving); line.remove(); };
     line.addEventListener("click", () => { P.haptic("tap"); gone(); P.openLink(ready.url); });
-    // on the home screen, never over an exercise
+    // only on the home screen: it goes with it, so it never lies over the buttons of an exercise
+    const atHome = () => Boolean(document.querySelector("#tabs button.on[data-tab=home]")) && !document.getElementById("tabs").hidden;
     const show = () => {
-      const home = document.querySelector("#tabs button.on[data-tab=home]");
-      if (!home || document.getElementById("tabs").hidden) { setTimeout(show, 3000); return; }
+      if (!atHome()) { setTimeout(show, 3000); return; }
       try { localStorage.setItem(HINT_KEY, latest); } catch (e) { return; }   // no storage: better none than one at every start
       document.body.appendChild(line);
+      leaving = setInterval(() => { if (!atHome()) gone(); }, 200);
       setTimeout(gone, 9000);
     };
     setTimeout(show, 2500);
