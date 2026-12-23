@@ -16,6 +16,15 @@ trap 'kill $KILL 2>/dev/null' EXIT
 step() { echo "::group::$1 ($(date +%T))"; }; done_() { echo "::endgroup::"; }
 
 step "This Mac"
+case " $*" in *" small:"*|*" large:"*)   # the newest iPhones need Xcode 26: on macos-15 it is there, but not the one in use
+  if [ "$(xcodebuild -version | sed -n '1s/[^0-9]*\([0-9]*\).*/\1/p')" -lt 26 ]; then
+    systems=$(xcrun simctl list runtimes)
+    for xcode in $(ls -d /Applications/Xcode_26*.app | sort -rV); do   # the newest one that has its own iOS on this Mac
+      sdk=$(DEVELOPER_DIR="$xcode/Contents/Developer" xcrun --sdk iphonesimulator --show-sdk-version)
+      if grep -q "iOS $sdk " <<< "$systems"; then export DEVELOPER_DIR="$xcode/Contents/Developer"; echo "$xcode, iOS $sdk"; break; fi
+    done
+  fi;;
+esac
 sw_vers -productVersion; xcodebuild -version | tr '\n' ' '; echo; ls -d /Applications/Xcode*.app | tr '\n' ' '; echo; xcrun simctl list runtimes | grep iOS
 done_
 
@@ -92,7 +101,9 @@ one_iphone() {   # size language
   node tools/ios/hand.mjs "$ID" "$OUT" $PAPER > "$OUT/hand.log" 2>&1 & local hand=$!; KILL="$KILL $hand"
   done_
 
-  walk web $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vx Shell)   # every class but the native app's
+  walk home HomeScreen   # first: nobody has been in this Safari yet, like a new student's
+  local others; others=$(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen")
+  walk web $others
   native_app
   if [ "$NATIVE" = yes ]; then
     xcrun simctl install "$ID" "$BUILT/native/App.app"

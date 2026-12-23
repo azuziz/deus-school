@@ -54,13 +54,16 @@ class Look: XCTestCase {
 
     func pause(_ seconds: Double) { if seconds > 0 { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) } }
 
-    func light() { hand("look?light") }
-    func dark() { hand("look?dark") }
+    /// What the phone looks like right now: only a real change needs the Mac. A new phone is light.
+    private static var isDark = false
+    func light() { if Look.isDark, hand("look?light") { Look.isDark = false } }
+    func dark() { if !Look.isDark, hand("look?dark") { Look.isDark = true } }
 
     /// Something only the Mac can do to this phone, see tools/ios/hand.mjs.
-    func hand(_ order: String) {
-        guard let address = Given.hand else { return note("no hand for \(order)") }
-        fetch("\(address)/\(order)")
+    @discardableResult
+    func hand(_ order: String) -> Bool {
+        guard let address = Given.hand else { note("no hand for \(order)"); return false }
+        return fetch("\(address)/\(order)") || fetch("\(address)/\(order)")
     }
 
     // ---- the app's texts
@@ -102,15 +105,21 @@ class Look: XCTestCase {
     /// Its switches, see tools/mock/README.md: answer=ok|slow|error|silent|down, seconds, login=open|closed ...
     func mock(_ switches: String) { fetch("\(Given.mock)/mock/set?\(switches)") }
 
-    private func fetch(_ address: String) {
-        guard let url = URL(string: address) else { return }
-        let done = expectation(description: address)
-        URLSession.shared.dataTask(with: url) { _, answer, error in
-            let status = (answer as? HTTPURLResponse)?.statusCode ?? 0
-            if status != 200 { print("NOTE no answer from \(address): \(status) \(error?.localizedDescription ?? "")") }
+    /// A helper that does not answer is noted; it never stops a walk.
+    @discardableResult
+    private func fetch(_ address: String) -> Bool {
+        guard let url = URL(string: address) else { return false }
+        let done = XCTestExpectation(description: address)
+        var status = 0, problem = "too slow"
+        let task = URLSession.shared.dataTask(with: url) { _, answer, error in
+            status = (answer as? HTTPURLResponse)?.statusCode ?? 0
+            problem = error?.localizedDescription ?? ""
             done.fulfill()
-        }.resume()
-        wait(for: [done], timeout: 30)
+        }
+        task.resume()
+        _ = XCTWaiter().wait(for: [done], timeout: 15)
+        if status != 200 { task.cancel(); print("NOTE no answer from \(address): \(status) \(problem)") }
+        return status == 200
     }
 
     // ---- Safari
@@ -123,6 +132,12 @@ class Look: XCTestCase {
     /// A new Safari explains its «···» button in a bubble over the page, exactly where our button is. (By its hidden name:
     /// the «×» that stops a loading page is called «Close» as well.)
     func closeSafarisTip() {
+        let question = safari.alerts.firstMatch   // in some countries a new Safari first asks for the search engine
+        if question.exists {
+            note("Safari asks at its first start: \(question.label)")
+            shot("safaris-question", after: 0)
+            press(question.buttons.element(boundBy: max(0, question.buttons.count - 1))); pause(1)
+        }
         let close = safari.buttons["xmark.circle.fill"].firstMatch
         if close.waitForExistence(timeout: 4) { shot("safaris-tip", after: 0); press(close); pause(0.6) }
     }

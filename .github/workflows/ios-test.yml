@@ -1,7 +1,8 @@
 # Looks at DEUS Lernen on a real iPhone simulator: Apple's own Safari and Home Screen, real screen sizes, made-up data
 # (tools/mock), and the native app of apk/ios next to it. The repo is public, so the Macs cost nothing. Runs on a push to
 # lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
-# Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message.
+# Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message. «small:ru@macos-15» also says which of
+# GitHub's Macs: macos-26 has the newest iOS, but a job can wait there for a long time; macos-15 has iOS 26.2 and 18.5.
 # The pictures and a table of results go to the branch «ios-shots», one folder per branch, after every group of walks:
 #   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
 name: ios-test
@@ -14,18 +15,13 @@ on:
     inputs:
       iphones:
         description: "size:language of each iPhone (small, large, old; ru, uz, de, en)"
-        default: large:en small:ru old:ru
-
-# One run per branch; a newer push replaces the older run.
-concurrency:
-  group: ios-test-${{ github.ref }}
-  cancel-in-progress: true
+        default: large:en small:ru@macos-15 old:ru
 
 permissions:
   contents: write   # the branch «ios-shots»
 
 jobs:
-  # which iPhones, on which Mac: they are in short supply, so one Mac takes all it can
+  # which iPhones, on which Mac: one each, because Macs are in short supply and an iPhone that has one should not wait
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -37,15 +33,19 @@ jobs:
         env:
           WANTED: ${{ inputs.iphones }}
         run: |
-          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z: ')
-          new=""; old=""
-          for phone in ${WANTED:-large:en small:ru old:ru}; do case $phone in old:*) old="$old $phone";; *) new="$new $phone";; esac; done
-          jq -nc --arg new "${new# }" --arg old "${old# }" \
-            '[{mac: "macos-26", iphones: $new, without: ""}, {mac: "macos-15", iphones: $old, without: "1"}] | map(select(.iphones != "")) | "macs=\(.)"' -r >> "$GITHUB_OUTPUT"
+          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z0-9:@ -')
+          for phone in ${WANTED:-large:en small:ru@macos-15 old:ru}; do
+            mac=${phone#*@}; name=${phone%@*}
+            [ "$mac" = "$phone" ] && case $phone in old:*) mac=macos-15;; *) mac=macos-26;; esac
+            jq -nc --arg mac "$mac" --arg iphone "$name" '{mac: $mac, iphone: $iphone, without: (if $mac == "macos-26" then "" else "1" end)}'
+          done | jq -sc '"macs=\(.)"' -r >> "$GITHUB_OUTPUT"
 
   look:
     needs: plan
-    name: ${{ matrix.iphones }}
+    name: ${{ matrix.iphone }}, ${{ matrix.mac }}
+    concurrency:   # a newer push replaces the older run, iPhone by iPhone
+      group: ios-test-${{ github.ref }}-${{ matrix.iphone }}-${{ matrix.mac }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -67,18 +67,18 @@ jobs:
         id: tests
         with:
           path: built/tests
-          key: ios-tests-${{ matrix.mac }}-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
+          key: ios-tests-${{ matrix.mac }}-${{ startsWith(matrix.iphone, 'old') && 'old' || 'new' }}-${{ hashFiles('tools/ios/Shots/**', 'tools/ios/Shots.xcodeproj/**') }}
       - uses: actions/cache/restore@v4
         id: native
         with:
           path: built/native
           key: ios-native-${{ matrix.mac }}-${{ hashFiles('apk/ios/**', 'apk/www/**', 'apk/package-lock.json', 'apk/capacitor.config.json', 'tools/ios/shell.sh') }}
       - name: iPhones, the stand-in for the bot, the walks
-        run: tools/ios/run.sh shots ${{ matrix.iphones }}
+        run: tools/ios/run.sh shots ${{ matrix.iphone }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: shots-${{ matrix.mac }}
+          name: shots-${{ strategy.job-index }}
           path: shots
           retention-days: 7
       - uses: actions/cache/save@v4
