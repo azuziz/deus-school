@@ -42,6 +42,7 @@ const usual = () => ({
   wait: Number(option("wait", 2)),           // seconds until «the code is in Telegram»
   page: option("page", "app"),               // "app", or "phone": what can this phone do (phone.html), in the app's place
   watch: option("watch", "off"),             // "on": the page says what reaches it (EAR below), here and in /mock/log
+  hold: Number(option("hold", 0)),           // seconds a page itself takes to come, as on a slow line
 });
 let mode = usual();
 let students = new Map();     // device (or "" for a page opened without a login) -> Student
@@ -176,6 +177,15 @@ const EAR = `<script>(() => {
     answer.then((text) => tell("clipboard: " + text.length + " characters"), (error) => tell("clipboard refused: " + error));
     return answer;
   };
+  // the first ten seconds: how high is the page, and where is the logo of the app's start screen?
+  let shape = "", looks = 0;
+  const looking = setInterval(() => {
+    const box = (node) => (node ? node.getBoundingClientRect() : { top: 0, height: -1 }), high = (node) => Math.round(box(node).height), logo = document.querySelector(".boot-mark");
+    const now = "window " + innerHeight + ", html " + high(document.documentElement) + ", body " + high(document.body) + ", #app " + high(document.getElementById("app")) + ", #view " + high(document.getElementById("view"))
+      + (logo ? ", the logo's middle at " + Math.round(box(logo).top + box(logo).height / 2) : "");
+    if (now !== shape) { shape = now; tell("heights: " + now); }
+    if ((looks += 1) > 66) clearInterval(looking);
+  }, 150);
   let last = Date.now();
   setInterval(() => { const late = Date.now() - last - 500; last = Date.now(); if (late > 1500) tell("stood still for " + (late / 1000).toFixed(1) + " s"); }, 500);
   tell("opened " + location.pathname + location.search + location.hash + ", focus: " + document.hasFocus());
@@ -263,7 +273,7 @@ function control(response, url) {
     [students, loggedOut, logins, tickets, calls, heard] = [new Map(), new Set(), new Map(), new Map(), [], []];
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
-    for (const key of ["seconds", "wait"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
+    for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
     for (const key of ["for", "login", "page", "watch"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
   say(`[mock] ${JSON.stringify(mode)}`);
@@ -289,7 +299,8 @@ function handle(request, response) {
   if (!url.pathname.startsWith("/api/")) {
     if (request.method !== "GET" && request.method !== "HEAD") { response.writeHead(405); response.end(); return; }
     if (mode.answer === "down" && mode.for === "all") { response.destroy(); return; }
-    page(request, response, url);
+    if (mode.hold && /(\/|\.html)$/.test(url.pathname)) setTimeout(() => page(request, response, url), mode.hold * 1000);
+    else page(request, response, url);
     return;
   }
   const action = url.pathname.slice(5);
