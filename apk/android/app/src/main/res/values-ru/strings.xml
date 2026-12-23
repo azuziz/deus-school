@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- long press on the icon (xml/shortcuts.xml) -->
+    <string name="go_verbs">Глаголы</string>
+    <string name="go_progress">Прогресс</string>
+    <!-- a phone without a WebView (layout/no_webview.xml) -->
+    <string name="webview_head">Не хватает одной части Android</string>
+    <string name="webview_body">DEUS Lernen работает на компоненте «Android System WebView», а на этом телефоне его нет или он выключен. Он бесплатный. Твой прогресс сохранён.</string>
+    <string name="webview_get">Установить</string>
+</resources>

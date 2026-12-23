@@ -1,0 +1,75 @@
+// A quick look that the stand-in answers as the app expects: node tools/mock/check.mjs
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const port = 20000 + (process.pid % 20000), base = `http://127.0.0.1:${port}`;
+const server = spawn(process.execPath, [fileURLToPath(new URL("server.mjs", import.meta.url)), "--port", String(port), "--wait", "0", "--quiet"], { stdio: ["ignore", "pipe", "inherit"] });
+await new Promise((resolve, reject) => { server.stdout.once("data", resolve); server.once("exit", () => reject(new Error("the server didn't start"))); });
+
+const ask = async (action, body) => {
+  const response = await fetch(`${base}/api/${action}`, { method: "POST", headers: { "Content-Type": "text/plain", "Accept-Language": "uz" }, body: JSON.stringify(body || {}) });
+  return [response.status, await response.json()];
+};
+const get = (path, headers) => fetch(base + path, { headers, redirect: "manual" });
+const nonce = () => Math.random().toString(36).slice(2).padEnd(20, "x");
+const device = "test-device-0001";
+let checks = 0;
+const check = (name, condition) => { assert.ok(condition, name); checks += 1; };
+
+try {
+  // the pages: the app as it is, without the visitors' counter and without the real bot's address
+  const html = await (await get("/app/")).text();
+  check("the app's page", html.includes("app.js") && !html.includes("cloudflareinsights"));
+  check("the preview's address", (await get("/app-next/app.js")).status === 200);
+  check("no real bot", !/amazonaws|on\.aws/.test(await (await get("/app/config.js")).text()));
+  check("nothing hidden or outside", (await get("/.git/config")).status === 404 && (await get("/app/%2e%2e/%2e%2e/etc/passwd")).status === 404);
+  const piece = await get("/og.png", { Range: "bytes=0-99" });
+  check("files in pieces (Safari's sound and video)", piece.status === 206 && (await piece.arrayBuffer()).byteLength === 100);
+
+  // logging in
+  let key = nonce();
+  check("the code is on its way", (await ask("login_wait", { nonce: key }))[1].sent === true);
+  let [status, data] = await ask("login_code", { nonce: key, code: "000000", device });
+  check("a wrong code", status === 400 && data.error === "wrong" && data.left === 4);
+  [status, data] = await ask("login_code", { nonce: key, code: "123 456", device });
+  check("the right code", status === 200 && data.token);
+  const session = data.token;
+  check("a code works once", (await ask("login_code", { nonce: key, code: "123456", device }))[0] === 410);
+  key = nonce();
+  [status, data] = await ask("login_code", { nonce: key, code: "222222", device });
+  check("a second phone waits for the teacher", status === 202 && /^[0-9a-f]{16}\.[A-Za-z0-9_-]{32,64}$/.test(data.pending) && (await ask("login_device", { ticket: data.pending }))[1].status === "wait");
+  for (const [code, test] of [["111111", (me) => !me.student], ["555555", (me) => !me.about.done], ["999999", (me) => me.teacher]]) {
+    const [, answer] = await ask("login_code", { nonce: nonce(), code, device });
+    check(`code ${code}`, test((await ask("start", { session: answer.token }))[1]));
+  }
+
+  // the student's day: a finished exercise counts once, however often it is sent
+  let me = (await ask("start", { session }))[1];
+  check("the browser's language", me.language === "uz");
+  const lesson = me.wortkiste.levels.find((level) => level.id === me.progress.path.id).lessons.find((item) => item.open && !item.passed);
+  const words = (await ask("wk_lesson", { session, level: "a2_1", lesson: lesson.n }))[1].words;
+  check("a lesson's words", words.length === 8 && words.every((word) => word.head && word.tr && word.ex));
+  const result = { session, level: "a2_1", lesson: lesson.n, step: "articles", right: 4, total: 4, rid: "check-0001" };
+  const first = (await ask("wk_result", result))[1], again = (await ask("wk_result", result))[1];
+  check("points and the fire", first.reward.xp === 20 && first.progress.practised_today && first.progress.streak === me.progress.streak + 1);
+  check("sent twice, counted once", again.duplicate && again.progress.game.xp_week === first.progress.game.xp_week);
+  for (const [action, body] of [["content"], ["grammar_topic", { id: me.grammar.topics[0].id }], ["grammar_round", { id: me.grammar.topics[0].id }], ["vocab_set", { id: me.vocab.topics[0].id }], ["wb_search", { q: "igel" }],
+    ["ladder_round", { game: "art" }], ["ladder_round", { game: "praep" }], ["redemittel"], ["stars"], ["spr_intro"], ["spr_state"], ["club_state"], ["settings_set", { nudge: false }], ["deck_done", { kind: "verbs", part: 2 }], ["usage"]]) {
+    check(action, (await ask(action, { session, ...body }))[0] === 200);
+  }
+  check("an unknown question", (await ask("nonsense", { session }))[0] === 404);
+  await ask("logout", { session });
+  check("logged out", (await ask("start", { session }))[0] === 401);
+
+  // the weather
+  await get("/mock/set?answer=error&for=start");
+  check("a server error, only where asked", (await ask("start"))[0] === 500 && (await ask("content"))[0] === 200);
+  await get("/mock/set?answer=down&for=all");
+  check("no internet", await get("/app/").then(() => false, () => true) && await ask("start").then(() => false, () => true));
+  check("on to a page", (await get("/mock/set?answer=ok&then=/app/")).headers.get("location") === "/app/" && !(await get("/mock/set?then=//example.com/")).headers.get("location"));
+  check("the log", (await (await get("/mock/log")).json()).calls.filter((call) => call.rid === "check-0001").length === 2);
+  console.log(`The stand-in is fine: ${checks} checks.`);
+} finally {
+  server.kill();
+}

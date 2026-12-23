@@ -11,7 +11,8 @@
 #   - app/ on main was changed since app-next branched off (outside app/farsi): that change would be lost,
 #     so bring it into app-next first;
 #   - a changed file keeps its ?v= number (phones would keep the old file): index.html's numbers for the
-#     files it loads, COURSE_FILES in app.js for a course's folder.
+#     files it loads, COURSE_FILES in app.js for a course's folder, GUIDE_V and IPHONE_V there for install.* and
+#     iphone.js, native.js's number in platform.js, get/index.html's own numbers for the «Get the app» page.
 # The Persian course is never touched: app/farsi stays as it is on main, and so does its COURSE_FILES entry.
 #
 # Undo: git revert <the commit it prints> on main and push - the old app is back within a minute or two.
@@ -87,6 +88,21 @@ for key, (file, v) in sorted(new_courses.items()):
     files = [p.relative_to(app).as_posix() for p in folder.rglob("*") if p.is_file() and p.suffix in (".js", ".css")]
     if any(changed(p) for p in files) and key in old_courses and v <= old_courses[key][1]:
         problems.append(f"app.js COURSE_FILES: {key} changed but keeps version {v}")
+# files app.js loads by itself, and the «Get the app» page, which has numbers of its own
+number = lambda text, name: int((re.search(rf"const {name} = (\d+);", text) or [0, 0])[1])
+js_old = old("app.js").decode()
+for name, files in {"GUIDE_V": ("install.js", "install.css"), "IPHONE_V": ("iphone.js",)}.items():
+    if any(old(f) is not None and changed(f) for f in files) and number(js, name) <= number(js_old, name):
+        problems.append(f"app.js: {' or '.join(files)} changed but {name} is still {number(js, name)}")
+native = lambda text: int((re.search(r'"native\.js\?v=(\d+)"', text) or [0, 0])[1])   # the Android app's part, loaded by platform.js
+if old("native.js") is not None and changed("native.js") and native((app / "platform.js").read_text()) <= native(old("platform.js").decode()):
+    problems.append("platform.js: native.js changed but keeps its ?v=")
+if (app / "get/index.html").exists() and old("get/index.html"):
+    get_new, get_old = refs((app / "get/index.html").read_text()), refs(old("get/index.html").decode())
+    for name, v in sorted(get_new.items()):
+        path = name[3:] if name.startswith("../") else f"get/{name}"
+        if (app / path).exists() and changed(path) and name in get_old and v <= get_old[name]:
+            problems.append(f"get/index.html: {name} changed but keeps ?v={v}")
 if problems:
     sys.exit("\n".join(problems))
 for name, v in sorted(new_refs.items()):

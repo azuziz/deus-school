@@ -1,0 +1,10 @@
+# made by «cap sync ios» and Xcode
+App/App/public/
+App/App/capacitor.config.json
+App/App/config.xml
+App/build/
+DerivedData/
+capacitor-cordova-ios-plugins/
+xcuserdata/
+*.ipa
+*.xcarchive/

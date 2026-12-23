@@ -5,3 +5,6 @@ android/.gradle/
 android/local.properties
 *.apk
 *.jks
+
+# made by test/certs.sh for the emulator test: the test build trusts the test computer
+android/app/src/debug/

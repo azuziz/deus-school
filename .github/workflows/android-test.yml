@@ -1,0 +1,130 @@
+# Tries the Android app (apk/) in an emulator: installs it, starts it and walks through it. Pictures and a short result
+# go to the branch «android-shots» (one commit, replaced each time):
+#   git fetch origin android-shots && git show origin/android-shots:README.md
+# It builds a debug APK of its own: no signing key, nothing is released, nothing reaches a phone.
+name: android-test
+
+on:
+  push:
+    branches: ["lane/**", app-next]
+    paths: ["apk/**", "!apk/ios/**", ".github/workflows/android-test.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: android-test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: apk/android/**/*.gradle
+      - name: Certificates for the test (thrown away with the run; only this test build trusts them)
+        run: apk/test/certs.sh "$RUNNER_TEMP/out/certs"
+      - name: Build the test APK
+        working-directory: apk
+        env:
+          DEUS_VERSION_NAME: 1.0.0-test   # as a students' build: the teacher's («0.1.9») never says that a new version is ready
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/deus-test.apk"
+      - name: The builds for the teacher and for students, looked into (built as in apk.yml, but without the release key; thrown away)
+        working-directory: apk
+        run: |
+          for url in https://deus-school.com/app-next/ https://deus-school.com/app/; do
+            ./address.sh "$url" && npx cap sync android >/dev/null
+            (cd android && ./gradlew assembleRelease -q)
+            echo "== $url"
+            test/finished.sh android/app/build/outputs/apk/release/app-release.apk "$url" any-key
+          done
+          echo "== the same look into the test build must find something"
+          if test/finished.sh "$RUNNER_TEMP/out/deus-test.apk" https://deus-school.com/app/ any-key > found.txt; then echo "::error::the check lets a test build through"; exit 1; fi
+          sed 's/::error::/found: /' found.txt
+          test "$(grep -c '::error::' found.txt)" -ge 4
+      - uses: actions/upload-artifact@v5
+        with:
+          name: test-apk
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+  walk:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "14", image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
+          - { name: "17", image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }   # the newest
+          - { name: "10", image: "system-images;android-29;google_apis;x86_64", language: de-DE }     # the oldest whose WebView can run the app
+          - { name: "8", image: "system-images;android-26;google_apis;x86_64", language: ru-RU }      # its WebView is too old: what does it say?
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v5
+        with:
+          name: test-apk
+          path: ${{ runner.temp }}/out
+      - name: Let the emulator use the processor directly (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm; nproc; free -g | head -2
+      - name: Start the emulator
+        run: apk/test/emulator.sh start "${{ matrix.image }}" "${{ matrix.language }}"
+      - name: Walk through the app
+        run: node apk/test/walk.mjs --apk "$RUNNER_TEMP/out/deus-test.apk" --certs "$RUNNER_TEMP/out/certs" --name "${{ matrix.name }}" --shots shots
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: shots-${{ matrix.name }}
+          path: shots
+          retention-days: 7
+
+  shots:
+    needs: walk
+    if: always() && needs.walk.result != 'cancelled' && needs.walk.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # the branch «android-shots»
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: shots-*
+          path: shots
+          merge-multiple: true
+      - name: Pictures to the branch «android-shots»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shots
+          node apk/test/table.mjs shots > README.shots && mv README.shots shots/README.md
+          cat shots/README.md >> "$GITHUB_STEP_SUMMARY"
+          mv shots "$RUNNER_TEMP/shots" && cd "$RUNNER_TEMP/shots"
+          git init -q -b android-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Android test of ${GITHUB_REF_NAME} ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" android-shots

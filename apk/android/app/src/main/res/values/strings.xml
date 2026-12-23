@@ -4,4 +4,12 @@
     <string name="title_activity_main">DEUS Lernen</string>
     <string name="package_name">com.deusschool.lernen</string>
     <string name="custom_url_scheme">com.deusschool.lernen</string>
+    <!-- long press on the icon (xml/shortcuts.xml) -->
+    <string name="go_wk" translatable="false">Wortkiste</string>
+    <string name="go_verbs">Verbs</string>
+    <string name="go_progress">Progress</string>
+    <!-- a phone without a WebView (layout/no_webview.xml) -->
+    <string name="webview_head">One part of Android is missing</string>
+    <string name="webview_body">DEUS Lernen runs on a part of Android called “Android System WebView”, and this phone doesn\'t have it or has it switched off. It is free. Your progress is saved.</string>
+    <string name="webview_get">Get it</string>
 </resources>
