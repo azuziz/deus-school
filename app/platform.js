@@ -14,6 +14,54 @@
   const quiet = (fn) => { try { fn(); } catch (e) { /* older clients */ } };
   /** The Android app (apk/, Capacitor): the same page in the app's WebView, with the native bridge. */
   const nativeApp = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+
+  // ---- which phone and which browser (docs/app_plan/packages/A-iphone.md; only used outside Telegram)
+  const agent = navigator.userAgent || "";
+  /** An iPhone or an iPad. An iPad calls itself a Mac, but no Mac has a touch screen. */
+  const ipad = /iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  const iphone = ipad || /iPhone|iPod/.test(agent);
+  /** Opened from its own icon on the Home Screen: no browser around it, and a storage of its own on an iPhone. */
+  const standalone = !inTelegram && !nativeApp
+    && (navigator.standalone === true || Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+  /** "safari", "telegram" (its built-in browser), "chrome" or "other". On an iPhone only the real Safari counts as
+   *  "safari": it alone has nothing but Version/… and Safari/… after the engine's name. The built-in browser of an
+   *  app can copy that, but it has a bridge to its app (webkit.messageHandlers) or no service worker - Apple gives
+   *  those only to Safari and to apps that are browsers themselves. In doubt it isn't Safari: a page opened «in
+   *  Safari» by our own button says so in its address (#safari), which settles the second doubt. */
+  const browser = (() => {
+    if (["TelegramWebviewProxy", "TelegramWebviewProxyProto", "TelegramWebview"].some((name) => name in window)) return "telegram";
+    if (/\b(CriOS|Chrome|Chromium)\//.test(agent) && !/\b(EdgiOS|Edg|OPR|YaBrowser|SamsungBrowser)\//.test(agent)) return "chrome";
+    const plain = /\(KHTML, like Gecko\) Version\/[\d.]+ (Mobile\/\w+ )?Safari\/[\d.]+$/.test(agent.trim());
+    if (!plain) return "other";
+    if (!iphone) return "safari";
+    const bridge = Boolean(window.webkit && window.webkit.messageHandlers);
+    return !bridge && ("serviceWorker" in navigator || location.hash === "#safari") ? "safari" : "other";
+  })();
+  /** Safari's own version (27, 26, 18 …), 0 when it doesn't say. The iOS number in the name is frozen since Safari 26. */
+  const safariVersion = Number((/Version\/(\d+)/.exec(agent) || [])[1]) || 0;
+
+  /** https://t.me/… as the address the Telegram app itself answers to (core.telegram.org/api/links); null when
+   *  there is none for it. */
+  const telegramAddress = (url) => {
+    const link = /^https:\/\/t\.me\/([^?#/]+)(?:\/([^?#/]+))?\/?(?:\?([^#]*))?$/.exec(url);
+    if (!link) return null;
+    const [, first, second, query] = link;
+    const more = query ? `&${query.replace(/(^|&)(startapp|start)(?=&|$)/g, "$1$2=")}` : "";
+    if (first === "share") return query ? `tg://msg_url?${query}` : null;
+    if (first === "invoice" && second) return `tg://invoice?slug=${second}`;
+    if (first[0] === "$" && !second) return `tg://invoice?slug=${first.slice(1)}`;
+    if (first[0] === "+" && !second) return `tg://join?invite=${first.slice(1)}`;
+    if (!/^[A-Za-z]\w{3,}$/.test(first)) return null;
+    if (!second) return `tg://resolve?domain=${first}${more}`;
+    return /^\d+$/.test(second) ? `tg://resolve?domain=${first}&post=${second}${more}` : null;
+  };
+  // The last try to open the Telegram app from the Home Screen app: did the phone leave us for it?
+  let leftAt = 0, triedAt = 0;
+  if (iphone && standalone) {
+    const left = () => { leftAt = Date.now(); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) left(); });
+    window.addEventListener("pagehide", left);
+  }
   // In the Android app a page of another site leaves the WebView: the app hands it to Telegram or the browser.
   const openWindow = (url) => { if (nativeApp) location.href = url; else window.open(url, "_blank"); };
   /** A method of the Android app's own plugin (apk/.../DeusScreenPlugin.java); false outside it. */
@@ -36,6 +84,10 @@
     } catch (e) { return Promise.reject(e); }
   };
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+  const chosenLanguage = () => {
+    if (inTelegram) return "";
+    try { return (/(?:^|; )deus_lang=(en|de|ru|uz)(?:;|$)/.exec(document.cookie) || [])[1] || ""; } catch (e) { return ""; }
+  };
 
   const platform = {
     inTelegram,
@@ -43,13 +95,24 @@
     atLeast,
     /** "ios", "android", "tdesktop", "macos", "web" ... inside Telegram; "" outside. */
     name: inTelegram ? tg.platform || "" : "",
+    iphone,          // an iPhone or iPad (also inside Telegram)
+    ipad,
+    standalone,      // opened from its icon on the Home Screen
+    inApp: nativeApp || standalone,   // an app of its own: the Android app or the Home Screen
+    browser,
+    safariVersion,
 
     // ---- who is asking: the signed Telegram data the bot checks (src/miniapp.py)
     initData: () => (inTelegram ? tg.initData : ""),
     user: tgUser,
     /** t.me/<bot>?startapp=<param>: where the app was asked to open. */
     startParam: () => (inTelegram && tg.initDataUnsafe ? tg.initDataUnsafe.start_param || null : null),
-    language: () => ((tgUser() && tgUser().language_code) || navigator.language || "en").slice(0, 2),
+    language: () => ((tgUser() && tgUser().language_code) || chosenLanguage() || navigator.language || "en").slice(0, 2),
+    /** The language tapped before the log-in (the install guide, app/get/). In a cookie, because an iPhone takes the
+     *  cookies along when the page goes onto the Home Screen - everything else in the storage stays behind in Safari. */
+    keepLanguage(code) {
+      if (!inTelegram) quiet(() => { document.cookie = `deus_lang=${code}; path=/; max-age=31536000; SameSite=Lax`; });
+    },
     /** The bot may not write to this person yet (opened from a link, never pressed Start): ask. */
     askWriteAccess() {
       const user = tgUser();
@@ -134,16 +197,38 @@
     cloud: inTelegram && tg.CloudStorage && atLeast("6.9") ? tg.CloudStorage : null,
 
     // ---- leaving the app
-    /** A t.me link: inside Telegram it opens the chat or the share sheet; outside, a new tab. */
-    openTelegramLink(url) { if (inTelegram) tg.openTelegramLink(url); else openWindow(url); },
+    /** A t.me link: inside Telegram it opens the chat or the share sheet; outside, a new tab. From an iPhone's Home
+     *  Screen a t.me page would open in a little window over the app, so there the Telegram app is called by its own
+     *  address (tg://). iOS doesn't say whether that worked, and it may first ask «Open in Telegram?» with the app
+     *  still in sight - so nothing else opens by itself: `stuck` is told after 2 s in which the phone never left the
+     *  app (the log-in shows a link then), and the next tap on any such button takes the t.me page. */
+    openTelegramLink(url, stuck) {
+      if (inTelegram) { tg.openTelegramLink(url); return; }
+      const address = iphone && standalone ? telegramAddress(url) : null;
+      const failed = triedAt > leftAt && Date.now() - triedAt < 60000;
+      if (!address || failed) { triedAt = 0; openWindow(url); return; }
+      triedAt = Date.now();
+      const tried = triedAt;
+      if (stuck) setTimeout(() => {   // a timer that comes much later was asleep: the phone was in Telegram
+        if (leftAt < tried && triedAt === tried && Date.now() - tried < 6000 && !document.hidden) stuck();
+      }, 2000);
+      location.href = address;
+    },
     /** Any other web page: Telegram's in-app browser, or a new tab. */
     openLink(url) { if (inTelegram) tg.openLink(url); else openWindow(url); },
-    /** Back to the chat with the bot: Telegram just closes the app; outside, the chat opens in a new tab. */
-    toChat(url) { if (inTelegram) quiet(() => tg.close()); else openWindow(url); },
+    /** Back to the chat with the bot: Telegram just closes the app; outside, the chat opens like any t.me link. */
+    toChat(url) { if (inTelegram) quiet(() => tg.close()); else platform.openTelegramLink(url); },
 
     /** Screenshots and screen recording off (on = true) or on again: only the Android app can (FLAG_SECURE through
      *  its DeusScreen plugin, apk/); false where it can't. */
     secureScreen(on) { return nativeCall("secure", { on: Boolean(on) }); },
+
+    /** The clipboard, on a tap (an iPhone asks with its own little «Paste» first). `can` false: no button for it.
+     *  The Android app's WebView never allows it. */
+    clipboard: {
+      can: !inTelegram && !nativeApp && Boolean(navigator.clipboard && navigator.clipboard.readText),
+      read: () => navigator.clipboard.readText(),
+    },
 
     // ---- questions and payments
     /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */
@@ -162,7 +247,10 @@
      *  download link); false when neither works - the caller sends it into the chat instead.
      *  `done(answer)`: Telegram - true / false (the person's choice); the Android app - "saved" (in the gallery),
      *  "shared" (the share sheet, Android 9 and older) or "failed" (an older app, no internet: the caller sends it
-     *  into the chat). The app can't use a download link: the WebView hands another host to the browser. */
+     *  into the chat). The app can't use a download link: the WebView hands another host to the browser.
+     *  An iPhone outside Telegram gets its share sheet with the picture in it («Save Image»): "shared", false (closed
+     *  again), "failed", or "tap" with a function: loading the picture took longer than the phone remembers the tap,
+     *  so the function has to be called from a new one. */
     download(url, name, done) {
       const answer = (value) => { if (done) done(value); };
       if (nativeApp) {
@@ -176,6 +264,22 @@
           }))
           .then((data) => nativeAsk("saveImage", { data, name }))
           .then((result) => answer(result && result.shared ? "shared" : "saved"), () => answer("failed"));
+        return true;
+      }
+      if (iphone && !inTelegram && typeof navigator.canShare === "function") {
+        const share = (file) => navigator.share({ files: [file] }).then(() => answer("shared"), (error) => {
+          if (error && error.name === "AbortError") answer(false);
+          else if (error && error.name === "NotAllowedError" && done) done("tap", () => share(file));
+          else answer("failed");
+        });
+        fetch(url)
+          .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
+          .then((blob) => {
+            const file = new File([blob], name, { type: blob.type || "image/png" });
+            if (navigator.canShare({ files: [file] })) return share(file);
+            throw new Error("can't share this file");
+          })
+          .catch(() => answer("failed"));
         return true;
       }
       if (!inTelegram) {

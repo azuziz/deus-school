@@ -91,7 +91,7 @@
       : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
       : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux" : "";
     const native = window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform();
-    if (native) return `DEUS app · ${os || "phone"}`;
+    if (native || (P.standalone && P.iphone)) return `DEUS app · ${os || "phone"}`;
     const browser = /SamsungBrowser/.test(ua) ? "Samsung Internet" : /YaBrowser/.test(ua) ? "Yandex" : /OPR\/|Opera/.test(ua) ? "Opera"
       : /Edg/.test(ua) ? "Edge" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /CriOS|Chrome/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "";
     return [os, browser].filter(Boolean).join(" · ") || "Browser";
@@ -5317,7 +5317,7 @@
       </div>
       <h3 class="section">${esc(t("set_app"))}</h3>
       <div class="list">
-        ${P.nativeApp ? "" : row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
+        ${P.inApp ? "" : row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
         ${row("share", {}, `📤 ${t("share_row")}`, "")}
       </div>
       <h3 class="section">${esc(t("set_support"))}</h3>
@@ -5474,8 +5474,23 @@
   function loginAsk() {
     const pending = { nonce: randomId(18), at: Date.now() };
     keep.set(LOGIN_KEY, JSON.stringify(pending));
-    P.openTelegramLink(loginLink(pending.nonce));
+    P.openTelegramLink(loginLink(pending.nonce), () => { const link = $("loginTg"); if (link) link.hidden = false; });
     loginCode(pending);
+  }
+
+  /** «402 817», or Sophie's whole message: the six digits in it, "" without any. */
+  const sixDigits = (text) => (/(?:^|\D)(\d{3})[\s\u00a0\u202f-]?(\d{3})(?!\d)/.exec(String(text || "")) || []).slice(1).join("");
+
+  /** An iPhone lays its keyboard over the page. While the code is typed the page ends above it, so the boxes, what
+   *  the bot says and the button below stay in sight. */
+  const glass = window.visualViewport;
+  function fitKeyboard() {
+    const input = $("otpInput");
+    if (!input) { if (glass) glass.removeEventListener("resize", fitKeyboard); return; }
+    const open = document.activeElement === input && window.innerHeight - glass.height > 120;
+    view.classList.toggle("keys", open);
+    view.style.minHeight = open ? `${Math.round(glass.height)}px` : "";
+    if (open) window.scrollTo(0, 0);
   }
 
   function loginScreen() {
@@ -5486,23 +5501,46 @@
     if (waiting) { loginDevice(waiting); return; }
     const pending = loginPending();
     if (pending) { loginCode(pending); return; }
+    const stays = P.iphone && !P.inApp;   // «Stay in the browser»: one line on what that means, and the way back
     view.innerHTML = `<div class="login">
+        ${stays ? loginBack("guide") : ""}
         <span class="login-mark">${DEUS_MARK}</span>
         <h1>${esc(t("login_h"))}</h1>
         <p class="login-lead">${esc(keepDash(t("login_b")))}</p>
         <div class="login-bottom">
+          ${stays ? `<p class="login-stay">${esc(keepDash(t("ip_stay_note")))}</p>` : ""}
           <button class="btn" type="button" data-act="ask">${esc(t("login_btn"))}</button>
           <p class="fine">${esc(keepDash(t("login_how")))}</p>
         </div>
       </div>`;
-    handlers = { ask: () => { haptic("tap"); loginAsk(); } };
+    handlers = {
+      ask: () => { haptic("tap"); loginAsk(); },
+      guide: () => { haptic("tap"); keep.drop(BROWSER_KEY); installGuide(); },
+    };
+  }
+
+  const loginBack = (act) => `<button class="login-back" type="button" data-act="${act}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("login_back"))}</button>`;
+
+  // ---- An iPhone in a browser: onto the Home Screen first (install.js). The icon has a storage of its own there,
+  // so whoever logs in inside Safari and opens the icon later is a second device for the bot and waits for the teacher.
+  const BROWSER_KEY = "deus.browser";   // «Stay in the browser» was tapped: this browser is their device
+  const GUIDE_V = 1;                    // install.js and install.css: raise it when they change
+  const guideFirst = () => P.iphone && !P.inApp && !IN_TELEGRAM && !keep.get(BROWSER_KEY) && !loginPending() && !deviceWaiting();
+  let guide = null;
+  function installGuide() {
+    document.body.classList.add("login-open");
+    view.className = "login-view";
+    clearInterval(loginPoll);
+    const stay = () => { keep.set(BROWSER_KEY, "1"); loginScreen(); };
+    guide = guide || loadFiles("install", GUIDE_V);
+    guide.then(() => window.DEUS.install({ stay }), () => { guide = null; loginScreen(); });   // no file, no internet: the log-in at least
   }
 
   /** The six digits from Telegram. It asks the bot every few seconds whether the code went out. */
   function loginCode(pending) {
     view.className = "login-view";
     view.innerHTML = `<div class="login login-code">
-        <button class="login-back" type="button" data-act="cancel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("login_back"))}</button>
+        ${loginBack("cancel")}
         <span class="login-mark small">${DEUS_MARK}</span>
         <h1>${esc(t("login_code_h"))}</h1>
         <p class="login-lead">${esc(keepDash(t("login_code_b")))}</p>
@@ -5510,8 +5548,10 @@
           <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" enterkeyhint="done" aria-label="${esc(t("login_code_h"))}">
           <span class="otp-cells" aria-hidden="true">${"<i></i>".repeat(6)}</span>
         </label>
+        ${P.clipboard.can ? `<button class="login-paste" type="button" data-act="paste"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 4.5V4a1.2 1.2 0 0 1 1.2-1.2h3.6A1.2 1.2 0 0 1 15 4v.5a1.7 1.7 0 0 1-1.7 1.7h-2.6A1.7 1.7 0 0 1 9 4.5zM9 11.5h6M9 15.3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("ip_paste"))}</button>` : ""}
         <p class="login-status" id="loginStatus" role="status"><span class="login-dots"><i></i><i></i><i></i></span>${esc(t("login_wait"))}</p>
         <div class="login-bottom">
+          <a class="login-tg" id="loginTg" href="${loginLink(pending.nonce)}" target="_blank" rel="noopener" hidden>${esc(t("ip_tg_stuck"))}</a>
           <button class="btn ghost" type="button" data-act="again">${esc(t("login_again"))}</button>
         </div>
       </div>`;
@@ -5575,8 +5615,18 @@
       draw();
       if (input.value.length === 6) submit();
     });
+    const fill = (code) => { box.classList.remove("shake"); input.value = code; draw(); submit(); };
+    input.addEventListener("paste", (event) => {   // also Sophie's whole message, or the code with its space
+      const code = sixDigits(event.clipboardData && event.clipboardData.getData("text"));
+      if (code) { event.preventDefault(); fill(code); }
+    });
     input.addEventListener("focus", draw);
     input.addEventListener("blur", draw);
+    if (glass) {
+      glass.addEventListener("resize", fitKeyboard);   // it lets go by itself once this screen is gone
+      input.addEventListener("focus", fitKeyboard);
+      input.addEventListener("blur", fitKeyboard);
+    }
     draw();
     // Has Sophie sent it? Asked every few seconds while this screen is in front.
     clearInterval(loginPoll);
@@ -5593,7 +5643,21 @@
     };
     loginPoll = setInterval(ask, 3000);
     ask();
+    const front = () => {   // back from Telegram: ask at once, not at the next turn
+      if (!view.contains(status)) document.removeEventListener("visibilitychange", front);
+      else if (!document.hidden) ask();
+    };
+    document.addEventListener("visibilitychange", front);
     handlers = {
+      paste: () => {   // the phone may ask by itself whether we may read it; «no», or something else in it: type then
+        if (busy || done) return;
+        haptic("tap");
+        P.clipboard.read().then((text) => {
+          if (busy || done || !view.contains(status)) return;
+          const code = sixDigits(text);
+          if (code) fill(code); else say(t("ip_paste_none"));
+        }, () => { if (!busy && !done && view.contains(status)) say(t("ip_paste_no")); });
+      },
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },
     };
@@ -5607,7 +5671,7 @@
     clearInterval(loginPoll);
     haptic("tap");
     view.innerHTML = `<div class="login login-closed">
-        <button class="login-back" type="button" data-act="back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("login_back"))}</button>
+        ${loginBack("back")}
         <span class="login-mark">${DEUS_MARK}</span>
         <h1>${esc(t("login_closed_h"))}</h1>
         <p class="login-lead">${esc(keepDash(t("login_closed_b")))}</p>
@@ -5773,8 +5837,8 @@
     P.onTheme(applyTheme);
     P.back.onClick(back);
     title("DEUS Lernen");
-    if ((!IN_TELEGRAM && !LOCAL && !session) || (LOCAL && !session && new URLSearchParams(location.search).has("login"))) {
-      loginScreen();
+    if ((!IN_TELEGRAM && !LOCAL && !session) || (LOCAL && !session && (P.standalone || new URLSearchParams(location.search).has("login")))) {
+      if (guideFirst()) installGuide(); else loginScreen();
       return;
     }
     // The DEUS mark while the bot answers (after a moment, so a quick start shows nothing); a slow line after
@@ -5881,6 +5945,13 @@
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
     })));
+  }
+
+  /** A file pair of ours that is needed only now and then (install.js + install.css): both loaded, then it runs. */
+  function loadFiles(file, version) {
+    const load = (node) => new Promise((resolve, reject) => { node.onload = resolve; node.onerror = reject; document.head.appendChild(node); });
+    const style = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${file}.css?v=${version}` });
+    return Promise.all([load(style), load(Object.assign(document.createElement("script"), { src: `${file}.js?v=${version}` }))]);
   }
 
   start();
