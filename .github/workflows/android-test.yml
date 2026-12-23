@@ -36,6 +36,8 @@ jobs:
         run: apk/test/certs.sh "$RUNNER_TEMP/out/certs"
       - name: Build the test APK
         working-directory: apk
+        env:
+          DEUS_VERSION_NAME: 1.0.0-test   # as a students' build: the teacher's («0.1.9») never says that a new version is ready
         run: |
           npm ci --no-audit --no-fund
           npx cap sync android

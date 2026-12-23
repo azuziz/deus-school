@@ -8,7 +8,7 @@
         { "android": { "latest": "1.0.12", "min": "1.0.9", "url": "https://…" } }
       Older than `min`: a calm full page with one button, before anything else. Older than `latest`: a line in the
       settings (settingsRow) and one quiet hint, once per version. No file, no internet, a version the app can't
-      name: nothing happens.
+      name, the teacher's own build: nothing happens.
    3. A WebView before Chrome 84 puts everything in a flex box edge to edge: there the distance is made of margins. */
 (() => {
   "use strict";
@@ -89,14 +89,16 @@
     line.type = "button";
     line.className = "nat-hint";
     line.textContent = t("nat_hint");
-    const gone = () => line.remove();
+    let leaving = 0;
+    const gone = () => { clearInterval(leaving); line.remove(); };
     line.addEventListener("click", () => { P.haptic("tap"); gone(); P.openLink(ready.url); });
-    // on the home screen, never over an exercise
+    // only on the home screen: it goes with it, so it never lies over the buttons of an exercise
+    const atHome = () => Boolean(document.querySelector("#tabs button.on[data-tab=home]")) && !document.getElementById("tabs").hidden;
     const show = () => {
-      const home = document.querySelector("#tabs button.on[data-tab=home]");
-      if (!home || document.getElementById("tabs").hidden) { setTimeout(show, 3000); return; }
+      if (!atHome()) { setTimeout(show, 3000); return; }
       try { localStorage.setItem(HINT_KEY, latest); } catch (e) { return; }   // no storage: better none than one at every start
       document.body.appendChild(line);
+      leaving = setInterval(() => { if (!atHome()) gone(); }, 200);
       setTimeout(gone, 9000);
     };
     setTimeout(show, 2500);
@@ -105,6 +107,7 @@
   fetch("shell.json", { cache: "no-cache" }).then((response) => (response.ok ? response.json() : null)).then((file) => {
     const news = file && file[window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : "android"];   // an iPhone has its own entry, or none
     if (!news || !/^https:\/\//.test(news.url || "") || !parts(P.shellVersion).some(Boolean)) return;
+    if (/^0\./.test(P.shellVersion)) return;   // the teacher's build (0.1.9, app-next): the file counts the students' (1.0.9) and leads to theirs
     if (news.min && older(P.shellVersion, news.min)) { mustUpdate(news.url); return; }
     if (!news.latest || !older(P.shellVersion, news.latest)) return;
     ready = { latest: news.latest, url: news.url };
