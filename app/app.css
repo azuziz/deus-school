@@ -1581,3 +1581,25 @@ body.login-open #bar { display: none; }
 .pay-account { text-align: center; margin-top: 2px; }
 .pay-declined { background: var(--red-soft); border-color: transparent; }
 .pay-declined p { color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+/* Older WebViews (a phone without Google Play gets no newer one). A rule with a function they don't know is dropped as a
+   whole: before Chrome 79 the page had no padding at all. What they miss between flex items is in native.js. */
+@supports not (padding: max(1px, 2px)) {
+  :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+  #bar { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .sx-top { padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 4px; }
+  .bvx-words { max-height: 200px; }
+  #view.login-view { padding-top: 24px; padding-bottom: 24px; }
+}
+@supports not (aspect-ratio: 1) {   /* before 88: squares keep a height of their own; before 83 a button can't be a grid */
+  #tabs button, #back, .segment button, .flag, .round, .tour-x, .fx-chip, .fmx-btn, .cl-arrow, .cl-cell, .cl-mark, .cl-slot, .fam-play, .fam-mini, .fam-star-btn { text-align: center; }
+  #tabs svg, #back svg { display: block; margin: 0 auto; }
+  .cal-day, .cl-cell, .lid-cell { min-height: 38px; }
+  .fx-c { min-height: 26px; }
+  .lidx-grid i { min-height: 16px; }
+  .sp-cert-pic { height: 74px; }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {   /* before 111 */
+  .sl-dots i { border: 2px solid var(--muted); }
+  .sl-bonus { background: var(--card); }
+}

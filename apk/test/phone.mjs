@@ -144,7 +144,7 @@ export function makePhone({ adb, shots, name }) {
   phone.open = () => phone.shell(`am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${ACTIVITY}`, { timeout: 25000, quiet: true });   // «-W» sometimes waits for a start that isn't one
   /** The app may talk to the test computer and to nobody else: not even a wrong setting can lead it to the real bot. */
   phone.fence = async () => {
-    const uid = (/userId=(\d+)/.exec(await phone.shell(`dumpsys package ${APP}`)) || [])[1];
+    const uid = (/uid:(\d+)/.exec(await phone.shell(`pm list packages -U ${APP}`, { quiet: true })) || /\b(?:userId|appId|uid)=(\d+)/.exec(await phone.shell(`dumpsys package ${APP}`)) || [])[1];
     if (!uid) throw new Error("the app isn't installed");
     await phone.shell(`iptables -w -I OUTPUT -m owner --uid-owner ${uid} ! -o lo ! -d 10.0.2.2 -j REJECT; ip6tables -w -I OUTPUT -m owner --uid-owner ${uid} ! -o lo -j REJECT`, { quiet: true });
     const rules = await phone.shell(`iptables -w -S OUTPUT; ip6tables -w -S OUTPUT`, { quiet: true });

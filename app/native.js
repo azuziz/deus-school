@@ -8,7 +8,8 @@
         { "android": { "latest": "1.0.12", "min": "1.0.9", "url": "https://…" } }
       Older than `min`: a calm full page with one button, before anything else. Older than `latest`: a line in the
       settings (settingsRow) and one quiet hint, once per version. No file, no internet, a version the app can't
-      name: nothing happens. */
+      name: nothing happens.
+   3. A WebView before Chrome 84 puts everything in a flex box edge to edge: there the distance is made of margins. */
 (() => {
   "use strict";
 
@@ -30,7 +31,8 @@
     watcher.observe(view, { childList: true });
     look();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchStart); else watchStart();
+  const begin = () => { addGaps(); watchStart(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin); else begin();
 
   // ---- 2. a new version
   const STYLE = `
@@ -108,6 +110,51 @@
     ready = { latest: news.latest, url: news.url };
     hint(news.latest);
   }).catch(() => { /* no internet: another time */ });
+
+  // ---- 3. an old WebView: `gap` between the parts of a flex box (a grid knows it since Chrome 66, a flex box since 84)
+  function addGaps() {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;display:flex;flex-direction:column;row-gap:1px";
+    probe.append(document.createElement("i"), document.createElement("i"));
+    document.body.appendChild(probe);
+    const known = probe.scrollHeight === 1;
+    probe.remove();
+    if (known) return;
+    const given = new Map();   // element -> { side: what its own style said before }
+    const spread = () => {
+      for (const [el, own] of given) Object.assign(el.style, own);
+      given.clear();
+      const todo = [];
+      for (const box of document.body.getElementsByTagName("*")) {   // first read everything, then write
+        if (!box.firstElementChild) continue;
+        const style = getComputedStyle(box);
+        if (style.display !== "flex" && style.display !== "inline-flex") continue;
+        const across = parseFloat(style.columnGap) || 0, down = parseFloat(style.rowGap) || 0;
+        const column = style.flexDirection.startsWith("column"), turned = style.flexDirection.endsWith("reverse");
+        const [after, before] = column ? ["marginBottom", "marginTop"] : ["marginRight", "marginLeft"], room = column ? down : across;
+        const items = [...box.childNodes].filter((node) => {
+          if (node.nodeType === 3) return node.data.trim();
+          if (node.nodeType !== 1) return false;
+          const own = getComputedStyle(node);
+          return own.display !== "none" && own.position !== "absolute" && own.position !== "fixed";
+        });
+        const add = (el, side, size) => { if (size) todo.push([el, side, `${(parseFloat(getComputedStyle(el)[side]) || 0) + size}px`]); };
+        items.forEach((item, i) => {
+          const next = items[i + 1];
+          if (next && item.nodeType === 1) add(item, turned ? before : after, room);
+          else if (next && next.nodeType === 1) add(next, turned ? after : before, room);
+          if (!column && style.flexWrap !== "nowrap" && item.nodeType === 1) add(item, "marginBottom", down);
+        });
+      }
+      for (const [el, side, value] of todo) {
+        if (!given.has(el)) given.set(el, {});
+        given.get(el)[side] = el.style[side];
+        el.style[side] = value;
+      }
+    };
+    new MutationObserver(spread).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open"] });
+    spread();
+  }
 
   window.DEUS_NATIVE = {
     /** The line in the settings (app.js): null when this is the newest version, else what the row says and does. */
