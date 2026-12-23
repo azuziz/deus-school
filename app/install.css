@@ -83,6 +83,7 @@
 .ip-tight .ip-bars { margin-top: 14px; }
 .ip-tight .ip-bottom { gap: 10px; padding-top: 12px; }
 .ip-tight .ip-links { margin-top: 2px; }
+@media (max-height: 430px) { .ip-art { display: none; } }   /* the phone lies on its side: the words come first */
 .ip-full .ip-point { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ip-art .on, .ip-point { animation: none; }
