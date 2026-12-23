@@ -36,13 +36,16 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=error&for=wk_result           only this question (or several, with commas)
     /mock/set?login=closed                         the code login isn't open for this person yet
     /mock/set?answer=ok                            all is well again
+    /mock/set?page=phone&then=/app/                in the app's place a page with buttons: what can this phone do? (haptics,
+                                                   saving a picture, microphone, service worker, screenshots off, links out;
+                                                   plus what app/platform.js thinks it is running in). page=app: the app again
     /mock/reset                                    everything as at the start (progress is gone, nobody is logged out)
     /mock/log                                      what the app asked for, as JSON (a finished exercise has its `rid`)
 
 The same as options at the start: `--answer slow --seconds 8 --for start --login closed`, and also `--port 8793`,
 `--host 127.0.0.1`, `--who student|guest|new|teacher` (for the page without a login), `--lang ru|uz|de|en`,
 `--app DIR` (another copy of `app/`), `--hermetic` (leaves out fonts and scripts from other sites),
-`--cert FILE --key FILE` (https), `--quiet`.
+`--cert FILE --key FILE` (https instead of http; with `--secure 443` next to it), `--quiet`.
 
 ## From an emulator or a simulator
 - iPhone simulator: it uses the Mac's network, `http://localhost:8793/...` just works.

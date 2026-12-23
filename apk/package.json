@@ -1,13 +1,15 @@
 {
   "name": "deus-lernen-android",
   "private": true,
-  "description": "DEUS Lernen as an Android app: a Capacitor shell around the web app on deus-school.com (ROADMAP step 13 in calendar-bot).",
+  "description": "DEUS Lernen as an Android and an iPhone app: a Capacitor shell around the web app on deus-school.com (ROADMAP step 13 in calendar-bot; iPhone: ios/README.md).",
   "scripts": {
-    "sync": "cap sync android"
+    "sync": "cap sync android",
+    "sync:ios": "cap sync ios"
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
-    "@capacitor/core": "8.7.1"
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.7.1"

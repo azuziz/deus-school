@@ -6,7 +6,7 @@ name: ios-test
 
 on:
   push:
-    branches: ["lane/**", app-next]
+    branches: [lane/ios, lane/iphone, app-next]
     paths: ["app/**", "apk/ios/**", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
   workflow_dispatch:
 
@@ -23,48 +23,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, xcode-27]
-    runs-on: ${{ matrix.mac }}
-    timeout-minutes: 25
+        include:
+          - { phone: large, language: en }
+          - { phone: small, language: ru }
+    name: ${{ matrix.phone }} iPhone, ${{ matrix.language }}
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-
-      - name: What is on this Mac
-        run: |
-          sw_vers; uname -m; sysctl -n hw.ncpu hw.memsize; df -h / | tail -1
-          xcodebuild -version; ls -d /Applications/Xcode*.app
-          xcrun simctl list runtimes
-          xcrun simctl list devicetypes | grep -i iphone
-          xcrun simctl list devices available | grep -iE "^--|iphone"
-          node --version; which xcodegen idb ffmpeg magick || true
-
-      - name: The stand-in for the bot
-        run: |
-          nohup node tools/mock/server.mjs > "$RUNNER_TEMP/mock.log" 2>&1 &
-          for i in $(seq 20); do curl -sf -o /dev/null http://localhost:8793/app/ && break; sleep 0.5; done
-          curl -sf http://localhost:8793/app/ | head -5
-
-      - name: An iPhone, Safari, one picture
-        run: |
-          mkdir -p shots
-          ID=$(xcrun simctl list devices available -j | node -e '
-            const all = JSON.parse(require("fs").readFileSync(0)).devices;
-            const runs = Object.keys(all).filter(r => /iOS/.test(r) && all[r].some(d => /iPhone/.test(d.name)))
-              .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-            const last = runs[runs.length - 1], d = all[last].find(d => /iPhone/.test(d.name));
-            console.error(last, d.name); console.log(d.udid);')
-          time xcrun simctl boot "$ID"
-          time xcrun simctl bootstatus "$ID" -b | tail -3
-          time xcrun simctl openurl "$ID" "http://localhost:8793/app/?login"
-          sleep 15; xcrun simctl io "$ID" screenshot shots/safari-1.png
-          sleep 15; xcrun simctl io "$ID" screenshot shots/safari-2.png
-          ls -l shots; cat "$RUNNER_TEMP/mock.log" | tail -20
-
+      - name: An iPhone, the stand-in for the bot, the walks
+        run: tools/ios/run.sh ${{ matrix.phone }} ${{ matrix.language }} shots
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: shots-${{ matrix.mac }}
+          name: shots-${{ matrix.phone }}-${{ matrix.language }}
           path: shots
+          retention-days: 7
 
   publish:
     needs: look
@@ -77,7 +51,10 @@ jobs:
         with:
           pattern: shots-*
           path: shots
-      - name: Pictures to the branch «ios-shots»
+      - name: Pictures and results to the branch «ios-shots»
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/ios/publish.sh shots
+        run: |
+          pip install --quiet --break-system-packages pillow
+          python3 tools/ios/results.py shots
+          bash tools/ios/publish.sh shots

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Turns what the iPhones brought back into something to look at: small pictures, one overview per iPhone, and a README
+with a table of results. Run by .github/workflows/ios-test.yml:  python3 tools/ios/results.py shots  (needs Pillow)."""
+
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(sys.argv[1])
+SCALE = 0.5            # of the phone's own pixels: 603 x 1311 for an iPhone 17 Pro, enough to read every word
+ROW = 760              # height of a picture in the overview
+
+
+def font(size: int):
+    for name in ("DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def overview(files: list[Path], target: Path) -> None:
+    pictures = []
+    for file in files:
+        image = Image.open(file).convert("RGB")
+        pictures.append((file.stem, image.resize((round(image.width * ROW / image.height), ROW), Image.LANCZOS)))
+    if not pictures:
+        return
+    width = max(image.width for _, image in pictures) + 16
+    per_row = min(6, len(pictures))
+    rows = (len(pictures) + per_row - 1) // per_row
+    sheet = Image.new("RGB", (per_row * width + 16, rows * (ROW + 46) + 16), "#8a8d94")
+    draw, words = ImageDraw.Draw(sheet), font(17)
+    for at, (name, image) in enumerate(pictures):
+        x, y = 16 + (at % per_row) * width, 16 + (at // per_row) * (ROW + 46)
+        draw.text((x, y), name, fill="white", font=words)
+        sheet.paste(image, (x, y + 24))
+    sheet.save(target, quality=80)
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+
+
+def one_phone(source: Path) -> list[str]:
+    name = source.name.removeprefix("shots-")
+    folder = ROOT / name
+    source.rename(folder)
+    log = read(folder / "test.log")
+    lines = [f"## {name}: {read(folder / 'phone.txt').strip() or 'no iPhone'}", ""]
+    walks = re.findall(r"Test Case '-\[\w+\.(\w+) (\w+)\]' (passed|failed|skipped) \(([\d.]+) seconds\)", log)
+    errors = re.findall(r"(\w+\.swift):(\d+): error: -\[\w+\.(\w+) (\w+)\] : (.*)", log)
+    if walks:
+        lines += ["| Walk | Result | Seconds |", "|---|---|---|"]
+        lines += [f"| {group} {walk} | { {'passed': '✅', 'failed': '❌'}.get(result, '–') } {result} | {float(seconds):.0f} |" for group, walk, result, seconds in walks]
+    else:
+        lines += ["No walk ran: see `log/`."]
+    lines += [""] + [f"- ❌ {file}:{line} {text}" for file, line, _, _, text in dict.fromkeys(errors)]
+    lines += [f"- {note}" for note in dict.fromkeys(re.findall(r"^NOTE (.*)$", log, re.M))]
+
+    pictures = []
+    for file in sorted(folder.glob("*.png")):
+        image = Image.open(file).convert("RGB")
+        small = file.with_suffix(".jpg")
+        image.resize((round(image.width * SCALE), round(image.height * SCALE)), Image.LANCZOS).save(small, quality=84)
+        file.unlink()
+        pictures.append(small)
+    logs = folder / "log"
+    logs.mkdir(exist_ok=True)
+    for file in list(folder.glob("*.txt")) + list(folder.glob("*.log")):
+        if file.stat().st_size > 400_000:   # the end says what happened
+            file.write_bytes(file.read_bytes()[-400_000:])
+        shutil.move(str(file), logs / file.name)
+    if pictures:
+        overview(pictures, folder / "overview.jpg")
+        lines += ["", f"![{name}]({name}/overview.jpg)", "", " · ".join(f"[{p.stem}]({name}/{p.name})" for p in pictures)]
+    return lines + [""]
+
+
+def main() -> None:
+    branch, sha = os.environ.get("GITHUB_REF_NAME", "?"), os.environ.get("GITHUB_SHA", "")[:7]
+    run = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    page = [f"# DEUS Lernen on an iPhone: {branch} {sha}", "",
+            f"Simulator with Apple's own Safari and Home Screen, made-up data ([run]({run})). A simulator is not a real iPhone: no Telegram app, no real network, no real speed.", ""]
+    for source in sorted(ROOT.glob("shots-*")):
+        page += one_phone(source)
+    (ROOT / "README.md").write_text("\n".join(page), encoding="utf-8")
+    print("\n".join(line for line in page if not line.startswith("![")))
+
+
+if __name__ == "__main__":
+    main()
