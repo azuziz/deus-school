@@ -3872,6 +3872,9 @@
     parts.forEach((node) => seen.observe(node));
   }
 
+  // What has a lock on this person's home screen (guests: Wortkiste, the Booster) has it in the overview too.
+  const tourLocked = (id) => !state.me.student && (id === "wk" || (id === "vocab" && !state.me.booster));
+
   VIEWS.tour = (params, entry) => {
     title("DEUS Lernen");
     tourSeen();
@@ -3888,7 +3891,7 @@
           <div class="tour-list">${TOUR.map((item, i) => `
             <button class="tour-item tour-in" style="--d:${Math.min(3 + i, 5)}" type="button" data-act="one" data-id="${item.id}">
               ${tourIcon(item)}
-              <span class="tour-text"><b>${esc(item.name())}</b><span>${esc(t(`tour_${item.id}_line`))}</span>
+              <span class="tour-text"><b>${esc(item.name())}${tourLocked(item.id) ? " 🔒" : ""}</b><span>${esc(t(`tour_${item.id}_line`))}</span>
                 <em style="--c:${item.from}">${esc(t("tour_more"))}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
             </button>`).join("")}
           </div>
