@@ -107,7 +107,7 @@ window.DEUS_I18N = {
   pr_minutes_value: ["{n} min", "{n} Min.", "{n} мин", "{n} daq"],
   pr_minutes: ["in the app in 7 days · ≈ {n} min a day", "in der App in 7 Tagen · ≈ {n} Min. am Tag", "в приложении за 7 дней · ≈ {n} мин в день", "7 kunda ilovada · kuniga ≈ {n} daq"],
   pr_today: ["exercises today", "Übungen heute", "упражнений сегодня", "bugungi mashqlar"],
-  pr_boost: ["{n} × more – and you're ahead of {p} % of learners.", "Noch {n} × – und du liegst vor {p} % der Lernenden.", "Ещё {n} × — и ты впереди {p} % учеников.", "Yana {n} × — va siz o'quvchilarning {p} % idan oldindasiz."],
+  pr_boost: ["{n} more {n:exercise|exercises} – and you're ahead of {p} % of learners.", "Noch {n} {n:Übung|Übungen} – und du liegst vor {p} % der Lernenden.", "Ещё {n} {n:упражнение|упражнения|упражнений} — и ты впереди {p} % учеников.", "Yana {n} ta mashq — va siz o'quvchilarning {p} % idan oldindasiz."],
   pr_all_time: ["All time", "Insgesamt", "За всё время", "Jami"],
   top_title: ["Top of the week", "Top der Woche", "Топ недели", "Hafta topi"],
   top_hidden: ["Name hidden", "Name verborgen", "Имя скрыто", "Ism yashirilgan"],
@@ -530,7 +530,7 @@ window.DEUS_I18N = {
   spr_msg: ["Hello! I'd like to get DEUS Sprechen in the DEUS Lernen app.", "Hallo! Ich möchte DEUS Sprechen in der App DEUS Lernen freischalten.", "Здравствуйте! Хочу подключить DEUS Sprechen в приложении DEUS Lernen.", "Assalomu alaykum! DEUS Lernen ilovasida DEUS Sprechen'ni ulamoqchiman."],
   spr_focus_title: ["Sophie: your focus for the next talk", "Sophie: dein Fokus für den nächsten Vortrag", "Sophie: твой фокус на следующий доклад", "Sophie: keyingi taqdimot uchun fokusingiz"],
   spr_focus_now: ["This time, watch out for", "Achte diesmal auf", "В этот раз следи за этим", "Bu safar bunga e'tibor bering"],
-  spr_practice: ["About {n} × more and it will stick", "Noch etwa {n} ×, dann sitzt es", "Ещё примерно {n} × — и закрепится", "Yana taxminan {n} × — va mustahkamlanadi"],
+  spr_practice: ["About {n} more {n:time|times} and it will stick", "Noch etwa {n}-mal, dann sitzt es", "Ещё примерно {n} {n:раз|раза|раз} — и закрепится", "Yana taxminan {n} marta — va mustahkamlanadi"],
   spr_frequent: ["Keeps coming back:", "Kommt immer wieder:", "Часто повторяется:", "Tez-tez takrorlanadi:"],
   // ---- the streak: 🔥 / 🧊 and sparks ✨ (gamify.py)
   goal_spark: ["Days missed: {n} – sparks ✨ will save your streak if you do an exercise today.", "Verpasste Tage: {n} – Funken ✨ retten deine Serie, wenn du heute eine Übung machst.", "Пропущено дней: {n} — искры ✨ спасут огоньки, если сегодня сделаешь упражнение.", "O'tkazilgan kunlar: {n} — bugun mashq qilsangiz, uchqunlar ✨ seriyangizni qutqaradi."],
