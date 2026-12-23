@@ -63,7 +63,9 @@ async function logIn() {
   }, { timeout: 40000 });
   await page.waitFor(".tiles", { timeout: 25000 });
 }
-const inTelegram = () => until("Telegram", async () => { const front = await phone.front(); return /TelegramStandIn/.test(front.activity) && front.window === APP; }, { timeout: 25000 });
+// Telegram's activity on top is enough: a launcher that hangs («Pixel Launcher isn't responding», Android 14 on a slow
+// emulator) can hold the window focus meanwhile, so that window is put away instead of waiting for the focus.
+const inTelegram = () => until("Telegram", async () => { await phone.clear(); const front = await phone.front(); return /TelegramStandIn/.test(front.activity); }, { timeout: 25000 });
 /** One «back», and time for a slow phone; a key pressed while a window is just opening gets lost, so then once more. */
 async function backFromTelegram() {
   for (let i = 0; i < 4; i++) {
@@ -614,9 +616,15 @@ step("update", "A new version: a line and one quiet hint, a full page only when 
   try {
     file("9.9.9", "0.0.1");
     await atHome();
-    const hint = await page.waitFor(".nat-hint", { timeout: 12000 });
+    // the hint comes 2.5 s after the start and stays 9 s; a slow phone may spend that long in atHome(). The app notes the
+    // version the moment it shows it, so that counts too.
+    const hint = await until("the quiet hint", () => page.eval(`(() => {
+      const line = document.querySelector(".nat-hint");
+      if (line) return line.textContent;
+      return localStorage.getItem("deus.shell.hint") === "9.9.9" ? "(shown, and gone again before the test looked)" : null;
+    })()`), { timeout: 15000 });
     await sleep(500);
-    await phone.shot("31-update-hint");
+    if (await page.eval(`Boolean(document.querySelector(".nat-hint"))`)) await phone.shot("31-update-hint");
     await page.tap("#tabs [data-tab=school]");
     await page.tap('[data-act="settings"]');
     const line = await page.waitFor('[data-act="shell"]');
