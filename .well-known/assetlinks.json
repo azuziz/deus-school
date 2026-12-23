@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.deusschool.lernen",
+      "sha256_cert_fingerprints": [
+        "FA:CB:AF:79:67:C9:75:22:7F:75:CD:6D:9F:95:A4:56:A3:74:74:9E:3A:B2:4B:D6:47:6B:D3:AF:69:ED:56:10"
+      ]
+    }
+  }
+]

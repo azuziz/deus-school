@@ -1223,4 +1223,15 @@ window.DEUS_I18N = {
   rep_btn: ["Use this device again", "Wieder dieses Gerät nutzen", "Вернуться на это устройство", "Shu qurilmaga qaytish"],
   rep_fine: ["Then we'll ask your teacher again.", "Dann fragen wir deine Lehrkraft noch einmal.", "Тогда мы снова спросим учителя.", "Unda o'qituvchidan yana so'raymiz."],
   login_out_q: ["Log out of DEUS Lernen on this device?", "Auf diesem Gerät von DEUS Lernen abmelden?", "Выйти из DEUS Lernen на этом устройстве?", "Bu qurilmada DEUS Lernen'dan chiqasizmi?"],
+
+  // ---- lane D: the Android app (native.js, the refused microphone in DEUS Sprechen)
+  nat_mic_no: ["Your phone doesn't let DEUS Lernen use the microphone. Open the settings, tap “Permissions”, then “Microphone”, and allow it. Then start the recording again.", "Dein Handy lässt DEUS Lernen nicht ans Mikrofon. Öffne die Einstellungen, tippe auf «Berechtigungen», dann auf «Mikrofon», und erlaube es. Starte danach die Aufnahme noch einmal.", "Телефон не пускает DEUS Lernen к микрофону. Открой настройки, нажми «Разрешения», потом «Микрофон» и разреши его. После этого начни запись ещё раз.", "Telefoningiz DEUS Lernen'ga mikrofondan foydalanishga ruxsat bermayapti. Sozlamalarni oching, «Ruxsatlar», keyin «Mikrofon»ni bosing va ruxsat bering. Shundan so'ng yozishni qaytadan boshlang."],
+  nat_mic_open: ["Open the settings", "Einstellungen öffnen", "Открыть настройки", "Sozlamalarni ochish"],
+  nat_must_h: ["Time for the new version", "Zeit für die neue Version", "Пора обновить приложение", "Ilovani yangilash vaqti keldi"],
+  nat_must_b: ["This version of DEUS Lernen is too old to go on. The new one takes a minute, and all your progress stays.", "Diese Version von DEUS Lernen ist zu alt, um weiterzumachen. Die neue dauert eine Minute, und dein ganzer Fortschritt bleibt.", "Эта версия DEUS Lernen слишком старая и дальше не работает. Новая ставится за минуту, а весь твой прогресс останется.", "DEUS Lernen'ning bu versiyasi juda eski va endi ishlamaydi. Yangisini o'rnatish bir daqiqa oladi, barcha natijalaringiz saqlanib qoladi."],
+  nat_get: ["Get the new version", "Neue Version holen", "Скачать новую версию", "Yangi versiyani yuklab olish"],
+  nat_how: ["Install it over this one – don't delete the old app first.", "Installiere sie über diese hier – lösche die alte App nicht vorher.", "Установи её поверх этой — старую удалять не нужно.", "Uni shuning ustiga o'rnating — eskisini o'chirish shart emas."],
+  nat_row: ["A new version is ready", "Eine neue Version ist da", "Готова новая версия", "Yangi versiya tayyor"],
+  nat_row_sub: ["Usually there is nothing to do: news come by themselves. This one is a download.", "Normalerweise ist nichts zu tun: Neues kommt von selbst. Diese hier musst du laden.", "Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.", "Odatda hech narsa qilish kerak emas: yangiliklar o'zi keladi. Bu versiyani esa yuklab olish kerak."],
+  nat_hint: ["A new version of the app is ready", "Eine neue Version der App ist da", "Готова новая версия приложения", "Ilovaning yangi versiyasi tayyor"],
 };

@@ -93,7 +93,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 
 /* ---- daily goal and rewards */
 .goal { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1.5px dashed var(--gold); }
-.goal.done { border-style: solid; background: var(--gold-soft); border-color: transparent; }
+.goal.done { border-style: solid; background: var(--gold-soft); border-color: transparent; padding: 14px 16px; }
 .goal-flame { flex: none; display: grid; justify-items: center; font-size: 26px; line-height: 1; }
 .goal-flame b { font: 700 18px/1.2 Unbounded, Manrope, sans-serif; margin-top: 4px; }
 .goal-text { display: grid; gap: 3px; min-width: 0; }
@@ -679,7 +679,7 @@ details[open] .spr-more::after { content: " ▴"; }
 .chip.locked { color: var(--muted); background: var(--bg-alt); border-style: dashed; }
 
 /* Home: the level card (tap: back into the lesson); Progress: the route of levels to the goal */
-.hl { display: grid; gap: 8px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); cursor: pointer; }
+.hl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; color: var(--ink); cursor: pointer; }
 .hl:active { transform: scale(.99); }
 .hl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .hl-top .kicker { margin: 0; }
