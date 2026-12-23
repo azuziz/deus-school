@@ -92,7 +92,7 @@ one_iphone() {   # size language
   node tools/ios/hand.mjs "$ID" "$OUT" $PAPER > "$OUT/hand.log" 2>&1 & local hand=$!; KILL="$KILL $hand"
   done_
 
-  walk web HomeScreen SafariWalk
+  walk web $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vx Shell)   # every class but the native app's
   native_app
   if [ "$NATIVE" = yes ]; then
     xcrun simctl install "$ID" "$BUILT/native/App.app"

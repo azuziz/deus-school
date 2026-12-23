@@ -32,5 +32,5 @@ wasn't in the last run keeps its older pictures (the page says from when they ar
 | `Shots/Shell.swift` | the native app: without internet, login, home, its own functions, the cover over a protected test |
 | `results.py`, `publish.sh` | pictures made smaller, the table, the branch `ios-shots` |
 
-**A new walk:** a method `test…` in one of the classes in `Shots/` (a new class also goes into `walk` in `run.sh`). `Look.swift` has the tools:
+**A new walk:** a method `test…` in one of the classes in `Shots/`, or a new file with a class `…: Look`; nothing else to register. `Look.swift` has the tools:
 `see("login_btn", in: safari)` waits for a text of the app by its key in `app/i18n.js`, `press`, `shot("name")`, `dark()`, `mock("answer=slow&seconds=6")`.
