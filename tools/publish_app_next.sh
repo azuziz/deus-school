@@ -72,6 +72,12 @@ if [ -f "$OUT/manifest.webmanifest" ]; then
   cp "$WORK"/icons/tools/preview_icons/*.png "$OUT/icons/"
 fi
 
+# «Get the app»: the preview's own Android app
+if [ -f "$OUT/shell.json" ]; then
+  sed -i 's#/releases/download/android/#/releases/download/preview/#' "$OUT/shell.json"
+  grep -q '/releases/download/preview/' "$OUT/shell.json" || { echo "shell.json: the address of the Android app changed, update this script" >&2; exit 1; }
+fi
+
 cd "$WORK/main"
 git add -A app-next
 if git diff --cached --quiet; then
