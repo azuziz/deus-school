@@ -1,0 +1,10 @@
+{
+  "id": "./",
+  "name": "DEUS Lernen",
+  "short_name": "DEUS Lernen",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0"
+}
