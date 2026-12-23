@@ -69,6 +69,7 @@ INI
     for i in $(seq 1 30); do "$ADB" shell pm path android >/dev/null 2>&1 && break; sleep 1; done
     "$ADB" root >/dev/null 2>&1 || true
     sleep 1; "$ADB" wait-for-device
+    "$ADB" shell settings put global hide_error_dialogs 1   # «Pixel Launcher isn't responding» on a slow computer; read when Android starts
     if [ -n "${3:-}" ]; then
       "$ADB" shell "setprop persist.sys.locale $3; stop; setprop sys.boot_completed 0; start"
       for i in $(seq 1 90); do
