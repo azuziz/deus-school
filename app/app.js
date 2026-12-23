@@ -5026,7 +5026,7 @@
         : on ? t(session.strict ? "spr_rec_on_strict" : "spr_rec_on", { m: mmss(allowed) })
         : t(session.strict ? "spr_rec_strict" : "spr_rec_free", { n: session.info.minutes, m: mmss(allowed) });
       view.innerHTML = `
-        <div class="spr-rec ${elapsed > allowed ? "over" : ""} ${on ? "on" : ""}" id="sprRec">
+        <div class="spr-rec ${elapsed > allowed ? "over" : ""} ${on ? "on" : ""} ${entry.recError ? "err" : ""}" id="sprRec">
           <small>${on ? "🔴" : "🎙"} ${esc(session.topic.title)}</small>
           <b id="sprClock">${mmss(elapsed)}</b>
           <span class="spr-rec-of">/ ${mmss(allowed)}</span>
@@ -5052,7 +5052,7 @@
       entry.recError = true;
       entry.recDenied = Boolean(P.nativeApp && error && error.name === "NotAllowedError");   // «don't allow» was tapped
       haptic("error");
-      if (current() === entry) draw();
+      if (current() === entry) { draw(); if (entry.recDenied) window.scrollTo(0, 0); }   // what to do is written at the top
     };
     const begin = async () => {
       entry.recGo = false;
@@ -5317,7 +5317,7 @@
       ${shell ? `<div class="list">${row("shell", {}, shell.title, shell.sub)}</div>` : ""}
       <h3 class="section">${esc(t("set_design"))}</h3>
       ${segment("theme", [["auto", t("theme_auto")], ["light", t("theme_light")], ["dark", t("theme_dark")]], themeChoice)}
-      <p class="fine">${esc(t("theme_note"))}</p>
+      <p class="fine">${esc(t(IN_TELEGRAM ? "theme_note" : "nat_theme"))}</p>
       ${canFullscreen ? `<div class="list">
         <button class="row" type="button" data-act="full">
           <span class="row-text"><b>⛶ ${esc(t("fs_row"))}</b><small>${esc(t("fs_note"))}</small></span>

@@ -80,7 +80,7 @@
   /** One quiet line at the top for a few seconds, once per version. */
   function hint(latest) {
     let seen = null;
-    try { seen = localStorage.getItem(HINT_KEY); localStorage.setItem(HINT_KEY, latest); } catch (e) { /* no storage: no hint */ return; }
+    try { seen = localStorage.getItem(HINT_KEY); } catch (e) { return; }
     if (seen === latest) return;
     styled();
     const line = document.createElement("button");
@@ -92,7 +92,10 @@
     // on the home screen, never over an exercise
     const show = () => {
       const home = document.querySelector("#tabs button.on[data-tab=home]");
-      if (home && !document.getElementById("tabs").hidden) { document.body.appendChild(line); setTimeout(gone, 9000); } else setTimeout(show, 3000);
+      if (!home || document.getElementById("tabs").hidden) { setTimeout(show, 3000); return; }
+      try { localStorage.setItem(HINT_KEY, latest); } catch (e) { return; }   // no storage: better none than one at every start
+      document.body.appendChild(line);
+      setTimeout(gone, 9000);
     };
     setTimeout(show, 2500);
   }

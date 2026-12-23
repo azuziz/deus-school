@@ -109,7 +109,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 /* ---- home tiles */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tile {
-  display: flex; flex-direction: column; gap: 4px; min-height: 148px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 148px;   /* stretch: a button in a 2023 WebView says flex-start, and the bar had no width */
   padding: 14px; border-radius: var(--radius); background: var(--card);
   border: 1px solid var(--line); box-shadow: var(--shadow);
   transition: transform .12s ease;
@@ -487,6 +487,7 @@ form.typing { gap: 10px; }
 .spr-clock.rec { background: var(--red-soft); }
 /* The talk recorded in the app: the clock big and first; past the allowed time it turns pale red. */
 .spr-rec { position: sticky; top: 8px; z-index: 2; display: grid; gap: 4px; justify-items: center; padding: 18px 16px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: background .6s, border-color .6s; }
+.spr-rec.err { position: static; }   /* what to do about the microphone is a long text: it mustn't lie over its buttons */
 .spr-rec.on { background: var(--gold-soft); border-color: transparent; }
 .spr-rec.over { background: var(--red-soft); border-color: transparent; }
 .spr-rec small { color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
