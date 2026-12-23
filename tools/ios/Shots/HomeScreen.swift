@@ -131,6 +131,8 @@ final class HomeScreen: Look {
         shot("home-14-code", after: 2)
         tree("home-14-code", of: icon)
 
+        answerAlert("home-14-still-there", in: icon, 1)
+
         // 6. the code: pasted, where the app offers it, else typed
         hand("paste?123456")
         if Given.texts["ip_paste"] != nil, thing(text("ip_paste"), in: icon, .button).waitForExistence(timeout: 3) {

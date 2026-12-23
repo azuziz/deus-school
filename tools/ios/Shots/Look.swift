@@ -163,18 +163,23 @@ class Look: XCTestCase {
         return nil
     }
 
-    /// Whatever a phone puts over the app («Safari cannot open the page …», a permission): a picture, its words, the last button.
+    /// Whatever a phone puts over the app («Safari cannot open the page …», a permission, a page's own question): a picture, its
+    /// words, the last button. Safari draws some of them into the page itself, also in a Home Screen app: those are no alerts to iOS.
     @discardableResult
-    func answerAlert(_ name: String, in app: XCUIApplication, _ seconds: Double = 3) -> Bool {
-        for place in [app, springboard] {
-            let alert = place.alerts.firstMatch
-            guard alert.waitForExistence(timeout: seconds) else { continue }
-            shot(name, after: 0.4)
-            note("\(name): \(alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | ")) [\(alert.buttons.allElementsBoundByIndex.map(\.label).joined(separator: ", "))]")
-            press(alert.buttons.element(boundBy: max(0, alert.buttons.count - 1)))
-            pause(1)
-            return true
-        }
+    func answerAlert(_ name: String, in app: XCUIApplication, _ seconds: Double = 4) -> Bool {
+        let end = Date().addingTimeInterval(seconds)
+        repeat {
+            for question in [app.otherElements["SFDialogView"].firstMatch, app.alerts.firstMatch, springboard.alerts.firstMatch] where question.exists {
+                shot(name, after: 0.4)
+                let buttons = question.buttons.allElementsBoundByIndex
+                let words = (question.staticTexts.allElementsBoundByIndex + question.textViews.allElementsBoundByIndex).map(\.label).filter { !$0.isEmpty }
+                note("\(name): \(words.joined(separator: " | ")) [\(buttons.map(\.label).joined(separator: ", "))]")
+                if let last = buttons.last { press(last) }
+                pause(1)
+                return true
+            }
+            pause(0.5)
+        } while Date() < end
         return false
     }
 }
