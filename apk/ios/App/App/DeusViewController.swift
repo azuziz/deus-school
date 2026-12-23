@@ -36,12 +36,12 @@ class DeusViewController: CAPBridgeViewController {
 
     // ---- the start
 
-    /// Capacitor looks for `appStartPath` (/app-next/, /app/) among the app's own files as well and closes the app at once when it
-    /// isn't there. Ours is on the site, so the address is put together again before Capacitor reads it.
+    /// The address in capacitor.config.json comes in two parts (`url` and `appStartPath`), as Android wants it. On an iPhone
+    /// Capacitor looks for the second part among the app's own files as well, and ends the app when it isn't there. So: one address.
     override func instanceDescriptor() -> InstanceDescriptor {
         let descriptor = super.instanceDescriptor()
-        if let server = descriptor.serverURL, let path = descriptor.appStartPath, let start = URL(string: path, relativeTo: URL(string: server)) {
-            descriptor.serverURL = start.absoluteString
+        if let server = descriptor.serverURL, let path = descriptor.appStartPath, let page = URL(string: path, relativeTo: URL(string: server)) {
+            descriptor.serverURL = page.absoluteString
             descriptor.appStartPath = nil
         }
         return descriptor

@@ -37,7 +37,7 @@ jobs:
           for phone in ${WANTED:-large:en small:ru@macos-15 old:ru}; do
             mac=${phone#*@}; name=${phone%@*}
             [ "$mac" = "$phone" ] && case $phone in old:*) mac=macos-15;; *) mac=macos-26;; esac
-            jq -nc --arg mac "$mac" --arg iphone "$name" '{mac: $mac, iphone: $iphone, without: (if $mac == "macos-26" then "" else "1" end)}'
+            jq -nc --arg mac "$mac" --arg iphone "$name" '{mac: $mac, iphone: $iphone, without: (if ($iphone | startswith("old")) then "1" else "" end)}'
           done | jq -sc '"macs=\(.)"' -r >> "$GITHUB_OUTPUT"
 
   look:
