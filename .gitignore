@@ -1,0 +1,4 @@
+# never into this public repo: installed packages, pictures and results of local checks
+node_modules/
+.DS_Store
+/.check/
