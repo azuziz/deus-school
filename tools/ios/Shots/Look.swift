@@ -131,7 +131,7 @@ class Look: XCTestCase {
     /// the login. Says which.
     @discardableResult
     func arrive(in app: XCUIApplication, _ seconds: Double = 90) -> String {
-        guard let found = first(of: ["ip_h", "login_btn", "login_code_h", "tab_progress"], in: app, seconds) else {
+        guard let found = first(of: ["ip_h", "ip_back_h", "login_btn", "login_code_h", "tab_progress"], in: app, seconds) else {
             lost("page", in: app)
             XCTFail("the page did not open")
             return ""
