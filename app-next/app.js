@@ -548,12 +548,49 @@
   }
   function fitTitle() {
     const node = $("title");
-    node.classList.remove("long");
+    node.classList.remove("long", "two");
     if (node.scrollWidth > node.clientWidth + 1) node.classList.add("long");
+    if (node.scrollWidth > node.clientWidth + 1) node.classList.add("two");   // a big font setting: two lines
   }
   // measured again when the bar around it changes (the streak chip appears, the phone turns); the
   // smaller size doesn't change the title's box, so this can't loop
   if (window.ResizeObserver) new ResizeObserver(() => fitTitle()).observe($("title"));
+
+  // The big German word on a card: a long noun («Gleichberechtigung») gets a little smaller until it fits on
+  // its line, instead of breaking in the middle of the word (a big font setting on Android makes this happen
+  // with shorter words too). It scales by `zoom`, so it works the same whatever size the screen's CSS gives it;
+  // a word that doesn't fit even at 60 % still breaks as before. Runs whenever the screen's content changes.
+  const FIT_WORDS = ".card-word, .typing-word, .card-de, .fam-show-de, .wkx-face b";
+  function fitWords() {
+    for (const node of view.querySelectorAll(FIT_WORDS)) {
+      node.style.zoom = "";
+      const box = node.parentElement, css = getComputedStyle(box);
+      const room = box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      if (!node.clientWidth || room <= 0) continue;
+      node.style.overflowWrap = "normal";   // unbroken, the longest word sets the width (the card grows with it)
+      let k = 1;
+      while (node.getBoundingClientRect().width > room + 1 && k > 0.62) { k -= 0.05; node.style.zoom = k.toFixed(2); }
+      node.style.overflowWrap = "";
+    }
+  }
+  let fitQueued = false;
+  const fitSoon = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitWords(); }); } };
+  new MutationObserver(fitSoon).observe(view, { childList: true, subtree: true, characterData: true });   // its own zoom is an attribute: no loop
+  window.addEventListener("resize", fitSoon);
+  window.addEventListener("deusfont", () => { fitSoon(); fitTitle(); });   // the Android app: the phone's font size changed
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fitSoon);
+
+  // The language switch: four names in one row, or two rows of two when a name would be cut (a big font
+  // setting on Android). Two rows don't make a button narrower, so measuring again can't loop.
+  function fitSegment(node) {
+    if (!node) return;
+    const fit = () => {
+      node.classList.remove("two");
+      if ([...node.children].some((button) => button.scrollWidth > button.clientWidth + 1)) node.classList.add("two");
+    };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(node);
+  }
 
   // The streak at the top: 🧊 while today has no exercise yet, 🔥 once it has. A tap explains it.
   function drawStreak() {
@@ -5280,7 +5317,7 @@
       </div>
       <h3 class="section">${esc(t("set_app"))}</h3>
       <div class="list">
-        ${row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
+        ${P.nativeApp ? "" : row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
         ${row("share", {}, `📤 ${t("share_row")}`, "")}
       </div>
       <h3 class="section">${esc(t("set_support"))}</h3>
@@ -5288,6 +5325,7 @@
         ${row("fb", {}, `💬 ${t("support_row")}`, t("fb_sub"))}
       </div>
       ${session ? `<div class="list">${row("logout", {}, t("login_out"), t("login_out_sub"))}</div>` : ""}`;
+    fitSegment(view.querySelector(".segment.lang"));
     handlers = {
       theme: (d) => { setTheme(d.code); haptic("tap"); show(); },
       lang: async (d) => {
@@ -5807,7 +5845,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 4] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -5834,11 +5872,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.ef1a324`;
+      style.href = `${file}.css?v=${version}.8b2167c`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.ef1a324`;
+      script.src = `${file}.js?v=${version}.8b2167c`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);

@@ -135,7 +135,7 @@
   background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); font-weight: 800; font-size: 20px; }
 .fam-lang-pick span { font-size: 28px; line-height: 1; }
 .fam-lang-pick:active { transform: scale(.98); }
-.card.fam-slide { justify-content: flex-start; align-items: stretch; text-align: left; }
+.card.fam-slide { flex: 1 0 auto; justify-content: flex-start; align-items: stretch; text-align: left; }   /* grows with its text (a big font setting): the page scrolls, the buttons stay below */
 .fam-slide > .fam-emoji, .fam-slide > h2 { text-align: center; }
 .fam-slide-lines { display: grid; gap: 10px; font-size: 17.5px; line-height: 1.5; }
 .fam-slide-lines p { margin: 0; }
@@ -152,7 +152,7 @@
 /* «← Назад» beside «Дальше» */
 .fam-nav { display: flex; gap: 10px; }
 .fam-nav > .btn { flex: 1; width: auto; min-width: 0; }
-.fam-nav > .btn.fam-prev { flex: none; padding-left: 16px; padding-right: 16px; }
+.fam-nav > .btn.fam-prev { flex: none; padding-left: 16px; padding-right: 16px; background: var(--bg); }   /* not see-through over a long slide */
 
 /* German that plays again when tapped, and the legend under the first word of a lesson */
 .fam-tap { text-decoration: underline dotted; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 7px; }
