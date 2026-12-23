@@ -5317,7 +5317,7 @@
       </div>
       <h3 class="section">${esc(t("set_app"))}</h3>
       <div class="list">
-        ${row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
+        ${P.nativeApp ? "" : row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
         ${row("share", {}, `📤 ${t("share_row")}`, "")}
       </div>
       <h3 class="section">${esc(t("set_support"))}</h3>
