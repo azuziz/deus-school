@@ -336,7 +336,7 @@ window.DEUS_I18N = {
   uf_profile: ["About me", "Über mich", "О себе", "Men haqimda"],
   uf_supertest: ["Supertest", "Supertest", "Супертест", "Supertest"],
   uf_typing: ["Verbs: writing", "Verben: schreiben", "Глаголы: письменно", "Fe'llar: yozma"],
-  uf_sophie: ["Sophie (AI chat)", "Sophie (KI-Chat)", "Sophie (ИИ-чат)", "Sophie (AI chat)"],
+  uf_sophie: ["Sophie (AI chat)", "Sophie (KI-Chat)", "Sophie (ИИ-чат)", "Sophie (AI suhbat)"],
   uf_homework: ["Homework help", "Hausaufgabenhilfe", "Помощь с домашкой", "Uy vazifasi yordami"],
   uf_verb_test: ["Verb tests", "Verbtests", "Тесты по глаголам", "Fe'l testlari"],
   uf_practice: ["Practice in the chat", "Üben im Chat", "Практика в чате", "Chatda mashq"],
