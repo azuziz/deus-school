@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# An Android emulator without a window, for .github/workflows/android-test.yml (a GitHub Ubuntu runner with KVM).
+#   emulator.sh images            the system images that exist, newest last
+#   emulator.sh start <package>   downloads that image, makes the phone «deus» and waits until it has started
+# The phone is a small, ordinary one: 720x1600 at 320 dpi = 360 dp wide.
+set -euo pipefail
+
+SDK="${ANDROID_HOME:?no Android SDK}"
+SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/latest/bin/sdkmanager "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+AVDMANAGER="$(dirname "$SDKMANAGER")/avdmanager"
+ADB="$SDK/platform-tools/adb"
+LOG="${EMULATOR_LOG:-${RUNNER_TEMP:-/tmp}/emulator.log}"
+
+case "${1:-}" in
+  images)
+    "$SDKMANAGER" --list 2>/dev/null | grep -E '^ *system-images;' | grep -E 'x86_64' | awk '{print $1}' | sort -u -V
+    ;;
+  start)
+    image="${2:?which system image}"
+    yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+    "$SDKMANAGER" --install emulator platform-tools "$image" 2>&1 | grep -vE '^\[|^$' || true
+    echo no | "$AVDMANAGER" create avd --force --name deus --package "$image" >/dev/null
+    ini="${ANDROID_AVD_HOME:-$HOME/.android/avd}/deus.avd/config.ini"
+    [ -f "$ini" ] || ini="$(find "$HOME" -path '*deus.avd/config.ini' 2>/dev/null | head -1)"
+    sed -i -E '/^(hw\.lcd\.|hw\.ramSize|hw\.cpu\.ncore|disk\.dataPartition\.size|hw\.keyboard|skin\.|showDeviceFrame|hw\.audioInput|vm\.heapSize)/d' "$ini"
+    cat >> "$ini" <<INI
+hw.lcd.width=720
+hw.lcd.height=1600
+hw.lcd.density=320
+hw.ramSize=4096
+hw.cpu.ncore=4
+hw.keyboard=yes
+hw.audioInput=yes
+vm.heapSize=512
+disk.dataPartition.size=4096M
+showDeviceFrame=no
+INI
+    # shellcheck disable=SC2086
+    nohup "$SDK/emulator/emulator" -avd deus -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -noaudio \
+      -camera-back none -camera-front none ${EMULATOR_FLAGS:-} >"$LOG" 2>&1 &
+    echo "emulator started, waiting for Android"
+    timeout 120 "$ADB" wait-for-device
+    for i in $(seq 1 180); do
+      [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+      [ "$i" = 180 ] && { echo "::error::the emulator didn't start"; tail -50 "$LOG"; exit 1; }
+      sleep 2
+    done
+    # the launcher is there a little after «boot completed»
+    for i in $(seq 1 30); do "$ADB" shell pm path android >/dev/null 2>&1 && break; sleep 1; done
+    "$ADB" shell settings put global window_animation_scale 0
+    "$ADB" shell settings put global transition_animation_scale 0
+    "$ADB" shell settings put global animator_duration_scale 0
+    "$ADB" shell input keyevent 82 || true
+    echo "Android $("$ADB" shell getprop ro.build.version.release | tr -d '\r') (API $("$ADB" shell getprop ro.build.version.sdk | tr -d '\r')) is up"
+    ;;
+  *) sed -n '2,6p' "$0"; exit 2 ;;
+esac
