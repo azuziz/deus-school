@@ -25,9 +25,10 @@
     var tg = window.Telegram && window.Telegram.WebApp, shell = window.Capacitor, P = window.DEUS_PLATFORM;
     if ((tg && tg.initData) || /[#&]tgWebAppData=/.test(location.hash)) return { app: "telegram" };
     var name = shell && typeof shell.getPlatform === "function" ? shell.getPlatform() : "";
-    var found = { app: name === "android" ? "android" : name === "ios" || navigator.standalone === true ? "iphone" : "web" };
-    var version = P && (typeof P.shellVersion === "function" ? P.shellVersion() : P.shellVersion);
-    if (typeof version === "string" && /^\d{1,4}(\.\d{1,6}){1,3}$/.test(version)) found.ver = version;
+    var build = /DEUSLernenApp\/(\d[\d.]*)/.exec(navigator.userAgent);   // the Android app says so itself, before any other script is there
+    var found = { app: name === "ios" || navigator.standalone === true ? "iphone" : name === "android" || build ? "android" : "web" };
+    var version = (P && (typeof P.shellVersion === "function" ? P.shellVersion() : P.shellVersion)) || (build && build[1]);
+    if (typeof version === "string" && /^\d{1,4}(\.\d{1,6}){0,3}$/.test(version)) found.ver = version;
     return found;
   }
 
