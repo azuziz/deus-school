@@ -30,7 +30,8 @@ final class Guide: Look {
     func test2_BackAgain() {
         open(Given.app + "get/")
         see("ip_h", in: safari, 40)
-        XCUIDevice.shared.press(.home); pause(3)
+        XCUIDevice.shared.press(.home); pause(4)
+        note("on the Home Screen, Safari is \(safari.state.rawValue) (2, 3 = behind)")
         safari.activate()
         see("ip_back_h", in: safari)
         shot("guide-06-back-again", after: 1.5)
@@ -48,12 +49,18 @@ final class Guide: Look {
         shot("guide-08-telegram-page", after: 5)
         open(Given.app)
         see("login_code_h", in: safari, 30)
-        press(safari.webViews.textFields.firstMatch)
-        shot("guide-09-keyboard", after: 2.5)
-        tree("guide-09-keyboard", of: safari)
+        // «Paste the code» with something else on the clipboard (nobody logs in here). Before the keyboard: with it open the
+        // phone describes the page at its old place, and a tap goes past the button.
+        hand("paste?hallo")
         press(page("ip_paste"))
-        shot("guide-10-paste", after: 1.5)       // iOS asks with a little «Paste» of its own, or there is no code
-        tree("guide-10-paste", of: safari)
+        shot("guide-09-paste", after: 1.5)       // iOS asks with a little «Paste» of its own
+        tree("guide-09-paste", of: safari)
+        let bubble = any(["Paste", "Einsetzen", "Einfügen", "Вставить"], in: safari)
+        if bubble.waitForExistence(timeout: 2) { note("Safari asks before pasting: «\(bubble.label)»"); press(bubble) }
+        see("ip_paste_none", in: safari, 8)
+        shot("guide-10-no-code")
+        press(safari.webViews.textFields.firstMatch)
+        shot("guide-11-keyboard", after: 2.5)
         press(page("login_back"))
         if !page("ip_stay").waitForExistence(timeout: 2) { press(page("login_back")) }
         see("ip_h", in: safari)

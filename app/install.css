@@ -8,6 +8,8 @@
 .ip-lead { margin-top: 10px; max-width: 30ch; color: var(--muted); font-size: 17px; line-height: 1.45; text-wrap: pretty; }
 .ip-i { width: 24px; height: 24px; flex: none; }
 .ip-i.in { width: 1.25em; height: 1.25em; vertical-align: -.28em; color: var(--blue); }
+.ip-pair { white-space: nowrap; }
+.ip-i.in.ip-circle { width: 1.6em; height: 1.6em; margin: 0 .1em; padding: .22em; border-radius: 50%; vertical-align: -.48em; background: rgba(120, 120, 128, .2); color: var(--ink); }
 
 /* the language: one small button, the four names after a tap */
 .ip-lang { display: flex; justify-content: flex-end; min-height: 36px; margin: 0 -6px 0 0; }

@@ -40,6 +40,12 @@
     return NAMES[phone] ? name(phone) : `${name("ru")} / ${name("en")}`;
   }
 
+  /** iOS 26 changed the sheet behind «Share»: a few round buttons, and the list with «Add to Home Screen» only behind the last
+   *  of them. That one shows an arrow down in 26.5 (seen in Apple's simulator) and ··· on the school's own recording of an
+   *  earlier 26; between the two both are drawn. A ··· in a square is there as well, among the apps, and leads nowhere.
+   *  In 18 the sheet is the list itself, a little further down (simulator, 18.5). Chrome says iOS's version, Safari its own. */
+  const [system, minor] = (/Version\/(\d+)\.(\d+)/.exec(navigator.userAgent) || / OS (\d+)_(\d+)/.exec(navigator.userAgent) || [0, 0, 0]).slice(1).map(Number);
+
   /** Which buttons this browser has: "lines" (Safari 27: ≡ left of the address), "dots" (26: ··· on the right),
    *  "share" (18 and older, and every Safari set to the wide bar: the Share button in the middle below), "pad", "chrome";
    *  "" when it isn't clear - then the student picks the bar that looks like theirs. */
@@ -50,8 +56,10 @@
   }
 
   const html = (text) => esc(text).replace(/ ([—–]) /g, "\u00a0$1 ");
-  /** A text with little pictures in it: {dots}, {lines}, {down}, {share}. */
-  const drawn = (text) => html(text).replace(/\{(dots|lines|down|share)\}/g, (all, key) => icon(I[key], "in"));
+  /** A text with little pictures in it: {dots}, {lines}, {down}, {share}. `round`: buttons that are circles on the phone,
+   *  each on one line with the word before it. */
+  const drawn = (text, round) => html(text).replace(/(\S+ )?\{(dots|lines|down|share)\}/g, (all, word, key) => (round
+    ? `<span class="ip-pair">${word || ""}${icon(I[key], "in ip-circle")}</span>` : `${word || ""}${icon(I[key], "in")}`));
   const LANG_NAMES = { ru: "Русский", uz: "O‘zbekcha", de: "Deutsch", en: "English" };
   let langOpen = false, again = null, stay = null, timer = 0;
 
@@ -129,7 +137,7 @@
 
   // ---- 2. In Safari: three steps. The first line is what to tap first, the small one what comes with it.
   const steps = (kind) => () => {
-    const newer = kind === "lines" || kind === "dots" || (kind === "pad" && P.safariVersion >= 26);
+    const newer = system >= 26 || kind === "lines" || kind === "dots";
     const share = `${icon(I.share, "in")} <span class="ip-name">${esc(apple("share"))}</span>`;
     const first = {
       dots: [I.dots, "ip_1_dots", drawn(t("ip_then")).replace("{x}", share)],
@@ -138,7 +146,7 @@
       pad: [I.share, "ip_1_pad", html(t("ip_1_share_s"))],
       chrome: [I.share, "ip_1_chrome", html(t("ip_1_share_s"))],
     }[kind];
-    const find = kind === "dots" ? "ip_2_dots" : kind === "lines" ? "ip_2_lines" : "ip_2_list";
+    const find = !newer ? "ip_2_list" : system > 26 || minor >= 5 || kind === "lines" ? "ip_2_down" : "ip_2_dots";
     const point = ["dots", "lines", "share"].includes(kind);   // only where the button's place is known
     return {
       cls: `ip-safari ${kind}`,
@@ -147,7 +155,7 @@
           <h1>${html(t("ip_h"))}</h1>
           <ol class="ip-steps">
             ${step(0, icon(first[0]), drawn(t(first[1])), first[2])}
-            ${step(1, icon(I.plus), esc(apple("home", newer)), drawn(t(find)))}
+            ${step(1, icon(I.plus), esc(apple("home", newer)), drawn(t(find), true))}
             ${step(2, icon(I.check), esc(apple("add")), html(t("ip_3_s")))}
           </ol>
           <div class="ip-links">${kind === "chrome" ? quiet("out", "ip_out_btn") : quiet("which", "ip_other")}${quiet("stay", "ip_stay")}</div>
@@ -193,16 +201,26 @@
     acts: { steps: () => { haptic("tap"); remember(false); first(); } },
   });
 
-  let left = 0;
+  // iOS may freeze the page before it hears that it is hidden (it hears it on coming back then), or throw it away and load
+  // it anew. So the last tick says when it was last awake, and the question is noted on leaving, not on coming back - but
+  // not when the page itself goes (loaded again, another page): only another app counts.
+  let left = 0, awake = 0, ticks = 0, going = false;
+  const goes = () => { going = true; if (left && Date.now() - left < 500) remember(false); };
+  const stays = () => { going = false; };
   function seen() {
     if (!view.querySelector(".ip")) { stop(); return; }   // another screen took over
-    if (document.hidden) { left = Date.now(); return; }
-    if (left && Date.now() - left > 1200 && view.querySelector(".ip-steps:not(.still)")) { remember(true); screen(back); }
+    const steps = Boolean(view.querySelector(".ip-steps:not(.still)"));
+    if (document.hidden) { left = Math.min(Date.now(), awake + 1000); if (steps && !going) remember(true); return; }
+    if (left && steps) { if (Date.now() - left > 1200) screen(back); else remember(false); }
     left = 0;
+    awake = Date.now();
   }
   function stop() {
     clearTimeout(timer);
+    clearInterval(ticks);
     document.removeEventListener("visibilitychange", seen);
+    window.removeEventListener("pagehide", goes);
+    window.removeEventListener("pageshow", stays);
     window.removeEventListener("resize", fit);
   }
 
@@ -220,6 +238,11 @@
     }
     document.removeEventListener("visibilitychange", seen);
     document.addEventListener("visibilitychange", seen);
+    window.addEventListener("pagehide", goes);
+    window.addEventListener("pageshow", stays);
+    clearInterval(ticks);
+    awake = Date.now();
+    ticks = setInterval(() => { if (!document.hidden && !left) awake = Date.now(); }, 500);
     window.addEventListener("resize", fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     if (remembered() && ["safari", "chrome"].includes(P.browser)) screen(back); else first();
