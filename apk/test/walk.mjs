@@ -355,6 +355,8 @@ step("offline-learn", "Practising with no internet from the start (the web app's
     // a WebView before about Chrome 83 gets Capacitor's bridge written into the page, and only when the page is asked for as text/html
     check(await page.eval("DEUS_PLATFORM.nativeApp"), "the worker's copy of the page has no native bridge: it was fetched without «Accept: text/html»");
     await verbCards(3);
+    const line = await until("the line that says it is kept", () => page.eval("(document.querySelector('#reward:not([hidden])') || {}).textContent || ''"), { timeout: 12000 });
+    check(!/XP/.test(line), `points the bot hasn't given: ${line}`);
     await phone.shot("17-offline-done");
     check(bot.results.length === before, "the bot can't have it yet");
   } finally { await phone.internet(true); }
