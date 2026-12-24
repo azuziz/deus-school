@@ -625,7 +625,7 @@ details[open] .spr-more::after { content: " ▴"; }
 
 /* Settings: a segmented control (design, language) and a switch (Sophie's streak reminder). */
 .segment { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--bg-alt); border: 1px solid var(--line); }
-.segment button { flex: 1; min-width: 0; padding: 12px 4px; text-align: center; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 700 14px/1.2 Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.segment button { flex: 1; min-width: 0; padding: 9px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 700 14px/1.2 Manrope, sans-serif; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 /* The languages' names differ in length («O'zbekcha» is cut at 360 px when all four are equal), so each
    button starts at its name's width and the rest is shared out. */
 .segment.lang button { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; }
@@ -1638,6 +1638,7 @@ body.login-open #bar { display: none; }
 .fmx-voice::after, .cl-day-head::after, .fam-link::after, .fam-lang-mini::after, .fam-mini::after, .fam-line-row .fam-star-btn::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); }
 .chip.small::after { min-height: 40px; }   /* they stand in rows: each keeps to itself */
+.segment button { padding-top: 12px; padding-bottom: 12px; }
 
 /* a test on the Home Screen: the student's name across it (nameAcross in app.js) */
 #nameAcross { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: .1; }
