@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// What the run script (tools/ios/run.sh) hands over; xcodebuild passes TEST_RUNNER_X on as X.
@@ -139,6 +140,86 @@ class Look: XCTestCase {
         }
         let close = safari.buttons["xmark.circle.fill"].firstMatch
         if close.waitForExistence(timeout: 4) { shot("safaris-tip", after: 0); press(close); pause(0.6) }
+    }
+
+    // ---- onto the Home Screen, through Safari's own buttons; `name` begins the names of the pictures
+
+    /// Apple's own words, in the languages the run uses, or the hidden names of its buttons.
+    private static let share = ["Share", "Teilen", "Поделиться", "ShareButton"]
+    private static let more = ["MoreMenuButton", "More", "Mehr", "Ещё", "Еще"]
+    private static let confirm = ["Add", "Hinzufügen", "Добавить"]
+
+    /// Safari's share sheet: behind «···» since iOS 26, in the bar at the bottom before.
+    func openShareSheet(_ name: String) -> Bool {
+        var shareButton = any(Look.share, in: safari, .button)
+        if !(shareButton.exists && shareButton.isHittable) {
+            let moreButton = any(Look.more, in: safari, .button)
+            guard moreButton.waitForExistence(timeout: 5) else { lost("more", in: safari); XCTFail("neither «Share» nor «···» in Safari"); return false }
+            press(moreButton)
+            shot("\(name)-02-more", after: 1.5)
+            tree("\(name)-02-more", of: safari)
+            shareButton = any(Look.share, in: safari, .button)
+        }
+        guard shareButton.waitForExistence(timeout: 6) else { lost("share", in: safari); XCTFail("no «Share»"); return false }
+        note("Safari's own name for it: «\(shareButton.label)»")
+        press(shareButton)
+        // the sheet's contents come from another program: on a busy Mac it stays empty for a while
+        if !safari.cells.matching(identifier: "actionGroupCell").firstMatch.waitForExistence(timeout: 90) { note("the share sheet is still empty after a minute and a half") }
+        shot("\(name)-03-share", after: 1.5)
+        tree("\(name)-03-share", of: safari)
+        return true
+    }
+
+    /// «Add to Home Screen» in the share sheet: since iOS 26 only after the round «View More», before that further down the list.
+    /// Looked for in the sheet's own cells, because our guide on the page behind it says the same words.
+    func addEntry(_ name: String) -> XCUIElement? {
+        let named = NSPredicate(format: "label CONTAINS 'Home Screen' OR label CONTAINS 'Home-Bildschirm' OR label CONTAINS '«Домой»'")
+        let actions = safari.cells.matching(identifier: "actionGroupCell")
+        var opened = false
+        for round in 0..<9 {
+            for entries in [safari.cells.matching(named), safari.cells.staticTexts.matching(named), safari.collectionViews.buttons.matching(named)] {
+                let entry = entries.firstMatch
+                if entry.exists && entry.isHittable { return entry }
+            }
+            let count = actions.count
+            if !opened, round > 0, (2...5).contains(count) {   // only the round buttons: the last of them opens the list
+                opened = true
+                let button = actions.element(boundBy: count - 1)
+                note("«Add to Home Screen» is behind the round button «\(button.staticTexts.firstMatch.label)»")
+                press(button)
+                shot("\(name)-04-share-more", after: 1.5)
+                tree("\(name)-04-share-more", of: safari)
+            } else if round > 0 {   // a list, as before iOS 26: further down
+                let list = safari.collectionViews["activityCollectionView"].firstMatch
+                if list.exists { list.swipeUp() } else { safari.swipeUp() }
+                if round == 1 { shot("\(name)-04-share-down", after: 1) }
+            }
+            pause(1)
+        }
+        return nil
+    }
+
+    /// The dialog's «Add».
+    func confirmAdding() -> Bool {
+        let ok = any(Look.confirm, in: safari, .button)
+        guard ok.waitForExistence(timeout: 6) else { lost("add", in: safari); XCTFail("no «Add»"); return false }
+        press(ok)
+        return true
+    }
+
+    /// Is our icon in the «Add to Home Screen» dialog, or still iOS's letter?
+    var iconInDialog: Bool { red(safari.tables.cells.firstMatch) > 0.001 }
+
+    /// How much of an element is as red as the bar in our icon, 0 to 1.
+    func red(_ element: XCUIElement) -> Double {
+        let side = 120
+        guard element.exists, let picture = element.screenshot().image.cgImage,
+              let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return 0 }
+        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return 0 }
+        let count = stride(from: 0, to: side * side * 4, by: 4).filter { dots[$0] > 170 && dots[$0 + 1] < 90 && dots[$0 + 2] < 90 }.count
+        return Double(count) / Double(side * side)
     }
 
     /// The page in Safari, once it is really there: the way onto the Home Screen (app/install.js) or, in an app without it,

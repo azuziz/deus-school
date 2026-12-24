@@ -33,6 +33,7 @@ app asked the stand-in, and when the phone fetched the icon and the launch pictu
 | `shell.sh` | builds the native app (`apk/ios`) for the simulator; every step has a time limit, so that a hanging one can't keep a Mac for an hour |
 | `Shots/HomeScreen.swift` | Safari, Share, «Add to Home Screen», the icon (is it ours?), the login behind it, closed and opened again, dark, large text, the first seconds after a tap on the icon |
 | `Shots/Guide.swift` | the guide onto the Home Screen: its steps, the other ways, «Stay in the browser» |
+| `Shots/Icon.swift` | only on request (`large:en@macos-26/Icon`): why a letter and not our icon on the Home Screen? First the real, public preview (`Icon1`: only that), without the stand-in and without its certificate; the bot and the visitor counter are kept out. Then the stand-in's pages that differ in one line (`tools/mock/README.md`) |
 | `Shots/Paste.swift` | «Paste the code» in Safari, in the ways a student may come to it |
 | `Shots/SafariWalk.swift` | the guide, the login and home in Safari itself; `app/get/` |
 | `Shots/Shell.swift` | the native app: without internet, login, home, its own functions, the cover over a protected test |
