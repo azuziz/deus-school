@@ -663,6 +663,11 @@
       if (wide > room + 1) node.style.zoom = Math.max(0.6, Math.floor((20 * (room - 1)) / wide) / 20).toFixed(2);
       node.style.overflowWrap = "";
     }
+    for (const tiles of view.querySelectorAll(".sx-chips, .fmx-steps")) {   // two columns, or one where the words don't fit side by side
+      const slide = tiles.closest(".sx-slide");   // (it is what gets too wide: everything inside grows with the tiles)
+      tiles.classList.remove("one");
+      if (slide && slide.scrollWidth > slide.clientWidth + 1) tiles.classList.add("one");
+    }
   }
   let fitQueued = false;
   const fitSoon = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitWords(); }); } };
@@ -6075,7 +6080,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 4] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 7], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 4], familie: ["familie/familie", 5] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
