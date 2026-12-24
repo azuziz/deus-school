@@ -111,7 +111,7 @@
 .fam-dots { display: flex; gap: 12px; justify-content: center; }
 .fam-dots i { width: 18px; height: 18px; border-radius: 50%; background: var(--bg-alt); border: 2px solid var(--line); transition: background .15s ease; }
 .fam-dots i.on { background: var(--green); border-color: var(--green); }
-.btn.fam-said { background: var(--green); color: #fff; min-height: 58px; font-size: 18px; }
+.btn.fam-said { background: var(--green); color: var(--on-tone); min-height: 58px; font-size: 18px; }
 .fam-link { justify-self: center; padding: 6px 10px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* the end of a lesson: ⭐ phrases for the Sprachführer */
