@@ -38,6 +38,9 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=ok                            all is well again
     /mock/set?watch=on                             the page says which taps reach it, where the focus goes, what the clipboard
                                                    answers and how long it stood still: here as «[page] …», and in /mock/log
+    /mock/set?work=on                              the page finishes an exercise by itself whenever it is looked at again, at once
+                                                   and five seconds later; /mock/work says when each arrived, in milliseconds
+    /mock/set?offline=off                          the off switch of the app's offline part (app/offline-switch.js) is on
     (always: «[file] …» says who fetches the icon, the manifest and the launch pictures, and when)
     /mock/set?hold=3                               a page itself comes three seconds later, as on a slow line
     /mock/set?page=phone&then=/app/                in the app's place a page with buttons: what can this phone do? (haptics,

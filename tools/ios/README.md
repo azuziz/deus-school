@@ -36,6 +36,7 @@ app asked the stand-in, and when the phone fetched the icon and the launch pictu
 | `Shots/Paste.swift` | «Paste the code» in Safari, in the ways a student may come to it |
 | `Shots/SafariWalk.swift` | the guide, the login and home in Safari itself; `app/get/` |
 | `Shots/Shell.swift` | the native app: without internet, login, home, its own functions, the cover over a protected test |
+| `Shots/ComeBack.swift` | the app comes back after a minute on the Home Screen, ten times: how soon does a finished exercise arrive, with the service worker and without it? Only by name, after the icon is there: `small:ru@macos-15/HomeScreen1+ComeBack+ComeBackPlain`. The answer stands in the table as «back-worker-a: round 3, at once: 84 ms» |
 | `results.py`, `publish.sh` | pictures made smaller, the table, the branch `ios-shots` |
 
 **A new walk:** a method `test…` in one of the classes in `Shots/`, or a new file with a class `…: Look`; nothing else to register. `HomeScreen`

@@ -73,10 +73,12 @@ class Look: XCTestCase {
         return found
     }
 
-    /// Anything on the screen that carries these words (a long text by its beginning, one with «{n}» up to it).
+    /// Anything on the screen that carries these words (a long text by its beginning, one with «{n}» up to it). The app keeps
+    /// a dash on the line of the word before it (keepDash in app.js): then there is a no-break space in front of it.
     func thing(_ words: String, in app: XCUIApplication, _ type: XCUIElement.ElementType = .any) -> XCUIElement {
         let start = String((words.components(separatedBy: "{").first ?? words).prefix(50)).trimmingCharacters(in: .whitespaces)
-        return app.descendants(matching: type).matching(NSPredicate(format: "label CONTAINS %@", start)).firstMatch
+        let kept = start.replacingOccurrences(of: " —", with: "\u{00A0}—").replacingOccurrences(of: " –", with: "\u{00A0}–")
+        return app.descendants(matching: type).matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", start, kept)).firstMatch
     }
 
     /// The first of Apple's own buttons that is called one of these words (or has it as its hidden name).

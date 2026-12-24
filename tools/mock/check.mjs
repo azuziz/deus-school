@@ -31,7 +31,15 @@ try {
   check("a watched page", (await (await get("/app/")).text()).includes("/mock/heard"));
   check("what it says arrives", (await fetch(`${base}/mock/heard`, { method: "POST", body: "1.00 click button[paste]" })).status === 204
     && (await (await get("/mock/log")).json()).heard.some((entry) => entry.line === "1.00 click button[paste]"));
-  await get("/mock/set?watch=off");
+  await get("/mock/set?watch=off&work=on&offline=off");
+  check("a page that finishes exercises by itself", (await (await get("/app/")).text()).includes("saveResult(\"deck_done\""));
+  check("the off switch of the offline part", /DEUS_OFFLINE_OFF = true/.test(await (await get("/app/offline-switch.js")).text()));
+  const work = { round: 1, when: "at once", asked: Date.now() - 50, worker: "yes", offline: "yes" };
+  for (let i = 0; i < 2; i++) await ask("deck_done", { kind: "articles", rid: "work-0001", work });
+  const lines = (await (await get("/mock/work?clear=1")).text()).trim().split("\n");
+  check("how long they were on their way", lines.length === 2 && /^round 1, at once: \d+ ms \(worker yes, offline part yes\)$/.test(lines[0]) && lines[1].endsWith(", again") && !(await (await get("/mock/work")).text()));
+  await get("/mock/set?work=off&offline=on");
+  check("and the switch back", /DEUS_OFFLINE_OFF = false/.test(await (await get("/app/offline-switch.js")).text()) && !(await (await get("/app/")).text()).includes("deck_done"));
 
   // logging in
   let key = nonce();

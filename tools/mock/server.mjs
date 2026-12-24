@@ -43,6 +43,8 @@ const usual = () => ({
   page: option("page", "app"),               // "app", or "phone": what can this phone do (phone.html), in the app's place
   watch: option("watch", "off"),             // "on": the page says what reaches it (EAR below), here and in /mock/log
   hold: Number(option("hold", 0)),           // seconds a page itself takes to come, as on a slow line
+  work: option("work", "off"),               // "on": the page finishes an exercise by itself whenever it is looked at again (WORK below)
+  offline: option("offline", "on"),          // "off": the app's off switch for its offline part (app/offline-switch.js) is on
 });
 let mode = usual();
 let students = new Map();     // device (or "" for a page opened without a login) -> Student
@@ -51,6 +53,7 @@ let logins = new Map();       // nonce -> { at, wrong }
 let tickets = new Map();      // a second device waiting for the teacher -> { at, allow, token }
 let calls = [];               // what was asked, for the tests: /mock/log
 let heard = [];               // what a watched page said
+let worked = [];              // the exercises of a page that finishes them by itself, and how long they were on their way
 
 const say = (...words) => { if (!QUIET) console.log(...words); };
 const affected = (action) => mode.for === "all" || mode.for === "api" || mode.for.split(",").includes(action);
@@ -191,6 +194,29 @@ const EAR = `<script>(() => {
   tell("opened " + location.pathname + location.search + location.hash + ", focus: " + document.hasFocus());
 })();</script>`;
 
+/** work=on: whenever the app is looked at again it has finished an exercise, at once and once more five seconds later, saved the
+ *  way a course saves one (DEUS.core.saveResult). So a phone can come back ten times without anybody tapping through one.
+ *  What arrived, and how many milliseconds later, line by line: /mock/work. */
+const WORK = `<script>(() => {
+  const yes = (what) => (what ? "yes" : "no");
+  let round = 0;
+  const finish = (when) => {
+    const app = window.DEUS && window.DEUS.core;
+    if (!app || !app.state.me) { setTimeout(() => finish(when), 250); return; }
+    app.saveResult("deck_done", { kind: "articles", right: 5, total: 5, work: { round, when, asked: Date.now(),
+      worker: yes(navigator.serviceWorker && navigator.serviceWorker.controller), offline: yes(window.DEUS_OFFLINE) } });
+  };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) return; round += 1; finish("at once"); setTimeout(() => finish("5 s later"), 5000); });
+  finish("start");
+})();</script>`;
+
+function arrived({ rid, work }) {
+  const line = `${work.when === "start" ? "start" : `round ${Number(work.round)}, ${work.when}`}: ${Date.now() - Number(work.asked)} ms (worker ${work.worker}, offline part ${work.offline})${worked.some((one) => one.rid === rid) ? ", again" : ""}`.slice(0, 200);
+  worked.push({ rid, line });
+  if (worked.length > 2000) worked.shift();
+  say(`[work] ${line}`);
+}
+
 function hear(request, response) {
   let line = "";
   request.setEncoding("utf8");
@@ -207,12 +233,14 @@ function hear(request, response) {
 /** What the pages must not do here: count visitors, or reach the real bot from an address other than localhost. */
 function adapt(file, data) {
   if (file.endsWith(".html")) {
-    let html = data.toString("utf8").replace(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\s*/g, "");
+    let html = data.toString("utf8").replace(/<!-- Cloudflare Web Analytics\b[^>]*-->[\s\S]*?<!-- End Cloudflare Web Analytics -->\s*/g, "");
     // --hermetic: nothing from other sites at all (fonts, Telegram's script), for a computer without internet
     if (flag("hermetic")) html = html.replace(/<script[^>]*\ssrc="https:[^>]*><\/script>\s*/g, "").replace(/<link[^>]*\shref="https:[^>]*>\s*/g, "");
     if (mode.watch === "on") html = html.replace(/<head>/i, (head) => head + EAR);
+    if (mode.work === "on") html = html.replace(/<head>/i, (head) => head + WORK);
     return Buffer.from(html);
   }
+  if (file === path.join(APP, "offline-switch.js")) return Buffer.from(data.toString("utf8").replace(/(DEUS_OFFLINE_OFF = )\w+/, `$1${mode.offline === "off"}`));
   if (file === path.join(APP, "config.js")) {
     return Buffer.from(data.toString("utf8").replace(/(\bapi:\s*)"[^"]*"/, '$1"/api/"').replace(/(\bfiles:\s*)"[^"]*"/, '$1"/files/"'));
   }
@@ -262,19 +290,25 @@ function page(request, response, url) {
 }
 
 // ---- the switches, by address so that a test (or a finger) can reach them:
-//   /mock/set?answer=slow&seconds=8&for=start&then=/app/     /mock/reset?then=/app/?login     /mock/log
+//   /mock/set?answer=slow&seconds=8&for=start&then=/app/     /mock/reset?then=/app/?login     /mock/log     /mock/work
 //   /mock/set?page=phone&then=/app/     (phone.html in the app's place: what can this phone do?)
 function control(response, url) {
   const ask = url.searchParams;
   const send = (value) => { response.writeHead(200, { "Content-Type": TYPES.json, "Cache-Control": "no-store" }); response.end(`${JSON.stringify(value, null, 1)}\n`); };
   if (url.pathname === "/mock/log") { send({ mode, calls, heard, audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
+  if (url.pathname === "/mock/work") {
+    response.writeHead(200, { "Content-Type": TYPES.txt, "Cache-Control": "no-store" });
+    response.end(worked.map((one) => `${one.line}\n`).join(""));
+    if (ask.has("clear")) worked = [];
+    return;
+  }
   if (url.pathname === "/mock/reset") {
     mode = usual();
-    [students, loggedOut, logins, tickets, calls, heard] = [new Map(), new Set(), new Map(), new Map(), [], []];
+    [students, loggedOut, logins, tickets, calls, heard, worked] = [new Map(), new Set(), new Map(), new Map(), [], [], []];
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
     for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
-    for (const key of ["for", "login", "page", "watch"]) if (ask.get(key)) mode[key] = ask.get(key);
+    for (const key of ["for", "login", "page", "watch", "work", "offline"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
   say(`[mock] ${JSON.stringify(mode)}`);
   const then = ask.get("then");
@@ -321,6 +355,7 @@ function handle(request, response) {
       }
       calls.push({ at: new Date().toISOString(), action, status, ...(body && body.rid ? { rid: body.rid } : {}), ...(body && body.step ? { step: body.step } : {}) });
       if (calls.length > 2000) calls.shift();
+      if (body && body.work && status === 200) arrived(body);
       if (action !== "usage") say(`${status} ${action}${status >= 400 ? ` ${JSON.stringify(data)}` : ""}`);
       response.writeHead(status, { "Content-Type": TYPES.json, "Cache-Control": "no-store", ...cors });
       response.end(JSON.stringify(data));
