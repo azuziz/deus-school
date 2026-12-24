@@ -63,7 +63,7 @@
 /* the teacher's week: a section per day */
 .cl-day { display: grid; gap: 8px; }
 .cl-day.past { opacity: .7; }
-.cl-day-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 2px 2px 0; text-align: left; }
+.cl-day-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-height: 32px; padding: 2px 2px 0; text-align: left; }
 .cl-day-head b { font: 700 12px/1.2 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cl-day.today .cl-day-head b { color: var(--ink); }
 .cl-day .fine { padding: 0 2px; }
