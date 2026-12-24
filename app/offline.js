@@ -911,12 +911,12 @@
       if (waiting().length) await flush();   // results first, so the answer knows them
       return refresh();
     },
-    /** Every question of the app to the bot. */
-    async api(action, body) {
+    /** Every question of the app to the bot. `limit`: so many ms, then it counts as not answered (the log-in's questions). */
+    async api(action, body, limit) {
       const given = body || {};
       if (reading[action]) return reading[action](given);
       if (KEPT[action]) return read(action, given);
-      const whose = owner(), answer = await ask(action, given);
+      const whose = owner(), answer = await ask(action, given, limit);
       absorb(action, given, answer, whose);
       if (action === "star") quiet(store.copies.drop("stars"));
       return answer;

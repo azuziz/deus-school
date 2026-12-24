@@ -5577,8 +5577,18 @@
   // id and a login in progress live on this device only; the student's progress stays on the bot as always.
   const LOGIN_KEY = "deus.login";       // {nonce, at} while the code is on its way
   const LOGIN_SECONDS = 15 * 60;        // the bot's NONCE_SECONDS
+  const LOGIN_LIMIT = 12000;            // the bot's slowest real answer is far below that
   const loginLink = (nonce) => `https://t.me/${CFG.bot}?start=login_${nonce}`;
   let loginPoll = 0;
+
+  /** The log-in's questions always end: without an answer after LOGIN_LIMIT the line counts as dead, and the same question can
+   *  be asked again. The bot gives this phone the same answer once more, should it have answered already (app_login.py). */
+  function askLogin(action, body, limit = LOGIN_LIMIT) {
+    const stop = window.AbortController ? new AbortController() : null;
+    let timer = 0;
+    const late = new Promise((resolve, reject) => { timer = setTimeout(() => { if (stop) stop.abort(); reject(new Error("no answer")); }, limit); });
+    return Promise.race([OFFLINE ? OFFLINE.api(action, body, limit) : askBot(action, body, stop ? stop.signal : undefined), late]).finally(() => clearTimeout(timer));
+  }
 
   function loginPending() {
     try {
@@ -5677,8 +5687,15 @@
           <button class="btn ghost" type="button" data-act="again">${esc(t("login_again"))}</button>
         </div>
       </div>`;
-    const box = $("otp"), input = $("otpInput"), status = $("loginStatus");
+    const box = $("otp"), input = $("otpInput"), status = $("loginStatus"), button = view.querySelector(".login-bottom .btn");
     let busy = false, sent = false, done = false, replied = 0;
+    /** «Get a new code», or after a question without an answer «Try again»: the same six digits once more. */
+    const offer = (retry) => {
+      button.dataset.act = retry ? "retry" : "again";
+      button.textContent = t(retry ? "retry" : "login_again");
+      button.classList.toggle("ghost", !retry);
+      button.disabled = false;
+    };
     const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
     const draw = () => {
       const digits = input.value;
@@ -5691,11 +5708,12 @@
     const submit = async () => {
       if (busy || done) return;
       busy = true;
+      button.disabled = button.dataset.act === "retry";   // (a second tap must not land on «Get a new code»)
       box.classList.add("busy");
       say(t("login_checking"));
       const slow = setTimeout(() => say(t("load_slow")), LOAD_SLOW);   // the bot takes its time: the same calm line as everywhere
       try {
-        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() }).finally(() => clearTimeout(slow));
+        const answer = await askLogin("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() }).finally(() => clearTimeout(slow));
         done = true;
         clearInterval(loginPoll);
         keep.drop(LOGIN_KEY);
@@ -5714,21 +5732,22 @@
         setTimeout(() => loggedIn(answer.token), 650);
         return;
       } catch (error) {
-        const data = error.data || {};
+        const data = error.data || {}, lost = error.status !== 410 && data.error !== "wrong";   // it says nothing about the code: the digits stay
         haptic("error");
+        offer(lost);
         if (error.status === 410) {
           keep.drop(LOGIN_KEY);
           clearInterval(loginPoll);
           say(t("login_expired"), "bad");
-          view.querySelector(".login-bottom .btn").classList.remove("ghost");   // «Get a new code» is the way on now, not «Paste»
-          view.querySelectorAll(".login-paste").forEach((button) => { button.style.visibility = "hidden"; });   // its place is kept: nothing jumps
+          button.classList.remove("ghost");   // «Get a new code» is the way on now, not «Paste»
+          view.querySelectorAll(".login-paste").forEach((paste) => { paste.style.visibility = "hidden"; });   // its place is kept: nothing jumps
         } else if (data.error === "wrong") {
           say(t("login_wrong", { n: data.left }), "bad");
         } else {
           say(t(error.status >= 500 ? "err_server" : "err_net"), "bad");
         }
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-        input.value = "";
+        if (!lost) input.value = "";
         draw();
       }
       busy = false;
@@ -5738,7 +5757,7 @@
       box.classList.remove("shake");
       input.value = input.value.replace(/\D/g, "").slice(0, 6);
       draw();
-      if (input.value.length === 6) submit();
+      if (input.value.length === 6) submit(); else if (!busy && button.dataset.act === "retry") offer(false);
     });
     const fill = (code) => { box.classList.remove("shake"); input.value = code; draw(); submit(); };
     input.addEventListener("paste", (event) => {   // also Sophie's whole message, or the code with its space
@@ -5759,11 +5778,13 @@
     clearInterval(loginPoll);
     const started = Date.now();
     let returned = 0;   // back from Telegram, and still no code: the button in the chat wasn't tapped
+    let asked = 0;      // one question at a time; one from before the phone slept is no reason to wait
     const ask = async () => {
       if (!view.contains(status)) { clearInterval(loginPoll); return; }
-      if (document.hidden || busy || done || sent) return;
+      if (document.hidden || busy || done || sent || Date.now() - asked < LOGIN_LIMIT) return;
+      const mine = asked = Date.now();
       try {
-        const answer = await api("login_wait", { nonce: pending.nonce });
+        const answer = await askLogin("login_wait", { nonce: pending.nonce }).finally(() => { if (asked === mine) asked = 0; });
         if (answer.closed && !busy && !done) { done = true; clearInterval(loginPoll); keep.drop(LOGIN_KEY); loginClosed(); return; }
         if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); $("loginLead").textContent = keepDash(t("g_code_here")); haptic("tap"); input.focus(); }
       } catch (e) { /* the next try */ }
@@ -5773,7 +5794,7 @@
     ask();
     const front = () => {   // back from Telegram: ask at once, not at the next turn
       if (!view.contains(status)) document.removeEventListener("visibilitychange", front);
-      else if (!document.hidden) { returned = returned || Date.now(); ask(); }
+      else if (!document.hidden) { returned = returned || Date.now(); asked = 0; ask(); }
     };
     document.addEventListener("visibilitychange", front);
     handlers = {
@@ -5790,6 +5811,7 @@
           if (code) fill(code); else reply("ip_paste_none");
         }, () => { clearTimeout(silent); reply("ip_paste_no"); });
       },
+      retry: () => { haptic("tap"); submit(); },
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },
     };
@@ -5866,7 +5888,7 @@
         </div>
       </div>`;
     const status = $("loginStatus"), pair = $("devPair");
-    let busy = false, over = false;
+    let asked = 0, over = false;
     const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
     const end = (heading, text, button) => {   // a «no» or a ticket that ran out: one way on, back to the log-in screen
       over = true;
@@ -5892,11 +5914,11 @@
     };
     const ask = async () => {
       if (!view.contains(status)) { clearInterval(loginPoll); return; }
-      if (document.hidden || busy || over) return;
-      busy = true;
-      try { take(await api("login_device", { ticket: waiting.ticket })); }
-      catch (error) { if (error.status === 410 || error.status === 400) end("dev_h", "dev_gone", "login_btn"); }
-      busy = false;
+      if (document.hidden || over || Date.now() - asked < LOGIN_LIMIT) return;   // one question at a time, as on the code's screen
+      const mine = asked = Date.now();
+      try { const answer = await askLogin("login_device", { ticket: waiting.ticket }); if (!over) take(answer); }
+      catch (error) { if (!over && (error.status === 410 || error.status === 400)) end("dev_h", "dev_gone", "login_btn"); }
+      if (asked === mine) asked = 0;
     };
     loginPoll = setInterval(ask, 4000);
     ask();
@@ -5906,7 +5928,7 @@
         haptic("tap");
         over = true;
         clearInterval(loginPoll);
-        try { const answer = await api("login_device", { ticket: waiting.ticket, cancel: true }); if (answer.token) { take(answer); return; } }
+        try { const answer = await askLogin("login_device", { ticket: waiting.ticket, cancel: true }, 4000); if (answer.token) { take(answer); return; } }
         catch (e) { /* it runs out on its own */ }
         keep.drop(DEVICE_WAIT_KEY);
         loginScreen();
@@ -5956,7 +5978,7 @@
   function logOut() {
     confirmThen(t("login_out_q"), async () => {
       try { await flushOutbox(); } catch (e) { /* kept here for the next login */ }
-      try { await api("logout", {}); } catch (e) { /* it runs out on its own */ }
+      try { await askLogin("logout", {}); } catch (e) { /* it runs out on its own */ }
       await endSession();
       location.reload();
     });
