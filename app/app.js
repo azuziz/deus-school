@@ -160,50 +160,73 @@
   // was left open for a day) - not a refusal like "lesson locked".
   const retryable = (error) => !error.status || error.status >= 500 || error.status === 401;
 
-  /** {result} when the bot answered, {error, keep} when not. */
+  // Results go out one after the other, oldest first: yesterday's before today's (the days in a row), a lesson's before the
+  // one of the lesson it opens. One that hangs is given up after SEND_LIMIT and sent again later; its id makes that safe.
+  const SEND_LIMIT = 15000, SEND_SHOWN = 8000, SEND_HURRY = 800;
+  let sending = null, line = Promise.resolve();
+  const inLine = (work) => { const turn = line.then(work, work); line = turn.catch(() => {}); return turn; };
+
+  /** {result} when the bot answered, {error, keep} when not. `clock` is the phone's time now: the bot can tell how long ago
+   *  the exercise was done even when this clock is wrong (miniapp._done_at). */
   async function sendResult(item) {
-    try { return { result: await api(item.action, item.body) }; }
+    const stop = window.AbortController ? new AbortController() : null, call = sending = { since: Date.now(), stop: () => { if (stop) stop.abort(); } };
+    const timer = setTimeout(call.stop, SEND_LIMIT);
+    try { return { result: await askBot(item.action, { ...item.body, clock: Math.floor(Date.now() / 1000) }, stop ? stop.signal : undefined) }; }
     catch (error) { return { error, keep: retryable(error) }; }
+    finally { clearTimeout(timer); if (sending === call) sending = null; }
+  }
+  /** Somebody goes on practising while a result still has no answer: that line is dead, the next try gets a new one. */
+  function hurry() {
+    const call = sending;
+    if (call) setTimeout(() => { if (sending === call) call.stop(); }, Math.max(0, SEND_HURRY - (Date.now() - call.since)));
   }
 
   /** Store a finished exercise. The bot's answer, or null when there is nothing new to show
    *  (kept for later, refused, or already stored before - then the app re-reads its progress). */
   async function saveResult(action, body) {
     if (OFFLINE) return OFFLINE.save(action, body);
-    const item = { action, body: { ...body, rid: newRid(), at: Math.floor(Date.now() / 1000) } };
+    const item = { action, body: { ...body, rid: newRid(), at: Math.floor(Date.now() / 1000) }, ...(state.me && state.me.acct ? { acct: state.me.acct } : {}) };
     outboxWrite([...outboxRead(), item]);
-    const sent = await sendResult(item);
-    if (!sent.keep) outboxDrop(item.body.rid);
-    if (sent.result && !sent.result.duplicate) {
-      if (outboxRead().length) flushOutbox().then((n) => { if (n) refreshMe(); });
-      return sent.result;
-    }
-    if (sent.result) refreshMe();
-    else toast(t(sent.keep ? "saved_later" : "err_save"));
-    return null;
+    hurry();
+    let told = false;
+    const later = () => { if (!told) toast(t("saved_later")); told = true; }, slow = setTimeout(later, SEND_SHOWN);
+    let caughtUp = false;
+    const sent = await inLine(async () => {
+      const older = await sendOlder(item.body.rid);
+      caughtUp = older.stored > 0;
+      if (older.stopped) return { keep: true };
+      const own = await sendResult(item);
+      return own.error && older.left ? { keep: true } : own;   // a refusal may only mean that an older one isn't there yet
+    });
+    clearTimeout(slow);
+    if (sent.keep) { later(); return null; }
+    outboxDrop(item.body.rid);
+    if (caughtUp || (sent.result && sent.result.duplicate)) refreshMe();
+    if (sent.error) toast(t("err_save"));
+    return sent.result && !sent.result.duplicate ? sent.result : null;
   }
 
-  let flushing = false;
-  /** Send what is still waiting, oldest first; stops at the first one that can't go yet. */
-  async function flushOutbox() {
-    if (OFFLINE) return OFFLINE.flush();
-    if (flushing) return 0;
-    flushing = true;
-    let stored = 0;
-    try {
-      const oldest = Date.now() / 1000 - OUTBOX_MAX_DAYS * 86400;
-      for (const item of outboxRead()) {
-        if (item.acct && state.me && item.acct !== state.me.acct) continue;   // another account's, from this phone (offline.js)
-        if (!item.body || !(item.body.at > oldest)) { outboxDrop(item.body && item.body.rid); continue; }
-        const sent = await sendResult(item);
-        if (sent.keep) break;
-        outboxDrop(item.body.rid);
-        if (sent.result && !sent.result.duplicate) stored += 1;
-      }
-    } finally {
-      flushing = false;
+  /** What waits, oldest first, up to the result `until`: {stored, left: the bot had trouble with some, stopped: no connection}. */
+  async function sendOlder(until) {
+    let stored = 0, left = false;
+    const oldest = Date.now() / 1000 - OUTBOX_MAX_DAYS * 86400;
+    for (const item of outboxRead()) {
+      if (item.body && item.body.rid === until) break;
+      if (item.acct && state.me && item.acct !== state.me.acct) continue;   // somebody else's, who used this phone: it waits for them
+      if (!item.body || !(item.body.at > oldest)) { outboxDrop(item.body && item.body.rid); continue; }
+      const sent = await sendResult(item);
+      if (sent.keep && !(sent.error.status >= 500)) return { stored, left: true, stopped: true };
+      if (sent.keep || (sent.error && left)) { left = true; continue; }   // the bot's own trouble doesn't hold up the others
+      outboxDrop(item.body.rid);
+      if (sent.result) stored += 1;
     }
-    return stored;
+    return { stored, left, stopped: false };
+  }
+
+  /** Send what is still waiting. Answers how many arrived. */
+  function flushOutbox() {
+    if (OFFLINE) return OFFLINE.flush();
+    return inLine(() => sendOlder().then((sent) => sent.stored));
   }
 
   /** Progress changed behind the app's back (a late result went through): read it again. */

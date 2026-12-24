@@ -181,8 +181,9 @@
 
   const noAnswer = () => new Error("no answer");
   /** The bot's answer. Without one the error has no status, as in app.js. */
-  async function ask(action, body, limit) {
+  async function ask(action, body, limit, call) {
     const stop = limit && window.AbortController ? new AbortController() : null, timer = stop && setTimeout(() => stop.abort(), limit);
+    if (call && stop) call.stop = () => { call.stopped = true; stop.abort(); };
     const doubt = setTimeout(() => quiet(look()), DOUBT);
     net.asking += 1;
     try {
@@ -202,7 +203,7 @@
   /** One question got no answer: is it the line? Any answer from the bot's address will do. */
   let looking = null;
   function look() {
-    looking = looking || within(fetch(app.api, { mode: "no-cors", cache: "no-store" }).then(() => true, () => false), 6000, false)
+    looking = looking || within(fetch(app.api, { mode: "no-cors", cache: "no-store" }).then((answer) => answer.text()).then(() => true, () => false), 6000, false)
       .then((there) => { looking = null; connection(there); return there; });
     return looking;
   }
@@ -523,17 +524,23 @@
   const waiting = () => (app ? outbox.read().filter(mine) : []);
 
   async function send(item) {
-    const whose = owner();
+    const whose = owner(), call = sending = { since: Date.now(), stop() {} };
     if (!item.tried) outbox.change({ ...item, tried: true });
     try {
-      const answer = await ask(item.action, item.body, RESULT_LIMIT);
+      const answer = await ask(item.action, { ...item.body, clock: now() }, RESULT_LIMIT, call);   // `clock`: the phone's time now, so the bot can tell how long ago `at` was even when that clock is wrong
       counted += 1;
       absorb(item.action, item.body, answer, whose);
       return { result: answer };
     } catch (error) {
       const status = error.status || 0;
-      return { status, keep: !status || status >= 500 || [401, 408, 409, 425, 429].includes(status) };
-    }
+      return { status, hurried: call.stopped, keep: !status || status >= 500 || [401, 408, 409, 425, 429].includes(status) };
+    } finally { if (sending === call) sending = null; }
+  }
+  /** Somebody goes on practising while a result still has no answer: that line is dead, the next try gets a new one. */
+  let sending = null;
+  function hurry() {
+    const call = sending;
+    if (call) setTimeout(() => { if (sending === call) call.stop(); }, Math.max(0, 800 - (Date.now() - call.since)));
   }
 
   /** Only one page of the app sends at a time (two tabs share the outbox). */
@@ -569,6 +576,7 @@
         const rid = ridOf(item);
         if (item.tried && now() - item.body.at > KEEP_DAYS * 86400) { outbox.drop(rid); tell(rid, {}); continue; }   // the bot may have it and doesn't remember that
         const sent = await send(item);
+        if (sent.hurried && !sent.result) continue;   // the same one again, at once
         if (sent.result) {
           trouble = 0;
           outbox.drop(rid);
@@ -597,6 +605,7 @@
     const item = { action, body: { ...body, rid: app.newRid(), at: now() }, ...(start.acct ? { acct: start.acct } : {}) };
     const rid = ridOf(item), off = net.off;
     outbox.add(item);
+    hurry();
     const heard = new Promise((resolve) => expecting.set(rid, resolve));
     quiet(flush().then((news) => { if (news) refresh(); }));
     const sent = await within(heard, off ? 2500 : SHOWN_AFTER, { keep: true });
