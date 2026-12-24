@@ -161,14 +161,14 @@ final class HomeScreen: Look {
             let bubble = any(paste, in: icon)
             if bubble.waitForExistence(timeout: 2) { note("iOS asks before pasting: «\(bubble.label)»"); press(bubble) }
         }
-        if first(of: ["tab_progress"], in: icon, 8) == nil {
+        if first(of: ["tab_progress", "retry"], in: icon, 14) == nil {   // («retry»: pasted, but the line was bad)
             note("the code was typed")
             let field = icon.textFields.firstMatch
             press(field)
             shot("home-16-keyboard", after: 1.5)
             field.typeText("123456")
         } else { note("the code was pasted") }
-        see("tab_progress", in: icon, 30)
+        getIn(icon)
         shot("home-17-home", after: 2)
         tree("home-17-home", of: icon)
 

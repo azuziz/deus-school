@@ -167,6 +167,19 @@ class Look: XCTestCase {
         }
     }
 
+    /// The code is typed or pasted: on to the home screen. When the line is bad the app gives up after 12 seconds, keeps the digits
+    /// and offers «Try again» (app.js, LOGIN_LIMIT): tapped as a student would, and noted.
+    func getIn(_ app: XCUIApplication) {
+        for _ in 0..<3 {
+            guard first(of: ["tab_progress", "retry"], in: app, 30) == "retry" else { break }
+            note("no connection while the code was on its way: «\(text("retry"))» tapped")
+            shot("code-try-again", after: 0)
+            press("retry", in: app)
+            if first(of: ["tab_progress"], in: app, 13) != nil { break }
+        }
+        see("tab_progress", in: app, 30)
+    }
+
     /// From wherever the walks before have left Safari to the page for new students («Three steps …») or, with `login`, on to
     /// the login in the browser. An app without the guide has only the login.
     func start(login: Bool) {

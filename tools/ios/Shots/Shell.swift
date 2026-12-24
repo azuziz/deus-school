@@ -55,7 +55,7 @@ final class Shell: Look {
         press(field)
         shot("shell-07-keyboard", after: 1.5)
         field.typeText("123456")
-        see("tab_progress", in: app, 30)
+        getIn(app)
         shot("shell-08-home", after: 2)
         dark(); shot("shell-09-home-dark", after: 1.5)
 

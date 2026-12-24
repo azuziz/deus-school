@@ -29,7 +29,7 @@ final class SafariWalk: Look {
         shot("safari-05-wrong-code")
         press(field)
         field.typeText("123456")
-        see("tab_progress", in: safari, 30)
+        getIn(safari)
         shot("safari-06-home", after: 2)
         dark(); shot("safari-07-home-dark", after: 1.5); light()
         tree("safari-07-home", of: safari)
