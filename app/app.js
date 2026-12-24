@@ -6075,7 +6075,7 @@
       script.async = false;   // loaded side by side, run in COURSE_FILES order
       script.src = `${file}.js?v=${version}`;
       script.onload = resolve;
-      script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
+      script.onerror = () => { me[key] = null; loadedCourses.delete(key); resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
     })));
   }

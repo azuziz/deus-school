@@ -70,9 +70,9 @@
   });
   // Closed again before anything was drawn: that says nothing against this version, as long as app.js runs without a mistake
   // (it may just be waiting for the bot).
-  let isDrawn = false, running = false, trouble = false;
+  let isDrawn = false, running = false, trouble = false, onTrouble = () => {};
   drawn.then(() => { isDrawn = true; });
-  window.addEventListener("error", (event) => { if (event.target === window) trouble = true; });
+  window.addEventListener("error", (event) => { if (event.target === window) { trouble = true; onTrouble(); } });
   window.addEventListener("unhandledrejection", () => { trouble = true; });
   window.addEventListener("pagehide", () => { if (!isDrawn && running && !trouble) say({ deus: "left" }); });
 
@@ -106,6 +106,7 @@
         ask.onupgradeneeded = () => { for (const shelf of [COPIES, WAITING]) ask.result.createObjectStore(shelf, { keyPath: "key" }); };
         ask.onsuccess = () => {
           ask.result.onversionchange = ask.result.onclose = () => { opened = null; try { ask.result.close(); } catch (e) { /* closed already */ } };
+          opened = Promise.resolve(ask.result);   // (also when it came too late for the first question)
           resolve(ask.result);
         };
         ask.onerror = ask.onblocked = () => resolve(null);
@@ -165,6 +166,7 @@
   // ------------------------------------------------------------------ 3. asking the bot
   const LIMIT = 25000;     // no answer for so long: given up, there won't be one (app.js offers «try again» then, too)
   const PATIENCE = 2500;   // the phone has a copy: wait this long for the bot, then show it
+  const DOUBT = 6000;      // still nothing: is there internet at all?
   const net = { off: navigator.onLine === false, asking: 0, heardAt: 0 };
   const listeners = [];
   const changed = () => { for (const hear of listeners) { try { hear(); } catch (e) { /* never in the way */ } } };
@@ -181,6 +183,7 @@
   /** The bot's answer. Without one the error has no status, as in app.js. */
   async function ask(action, body, limit) {
     const stop = limit && window.AbortController ? new AbortController() : null, timer = stop && setTimeout(() => stop.abort(), limit);
+    const doubt = setTimeout(() => quiet(look()), DOUBT);
     net.asking += 1;
     try {
       const answer = await app.ask(action, body, stop ? stop.signal : undefined);
@@ -193,6 +196,7 @@
     } finally {
       net.asking -= 1;
       clearTimeout(timer);
+      clearTimeout(doubt);
     }
   }
   /** One question got no answer: is it the line? Any answer from the bot's address will do. */
@@ -208,6 +212,7 @@
    *  answer is one, `days` how long the phone's copy is enough when things are fetched ahead. */
   const KEPT = {
     content: { key: () => [], good: (a) => list(a.verbs) },
+    vocab_set: { key: (b) => [b.id], good: (a) => list(a.entries) },
     redemittel: { key: () => [], good: (a) => !a.error },
     grammar_topic: { key: (b) => [b.id], lang: true, good: (a) => Boolean(a.id) },
     ladder_round: { key: (b) => [b.game, b.level, b.round], lang: true, good: (a) => list(a.items) },
@@ -233,8 +238,9 @@
     if (!kept) return fresh;
     if (wasOff) return kept.answer;
     const refused = (error) => {
+      if (error.status === 401) throw error;
       // closed for this student: the copy goes too - unless the bot just doesn't know yet what was done without internet
-      if (error.status && error.status < 500 && !waiting().length) { if ([403, 404].includes(error.status)) quiet(store.copies.drop(kept.key)); throw error; }
+      if ([403, 404].includes(error.status) && !waiting().length) { quiet(store.copies.drop(kept.key)); throw error; }
       return kept.answer;
     };
     return Promise.race([fresh.catch(refused), wait(PATIENCE).then(() => kept.answer)]);
@@ -252,20 +258,28 @@
      *  Without internet and without a new one, the last round comes again in another order. */
     async grammar_round(body) {
       const name = nameOf("grammar_round", body), kept = await readCopy(name), whose = owner();
-      const next = () => quiet(calm(4000).then(() => askAndKeep("grammar_round", body)));
+      const next = (more) => quiet(calm(4000).then(() => askAndKeep("grammar_round", body, more)));
       if (kept && !kept.used && now() - kept.at < TOO_OLD) {
         await keepCopy(name, whose, kept.answer, { used: true });
-        next();
+        next();   // (one question for every round played, as before: the bot's statistics count them)
         return kept.answer;
       }
       try {
         const answer = await ask("grammar_round", body, LIMIT);
-        if (KEPT.grammar_round.good(answer)) { await keepCopy(name, whose, answer, { used: true }); next(); }
+        if (KEPT.grammar_round.good(answer)) { await keepCopy(name, whose, answer, { used: true }); next(AHEAD); }
         return answer;
       } catch (error) {
         if (error.status || !kept) throw error;
         return { ...kept.answer, tasks: app.shuffle(kept.answer.tasks) };
       }
+    },
+    /** Every set moves the student's place in the topic, in the chat too, so none is fetched ahead: without an answer the
+     *  last one can be looked at again. */
+    async vocab_set(body) {
+      const kept = await readCopy(nameOf("vocab_set", body));
+      if (kept && net.off) return kept.answer;
+      try { return await askAndKeep("vocab_set", body); }
+      catch (error) { if (error.status || !kept) throw error; return kept.answer; }
     },
     /** The student's answers, with the rounds that still wait on this phone. */
     async lid_state(body) {
@@ -315,11 +329,13 @@
     } catch (e) { return null; }
   }
 
+  let counted = 0;   // results the bot has taken since this page is open
   async function askStart(body) {
     if (body.open) start.open = body;   // counted by the bot as one opening of the app: said once, by the first question that arrives
-    const turn = ++start.turn, answer = await ask("start", { ...start.open, ...body }, LIMIT);
-    if (!answer.progress || !answer.verbs || !answer.wortkiste) throw noAnswer();
+    const whose = owner(), before = counted, turn = ++start.turn, answer = await ask("start", { ...start.open, ...body }, LIMIT);
+    if (!answer.progress || !answer.verbs || !answer.wortkiste || whose !== owner()) throw noAnswer();   // (another login, meanwhile)
     start.open = null;
+    if (before !== counted) return askStart({});   // a result was counted while this answer was on its way: it may be older
     if (turn < start.drawn) return dress(clone(start.base), start.at);   // a later question was answered first
     start.drawn = turn;
     start.base = answer;
@@ -340,7 +356,7 @@
   function refresh() {
     start.busy = start.busy || (async () => {
       try { await app.fresh(await askStart({})); }
-      catch (error) { if (error.status === 401 && app.session()) await app.expired(); }
+      catch (error) { if (error.status === 401 && !(error.data && error.data.error === "replaced") && app.session()) await app.expired(); }   // (replaced: app.js has heard it already)
     })().finally(() => { start.busy = null; });
     return start.busy;
   }
@@ -455,9 +471,10 @@
   }
 
   /** The bot answered something else than a start: what it says about the student belongs into the copy of the start too. */
-  function absorb(action, body, answer) {
+  function absorb(action, body, answer, whose) {
     const me = start.base;
-    if (action.startsWith("lid_") && answer.answers) quiet(keepCopy("lid_state", owner(), { ...answer, progress: undefined, reward: undefined }));
+    if (whose !== owner()) return;
+    if (action.startsWith("lid_") && answer.answers) quiet(keepCopy("lid_state", whose, { ...answer, progress: undefined, reward: undefined }));
     if (!me) return;
     const before = JSON.stringify(me);
     if (answer.progress && answer.progress.game) { me.progress = clone(answer.progress); start.at = now(); }
@@ -475,7 +492,7 @@
   }
 
   // ------------------------------------------------------------------ 5. results
-  const RESULT_LIMIT = 25000, SHOWN_AFTER = 8000;   // the student hears after 8 s that it is kept; the question itself goes on a little longer
+  const RESULT_LIMIT = 15000, SHOWN_AFTER = 8000;   // the student hears after 8 s that it is kept; the question itself goes on a little longer
   const KEEP_DAYS = 30;   // the bot remembers a result's id for 45 days (receipts.TTL_SECONDS)
   const ridOf = (item) => (item && item.body && item.body.rid) || "";
 
@@ -506,10 +523,12 @@
   const waiting = () => (app ? outbox.read().filter(mine) : []);
 
   async function send(item) {
+    const whose = owner();
     if (!item.tried) outbox.change({ ...item, tried: true });
     try {
       const answer = await ask(item.action, item.body, RESULT_LIMIT);
-      absorb(item.action, item.body, answer);
+      counted += 1;
+      absorb(item.action, item.body, answer, whose);
       return { result: answer };
     } catch (error) {
       const status = error.status || 0;
@@ -545,7 +564,7 @@
     if (start.busy) await within(start.busy, 5000);
     try {
       for (;;) {
-        const item = waiting().find((one) => !later.has(ridOf(one)));
+        const item = app.session() || LOCAL ? waiting().find((one) => !later.has(ridOf(one))) : null;   // nobody is logged in: they stay
         if (!item) break;
         const rid = ridOf(item);
         if (item.tried && now() - item.body.at > KEEP_DAYS * 86400) { outbox.drop(rid); tell(rid, {}); continue; }   // the bot may have it and doesn't remember that
@@ -617,7 +636,7 @@
   let timer = 0, tries = 0;
   function again() {
     clearTimeout(timer);
-    if (!app || (!net.off && !waiting().length)) { tries = 0; return; }
+    if (!app || !app.state.me || (!app.session() && !LOCAL) || (!net.off && !waiting().length)) { tries = 0; return; }
     const pause = net.off ? Math.min(15 + 5 * tries, 25) : Math.min(30 * 2 ** tries, 300);   // the bot answers but has trouble: slower
     tries += 1;
     timer = setTimeout(() => quiet(attempt()), pause * 1000);
@@ -647,9 +666,10 @@
   let touchedAt = 0, held = 0;
   for (const name of ["touchstart", "touchend", "touchcancel"]) document.addEventListener(name, (event) => { held = event.touches.length; touchedAt = Date.now(); }, { passive: true, capture: true });
   for (const name of ["scroll", "keydown", "pointerdown"]) document.addEventListener(name, () => { touchedAt = Date.now(); }, { passive: true, capture: true });
-  /** Nobody has touched the screen for `ms` and (unless `anyway`) nothing is being asked. */
+  const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
+  /** Nobody has touched the screen for `ms` or is writing something, and (unless `anyway`) nothing is being asked. */
   async function calm(ms, anyway) {
-    while (Date.now() - touchedAt < (held ? 5000 : ms) || (net.asking && !anyway)) await wait(120);
+    while (Date.now() - touchedAt < (held ? 5000 : ms) || typing() || (net.asking && !anyway)) await wait(120);
   }
 
   /** What the student needs next: the lesson they are at and the two after it, the next mixed test; a guest's next rounds of
@@ -659,7 +679,7 @@
     if (me.student) {
       const levels = me.wortkiste.levels.filter((level) => level.ready), path = me.progress.path;
       const level = levels.find((item) => path && item.id === path.id) || levels.filter((item) => item.lessons.some((lesson) => lesson.passed)).pop();
-      const from = (home, at) => home.lessons.slice(Math.max(0, at), Math.max(0, at) + 3).forEach((lesson) => out.push(["wk_lesson", { level: home.id, lesson: lesson.n }, lesson.open ? {} : { ahead: true }]));
+      const from = (home, at) => home.lessons.slice(Math.max(0, at), Math.max(0, at) + 3).forEach((lesson) => out.push(["wk_lesson", { level: home.id, lesson: lesson.n }]));
       if (level) {
         const next = level.lessons.findIndex((lesson) => lesson.open && !lesson.passed);
         from(level, next < 0 ? level.lessons.length - 3 : next);
@@ -669,12 +689,14 @@
       const last = app.lastLesson(), there = last && levels.find((item) => item.id === last.level);   // where they really were last
       if (there) from(there, there.lessons.findIndex((lesson) => lesson.n === last.lesson));
     } else for (const game of Object.keys(me.ladder || {})) out.push(["ladder_round", { game, ...me.ladder[game].current }]);
-    const rounds = (await store.copies.all()).filter((row) => row.key.startsWith("grammar_round|")).sort((a, b) => b.at - a.at).slice(0, 3);
-    for (const row of rounds) if (row.used) out.push(["grammar_round", { id: row.key.split("|")[1] }]);
+    // the grammar topics looked at last, with a round of tasks for each
+    const topics = (await store.copies.all()).filter((row) => /^grammar_(topic|round)\|/.test(row.key)).sort((a, b) => b.at - a.at).map((row) => row.key.split("|")[1]);
+    for (const id of [...new Set(topics)].slice(0, 3)) out.push(["grammar_topic", { id }], ["grammar_round", { id }]);
     if (me.lid && me.lid.open) out.push(["lid_state", {}]);
     return out;
   }
 
+  const AHEAD = { ahead: true };   // says to the bot: for later, nobody is practising
   let fetching = null;
   /** Fetch it, one by one, never while somebody is tapping; `wanted`: this list instead, at once (the settings). */
   function ahead(wanted, told) {
@@ -683,12 +705,12 @@
       if (!wanted && (line.saveData || /2g/.test(line.effectiveType || ""))) return 0;
       const all = wanted || await wishes();
       let done = 0;
-      for (const [action, body, more] of all) {
+      for (const [action, body] of all) {
         if (!wanted) await calm(2500);
         if (net.off || (!wanted && document.hidden) || !app.state.me) break;
         const row = await store.copies.get(nameOf(action, body));
         if (!row || row.owner !== owner() || row.used || now() - row.at > 5 * 86400) {
-          try { await askAndKeep(action, body, more); }
+          try { await askAndKeep(action, body, AHEAD); }
           catch (error) { if (!error.status || error.status === 401) break; }
           if (!wanted) await wait(500);
         }
@@ -769,14 +791,19 @@
     },
     early,
     /** The screen is drawn from the phone's copy: now the bot's own answer. */
-    catchUp(body) { start.open = body; return refresh(); },
+    async catchUp(body) {
+      start.open = body;
+      onTrouble = () => { if (!start.drawn) window.DEUS_OFFLINE.spoilt(); };   // a mistake while only the copy is there: it may be the reason
+      if (waiting().length) await flush();   // results first, so the answer knows them
+      return refresh();
+    },
     /** Every question of the app to the bot. */
     async api(action, body) {
       const given = body || {};
       if (reading[action]) return reading[action](given);
       if (KEPT[action]) return read(action, given);
-      const answer = await ask(action, given);
-      absorb(action, given, answer);
+      const whose = owner(), answer = await ask(action, given);
+      absorb(action, given, answer, whose);
       if (action === "star") quiet(store.copies.drop("stars"));
       return answer;
     },
