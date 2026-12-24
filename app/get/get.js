@@ -51,7 +51,7 @@
   const phone = () => `${MARK}
       <h1>${t("and_h")}</h1>
       <ol class="steps">${step(1, "s1", "s1b")}${step(2, "s2", at === 2 ? "s2c" : "s2b")}${step(3, "s3", "s3b")}</ol>
-      <div class="bottom">
+      <div class="bottom${at === 2 ? " still" : ""}">
         <a class="btn${at > 1 ? " ghost" : ""}" id="file" href="${esc(file || "#")}">${t(at > 1 ? "more" : "get")}</a>
         <p class="fine" role="status">${t(trouble ? "net" : "fine")}</p>
         ${at === 2 && !inChrome ? `<button class="quiet" type="button" id="copy">${t(copied ? "copied" : "no")}</button>` : ""}
