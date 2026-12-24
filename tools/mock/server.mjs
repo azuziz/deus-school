@@ -41,6 +41,8 @@ const usual = () => ({
   login: option("login", "open"),            // "open", or "closed": the code login isn't there for this person yet
   wait: Number(option("wait", 2)),           // seconds until «the code is in Telegram»
   page: option("page", "app"),               // "app", or "phone": what can this phone do (phone.html), in the app's place
+  watch: option("watch", "off"),             // "on": the page says what reaches it (EAR below), here and in /mock/log
+  hold: Number(option("hold", 0)),           // seconds a page itself takes to come, as on a slow line
 });
 let mode = usual();
 let students = new Map();     // device (or "" for a page opened without a login) -> Student
@@ -48,6 +50,7 @@ let loggedOut = new Set();
 let logins = new Map();       // nonce -> { at, wrong }
 let tickets = new Map();      // a second device waiting for the teacher -> { at, allow, token }
 let calls = [];               // what was asked, for the tests: /mock/log
+let heard = [];               // what a watched page said
 
 const say = (...words) => { if (!QUIET) console.log(...words); };
 const affected = (action) => mode.for === "all" || mode.for === "api" || mode.for.split(",").includes(action);
@@ -150,12 +153,64 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 self.addEventListener("fetch", (event) => { if (event.request.url.endsWith("/phone-worker-answer")) event.respondWith(new Response("a service worker answered")); });
 `;
 
+/** watch=on: the page tells which taps reach it, where the focus goes, what the clipboard answers and how long it stood still.
+ *  For the moment when a tap does nothing on a phone and nobody can see why. */
+const EAR = `<script>(() => {
+  const name = (node) => !node || !node.tagName ? String((node && node.nodeName) || "window")
+    : node.tagName.toLowerCase() + (node.id ? "#" + node.id : "") + (node.dataset && node.dataset.act ? "[" + node.dataset.act + "]" : "");
+  const tell = (line) => { try { navigator.sendBeacon("/mock/heard", (performance.now() / 1000).toFixed(2) + " " + line); } catch (e) { /* then not */ } };
+  for (const type of "touchstart touchend touchcancel pointerdown pointerup pointercancel mousedown mouseup click focusin focusout".split(" ")) {
+    addEventListener(type, (event) => {
+      const at = event.changedTouches ? event.changedTouches[0] : event;
+      tell(type + " " + name(event.target) + (at && at.clientX !== undefined ? " at " + Math.round(at.clientX) + "," + Math.round(at.clientY) : "") + (event.isTrusted ? "" : " (by a script)"));
+    }, { capture: true, passive: true });
+  }
+  for (const type of ["focus", "blur"]) addEventListener(type, (event) => { if (event.target === window) tell("window " + type); });
+  document.addEventListener("visibilitychange", () => tell("page " + document.visibilityState));
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => tell("visible height " + Math.round(visualViewport.height) + " of " + innerHeight));
+  addEventListener("error", (event) => tell("error " + event.message));
+  addEventListener("unhandledrejection", (event) => tell("nobody caught: " + event.reason));
+  const clipboard = window.Clipboard && Clipboard.prototype, read = clipboard && clipboard.readText;
+  if (read) clipboard.readText = function () {
+    tell("clipboard asked" + (navigator.userActivation ? ", a tap: " + navigator.userActivation.isActive : ""));
+    const answer = read.call(this);
+    answer.then((text) => tell("clipboard: " + text.length + " characters"), (error) => tell("clipboard refused: " + error));
+    return answer;
+  };
+  // the first ten seconds: how high is the page, and where is the logo of the app's start screen?
+  let shape = "", looks = 0;
+  const looking = setInterval(() => {
+    const box = (node) => (node ? node.getBoundingClientRect() : { top: 0, height: -1 }), high = (node) => Math.round(box(node).height), logo = document.querySelector(".boot-mark");
+    const now = "window " + innerHeight + ", html " + high(document.documentElement) + ", body " + high(document.body) + ", #app " + high(document.getElementById("app")) + ", #view " + high(document.getElementById("view"))
+      + (logo ? ", the logo's middle at " + Math.round(box(logo).top + box(logo).height / 2) : "");
+    if (now !== shape) { shape = now; tell("heights: " + now); }
+    if ((looks += 1) > 66) clearInterval(looking);
+  }, 150);
+  let last = Date.now();
+  setInterval(() => { const late = Date.now() - last - 500; last = Date.now(); if (late > 1500) tell("stood still for " + (late / 1000).toFixed(1) + " s"); }, 500);
+  tell("opened " + location.pathname + location.search + location.hash + ", focus: " + document.hasFocus());
+})();</script>`;
+
+function hear(request, response) {
+  let line = "";
+  request.setEncoding("utf8");
+  request.on("data", (part) => { if (line.length < 400) line += part; });
+  request.on("end", () => {
+    line = line.replace(/[^\x20-\uffff]/g, " ").slice(0, 400);
+    heard.push({ at: new Date().toISOString(), line });
+    if (heard.length > 2000) heard.shift();
+    say(`[page] ${line}`);
+    response.writeHead(204); response.end();
+  });
+}
+
 /** What the pages must not do here: count visitors, or reach the real bot from an address other than localhost. */
 function adapt(file, data) {
   if (file.endsWith(".html")) {
     let html = data.toString("utf8").replace(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\s*/g, "");
     // --hermetic: nothing from other sites at all (fonts, Telegram's script), for a computer without internet
     if (flag("hermetic")) html = html.replace(/<script[^>]*\ssrc="https:[^>]*><\/script>\s*/g, "").replace(/<link[^>]*\shref="https:[^>]*>\s*/g, "");
+    if (mode.watch === "on") html = html.replace(/<head>/i, (head) => head + EAR);
     return Buffer.from(html);
   }
   if (file === path.join(APP, "config.js")) {
@@ -164,7 +219,11 @@ function adapt(file, data) {
   return data;
 }
 
+/** What the phone itself wants and not the page: the icon, the app's name, the launch pictures. Who fetches them, and when? */
+const PHONES_OWN = /\/(icons\/|manifest\.webmanifest$)/;
+
 function page(request, response, url) {
+  if (PHONES_OWN.test(url.pathname)) response.on("finish", () => say(`[file] ${new Date().toISOString().slice(11, 19)} ${response.statusCode} ${url.pathname}   ${(request.headers["user-agent"] || "?").slice(0, 70)}`));
   if (url.pathname === "/") { response.writeHead(302, { Location: "/app/" }); response.end(); return; }
   if (url.pathname.startsWith("/files/")) {   // the certificate's download
     response.writeHead(200, { "Content-Type": "image/png", "Access-Control-Allow-Origin": "*" });
@@ -208,14 +267,14 @@ function page(request, response, url) {
 function control(response, url) {
   const ask = url.searchParams;
   const send = (value) => { response.writeHead(200, { "Content-Type": TYPES.json, "Cache-Control": "no-store" }); response.end(`${JSON.stringify(value, null, 1)}\n`); };
-  if (url.pathname === "/mock/log") { send({ mode, calls, audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
+  if (url.pathname === "/mock/log") { send({ mode, calls, heard, audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
   if (url.pathname === "/mock/reset") {
     mode = usual();
-    [students, loggedOut, logins, tickets, calls] = [new Map(), new Set(), new Map(), new Map(), []];
+    [students, loggedOut, logins, tickets, calls, heard] = [new Map(), new Set(), new Map(), new Map(), [], []];
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
-    for (const key of ["seconds", "wait"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
-    for (const key of ["for", "login", "page"]) if (ask.get(key)) mode[key] = ask.get(key);
+    for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
+    for (const key of ["for", "login", "page", "watch"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
   say(`[mock] ${JSON.stringify(mode)}`);
   const then = ask.get("then");
@@ -235,11 +294,13 @@ function weather(action, response, write) {
 
 function handle(request, response) {
   const url = new URL(request.url, "http://localhost");
+  if (url.pathname === "/mock/heard" && request.method === "POST") { hear(request, response); return; }
   if (url.pathname.startsWith("/mock/")) { control(response, url); return; }
   if (!url.pathname.startsWith("/api/")) {
     if (request.method !== "GET" && request.method !== "HEAD") { response.writeHead(405); response.end(); return; }
     if (mode.answer === "down" && mode.for === "all") { response.destroy(); return; }
-    page(request, response, url);
+    if (mode.hold && /(\/|\.html)$/.test(url.pathname)) setTimeout(() => page(request, response, url), mode.hold * 1000);
+    else page(request, response, url);
     return;
   }
   const action = url.pathname.slice(5);

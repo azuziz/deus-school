@@ -88,7 +88,6 @@
     const line = document.createElement("button");
     line.type = "button";
     line.className = "nat-hint";
-    line.textContent = t("nat_hint");
     let leaving = 0;
     const gone = () => { clearInterval(leaving); line.remove(); };
     line.addEventListener("click", () => { P.haptic("tap"); gone(); P.openLink(ready.url); });
@@ -97,6 +96,7 @@
     const show = () => {
       if (!atHome()) { setTimeout(show, 3000); return; }
       try { localStorage.setItem(HINT_KEY, latest); } catch (e) { return; }   // no storage: better none than one at every start
+      line.textContent = t("nat_hint");   // only now: at the start the app doesn't know the student's language yet
       document.body.appendChild(line);
       leaving = setInterval(() => { if (!atHome()) gone(); }, 200);
       setTimeout(gone, 9000);

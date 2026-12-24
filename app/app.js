@@ -1443,7 +1443,7 @@
       level: (data) => { params.level = data.level; haptic("tap"); draw(); notePlace(true); },
       lockedLevel: (data) => {
         const before = grammar.levels[grammar.levels.indexOf(data.level) - 1];
-        toast(t("gl_locked", { level: before, n: GUEST_PASS }));
+        toast(t("gl_locked", { level: before, need: Math.ceil((grammarPassed(state.me, before).total * GUEST_PASS) / 100), n: GUEST_PASS }));
       },
       topic: (data) => go("topic", { id: data.id }),
     };
@@ -1984,6 +1984,7 @@
   function wkCheer(done, total) {
     if (!total || !done) return "";
     if (done >= total) return t("wk_cheer_all");
+    if (done > 1 && done === total - 1) return t("g_cheer_last");
     if (done * 2 >= total) return t("wk_cheer_half");
     return done === 1 ? t("wk_cheer_first") : "";
   }
@@ -2037,7 +2038,8 @@
     const nextTask = tasks.find((step) => mine.best[step] == null);
     const numbers = info.lessons.map((item) => item.n);
     const nextLesson = info.lessons.find((item) => item.n === numbers[numbers.indexOf(lesson) + 1]);
-    const cheer = wkCheer(done.length, tasks.length);
+    // (the first task's praise says «your fire is on»: only on a day it is)
+    const cheer = done.length > 1 || (state.me.progress || {}).practised_today ? wkCheer(done.length, tasks.length) : "";
     const before = wkNeighbor(level, lesson, -1), after = wkNeighbor(level, lesson, 1);
     const arrow = (to, act, dir) => (to ? `<button class="wk-arrow ${dir} ${to.open ? "" : "locked"}" type="button" data-act="${act}">
         ${dir === "prev" ? "‹ " : ""}${to.open ? "" : "🔒 "}${esc(to.short)}${dir === "next" ? " ›" : ""}</button>` : "<span></span>");
@@ -2413,7 +2415,7 @@
           const item = pool[index];
           view.className = "session";
           view.innerHTML = `
-            <div class="session-top"><span class="meter"><i style="width:${Math.round((100 * left) / WK_BLITZ_SECONDS)}%"></i></span><em id="clock">${left}s · ✓ ${right}</em></div>
+            <div class="session-top"><span class="meter"><i style="width:${Math.round((100 * left) / WK_BLITZ_SECONDS)}%"></i></span><em id="clock">${t("g_sec", { n: left })} · ✓ ${right}</em></div>
             <div class="card static wk"><span class="card-hint">${esc(item.sub)}</span><span class="card-word ${item.prompt.length > 30 ? "long" : ""}">${esc(item.prompt)}</span></div>
             <div class="session-bottom"><div class="choices col">
               ${item.options.map((option) => `<button class="btn choice ${picked && option.value === item.answer ? "is-right" : ""} ${picked === option.value && picked !== item.answer ? "is-wrong" : ""}" data-act="pick" data-v="${esc(option.value)}">${esc(option.value)}</button>`).join("")}
@@ -2427,7 +2429,7 @@
             return finish(right, Math.max(count, WK_BLITZ_MIN));
           }
           const clock = $("clock");
-          if (clock) clock.textContent = `${left}s · ✓ ${right}`;
+          if (clock) clock.textContent = `${t("g_sec", { n: left })} · ✓ ${right}`;
           const meter = view.querySelector(".meter i");
           if (meter) meter.style.width = `${Math.round((100 * left) / WK_BLITZ_SECONDS)}%`;
         }, 1000);
@@ -3872,6 +3874,9 @@
     parts.forEach((node) => seen.observe(node));
   }
 
+  // What has a lock on this person's home screen (guests: Wortkiste, the Booster) has it in the overview too.
+  const tourLocked = (id) => !state.me.student && (id === "wk" || (id === "vocab" && !state.me.booster));
+
   VIEWS.tour = (params, entry) => {
     title("DEUS Lernen");
     tourSeen();
@@ -3888,7 +3893,7 @@
           <div class="tour-list">${TOUR.map((item, i) => `
             <button class="tour-item tour-in" style="--d:${Math.min(3 + i, 5)}" type="button" data-act="one" data-id="${item.id}">
               ${tourIcon(item)}
-              <span class="tour-text"><b>${esc(item.name())}</b><span>${esc(t(`tour_${item.id}_line`))}</span>
+              <span class="tour-text"><b>${esc(item.name())}${tourLocked(item.id) ? " 🔒" : ""}</b><span>${esc(t(`tour_${item.id}_line`))}</span>
                 <em style="--c:${item.from}">${esc(t("tour_more"))}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
             </button>`).join("")}
           </div>
@@ -4743,7 +4748,7 @@
     document.body.classList.add("deck-open");
     const slides = 8;
     view.innerHTML = `<div class="sx" role="dialog" aria-label="DEUS Sprechen">
-        <div class="sx-top"><span class="sx-brand">DEUS Sprechen</span></div>
+        <div class="sx-top">${P.back.available ? "" : `<button class="sx-back" type="button" data-act="out" aria-label="${esc(t("done_back"))}">${$("back").innerHTML}</button>`}<span class="sx-brand">DEUS Sprechen</span></div>
         <div class="sx-track" id="sxTrack">${sxSlides(state.sprIntro || {})}</div>
         <div class="sx-bottom"><div class="sx-dots" id="sxDots">${Array.from({ length: slides }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
           <button class="sx-next" id="sxNext" type="button" data-act="next">${esc(t("sx_next"))}</button></div>
@@ -4793,6 +4798,7 @@
     });
     handlers = {
       next: () => goTo(Math.min(slides - 1, at + 1)),
+      out: () => { haptic("tap"); back(); },   // outside Telegram: this page covers the bar with #back, so it has its own
       ...sxOfferHandlers(entry, draw, close),
     };
   };
@@ -5538,8 +5544,8 @@
   const glass = window.visualViewport;
   function fitKeyboard() {
     const input = $("otpInput");
-    if (!input) { if (glass) glass.removeEventListener("resize", fitKeyboard); return; }
-    const open = document.activeElement === input && window.innerHeight - glass.height > 120;
+    if (!input && glass) glass.removeEventListener("resize", fitKeyboard);   // another screen by now: only the traces go
+    const open = Boolean(input) && document.activeElement === input && window.innerHeight - glass.height > 120;
     view.classList.toggle("keys", open);
     view.style.minHeight = open ? `${Math.round(glass.height)}px` : "";
     if (open) window.scrollTo(0, 0);
@@ -5599,7 +5605,7 @@
         ${loginBack("cancel")}
         <span class="login-mark small">${DEUS_MARK}</span>
         <h1>${esc(t("login_code_h"))}</h1>
-        <p class="login-lead">${esc(keepDash(t("login_code_b")))}</p>
+        <p class="login-lead" id="loginLead">${esc(keepDash(t("login_code_b")))}</p>
         <label class="otp" id="otp">
           <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" enterkeyhint="done" aria-label="${esc(t("login_code_h"))}">
           <span class="otp-cells" aria-hidden="true">${"<i></i>".repeat(6)}</span>
@@ -5612,7 +5618,7 @@
         </div>
       </div>`;
     const box = $("otp"), input = $("otpInput"), status = $("loginStatus");
-    let busy = false, sent = false, done = false;
+    let busy = false, sent = false, done = false, replied = 0;
     const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
     const draw = () => {
       const digits = input.value;
@@ -5627,8 +5633,9 @@
       busy = true;
       box.classList.add("busy");
       say(t("login_checking"));
+      const slow = setTimeout(() => say(t("load_slow")), LOAD_SLOW);   // the bot takes its time: the same calm line as everywhere
       try {
-        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() });
+        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() }).finally(() => clearTimeout(slow));
         done = true;
         clearInterval(loginPoll);
         keep.drop(LOGIN_KEY);
@@ -5653,10 +5660,12 @@
           keep.drop(LOGIN_KEY);
           clearInterval(loginPoll);
           say(t("login_expired"), "bad");
+          view.querySelector(".login-bottom .btn").classList.remove("ghost");   // «Get a new code» is the way on now, not «Paste»
+          view.querySelectorAll(".login-paste").forEach((button) => { button.style.visibility = "hidden"; });   // its place is kept: nothing jumps
         } else if (data.error === "wrong") {
           say(t("login_wrong", { n: data.left }), "bad");
         } else {
-          say(t("err_net"), "bad");
+          say(t(error.status >= 500 ? "err_server" : "err_net"), "bad");
         }
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
         input.value = "";
@@ -5681,27 +5690,30 @@
     if (glass) {
       glass.addEventListener("resize", fitKeyboard);   // it lets go by itself once this screen is gone
       input.addEventListener("focus", fitKeyboard);
-      input.addEventListener("blur", fitKeyboard);
+      // A tap on a button takes the focus away first: a page that jumps at that moment has moved the button from under the
+      // finger, and the tap is lost.
+      input.addEventListener("blur", () => setTimeout(fitKeyboard, 50));
     }
     draw();
     // Has Sophie sent it? Asked every few seconds while this screen is in front.
     clearInterval(loginPoll);
     const started = Date.now();
+    let returned = 0;   // back from Telegram, and still no code: the button in the chat wasn't tapped
     const ask = async () => {
       if (!view.contains(status)) { clearInterval(loginPoll); return; }
       if (document.hidden || busy || done || sent) return;
       try {
         const answer = await api("login_wait", { nonce: pending.nonce });
         if (answer.closed && !busy && !done) { done = true; clearInterval(loginPoll); keep.drop(LOGIN_KEY); loginClosed(); return; }
-        if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); haptic("tap"); input.focus(); }
+        if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); $("loginLead").textContent = keepDash(t("g_code_here")); haptic("tap"); input.focus(); }
       } catch (e) { /* the next try */ }
-      if (!sent && !busy && !done && Date.now() - started > 40000 && !status.classList.contains("bad")) say(t("login_nocode"));
+      if (!sent && !busy && !done && (Date.now() - started > 40000 || (returned && Date.now() - returned > 5000)) && Date.now() - replied > 10000 && !status.classList.contains("bad")) say(t("login_nocode"));
     };
     loginPoll = setInterval(ask, 3000);
     ask();
     const front = () => {   // back from Telegram: ask at once, not at the next turn
       if (!view.contains(status)) document.removeEventListener("visibilitychange", front);
-      else if (!document.hidden) ask();
+      else if (!document.hidden) { returned = returned || Date.now(); ask(); }
     };
     document.addEventListener("visibilitychange", front);
     handlers = {
@@ -5709,13 +5721,14 @@
         if (busy || done) return;
         haptic("tap");
         const waits = () => !busy && !done && view.contains(status);
-        const silent = setTimeout(() => { if (waits()) say(t("ip_paste_no")); }, 8000);   // no answer at all; a late one still counts
+        const reply = (key) => { if (waits()) { replied = Date.now(); say(t(key)); } };   // stays readable: «no code?» waits for it
+        const silent = setTimeout(() => reply("ip_paste_no"), 8000);   // no answer at all; a late one still counts
         P.clipboard.read().then((text) => {
           clearTimeout(silent);
           if (!waits()) return;
           const code = sixDigits(text);
-          if (code) fill(code); else say(t("ip_paste_none"));
-        }, () => { clearTimeout(silent); if (waits()) say(t("ip_paste_no")); });
+          if (code) fill(code); else reply("ip_paste_none");
+        }, () => { clearTimeout(silent); reply("ip_paste_no"); });
       },
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },

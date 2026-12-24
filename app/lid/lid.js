@@ -412,7 +412,10 @@
           <div class="session-top"><button class="undo" type="button" data-act="prev" ${at ? "" : "disabled"}>↩ ${esc(t("card_back"))}</button>${bar(done, list.length)}<em>${at + 1}/${list.length}</em></div>
           ${questionHtml(q, { picked, reveal: answered })}
           ${answered ? `<div class="session-bottom"><button class="btn" data-act="next">${esc(t(at + 1 < list.length ? "next" : "lid_finish"))}</button></div>` : ""}`;
-        if (answered && at === index) view.querySelector(".session-bottom").scrollIntoView({ block: "nearest" });
+        if (answered && at === index) {   // a low phone: the right answer doesn't stay under «Next»
+          const under = view.querySelector(".lid-opt.is-right").getBoundingClientRect().bottom + 10 - view.querySelector(".session-bottom").getBoundingClientRect().top;
+          if (under > 0) window.scrollBy(0, under);
+        }
       };
       const look = (to) => { at = to; draw(); window.scrollTo(0, 0); };
 

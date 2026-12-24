@@ -190,6 +190,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
   transition: background .15s ease, border-color .15s ease;
 }
 .card-word { font: 700 30px/1.15 Unbounded, Manrope, sans-serif; overflow-wrap: anywhere; }
+@media (max-height: 680px) { .card { min-height: 130px; padding: 16px; } }   /* a low phone (iPhone SE, a small one in Telegram): the answers need the room, the card must not lie under them */
 .card-hint { color: var(--muted); font-size: 15px; max-width: 30ch; }
 .card-forms { display: grid; gap: 4px; font-size: 21px; }
 .card-meaning { color: var(--muted); font-size: 15px; }
@@ -214,6 +215,10 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 .choice:disabled { opacity: .45; }
 .choice.is-right { background: var(--green); border-color: var(--green); color: var(--on-tone); opacity: 1; }
 .choice.is-wrong { background: var(--red); border-color: var(--red); color: var(--on-tone); opacity: 1; }
+@media (max-height: 640px) {   /* a low phone, four answers, one is chosen: those that no longer matter make room, or they lie on the solution */
+  .choices.col .choice:first-child:nth-last-child(n+4):disabled:not(.is-right):not(.is-wrong),
+  .choices.col .choice:first-child:nth-last-child(n+4) ~ .choice:disabled:not(.is-right):not(.is-wrong) { display: none; }
+}
 
 .task { flex: 1; min-height: 180px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 18px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .task-q { font-size: 21px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
@@ -316,6 +321,12 @@ form.typing { gap: 10px; }
 .done-emoji { font-size: 54px; line-height: 1; margin-bottom: 4px; }
 .done p { color: var(--muted); max-width: 32ch; }
 .done .stack { width: 100%; }
+@media (max-height: 700px) {   /* a low phone: everything a little closer, so that the main button is in sight */
+  .done { gap: 4px; padding: 0; }
+  .done-emoji { font-size: 36px; margin-bottom: 0; }
+  .done p { line-height: 1.4; }
+  .reward { gap: 4px; padding: 10px 14px; margin-top: 4px; }
+}
 .empty { display: grid; gap: 14px; text-align: center; color: var(--muted); padding: 40px 10px; }
 .loading { display: flex; gap: 8px; justify-content: center; padding: 64px 0; }
 .loading i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite ease-in-out; }
@@ -859,6 +870,9 @@ body.deck-open { overflow: hidden; }
 .sx { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; flex-direction: column; background: #050507; color: #f5f5f7; }
 .sx-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))) 18px 4px; }
 .sx-brand { font: 700 13px/1 Unbounded, Manrope, sans-serif; color: #86868b; }
+.sx-back { width: 44px; height: 44px; margin: -4px 0 -4px -14px; display: grid; place-items: center; color: #a1a1a6; }   /* outside Telegram only */
+.sx-back:active { color: #f5f5f7; }
+.sx-back + .sx-brand { margin-right: auto; }
 .sx-track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .sx-track::-webkit-scrollbar { display: none; }
 .sx-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; overflow-y: auto; display: flex; padding: 8px 26px 16px; }
@@ -1525,7 +1539,7 @@ body.login-open #bar { display: none; }
   font: 800 26px/1 Manrope, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); transition: border-color .2s, transform .2s, background .3s; }
 .otp-cells i.full { animation: otp-pop .22s cubic-bezier(.3, 1.5, .5, 1); }
 .otp-cells i.on { border-color: var(--ink); }
-.otp-cells i.on::after { content: ""; width: 2px; height: 26px; border-radius: 2px; background: var(--ink); animation: bvx-blink 1s steps(1) infinite; }
+.otp-cells i.on:not(.full)::after { content: ""; width: 2px; height: 26px; border-radius: 2px; background: var(--ink); animation: bvx-blink 1s steps(1) infinite; }
 .otp.busy .otp-cells i { opacity: .55; }
 .otp.ok .otp-cells i { border-color: var(--green); background: var(--green-soft); }
 .otp.shake { animation: otp-shake .42s cubic-bezier(.36, .07, .19, .97); }
