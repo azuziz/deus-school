@@ -1362,7 +1362,7 @@ body.deck-open { overflow: hidden; }
 .fmx-mean { font-size: 19px; font-weight: 800; }
 .fmx-note { color: #a1a1a6; font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
 .fmx-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.fmx-lang { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 0 6px; border-radius: 12px; background: #2c2c2e; color: #a1a1a6;
+.fmx-lang { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 42px; padding: 0 3px; border-radius: 12px; background: #2c2c2e; color: #a1a1a6;
   font-weight: 800; font-size: 12.5px; white-space: nowrap; transition: background .3s, color .3s, transform .15s; -webkit-tap-highlight-color: transparent; }
 .fmx-lang span { font-size: 16px; line-height: 1; }
 .fmx-lang:active { transform: scale(.96); }
