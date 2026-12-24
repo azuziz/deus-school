@@ -20,7 +20,7 @@ importScripts("offline-switch.js");   // the browser compares it with the site's
 
 let off = Boolean(self.DEUS_OFFLINE_OFF);   // also set when the page sends this worker away
 const PAGE = self.registration.scope, HERE = new URL(PAGE).pathname;   // https://deus-school.com/app/ - app-next/ has its own worker
-const NAME = `deus-files|${HERE}|`, KEPT = `${NAME}kept`, NOTE = `${NAME}note`, VERSION = `${NAME}v-`;
+const NAME = `deus-files|${HERE}|`, KEPT = `${NAME}kept`, NOTE = `${NAME}note`, VERSION = `${NAME}v-`, TODAY = `${NAME}today`;
 const QUICK = 350, PATIENT = 2500;       // ms to wait for the site before the phone's page is used
 const PATIENT_AFTER = 12 * 3600e3;       // the site wasn't asked for so long: rather wait the longer time
 const PATCH = 4000;                      // no answer from in here for so long: ask the site as if there were no worker
@@ -314,7 +314,7 @@ async function drawn(page, files) {
   await write({ tries: 0 });
   const others = (await self.clients.matchAll({ type: "window" })).filter((client) => client.id !== page);
   if (!others.length) {   // this window is the only one: nobody needs the version before any more
-    const stay = [state.now, state.next, state.bad && state.bad.id].filter(Boolean).map((id) => VERSION + id).concat(KEPT, NOTE);
+    const stay = [state.now, state.next, state.bad && state.bad.id].filter(Boolean).map((id) => VERSION + id).concat(KEPT, NOTE, TODAY);
     for (const name of await caches.keys()) if (name.startsWith(NAME) && !stay.includes(name)) await caches.delete(name);
     if (state.before) await write({ before: null });
   }
@@ -325,3 +325,34 @@ async function drawn(page, files) {
     if (good(answer)) await keep(url, answer, /\.(js|css)$/.test(url.pathname));
   }
 }
+
+// ---- the evening reminder on an iPhone: a push from the bot (its src/app_today.py), once a day at most
+/** Every push must show something, or the phone takes the permission away. The bot sends none for a day that is done; but a phone may
+ *  have been off since, and an exercise done meanwhile, here (the page's note) or in Telegram (the bot knows it): then it says that. */
+async function remind(said) {
+  const note = await caches.match(`${PAGE}__today`, { cacheName: TODAY }).then((kept) => (kept ? kept.json() : {})).catch(() => ({}));
+  let body = said.text || "", done = !said.test && Boolean(said.date) && note.done === said.date;
+  if (!said.test && !done && note.api && said.ticket) {
+    const asked = await within(fetch(`${note.api}today`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ticket: said.ticket }) })
+      .then(async (answer) => (answer.status === 410 ? { gone: true } : (await answer.json()).remind)).catch(() => null), 4000);
+    if (asked && asked.gone) body = "";   // logged out since: how somebody practises is nobody else's business
+    done = Boolean(asked && asked.day && asked.day.done && asked.day.date === said.date);
+  }
+  await self.registration.showNotification("DEUS Lernen", { body: done ? note.said || "" : body, tag: "deus-today", icon: "icons/icon-192.png", silent: done, data: { open: said.open || "" } });
+}
+self.addEventListener("push", (event) => {
+  let said = {};
+  try { said = event.data.json() || {}; } catch (e) { /* nothing in it: the app's name is shown */ }
+  event.waitUntil(remind(said));
+});
+/** A tap: the open app comes to the front, as it is or at the exercise (platform.js, onOpen); else it is opened there. */
+self.addEventListener("notificationclick", (event) => {
+  const { open } = event.notification.data || {};
+  event.notification.close();
+  event.waitUntil((async () => {
+    const pages = await self.clients.matchAll({ type: "window", includeUncontrolled: true }), here = pages.find((page) => new URL(page.url).pathname === HERE);
+    if (!here) return self.clients.openWindow(`${PAGE}?${open ? `open=${open}&` : ""}src=nudge`);
+    here.postMessage({ deus: "open", open });
+    return here.focus();
+  })());
+});

@@ -1308,4 +1308,15 @@ window.DEUS_I18N = {
   l_alone_h: ["Your teacher confirms this log-in", "Deine Lehrkraft bestätigt die Anmeldung", "Вход подтвердит учитель", "Kirishni o'qituvchi tasdiqlaydi"],
   l_alone_b: ["The last log-in was marked as not yours, so your teacher confirms this one first. We've already asked – once it's confirmed, you're in here. All your progress is still there.", "Die letzte Anmeldung war als fremd gemeldet, deshalb bestätigt deine Lehrkraft diese zuerst. Wir haben schon gefragt – sobald es bestätigt ist, bist du hier drin. Dein ganzer Fortschritt ist noch da.", "Последний вход отмечен как чужой, поэтому этот сначала подтвердит учитель. Мы уже спросили — после подтверждения ты войдёшь здесь. Весь прогресс на месте.", "Oxirgi kirish begona deb belgilangan, shuning uchun bu kirishni avval o'qituvchi tasdiqlaydi. So'radik — tasdiqlangach, shu yerda kirasiz. Barcha natijalaringiz joyida."],
   l_alone_no: ["Your teacher didn't confirm this device. If it is yours, write to them.", "Deine Lehrkraft hat dieses Gerät nicht bestätigt. Wenn es deins ist, schreib ihr.", "Учитель не подтвердил это устройство. Если оно твоё, напиши учителю.", "O'qituvchi bu qurilmani tasdiqlamadi. Agar u sizniki bo'lsa, o'qituvchiga yozing."],
+
+  // ---- lane H: the evening reminder on the phone (today.js): the question under a result, the choice in the settings
+  rem_q: ["Shall I remind you?", "Soll ich dich erinnern?", "Напомнить, если забудешь?", "Esdan chiqsa, eslataymi?"],
+  rem_when: ["Once a day, around {time}, and only if there was no exercise yet that day.", "Einmal am Tag, gegen {time}, und nur, wenn an dem Tag noch keine Übung war.", "Один раз в день, около {time}, и только если упражнения в этот день ещё не было.", "Kuniga bir marta, soat {time} atrofida — faqat o'sha kuni hali mashq qilmagan bo'lsangiz."],
+  rem_yes: ["Yes, on this phone", "Ja, hier auf dem Handy", "Да, на телефоне", "Ha, telefonimda"],
+  rem_no: ["Rather Sophie on Telegram", "Lieber Sophie in Telegram", "Лучше Sophie в Telegram", "Yaxshisi, Sophie Telegramda"],
+  rem_yes_done: ["Done. The reminder will come here.", "Fertig. Die Erinnerung kommt hierher.", "Готово. Напоминание придёт сюда.", "Tayyor. Eslatma shu yerga keladi."],
+  rem_no_done: ["Fine, Sophie will remind you on Telegram.", "Gut, dann erinnert dich Sophie in Telegram.", "Хорошо, Sophie напомнит в Telegram.", "Yaxshi, Sophie Telegramda eslatadi."],
+  rem_phone: ["Phone", "Handy", "Телефон", "Telefon"],
+  rem_off: ["Off", "Aus", "Выкл", "O'chiq"],
+  rem_in_app: ["The app on your phone reminds you now – around {time}.", "Jetzt erinnert dich die App auf deinem Handy – gegen {time}.", "Сейчас напоминает приложение на телефоне — около {time}.", "Hozir telefoningizdagi ilova eslatadi — taxminan {time} da."],
 };

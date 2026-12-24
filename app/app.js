@@ -8,6 +8,7 @@
   const P = window.DEUS_PLATFORM;   // every Telegram call goes through platform.js (it falls back outside Telegram)
   const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
   const IN_TELEGRAM = P.inTelegram;
+  const TODAY = window.DEUS_TODAY || null;   // today.js: the evening reminder on this phone; never inside Telegram
   const OFFLINE = window.DEUS_OFFLINE || null;   // offline.js: what the phone keeps for a start without internet; never inside Telegram
   const API = LOCAL ? "/api/" : CFG.api;
   const FILES = LOCAL ? "/files/" : CFG.files || "";   // certificate downloads (miniapp.file_response)
@@ -119,6 +120,7 @@
       error.data = data;   // why the bot refused (e.g. the class schedule's {error: "busy", name, at, end})
       throw error;
     }
+    if (TODAY) TODAY.answered(action, data);
     return data;
   }
 
@@ -181,9 +183,11 @@
     if (call) setTimeout(() => { if (sending === call) call.stop(); }, Math.max(0, SEND_HURRY - (Date.now() - call.since)));
   }
 
+  const forTheDay = (action, body) => !(action === "lid_result" && body.partial);   // an exercise for the streak (miniapp._reward)
   /** Store a finished exercise. The bot's answer, or null when there is nothing new to show
    *  (kept for later, refused, or already stored before - then the app re-reads its progress). */
   async function saveResult(action, body) {
+    if (TODAY && forTheDay(action, body)) TODAY.exercise();
     if (OFFLINE) return OFFLINE.save(action, body);
     const item = { action, body: { ...body, rid: newRid(), at: Math.floor(Date.now() / 1000) }, ...(state.me && state.me.acct ? { acct: state.me.acct } : {}) };
     outboxWrite([...outboxRead(), item]);
@@ -931,6 +935,7 @@
       if (emoji) emoji.textContent = "🏆";
     }
     haptic(reward.goal_reached_now || stone ? "success" : "tap");
+    if (TODAY) TODAY.rewarded(reward, box);   // the reminder: how things stand now, and once the question about it
   }
 
   // What someone who isn't a DEUS student sees on a student section (the bot decides, not the app):
@@ -5413,6 +5418,7 @@
     const me = state.me, s = me.settings || { nudge: true, nudge_time: "" };
     const segment = (act, items, on) => `<div class="segment ${act}">${items.map(([code, label]) => `<button class="${code === on ? "on" : ""}" data-act="${act}" data-code="${code}">${esc(label)}</button>`).join("")}</div>`;
     const shell = window.DEUS_NATIVE && window.DEUS_NATIVE.settingsRow();   // the Android app: a new version is ready
+    const three = TODAY ? TODAY.choice(segment) : "";   // a phone that can remind by itself: phone, Telegram, off
     view.innerHTML = `
       ${shell ? `<div class="list">${row("shell", {}, shell.title, shell.sub)}</div>` : ""}
       <h3 class="section">${esc(t("set_design"))}</h3>
@@ -5428,11 +5434,12 @@
       ${segment("lang", me.languages.map((code) => [code, t(`lang_${code}`)]), state.lang)}
       <p class="fine">${esc(t("language_note"))}</p>
       <h3 class="section">${esc(t("set_reminders"))}</h3>
+      ${three}
       <div class="list">
-        <button class="row" type="button" data-act="nudge">
-          <span class="row-text"><b>🔥 ${esc(t("nudge_row"))}</b><small>${esc(s.nudge ? t("nudge_note", { time: s.nudge_time }) : t("nudge_off_note"))}</small></span>
+        ${three ? "" : `<button class="row" type="button" data-act="nudge">
+          <span class="row-text"><b>🔥 ${esc(t("nudge_row"))}</b><small>${esc(s.nudge ? t(s.phone ? "rem_in_app" : "nudge_note", { time: s.nudge_time }) : t("nudge_off_note"))}</small></span>
           <span class="switch ${s.nudge ? "on" : ""}" role="switch" aria-checked="${s.nudge}"><i></i></span>
-        </button>
+        </button>`}
         ${row("notify", {}, t("notify_row"), "")}
       </div>
       <h3 class="section">${esc(t("set_app"))}</h3>
@@ -5474,6 +5481,13 @@
           toast(t("err_save"));
         }
         show();
+      },
+      remind: async (d, node) => {
+        if (d.code === me.remind.place) return;
+        haptic("tap");
+        node.closest(".segment").querySelectorAll("button").forEach((one) => { one.disabled = true; });
+        await TODAY.chosen(d.code);
+        if ((current() || {}).view === "settings") show();
       },
       notify: () => go("notify"),
       shell: () => shell.open(),
@@ -5955,6 +5969,7 @@
     keep.drop(SESSION_KEY);
     PERSONAL_KEYS.forEach(keep.drop);
     place = { open: [], paths: {}, topic: null };
+    if (TODAY) await TODAY.clear();
     if (OFFLINE) await OFFLINE.forget();
   }
   async function loggedOutHere(by) {
@@ -6162,6 +6177,13 @@
   }
   if (P.standalone && P.iphone) loadFiles("iphone", IPHONE_V, true).catch(() => {});   // the swipe back and such: nice to have, never in the way
 
+  if (TODAY) {
+    TODAY.begin({
+      state, api: API, ask: api, where: runsWhere, t, esc, toast, haptic,
+      waits: (day, whose) => outboxRead().some(({ action, body, acct }) => body && body.at && forTheDay(action, body) && (!acct || !whose || acct === whose)
+        && new Date(body.at * 1000).toISOString().slice(0, 10) === day),
+    });
+  }
   if (OFFLINE) {
     OFFLINE.begin({
       state, api: API, ask: askBot, session: () => session, outbox: { read: outboxRead, write: outboxWrite }, newRid, shuffle, toast, t, esc, drawStreak, confirm: confirmThen,

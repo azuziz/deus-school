@@ -83,6 +83,59 @@
       return Promise.resolve(plugin ? plugin[method](options) : native.nativePromise("DeusScreen", method, options));
     } catch (e) { return Promise.reject(e); }
   };
+  /** The evening reminder on this phone (today.js); null where there is none: Telegram, a browser, an Android app from before its
+   *  plugin DeusToday (apk/, lane J).
+   *    ask()        the phone's own question, from a tap: may we?            fine()  may we still?
+   *    plan(data)   how things stand: the next days, and whether today is done
+   *    clear()      nobody is logged in here any more
+   *    subscribe(key, anew)   only an iPhone: {sub: what the bot needs for a push, made: it is a new one} */
+  const remind = (() => {
+    const native = nativeApp && window.Capacitor;
+    if (native && ((native.Plugins && native.Plugins.DeusToday) || (native.PluginHeaders || []).some((plugin) => plugin.name === "DeusToday"))) {
+      const call = (method, options) => {
+        try {
+          const plugin = native.Plugins && native.Plugins.DeusToday;
+          return Promise.resolve(plugin ? plugin[method](options || {}) : native.nativePromise("DeusToday", method, options || {}));
+        } catch (e) { return Promise.reject(e); }
+      };
+      return {
+        ask: () => call("ask").then((answer) => Boolean(answer && answer.state === "granted")),
+        fine: () => call("state").then((answer) => !(answer && answer.notifications === false)),
+        plan({ said, ...data }) { call("plan", data).catch(() => {}); },
+        clear: () => call("clear"),
+      };
+    }
+    if (!(iphone && standalone && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return null;
+    const home = new URL("./", location.href), kept = `deus-files|${home.pathname}|today`;   // sw.js reads it (TODAY)
+    const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((resolve, reject) => { setTimeout(() => reject(new Error("no worker")), 8000); })]);
+    const bytes = (word) => Uint8Array.from(atob(word.replace(/-/g, "+").replace(/_/g, "/")), (letter) => letter.charCodeAt(0));
+    const same = (sub, key) => { const had = sub.options && sub.options.applicationServerKey; return !had || String(new Uint8Array(had)) === String(bytes(key)); };
+    return {
+      ask: () => Promise.resolve(Notification.requestPermission()).then((answer) => answer === "granted"),
+      fine: async () => Notification.permission === "granted",
+      async subscribe(key, anew) {
+        const { pushManager } = await worker();
+        let sub = await pushManager.getSubscription();
+        if (sub && (anew || !same(sub, key))) { await sub.unsubscribe(); sub = null; }
+        const made = !sub;
+        sub = sub || await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+        return { sub: sub.toJSON(), made };
+      },
+      async plan({ api, day, said }) {
+        try {
+          const note = { api: new URL(api, home).href, done: day.done ? day.date : "", said };
+          await (await caches.open(kept)).put(`${home.href.split(/[?#]/)[0]}__today`, new Response(JSON.stringify(note)));
+          if (day.done) for (const shown of await (await worker()).getNotifications({ tag: "deus-today" })) shown.close();
+        } catch (e) { /* the worker asks the bot */ }
+      },
+      async clear() {
+        await caches.delete(kept);
+        const { pushManager } = await worker(), sub = await pushManager.getSubscription();
+        for (const shown of await (await worker()).getNotifications({ tag: "deus-today" })) shown.close();
+        if (sub) await sub.unsubscribe();
+      },
+    };
+  })();
   const tgUser = () => (inTelegram && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
   const chosenLanguage = () => {
     if (inTelegram) return "";
@@ -248,8 +301,14 @@
      *  writes localStorage seconds later, so an app closed right after an exercise would forget it. "" removes it. */
     keep(key, value) { nativeCall("keep", { key, value: value || null }); },
     kept: (key) => (nativeApp ? nativeAsk("kept", { key }).then((answer) => (answer && answer.value) || "").catch(() => "") : Promise.resolve("")),
-    /** A link to a section or a shortcut of the icon, tapped while the app is open: `handler(name)`. */
-    onOpen(handler) { if (nativeApp) window.addEventListener("deusopen", (event) => handler(event.open)); },
+    /** A link to a section or a shortcut of the icon, tapped while the app is open: `handler(name)`. On an iPhone's Home Screen: a
+     *  tap on the evening reminder (sw.js). */
+    onOpen(handler) {
+      if (nativeApp) window.addEventListener("deusopen", (event) => handler(event.open));
+      else if (platform.remind) navigator.serviceWorker.addEventListener("message", (event) => { if (event.data && event.data.deus === "open") handler(event.data.open); });
+    },
+
+    remind,   // the evening reminder on this phone, or null
 
     // ---- questions and payments
     /** Telegram's own yes/no (6.2), else the browser's. Calls `then` only on yes. */

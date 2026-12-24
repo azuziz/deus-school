@@ -491,6 +491,7 @@
     if (action === "kk_result" && answer.kaskade !== undefined) me.kaskade = answer.kaskade;
     if (action === "about_set" && answer.about) Object.assign(me, answer);
     if (action === "settings_set" && answer.nudge_time) me.settings = answer;
+    if (action === "remind_set" && answer.remind) me.remind = answer.remind;
     if (action === "set_language") { me.language = body.language; if (answer.grammar_topics) me.grammar.topics = answer.grammar_topics; }
     if (JSON.stringify(me) !== before) saveBase();
   }
