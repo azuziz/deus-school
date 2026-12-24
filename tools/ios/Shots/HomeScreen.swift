@@ -1,13 +1,9 @@
-import UIKit
 import XCTest
 
 /// The real thing for 1.0: the page goes onto the Home Screen from Safari and is opened from its icon.
 final class HomeScreen: Look {
 
     /// Apple's own words, in the languages the run uses, or the hidden names of its buttons.
-    private let share = ["Share", "Teilen", "Поделиться", "ShareButton"]
-    private let more = ["MoreMenuButton", "More", "Mehr", "Ещё", "Еще"]
-    private let confirm = ["Add", "Hinzufügen", "Добавить"]
     private let done = ["Done", "Fertig", "Готово"]
     private let paste = ["Paste", "Einsetzen", "Einfügen", "Вставить", "Allow Paste", "Einsetzen erlauben", "Разрешить вставку"]
 
@@ -44,35 +40,6 @@ final class HomeScreen: Look {
         XCTFail("no program known to us is in front after two taps on the icon")
     }
 
-    /// «Add to Home Screen» in the share sheet: since iOS 26 only after the round «View More», before that further down the list.
-    /// Looked for in the sheet's own cells, because our guide on the page behind it says the same words.
-    private func addEntry() -> XCUIElement? {
-        let named = NSPredicate(format: "label CONTAINS 'Home Screen' OR label CONTAINS 'Home-Bildschirm' OR label CONTAINS '«Домой»'")
-        let actions = safari.cells.matching(identifier: "actionGroupCell")
-        var opened = false
-        for round in 0..<9 {
-            for entries in [safari.cells.matching(named), safari.cells.staticTexts.matching(named), safari.collectionViews.buttons.matching(named)] {
-                let entry = entries.firstMatch
-                if entry.exists && entry.isHittable { return entry }
-            }
-            let count = actions.count
-            if !opened, round > 0, (2...5).contains(count) {   // only the round buttons: the last of them opens the list
-                opened = true
-                let button = actions.element(boundBy: count - 1)
-                note("«Add to Home Screen» is behind the round button «\(button.staticTexts.firstMatch.label)»")
-                press(button)
-                shot("home-04-share-more", after: 1.5)
-                tree("home-04-share-more", of: safari)
-            } else if round > 0 {   // a list, as before iOS 26: further down
-                let list = safari.collectionViews["activityCollectionView"].firstMatch
-                if list.exists { list.swipeUp() } else { safari.swipeUp() }
-                if round == 1 { shot("home-04-share-down", after: 1) }
-            }
-            pause(1)
-        }
-        return nil
-    }
-
     func test1_FromSafariToTheIconAndBackAgain() {
         // 1. Safari: the way onto the Home Screen (or the login, in an app without it)
         safari.launch()
@@ -86,25 +53,10 @@ final class HomeScreen: Look {
         dark(); shot("home-01-safari-dark", after: 1.5); light(); pause(0.5)
 
         // 2. Share: behind «···» since iOS 26, in the bar at the bottom before
-        var shareButton = any(share, in: safari, .button)
-        if !(shareButton.exists && shareButton.isHittable) {
-            let moreButton = any(more, in: safari, .button)
-            guard moreButton.waitForExistence(timeout: 5) else { lost("more", in: safari); return XCTFail("neither «Share» nor «···» in Safari") }
-            press(moreButton)
-            shot("home-02-more", after: 1.5)
-            tree("home-02-more", of: safari)
-            shareButton = any(share, in: safari, .button)
-        }
-        guard shareButton.waitForExistence(timeout: 6) else { lost("share", in: safari); return XCTFail("no «Share»") }
-        note("Safari's own name for it: «\(shareButton.label)»")
-        press(shareButton)
-        // the sheet's contents come from another program: on a busy Mac it stays empty for a while
-        if !safari.cells.matching(identifier: "actionGroupCell").firstMatch.waitForExistence(timeout: 90) { note("the share sheet is still empty after a minute and a half") }
-        shot("home-03-share", after: 1.5)
-        tree("home-03-share", of: safari)
+        guard openShareSheet("home") else { return }
 
         // 3. «Add to Home Screen»
-        guard let entry = addEntry() else { lost("add-to-home-screen", in: safari); return XCTFail("no «Add to Home Screen»") }
+        guard let entry = addEntry("home") else { lost("add-to-home-screen", in: safari); return XCTFail("no «Add to Home Screen»") }
         note("Safari's own name for it: «\(entry.label)»")
         shot("home-05-entry", after: 0.3)
         press(entry)
@@ -117,13 +69,11 @@ final class HomeScreen: Look {
         // The icon comes last, first there is a letter in its place. Whoever taps «Add» on the letter keeps it on the Home Screen
         // (seen on iOS 26.2). Does our icon show up in the dialog, so that somebody can wait for it?
         var ours = false
-        for _ in 0..<20 where !ours { ours = red(safari.tables.cells.firstMatch) > 0.001; if !ours { pause(1.5) } }
+        for _ in 0..<20 where !ours { ours = iconInDialog; if !ours { pause(1.5) } }
         note("our icon \(ours ? "is in the dialog" : "never showed up in the dialog") after \(Int(Date().timeIntervalSince(opened))) s")
         shot("home-06-dialog-icon", after: 0.5)
         tree("home-06-dialog", of: safari)
-        let ok = any(confirm, in: safari, .button)
-        guard ok.waitForExistence(timeout: 6) else { lost("add", in: safari); return XCTFail("no «Add»") }
-        press(ok)
+        guard confirmAdding() else { return }
         shot("home-07-added", after: 2.5)
         safari.activate()
         shot("home-08-back-in-safari", after: 2)
@@ -201,19 +151,7 @@ final class HomeScreen: Look {
     }
 
     /// Ours has a red bar. iOS's makeshift is a white letter on grey or black.
-    private var iconIsOurs: Bool { red(iconOnHomeScreen) > 0.01 }
-
-    /// How much of an element is as red as that bar, 0 to 1.
-    private func red(_ element: XCUIElement) -> Double {
-        let side = 120
-        guard element.exists, let picture = element.screenshot().image.cgImage,
-              let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
-        else { return 0 }
-        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
-        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return 0 }
-        let count = stride(from: 0, to: side * side * 4, by: 4).filter { dots[$0] > 170 && dots[$0 + 1] < 90 && dots[$0 + 2] < 90 }.count
-        return Double(count) / Double(side * side)
-    }
+    private var iconIsOurs: Bool { iconOnHomeScreen.exists && red(in: iconOnHomeScreen.frame) > 0.01 }
 
     /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app's own start screen. By day,
     /// then twice on a dark phone: does iOS take the dark launch picture at once, from the second time on, or never? The page and
