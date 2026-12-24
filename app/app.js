@@ -3521,7 +3521,8 @@
         } catch (error) {
           entry.asking = null;
           entry.draft = text;
-          toast(t(error.status === 429 ? "spr_chat_used" : error.status === 503 ? "spr_chat_fail" : "err_net"));
+          const why = error.data && error.data.error;   // the bot's own word: a 429 without it is a server with too much to do
+          toast(t(why === "used" ? "spr_chat_used" : error.status === 503 ? "spr_chat_fail" : error.status === 429 ? "err_server" : "err_net"));
           sprChatDraw(entry, error.data && error.data.msgs ? error.data : data);
         }
       },
@@ -4936,8 +4937,9 @@
         return true;
       } catch (error) {
         if (node) node.disabled = false;
-        const full = error.data && error.data.error === "week";
-        toast(full ? t("spr_week_full", { date: sxDate(error.data.ends) }) : t(error.status === 429 ? "spr_none_left" : "err_net"));
+        const why = error.data && error.data.error;   // the bot's own words: a 429 without them is a server with too much to do
+        toast(why === "week" ? t("spr_week_full", { date: sxDate(error.data.ends) })
+          : t(why === "no attempts left today" ? "spr_none_left" : error.status === 429 ? "err_server" : "err_net"));
         if (error.status === 409 || error.status === 429) api("spr_state").then(redraw).catch(() => {});
         return false;
       }
@@ -5745,7 +5747,7 @@
         } else if (data.error === "wrong") {
           say(t("login_wrong", { n: data.left }), "bad");
         } else {
-          say(t(error.status >= 500 ? "err_server" : "err_net"), "bad");
+          say(t(error.status >= 500 || error.status === 429 ? "err_server" : "err_net"), "bad");
         }
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
         if (!lost) input.value = "";
@@ -5941,10 +5943,16 @@
   /** The bot logged this device out: the person moved to a new one ("device"), or the teacher reset it ("reset").
    *  Results still waiting here go out first (the bot takes them for a week), then the token goes. */
   let loggingOut = false;
-  /** The token is no use any more: it goes, and with it what this phone has kept of the bot's answers. */
+  // What this phone remembers of the person who is in: where they stopped, the order of their tiles, a lesson (familie.js)
+  // and an exam (lid.js) left half-way. Settings and «seen» marks belong to the phone.
+  const PERSONAL_KEYS = [PLACE_KEY, "deus.wk.level", TILE_KEY, "deus.fam.resume2", "deus.lid.exam"];
+  /** The token is no use any more: it goes, and with it what this phone has kept of the person and of the bot's answers.
+   *  Results that wait to be sent stay, marked with their account. */
   async function endSession() {
     session = null;
     keep.drop(SESSION_KEY);
+    PERSONAL_KEYS.forEach(keep.drop);
+    place = { open: [], paths: {}, topic: null };
     if (OFFLINE) await OFFLINE.forget();
   }
   async function loggedOutHere(by) {
