@@ -12,12 +12,13 @@
   "use strict";
   const P = window.DEUS_PLATFORM;
   if (!P || P.inTelegram) return;
-  const way = P.remind;
+  // An iPhone gets its push through the app's worker, and that comes with the offline part: switched off (offline-switch.js), it can't.
+  const way = P.remind && P.remind.subscribe && !window.DEUS_OFFLINE ? null : P.remind;
   let app = null;       // what app.js gives: state, api, ask, where, t, esc, toast, haptic, waits
   let now = null;       // the bot's last word
   let acct = "";        // whose: results of somebody else may still wait on this phone
   let renewing = false;
-  let turn = 0, sure = 0, before = Promise.resolve();   // which question to the bot is the newest; the newest one when a choice was stored
+  let turn = 0, sure = 0, before = Promise.resolve();   // which question to the bot is the newest; the newest one when a choice or an exercise was stored
 
   const DAY = 86400;
   const today = () => new Date().toISOString().slice(0, 10);   // the bot counts days in UTC
@@ -28,8 +29,8 @@
   }
 
   // ---- how things stand
-  /** Every question to the bot and its answer come by here (app.js, askBot). An answer that was asked for before the last choice was
-   *  stored may not know of that choice: then what the choice's own answer said goes on counting. */
+  /** Every question to the bot and its answer come by here (app.js, askBot). An answer that was asked for before the last choice or
+   *  exercise was stored may not know of it («not practised yet»): then what that one's own answer said goes on counting. */
   const asking = () => { turn += 1; return turn; };
   function answered(action, answer, asked) {
     if (!way || !app) return;
@@ -37,7 +38,8 @@
     if (action === "set_language") ask();   // the sentences in the other language
     if (!answer.remind) return;
     if (action === "remind_set") sure = turn;
-    else if (asked <= sure && now) { answer.remind = app.state.me.remind || answer.remind; return; }
+    else if (asked <= sure && now) { answer.remind = (app.state.me && app.state.me.remind) || answer.remind; return; }
+    else if (answer.reward) sure = turn;
     heard(answer.remind);
   }
   /** One after the other. The bot has to know which phone it is. */
