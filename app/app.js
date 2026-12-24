@@ -4666,7 +4666,7 @@
       const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
       if (i !== at && i >= 0 && i < slides.length) mark(i);
     }, { passive: true });
-    requestAnimationFrame(() => mark(0));
+    requestAnimationFrame(() => { if (track.isConnected) mark(0); });   // (closed again already: nothing to mark)
     leaving = () => document.body.classList.remove("deck-open");
     handlers = {
       next: () => { haptic("tap"); track.scrollTo({ left: Math.min(slides.length - 1, at + 1) * track.clientWidth, behavior: "smooth" }); },
