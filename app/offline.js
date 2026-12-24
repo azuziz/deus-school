@@ -73,7 +73,8 @@
   // (it may just be waiting for the bot).
   let isDrawn = false, running = false, trouble = false, onTrouble = () => {};
   drawn.then(() => { isDrawn = true; });
-  window.addEventListener("error", (event) => { if (event.target === window) { trouble = true; onTrouble(); } });
+  // (only real mistakes: the browser's notice about a «ResizeObserver loop» comes the same way, without an error in it)
+  window.addEventListener("error", (event) => { if (event.target === window && event.error) { trouble = true; onTrouble(); } });
   window.addEventListener("unhandledrejection", () => { trouble = true; });
   window.addEventListener("pagehide", () => { if (!isDrawn && running && !trouble) say({ deus: "left" }); });
 
@@ -905,7 +906,8 @@
     /** The screen is drawn from the phone's copy: now the bot's own answer. */
     async catchUp(body) {
       start.open = body;
-      onTrouble = () => { if (!start.drawn) window.DEUS_OFFLINE.spoilt(); };   // a mistake while only the copy is there: it may be the reason
+      const from = performance.now();
+      onTrouble = () => { if (!start.drawn && performance.now() - from < 3000) window.DEUS_OFFLINE.spoilt(); };   // a mistake right after drawing from the copy: it may be the reason (later it isn't, and without the copy the app wouldn't open)
       if (waiting().length) await flush();   // results first, so the answer knows them
       return refresh();
     },
