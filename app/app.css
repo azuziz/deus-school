@@ -78,7 +78,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; text-align: i
 #title { flex: 1; min-width: 0; font: 700 15px/1.2 Unbounded, Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #title.long { font-size: 13px; letter-spacing: -.01em; }
 /* still too long at 13 px (a big font setting on Android): two lines instead of «…» */
-#title.two { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.15; }
+#title.two { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12px; line-height: 1.15; }
 #streak { padding: 5px 11px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
 #streak.today { background: var(--gold-soft); color: var(--ink); }
 #streak.cold { background: var(--ice-soft); color: var(--blue); }
@@ -312,7 +312,7 @@ input::placeholder { color: var(--muted); opacity: .7; }
 form.typing { gap: 10px; }
 
 /* ---- states */
-.done { display: grid; gap: 8px; text-align: center; justify-items: center; padding: 12px 0; }
+.done { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: center; justify-items: center; padding: 12px 0; }
 .done-emoji { font-size: 54px; line-height: 1; margin-bottom: 4px; }
 .done p { color: var(--muted); max-width: 32ch; }
 .done .stack { width: 100%; }
@@ -409,7 +409,8 @@ form.typing { gap: 10px; }
 .about-form input { font-size: 18px; }
 .usage { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .usage li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
-.usage li em { font-style: normal; color: var(--muted); white-space: nowrap; }
+.usage li span { flex-shrink: 99; }   /* the name gives way first, the numbers only at a large text size */
+.usage li em { font-style: normal; color: var(--muted); text-align: right; }
 .usage.panel { padding: 14px 16px; }
 .people { display: grid; gap: 8px; }
 .person { padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
@@ -432,7 +433,7 @@ form.typing { gap: 10px; }
 
 .review { width: 100%; display: grid; gap: 8px; text-align: left; margin-top: 6px; }
 .review h3 { margin: 0; font-size: 16px; }
-.review-item { display: grid; gap: 3px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.review-item { display: grid; gap: 3px; overflow-wrap: anywhere; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .review-item small { color: var(--muted); font-size: 12px; }
 .review-wrong { color: var(--red); text-decoration: line-through; }
 .review-right { color: var(--green); font-weight: 700; }
@@ -522,6 +523,7 @@ form.typing { gap: 10px; }
 .word .star { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--muted); background: transparent; }
 .word .star.on { color: var(--gold); }
 .word .tag { margin-right: 40px; }
+.word .star ~ b { padding-right: 38px; }   /* a long word goes around it */
 .link-btn { align-self: center; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .spr-history { display: grid; gap: 8px; }
 .chat { display: grid; gap: 10px; }
@@ -1359,8 +1361,8 @@ body.deck-open { overflow: hidden; }
 .fmx-hint { color: #a1a1a6; font-size: 17px; font-weight: 600; }
 .fmx-mean { font-size: 19px; font-weight: 800; }
 .fmx-note { color: #a1a1a6; font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
-.fmx-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
-.fmx-lang { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 0 6px; border-radius: 12px; background: #2c2c2e; color: #a1a1a6;
+.fmx-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.fmx-lang { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 0 6px; border-radius: 12px; background: #2c2c2e; color: #a1a1a6;
   font-weight: 800; font-size: 12.5px; white-space: nowrap; transition: background .3s, color .3s, transform .15s; -webkit-tap-highlight-color: transparent; }
 .fmx-lang span { font-size: 16px; line-height: 1; }
 .fmx-lang:active { transform: scale(.96); }

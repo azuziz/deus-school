@@ -2,8 +2,8 @@
    learners are 50 and older. */
 
 /* the language: two flags, three choices (Russian, Uzbek Latin, Uzbek Cyrillic) */
-.fam-langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.fam-lang { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 6px; border-radius: 14px;
+.fam-langs { display: flex; flex-wrap: wrap; gap: 6px; }   /* a large text size: the third one goes to a second row */
+.fam-lang { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 6px; border-radius: 14px;
   background: var(--card); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; white-space: nowrap; }
 .fam-lang span { font-size: 18px; line-height: 1; }
 .fam-lang.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
