@@ -19,6 +19,11 @@ final class Icon: Look {
     func test5_Rgb() { trial("rgb", "icon-5-rgb") }
     func test6_WithoutCertificate() { trial("plain", "icon-6-http", on: "http://localhost:8793") }
 
+    /// The app itself, but from the stand-in: the page of the big walk (HomeScreen) on the short way of this one.
+    func test7_TheAppFromTheStandIn() {
+        add(Given.app, "icon-7-app") { !self.arrive(in: self.safari, 60).isEmpty }
+    }
+
     private func trial(_ kind: String, _ name: String, on address: String = Given.mock) {
         add("\(address)/app/icon-\(kind)/", name) {
             self.thing("Icon page: \(kind)", in: self.safari).waitForExistence(timeout: 40)
@@ -48,9 +53,11 @@ final class Icon: Look {
         guard confirmAdding() else { return false }
         pause(3)
         XCUIDevice.shared.press(.home)
-        shot("\(name)-07-home", after: 2.5)
+        pause(1.5)
         let icon = springboard.icons.matching(NSPredicate(format: "label == %@", label)).firstMatch
-        let ours = red(icon) > 0.01
+        for _ in 0..<3 where !(icon.exists && icon.isHittable) { springboard.swipeLeft(); pause(0.8) }   // the first page is full of iOS's own
+        shot("\(name)-07-home", after: 1)
+        let ours = icon.exists && red(in: icon.frame) > 0.01
         note("\(name): our icon on the Home Screen: \(ours)\(icon.exists ? "" : " (nothing called «\(label)» there)")")
         return ours
     }

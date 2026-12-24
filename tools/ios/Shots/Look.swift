@@ -207,13 +207,21 @@ class Look: XCTestCase {
         return true
     }
 
-    /// Is our icon in the «Add to Home Screen» dialog, or still iOS's letter?
-    var iconInDialog: Bool { red(safari.tables.cells.firstMatch) > 0.001 }
+    /// Is our icon in the «Add to Home Screen» dialog, or still iOS's letter? It stands left of two rows, the name and the address, and
+    /// its red bar begins where the first of them ends: looked for in the first row alone it was never found.
+    var iconInDialog: Bool {
+        let rows = safari.tables.cells
+        guard rows.element(boundBy: 1).exists else { return false }
+        let name = rows.element(boundBy: 0).frame, address = rows.element(boundBy: 1).frame
+        return red(in: CGRect(x: 0, y: name.minY, width: 90, height: address.maxY - name.minY)) > 0.01
+    }
 
-    /// How much of an element is as red as the bar in our icon, 0 to 1.
-    func red(_ element: XCUIElement) -> Double {
+    /// How much of this part of the screen (in points) is as red as the bar in our icon, 0 to 1.
+    func red(in part: CGRect) -> Double {
         let side = 120
-        guard element.exists, let picture = element.screenshot().image.cgImage,
+        guard part.width > 1, part.height > 1, let whole = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
+        let scale = CGFloat(whole.width) / springboard.frame.width
+        guard let picture = whole.cropping(to: CGRect(x: part.minX * scale, y: part.minY * scale, width: part.width * scale, height: part.height * scale)),
               let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         else { return 0 }
         canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))

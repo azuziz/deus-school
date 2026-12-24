@@ -151,7 +151,7 @@ final class HomeScreen: Look {
     }
 
     /// Ours has a red bar. iOS's makeshift is a white letter on grey or black.
-    private var iconIsOurs: Bool { red(iconOnHomeScreen) > 0.01 }
+    private var iconIsOurs: Bool { iconOnHomeScreen.exists && red(in: iconOnHomeScreen.frame) > 0.01 }
 
     /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app's own start screen. By day,
     /// then twice on a dark phone: does iOS take the dark launch picture at once, from the second time on, or never? The page and
