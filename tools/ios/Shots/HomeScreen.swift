@@ -23,21 +23,25 @@ final class HomeScreen: Look {
     private func home() { XCUIDevice.shared.press(.home); pause(1.5) }
 
     private func openFromIcon(_ name: String) {
-        home()
-        for _ in 0..<3 where !(iconOnHomeScreen.exists && iconOnHomeScreen.isHittable) { springboard.swipeLeft(); pause(0.8) }
-        guard iconOnHomeScreen.exists else { lost("icon", in: springboard); return XCTFail("no DEUS icon on the Home Screen") }
-        press(iconOnHomeScreen)
-        shot("\(name)-opening", after: 0.3)
-        let end = Date().addingTimeInterval(25)
-        repeat {
-            for program in programs where XCUIApplication(bundleIdentifier: program).state == .runningForeground {
-                if icon.state != .runningForeground { icon = XCUIApplication(bundleIdentifier: program); note("the app behind the icon runs as \(program)") }
-                return
-            }
-            pause(0.5)
-        } while Date() < end
-        lost("webapp", in: springboard)
-        XCTFail("no program known to us is in front after a tap on the icon")
+        for attempt in 1...2 {
+            home()
+            for _ in 0..<3 where !(iconOnHomeScreen.exists && iconOnHomeScreen.isHittable) { springboard.swipeLeft(); pause(0.8) }
+            guard iconOnHomeScreen.exists else { lost("icon", in: springboard); return XCTFail("no DEUS icon on the Home Screen") }
+            press(iconOnHomeScreen)
+            shot("\(name)-opening", after: 0.3)
+            let end = Date().addingTimeInterval(25)
+            repeat {
+                for program in programs where XCUIApplication(bundleIdentifier: program).state == .runningForeground {
+                    if icon.state != .runningForeground { icon = XCUIApplication(bundleIdentifier: program); note("the app behind the icon runs as \(program)") }
+                    return
+                }
+                pause(0.5)
+            } while Date() < end
+            // seen on iOS 26.2: the app is there, but Apple's test tool doesn't notice (the picture shows which of the two it was)
+            lost("webapp-\(attempt)", in: springboard)
+            note("nothing in front after a tap on the icon, says the test tool: \(programs.map { "\($0) \(XCUIApplication(bundleIdentifier: $0).state.rawValue)" })")
+        }
+        XCTFail("no program known to us is in front after two taps on the icon")
     }
 
     /// «Add to Home Screen» in the share sheet: since iOS 26 only after the round «View More», before that further down the list.
@@ -109,7 +113,13 @@ final class HomeScreen: Look {
         shot("home-06-dialog", after: 1)
         let filled = name.waitForExistence(timeout: 60)
         note("the dialog \(filled ? "is filled in" : "is still empty") after \(Int(Date().timeIntervalSince(opened))) s, name: «\(filled ? name.value as? String ?? "" : "")»")
-        shot("home-06-dialog-full", after: 4)
+        shot("home-06-dialog-full", after: 1)
+        // The icon comes last, first there is a letter in its place. Whoever taps «Add» on the letter keeps it on the Home Screen
+        // (seen on iOS 26.2). Does our icon show up in the dialog, so that somebody can wait for it?
+        var ours = false
+        for _ in 0..<20 where !ours { ours = red(safari.tables.cells.firstMatch) > 0.001; if !ours { pause(1.5) } }
+        note("our icon \(ours ? "is in the dialog" : "never showed up in the dialog") after \(Int(Date().timeIntervalSince(opened))) s")
+        shot("home-06-dialog-icon", after: 0.5)
         tree("home-06-dialog", of: safari)
         let ok = any(confirm, in: safari, .button)
         guard ok.waitForExistence(timeout: 6) else { lost("add", in: safari); return XCTFail("no «Add»") }
@@ -191,16 +201,18 @@ final class HomeScreen: Look {
     }
 
     /// Ours has a red bar. iOS's makeshift is a white letter on grey or black.
-    private var iconIsOurs: Bool {
-        let side = 60
-        guard let picture = iconOnHomeScreen.screenshot().image.cgImage,
+    private var iconIsOurs: Bool { red(iconOnHomeScreen) > 0.01 }
+
+    /// How much of an element is as red as that bar, 0 to 1.
+    private func red(_ element: XCUIElement) -> Double {
+        let side = 120
+        guard element.exists, let picture = element.screenshot().image.cgImage,
               let canvas = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
-        else { return false }
+        else { return 0 }
         canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
-        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return false }
-        let red = stride(from: 0, to: side * side * 4, by: 4).filter { dots[$0] > 170 && dots[$0 + 1] < 90 && dots[$0 + 2] < 90 }.count
-        note("red dots in the icon: \(red) of \(side * side)")
-        return red > side * side / 100
+        guard let dots = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return 0 }
+        let count = stride(from: 0, to: side * side * 4, by: 4).filter { dots[$0] > 170 && dots[$0 + 1] < 90 && dots[$0 + 2] < 90 }.count
+        return Double(count) / Double(side * side)
     }
 
     /// The first seconds after a tap on the icon: what iOS shows itself, our launch picture, the app's own start screen. By day,
