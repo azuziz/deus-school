@@ -1277,4 +1277,5 @@ window.DEUS_I18N = {
   // ---- lane G: what the walk through a student's eyes changed (new texts only; the others were changed in their place)
   g_code_here: ["Sophie has sent you a 6-digit code. It works for 5 minutes.", "Sophie hat dir einen 6-stelligen Code geschickt. Er gilt 5 Minuten.", "Sophie прислала тебе код из 6 цифр. Он действует 5 минут.", "Sophie sizga 6 xonali kod yubordi. U 5 daqiqa amal qiladi."],
   g_cheer_last: ["One more task – and the lesson is done! 💪", "Noch eine Aufgabe – dann ist die Lektion geschafft! 💪", "Ещё одно задание — и урок твой! 💪", "Yana bitta topshiriq — va dars sizniki! 💪"],
+  g_sec: ["{n}\u00a0s", "{n}\u00a0s", "{n}\u00a0с", "{n}\u00a0s"],
 };

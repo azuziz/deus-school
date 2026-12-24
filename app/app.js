@@ -2415,7 +2415,7 @@
           const item = pool[index];
           view.className = "session";
           view.innerHTML = `
-            <div class="session-top"><span class="meter"><i style="width:${Math.round((100 * left) / WK_BLITZ_SECONDS)}%"></i></span><em id="clock">${left}s · ✓ ${right}</em></div>
+            <div class="session-top"><span class="meter"><i style="width:${Math.round((100 * left) / WK_BLITZ_SECONDS)}%"></i></span><em id="clock">${t("g_sec", { n: left })} · ✓ ${right}</em></div>
             <div class="card static wk"><span class="card-hint">${esc(item.sub)}</span><span class="card-word ${item.prompt.length > 30 ? "long" : ""}">${esc(item.prompt)}</span></div>
             <div class="session-bottom"><div class="choices col">
               ${item.options.map((option) => `<button class="btn choice ${picked && option.value === item.answer ? "is-right" : ""} ${picked === option.value && picked !== item.answer ? "is-wrong" : ""}" data-act="pick" data-v="${esc(option.value)}">${esc(option.value)}</button>`).join("")}
@@ -2429,7 +2429,7 @@
             return finish(right, Math.max(count, WK_BLITZ_MIN));
           }
           const clock = $("clock");
-          if (clock) clock.textContent = `${left}s · ✓ ${right}`;
+          if (clock) clock.textContent = `${t("g_sec", { n: left })} · ✓ ${right}`;
           const meter = view.querySelector(".meter i");
           if (meter) meter.style.width = `${Math.round((100 * left) / WK_BLITZ_SECONDS)}%`;
         }, 1000);
