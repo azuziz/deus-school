@@ -1,6 +1,6 @@
 # Looks at DEUS Lernen on a real iPhone simulator: Apple's own Safari and Home Screen, real screen sizes, made-up data
 # (tools/mock), and the native app of apk/ios next to it. The repo is public, so the Macs cost nothing. Runs on a push to
-# lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
+# lane/ios, lane/iphone, lane/checks, lane/next or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
 # Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message. «small:ru@macos-15» also says which of
 # GitHub's Macs: macos-26 has the newest iOS, but a job can wait there for a long time; macos-15 has iOS 26.2 and 18.5.
 # Only some of the walks: «small:ru@macos-15/Guide+Shell» (the classes in tools/ios/Shots), so a Mac isn't kept longer than needed.
@@ -10,7 +10,7 @@ name: ios-test
 
 on:
   push:
-    branches: [lane/ios, lane/iphone, app-next]
+    branches: [lane/ios, lane/iphone, lane/checks, lane/next, app-next]
     paths: ["app/**", "apk/ios/**", "apk/capacitor.config.json", "tools/mock/**", "tools/ios/**", ".github/workflows/ios-test.yml"]
   workflow_dispatch:
     inputs:
