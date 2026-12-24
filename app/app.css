@@ -215,6 +215,10 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
 .choice:disabled { opacity: .45; }
 .choice.is-right { background: var(--green); border-color: var(--green); color: var(--on-tone); opacity: 1; }
 .choice.is-wrong { background: var(--red); border-color: var(--red); color: var(--on-tone); opacity: 1; }
+@media (max-height: 640px) {   /* a low phone, four answers, one is chosen: those that no longer matter make room, or they lie on the solution */
+  .choices.col .choice:first-child:nth-last-child(n+4):disabled:not(.is-right):not(.is-wrong),
+  .choices.col .choice:first-child:nth-last-child(n+4) ~ .choice:disabled:not(.is-right):not(.is-wrong) { display: none; }
+}
 
 .task { flex: 1; min-height: 180px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 18px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .task-q { font-size: 21px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
