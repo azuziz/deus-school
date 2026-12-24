@@ -139,7 +139,7 @@ function look() {
       return { gone: true, fresh: null, rest: Promise.resolve() };
     }
     await write({ asked: Date.now() });
-    if (id === now) return { fresh: null, rest: lookTwice(html).catch(() => {}) };
+    if (id === now && await pageOf(now)) return { fresh: null, rest: lookTwice(html).catch(() => {}) };   // (the note says so, but the phone may have thrown the version away: then all of it comes again)
     const known = Boolean(bad && bad.id === id && Date.now() - bad.at < 24 * 3600e3);   // it drew nothing here: only if something in it is another now
     const fresh = store(html, known ? "no-cache" : "").then(async (made) => {
       if (known && !made.changed) return null;
