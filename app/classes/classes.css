@@ -57,7 +57,7 @@
 .cl-cell.on { background: var(--accent); color: var(--on-accent); opacity: 1; }
 .cl-cell i { position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
 .cl-cell.on i { background: var(--on-accent); }
-.cl-cell em { position: absolute; top: 2px; right: 3px; min-width: 15px; padding: 0 3px; border-radius: 99px; background: var(--blue); color: #fff; font: 800 10px/15px Manrope, sans-serif; font-style: normal; }
+.cl-cell em { position: absolute; top: 2px; right: 3px; min-width: 15px; padding: 0 3px; border-radius: 99px; background: var(--blue); color: var(--on-tone); font: 800 10px/15px Manrope, sans-serif; font-style: normal; }
 .cl-cell s { position: absolute; top: 3px; left: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 
 /* the teacher's week: a section per day */
