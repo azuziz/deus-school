@@ -1191,7 +1191,7 @@ window.DEUS_I18N = {
   login_btn: ["Log in with Telegram", "Mit Telegram anmelden", "Войти через Telegram", "Telegram orqali kirish"],
   login_how: ["In the chat with Sophie, tap the button at the bottom – and she sends you the code.", "Tippe im Chat mit Sophie unten auf den Knopf – und sie schickt dir den Code.", "Откроется чат с Sophie. Нажми кнопку внизу чата — и она пришлёт код.", "Sophie bilan chat ochiladi. Chat pastidagi tugmani bosing — Sophie kod yuboradi."],
   login_code_h: ["Enter the code from Telegram", "Gib den Code aus Telegram ein", "Введи код из Telegram", "Telegramdagi kodni kiriting"],
-  login_code_b: ["Tap the button at the bottom of the chat with Sophie – the code comes.", "Tippe im Chat mit Sophie unten auf den Knopf – dann kommt der Code.", "Нажми кнопку внизу чата с Sophie — и придёт код из 6 цифр.", "Sophie bilan chat pastidagi tugmani bosing — 6 xonali kod keladi."],
+  login_code_b: ["Tap the button at the bottom of the chat with Sophie – and the code comes.", "Tippe im Chat mit Sophie unten auf den Knopf – dann kommt der Code.", "Нажми кнопку внизу чата с Sophie — и придёт код из 6 цифр.", "Sophie bilan chat pastidagi tugmani bosing — 6 xonali kod keladi."],
   login_wait: ["Waiting for the code…", "Warte auf den Code …", "Ждём код…", "Kod kutilmoqda…"],
   login_sent: ["✓ The code is in Telegram", "✓ Der Code ist in Telegram", "✓ Код уже в Telegram", "✓ Kod Telegramga yuborildi"],
   login_nocode: ["No code? Tap «Get a new code», then the button at the bottom of the chat.", "Kein Code? Tippe auf «Neuen Code holen» und dann im Chat unten auf den Knopf.", "Нет кода? Нажми «Получить новый код», а потом — кнопку внизу чата.", "Kod kelmadimi? «Yangi kod olish»ni, keyin chat pastidagi tugmani bosing."],
