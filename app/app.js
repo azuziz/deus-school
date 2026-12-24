@@ -5664,7 +5664,7 @@
         } else if (data.error === "wrong") {
           say(t("login_wrong", { n: data.left }), "bad");
         } else {
-          say(t("err_net"), "bad");
+          say(t(error.status >= 500 ? "err_server" : "err_net"), "bad");
         }
         box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
         input.value = "";
