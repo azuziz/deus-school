@@ -321,6 +321,7 @@
     const [row] = await Promise.all([start.first, outbox.restore()]);
     start.first = Promise.resolve(null);   // once: whoever logs in later in this page waits for the bot
     if (!row) return null;
+    if (row.owner === owner()) start.acct = row.acct || null;   // whose results wait here: known even when the copy is too old to be shown
     if (row.owner !== owner() || now() - (row.seen || row.at) > TOO_OLD) { await within(store.copies.clear(), 1500); return null; }
     try {
       const me = JSON.parse(row.text);
@@ -669,6 +670,8 @@
   function comeBack() {
     if (document.hidden) { leftAt = now(); return; }
     if (!app || !app.state.me) return;
+    // another day has begun meanwhile: said at once, without internet too (or the flame of yesterday goes on burning)
+    if (leftAt && start.base && dayOf(now()) !== dayOf(leftAt)) quiet(app.fresh(dress(clone(start.base), start.at)));
     if (net.off || waiting().length) { tries = 0; quiet(attempt()); }
     else if (leftAt && now() - leftAt > 900) { quiet(refresh()); say({ deus: "look" }); }
   }
