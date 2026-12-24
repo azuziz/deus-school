@@ -4,7 +4,7 @@ Looks at the app with Apple's own Safari, Home Screen and web view on one of Git
 with made-up data from `tools/mock`. It is not a real iPhone: no Telegram app, no real network, no real speed, nothing about
 notifications.
 
-**Start:** push to `lane/ios`, `lane/iphone` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`); every branch looks
+**Start:** push to `lane/ios`, `lane/iphone`, `lane/checks`, `lane/next` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`); every branch looks
 at its own app. `[skip ci]` in the commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones
 and languages; without it `large:en small:ru@macos-15 old:ru`. `small:ru@macos-15/Paste+Shell` runs only these walks on that iPhone (`HomeScreen1`: its
 `test1` alone), which saves a lot of a Mac's time when one thing is looked into. A test has ten minutes, a group of walks 25. Every iPhone gets a Mac of its own; a newer push replaces the older run of the
