@@ -186,6 +186,7 @@ body.has-tabs #view { padding-bottom: calc(96px + var(--safe-bottom)); }
   transition: background .15s ease, border-color .15s ease;
 }
 .card-word { font: 700 30px/1.15 Unbounded, Manrope, sans-serif; overflow-wrap: anywhere; }
+@media (max-height: 680px) { .card { min-height: 130px; padding: 16px; } }   /* a low phone (iPhone SE, a small one in Telegram): the answers need the room, the card must not lie under them */
 .card-hint { color: var(--muted); font-size: 15px; max-width: 30ch; }
 .card-forms { display: grid; gap: 4px; font-size: 21px; }
 .card-meaning { color: var(--muted); font-size: 15px; }
