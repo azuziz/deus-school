@@ -12,7 +12,8 @@
    Everything else (shell.json, films, the manifest, the bot): as if this file weren't there.
 
    When something is wrong with what is kept: two starts in a row that never drew a screen make it fetch everything
-   anew, or take the version before. And offline-switch.js on the site makes every worker clear up and leave. */
+   anew, or take the version before. And offline-switch.js on the site makes every worker clear up and leave. So does a
+   page without offline.js: a release was taken back, the app from before this worker is on the site again. */
 "use strict";
 
 importScripts("offline-switch.js");   // the browser compares it with the site's at every start, whatever this file does
@@ -60,6 +61,7 @@ async function note() {
 }
 async function write(changes) {
   Object.assign(await note(), changes);
+  if (off) return;
   try { await (await caches.open(NOTE)).put(NOTE_URL, new Response(JSON.stringify(noted))); } catch (e) { /* storage full: this worker still knows it */ }
 }
 
@@ -127,11 +129,15 @@ async function store(html, mode) {
 
 let looking = null;
 /** Ask the site for its page: {fresh: the promise of the new version's name, once all of it is here; null when it is the
- *  one in use; rest: what still goes on}. */
+ *  one in use; rest: what still goes on; gone: the site's app has no offline.js, so this worker has left}. */
 function look() {
   if (looking) return looking;
   const mine = looking = (async () => {
     const html = await pageFromSite(), id = hash(html), { now, bad } = await note();
+    if (!/\boffline\.js\b/.test(html)) {   // it would never say «drawn», and after two starts repair() would bring the withdrawn version back
+      await leave();
+      return { gone: true, fresh: null, rest: Promise.resolve() };
+    }
     await write({ asked: Date.now() });
     if (id === now) return { fresh: null, rest: lookTwice(html).catch(() => {}) };
     const known = Boolean(bad && bad.id === id && Date.now() - bad.at < 24 * 3600e3);   // it drew nothing here: only if something in it is another now
@@ -198,6 +204,7 @@ async function open(event) {
   event.waitUntil(looked.then((found) => found.rest).catch(() => {}));   // it goes on after the page has its answer
   if (navigator.onLine !== false) {
     const found = await within(looked.catch(() => null), waited);
+    if (found && found.gone) return fetch(event.request);
     if (found && found.fresh) await take(await within(found.fresh.catch(() => null), PATIENT - (Date.now() - from)));
   }
   return answer((await pageOf(state.now)) || kept);
