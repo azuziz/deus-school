@@ -6,8 +6,8 @@
    as it will be once an exercise is done today (`then`) - so there are no rules here, not even without internet. This file
    - puts the one question, under a result, on the second day in a row or later, and never again;
    - draws the choice in the settings: phone, Telegram, off;
-   - tells the phone how things stand after every start and every exercise. Android reminds by itself from the list; an iPhone gets a
-     push from the bot, and its worker (sw.js) only has to know whether today is done. */
+   - tells the phone how things stand after every start and every exercise (the bot's answer to a result brings it). Android reminds
+     by itself from the list; an iPhone gets a push from the bot, and its worker (sw.js) only has to know whether today is done. */
 (() => {
   "use strict";
   const P = window.DEUS_PLATFORM;
@@ -56,7 +56,7 @@
     way.plan({ api: app.api, ticket: now.ticket, lang: now.lang, day: now.day, next: now.next, plan: now.place === "phone" ? now.plan : [],
       said: app.t("rw_goal", { n: now.day.streak }) });
   }
-  /** Asked with the ticket alone: a light question, after every exercise the bot has counted. */
+  /** Asked with the ticket alone: a light question. */
   async function ask() {
     const mine = now && now.ticket;
     if (!mine) return;
@@ -97,7 +97,6 @@
   /** The bot has counted an exercise and the result is on the screen (app.js, showReward). */
   function rewarded(reward, box) {
     if (!way || !now) return;
-    ask();
     if (now.asked || now.place !== "telegram" || !(reward.streak >= 2) || document.querySelector(".rem-ask")) return;
     const { t, esc } = app, card = document.createElement("div"), button = (place, kind, text) => `<button class="btn ${kind}" type="button" data-rem="${place}">${esc(text)}</button>`;
     card.className = "rem-ask";
