@@ -5502,7 +5502,7 @@
         ${status === "added" ? `<div class="panel center-text"><div class="done-emoji">✅</div><p>${esc(t("hs_added"))}</p></div>` : ""}
         ${android ? `<p>${esc(t("hs_android"))}</p>` : `
           <ol class="hs-steps">${["hs_ios_1", "hs_ios_2", "hs_ios_3"].map((key) => `<li>${esc(t(key))}</li>`).join("")}</ol>
-          <video class="hs-video" src="media/homescreen_ios.mp4" controls playsinline muted preload="metadata"></video>`}
+          <video class="hs-video" src="media/homescreen_ios_2.mp4" controls playsinline muted preload="metadata"></video>`}
         ${status !== "added" ? `<button class="btn" data-act="add">📲 ${esc(t("hs_add"))}</button>` : ""}
         ${phone ? "" : `<p class="fine">${esc(t("hs_phone_only"))}</p>`}`;
       handlers = {
