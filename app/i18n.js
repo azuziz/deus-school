@@ -1303,4 +1303,9 @@ window.DEUS_I18N = {
   off_del_sub: ["Your results and progress stay.", "Deine Ergebnisse und dein Fortschritt bleiben.", "Результаты и прогресс останутся.", "Natijalaringiz va yutuqlaringiz qoladi."],
   off_del_q: ["Delete the exercises from this phone? Your progress stays.", "Die Übungen vom Handy löschen? Dein Fortschritt bleibt.", "Удалить упражнения с телефона? Прогресс останется.", "Mashqlar telefondan o'chirilsinmi? Yutuqlaringiz qoladi."],
   off_del_done: ["Deleted.", "Gelöscht.", "Удалено.", "O'chirildi."],
+
+  // ---- lane L: the log-in after «That's not my phone» (loginDevice): somebody who is in on no other device
+  l_alone_h: ["Your teacher confirms this log-in", "Deine Lehrkraft bestätigt die Anmeldung", "Вход подтвердит учитель", "Kirishni o'qituvchi tasdiqlaydi"],
+  l_alone_b: ["The last log-in was marked as not yours, so your teacher confirms this one first. We've already asked – once it's confirmed, you're in here. All your progress is still there.", "Die letzte Anmeldung war als fremd gemeldet, deshalb bestätigt deine Lehrkraft diese zuerst. Wir haben schon gefragt – sobald es bestätigt ist, bist du hier drin. Dein ganzer Fortschritt ist noch da.", "Последний вход отмечен как чужой, поэтому этот сначала подтвердит учитель. Мы уже спросили — после подтверждения ты войдёшь здесь. Весь прогресс на месте.", "Oxirgi kirish begona deb belgilangan, shuning uchun bu kirishni avval o'qituvchi tasdiqlaydi. So'radik — tasdiqlangach, shu yerda kirasiz. Barcha natijalaringiz joyida."],
+  l_alone_no: ["Your teacher didn't confirm this device. If it is yours, write to them.", "Deine Lehrkraft hat dieses Gerät nicht bestätigt. Wenn es deins ist, schreib ihr.", "Учитель не подтвердил это устройство. Если оно твоё, напиши учителю.", "O'qituvchi bu qurilmani tasdiqlamadi. Agar u sizniki bo'lsa, o'qituvchiga yozing."],
 };

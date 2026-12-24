@@ -5725,7 +5725,7 @@
         box.classList.remove("busy");
         box.classList.add("ok");
         if (answer.pending) {   // the right code, but this person already uses another device: the teacher decides
-          const waiting = { ticket: answer.pending, at: Date.now() };
+          const waiting = { ticket: answer.pending, at: Date.now(), alone: answer.alone === true };
           keep.set(DEVICE_WAIT_KEY, JSON.stringify(waiting));
           say(t("login_checking"), "good");
           setTimeout(() => loginDevice(waiting), 650);
@@ -5856,7 +5856,7 @@
   // ---- One device per person (ROADMAP step 12; app_login.py). A second device gets no token at once: the teacher
   // gets ✅ / ❌ in the bot, this device waits with a ticket (kept, so closing the app doesn't lose the place). The
   // device that is logged out that way may still send its saved results for a week, so it sends them first.
-  const DEVICE_WAIT_KEY = "deus.devwait";   // {ticket, at}
+  const DEVICE_WAIT_KEY = "deus.devwait";   // {ticket, at, alone}
   const DEVICE_WAIT_SECONDS = 24 * 3600;    // the bot's REQUEST_SECONDS
 
   function deviceWaiting() {
@@ -5875,15 +5875,17 @@
       <span class="dev-phone new"><span class="dev-screen">${DEUS_MARK}</span><b class="dev-badge"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span>
     </div>`;
 
-  /** This is a new device: waiting for the teacher's answer (asked every few seconds while in front). */
+  /** This is a new device: waiting for the teacher's answer (asked every few seconds while in front). `alone`: they are in
+   *  on no other device (they had said that the last one isn't theirs), so nothing here may speak of one. */
   function loginDevice(waiting) {
+    const alone = waiting.alone === true, heading = alone ? "l_alone_h" : "dev_h";
     document.body.classList.add("login-open");
     view.className = "login-view";
     clearInterval(loginPoll);
     view.innerHTML = `<div class="login login-device">
-        ${devicePair("wait")}
-        <h1>${esc(t("dev_h"))}</h1>
-        <p class="login-lead">${esc(keepDash(t("dev_b")))}</p>
+        ${devicePair(alone ? "wait alone" : "wait")}
+        <h1>${esc(t(heading))}</h1>
+        <p class="login-lead">${esc(keepDash(t(alone ? "l_alone_b" : "dev_b")))}</p>
         <p class="login-status" id="loginStatus" role="status"><span class="login-dots"><i></i><i></i><i></i></span>${esc(t("dev_wait"))}</p>
         <div class="login-bottom" id="devBottom">
           <button class="btn ghost" type="button" data-act="cancel">${esc(t("dev_cancel"))}</button>
@@ -5912,7 +5914,7 @@
         pair.classList.add("ok");
         say(t("login_done"), "good");
         setTimeout(() => loggedIn(answer.token), 900);
-      } else if (answer.status === "no") end("dev_no_h", "dev_no", "login_back");
+      } else if (answer.status === "no") end("dev_no_h", alone ? "l_alone_no" : "dev_no", "login_back");
       else if (answer.status === "cancelled") { over = true; clearInterval(loginPoll); keep.drop(DEVICE_WAIT_KEY); loginScreen(); }
     };
     const ask = async () => {
@@ -5920,7 +5922,7 @@
       if (document.hidden || over || Date.now() - asked < LOGIN_LIMIT) return;   // one question at a time, as on the code's screen
       const mine = asked = Date.now();
       try { const answer = await askLogin("login_device", { ticket: waiting.ticket }); if (!over) take(answer); }
-      catch (error) { if (!over && (error.status === 410 || error.status === 400)) end("dev_h", "dev_gone", "login_btn"); }
+      catch (error) { if (!over && (error.status === 410 || error.status === 400)) end(heading, "dev_gone", "login_btn"); }
       if (asked === mine) asked = 0;
     };
     loginPoll = setInterval(ask, 4000);
