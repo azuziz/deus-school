@@ -108,6 +108,7 @@
     if (!(iphone && standalone && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return null;
     const home = new URL("./", location.href), kept = `deus-files|${home.pathname}|today`;   // sw.js reads it (TODAY)
     const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((resolve, reject) => { setTimeout(() => reject(new Error("no worker")), 8000); })]);
+    const close = async (registration) => { for (const shown of await registration.getNotifications({ tag: "deus-today" })) shown.close(); };
     const bytes = (word) => Uint8Array.from(atob(word.replace(/-/g, "+").replace(/_/g, "/")), (letter) => letter.charCodeAt(0));
     const same = (sub, key) => { const had = sub.options && sub.options.applicationServerKey; return !had || String(new Uint8Array(had)) === String(bytes(key)); };
     return {
@@ -123,15 +124,17 @@
       },
       async plan({ api, day, said }) {
         try {
-          const note = { api: new URL(api, home).href, done: day.done ? day.date : "", said };
+          const note = { api: new URL(api, home).href, done: day.done ? day.date : "", streak: day.streak, said };
           await (await caches.open(kept)).put(`${home.href.split(/[?#]/)[0]}__today`, new Response(JSON.stringify(note)));
-          if (day.done) for (const shown of await (await worker()).getNotifications({ tag: "deus-today" })) shown.close();
+          if (day.done) await close(await worker());
         } catch (e) { /* the worker asks the bot */ }
       },
       async clear() {
         await caches.delete(kept);
-        const { pushManager } = await worker(), sub = await pushManager.getSubscription();
-        for (const shown of await (await worker()).getNotifications({ tag: "deus-today" })) shown.close();
+        const registration = await navigator.serviceWorker.getRegistration();   // (none: nothing to wait for)
+        if (!registration) return;
+        await close(registration);
+        const sub = await registration.pushManager.getSubscription();
         if (sub) await sub.unsubscribe();
       },
     };
@@ -301,11 +304,11 @@
      *  writes localStorage seconds later, so an app closed right after an exercise would forget it. "" removes it. */
     keep(key, value) { nativeCall("keep", { key, value: value || null }); },
     kept: (key) => (nativeApp ? nativeAsk("kept", { key }).then((answer) => (answer && answer.value) || "").catch(() => "") : Promise.resolve("")),
-    /** A link to a section or a shortcut of the icon, tapped while the app is open: `handler(name)`. On an iPhone's Home Screen: a
-     *  tap on the evening reminder (sw.js). */
+    /** A link to a section or a shortcut of the icon, tapped while the app is open: `handler(name)`. The evening reminder comes this
+     *  way too (Android: src "nudge"; an iPhone: from sw.js): `handler(name, true)`, and an exercise that is open stays open. */
     onOpen(handler) {
-      if (nativeApp) window.addEventListener("deusopen", (event) => handler(event.open));
-      else if (platform.remind) navigator.serviceWorker.addEventListener("message", (event) => { if (event.data && event.data.deus === "open") handler(event.data.open); });
+      if (nativeApp) window.addEventListener("deusopen", (event) => handler(event.open, event.src === "nudge"));
+      else if (platform.remind) navigator.serviceWorker.addEventListener("message", (event) => { if (event.data && event.data.deus === "open") handler(event.data.open, true); });
     },
 
     remind,   // the evening reminder on this phone, or null

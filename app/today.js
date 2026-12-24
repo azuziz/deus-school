@@ -54,7 +54,7 @@
   }
   function pass() {
     way.plan({ api: app.api, ticket: now.ticket, lang: now.lang, day: now.day, next: now.next, plan: now.place === "phone" ? now.plan : [],
-      said: app.t("rw_goal", { n: now.day.streak }) });
+      said: app.t("rw_goal", { n: "{n}" }) });
   }
   /** Asked with the ticket alone: a light question. */
   async function ask() {
@@ -132,7 +132,7 @@
   async function clear() {
     now = null;
     acct = "";
-    if (way) try { await way.clear(); } catch (e) { /* the ticket is dead anyway */ }
+    if (way) await Promise.race([way.clear().catch(() => {}), new Promise((resolve) => { setTimeout(resolve, 2000); })]);   // (the ticket is dead anyway)
   }
 
   if (way) {

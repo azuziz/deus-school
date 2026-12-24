@@ -5533,8 +5533,9 @@
   // What Sophie sends to the chat, in one list - the app itself sends nothing.
   VIEWS.notify = () => {
     title(t("notify_row"));
+    const byPhone = state.me.remind ? state.me.remind.place === "phone" : state.me.settings.phone;   // these two come from the app on the phone then
     view.innerHTML = `<p class="lead">${esc(t("notify_lead"))}</p>
-      <div class="intro-blocks">${["notify_1", ...(state.me.student ? ["notify_back"] : []), "notify_2", "notify_3", "notify_4", "notify_5", "notify_6"].map((key) => {
+      <div class="intro-blocks">${[...(byPhone ? [] : ["notify_1", ...(state.me.student ? ["notify_back"] : [])]), "notify_2", "notify_3", "notify_4", "notify_5", "notify_6"].map((key) => {
         const [icon, ...text] = t(key).split(" ");
         return `<div class="intro-block"><span class="intro-icon">${icon}</span><div><p>${esc(text.join(" "))}</p></div></div>`;
       }).join("")}</div>
@@ -6020,8 +6021,9 @@
     const course = COURSES.find((item) => item.id === name && item.views[name]);
     return course ? [to("home"), ...(name === "lid" ? [to("courses")] : []), to(name)] : null;
   }
-  P.onOpen((name) => {
+  P.onOpen((name, gently) => {
     if (!state.me || !stack.length || current().view === "about" || stack.some((item) => item.view === name)) return;   // there already: stay
+    if (gently && stack.length > 1 && !["settings", "notify"].includes(current().view)) return;   // the reminder: whatever was begun is still there
     if (stack.some((item) => item.rec || item.recTake || item.recSending)) return;   // a talk is being recorded or waits to be sent: nothing may end it
     const path = openPath(name);
     if (path) { stack.length = 0; stack.push(...path); show(); }

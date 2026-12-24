@@ -331,14 +331,15 @@ async function drawn(page, files) {
  *  have been off since, and an exercise done meanwhile, here (the page's note) or in Telegram (the bot knows it): then it says that. */
 async function remind(said) {
   const note = await caches.match(`${PAGE}__today`, { cacheName: TODAY }).then((kept) => (kept ? kept.json() : {})).catch(() => ({}));
-  let body = said.text || "", done = !said.test && Boolean(said.date) && note.done === said.date;
+  let body = said.text || "", done = !said.test && Boolean(said.date) && note.done === said.date, streak = note.streak;
   if (!said.test && !done && note.api && said.ticket) {
     const asked = await within(fetch(`${note.api}today`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ticket: said.ticket }) })
       .then(async (answer) => (answer.status === 410 ? { gone: true } : (await answer.json()).remind)).catch(() => null), 4000);
     if (asked && asked.gone) body = "";   // logged out since: how somebody practises is nobody else's business
     done = Boolean(asked && asked.day && asked.day.done && asked.day.date === said.date);
+    if (done) streak = asked.day.streak;
   }
-  await self.registration.showNotification("DEUS Lernen", { body: done ? note.said || "" : body, tag: "deus-today", icon: "icons/icon-192.png", silent: done, data: { open: said.open || "" } });
+  await self.registration.showNotification("DEUS Lernen", { body: done ? (note.said || "").replace("{n}", streak) : body, tag: "deus-today", icon: "icons/icon-192.png", silent: done, data: { open: said.open || "" } });
 }
 self.addEventListener("push", (event) => {
   let said = {};
