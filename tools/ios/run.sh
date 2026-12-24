@@ -81,14 +81,18 @@ results() {
 }
 
 walk() {   # walks (names of the test classes): the pictures of each group go online before the next one starts
-  local log="$OUT/test-$1.log" only="" name; shift
-  for name in "$@"; do only="$only -only-testing:Shots/$name"; done
+  local log="$OUT/test-$1.log" only="" name one; shift
+  for name in "$@"; do   # «HomeScreen1» in WALKS: its test1 alone
+    one=$(printf '%s\n' ${WALKS:-} | sed -nE "s/^$name([0-9]+)$/\1/p" | head -1)
+    [ -n "$one" ] && one="/$(grep -oE "test${one}_[A-Za-z0-9_]+" "tools/ios/Shots/$name.swift" | head -1)"
+    only="$only -only-testing:Shots/$name$one"
+  done
   step "$PHONE: $*"
   curl -s "http://localhost:8793/mock/reset" > /dev/null
   TEST_RUNNER_SHOTS="$OUT" TEST_RUNNER_TEXTS="$WORK/texts.json" TEST_RUNNER_NATIVE="$NATIVE" \
   TEST_RUNNER_APP_URL="https://deus-school.com/app/" TEST_RUNNER_MOCK_URL="https://deus-school.com" TEST_RUNNER_HAND_URL="https://deus-school.com:8444" \
-    xcodebuild test-without-building -xctestrun "$(tests)" -destination "id=$ID" -derivedDataPath "$WORK/runs" \
-    -collect-test-diagnostics never $only > "$log" 2>&1 || FAILED=1
+    perl -e 'alarm shift; exec @ARGV' 1500 xcodebuild test-without-building -xctestrun "$(tests)" -destination "id=$ID" -derivedDataPath "$WORK/runs" \
+    -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 $only > "$log" 2>&1 || FAILED=1
   done_
   grep -E "^Test Case .*(passed|failed|skipped)|error:|^NOTE |^LOST " "$log" | sort -u | head -90
   results
@@ -113,7 +117,7 @@ one_iphone() {   # size language
   node tools/ios/hand.mjs "$ID" "$OUT" $PAPER > "$OUT/hand.log" 2>&1 & local hand=$!; KILL="$KILL $hand"
   done_
 
-  wanted() { [ -z "${WALKS:-}" ] || [[ " $WALKS " == *" $1 "* ]]; }
+  wanted() { local name=" $1[0-9]* "; [ -z "${WALKS:-}" ] || [[ " $WALKS " =~ $name ]]; }
   wanted HomeScreen && walk home HomeScreen   # first: nobody has been in this Safari yet, like a new student's
   wanted Shell || NATIVE=no
   build_native_app
