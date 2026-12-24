@@ -285,7 +285,8 @@ async function verbCards(part, begun = async () => {}, said = true) {
     await page.tap('.session-bottom [data-act="reveal"]');
     await page.tap('[data-act="rate"][data-r="good"]');
   }
-  return said ? page.waitFor("#toast:not([hidden])", { timeout: 25000 }) : "";
+  // that it is kept: a toast, or with the offline layer (app/offline.js) a line on the result screen
+  return said ? page.waitFor("#toast:not([hidden]), #reward:not([hidden])", { timeout: 25000 }) : "";
 }
 step("offline-middle", "Internet gone in the middle: the exercise waits and is counted once later", async () => {
   await atHome();
