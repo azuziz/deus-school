@@ -1557,6 +1557,12 @@ body.login-open #bar { display: none; }
 .login-dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes login-dot { 40% { opacity: 1; transform: translateY(-2px); } }
 .login-code .login-bottom { padding-top: 28px; }
+@media (max-height: 600px) {   /* a low phone (320 x 568): the last button of the code screen stays in sight */
+  #view.login-view { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .login-code .login-mark.small { width: 48px; height: 48px; margin-bottom: 14px; border-radius: 13px; }
+  .login-code .otp { margin-top: 20px; }
+  .login-code .login-bottom { padding-top: 12px; }
+}
 @media (prefers-reduced-motion: reduce) { .otp-cells i.full, .otp.shake, .login-dots i, .otp-cells i.on::after { animation: none; } }
 
 /* One device per person: the new-device wait and «you're on another device» (loginDevice, movedScreen in app.js) */

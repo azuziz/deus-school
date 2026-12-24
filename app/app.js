@@ -961,6 +961,7 @@
       ${review || ""}
       <div class="stack">${buttons.map((b, i) => `<button class="btn ${i ? "ghost" : ""}" data-act="${b.act}">${esc(b.label)}</button>`).join("")}</div>
     </div>`;
+    window.scrollTo(0, 0);   // a low phone was scrolled down to the last question's «Next»: the result comes first
   }
 
   /** After a test: every question missed at the first try, with the answer given and the right one. */
