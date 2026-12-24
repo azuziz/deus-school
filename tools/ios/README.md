@@ -6,8 +6,8 @@ notifications.
 
 **Start:** push to `lane/ios`, `lane/iphone` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`); every branch looks
 at its own app. `[skip ci]` in the commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones
-and languages; without it `large:en small:ru@macos-15 old:ru`. `small:ru@macos-15/Paste+Shell` runs only these walks on that iPhone, which
-saves a lot of a Mac's time when one thing is looked into. Every iPhone gets a Mac of its own; a newer push replaces the older run of the
+and languages; without it `large:en small:ru@macos-15 old:ru`. `small:ru@macos-15/Paste+Shell` runs only these walks on that iPhone (`HomeScreen1`: its
+`test1` alone), which saves a lot of a Mac's time when one thing is looked into. A test has ten minutes, a group of walks 25. Every iPhone gets a Mac of its own; a newer push replaces the older run of the
 same iPhone. Macs are in short supply: after 15 minutes without one a job is dropped («cancelled»), then push again. `macos-26` has the
 newest iOS and is the scarcest; `macos-15` comes sooner and has iOS 26.2 and 18.5. The Home Screen walk comes first, its pictures too.
 
