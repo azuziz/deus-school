@@ -57,10 +57,10 @@
 .lid-opt.is-picked { border-color: var(--accent); background: var(--bg-alt); }
 .lid-opt.is-picked .lid-letter { background: var(--accent); color: var(--on-accent); }
 .lid-opt.is-right { border-color: var(--green); background: var(--green-soft); }
-.lid-opt.is-right .lid-letter { background: var(--green); color: #fff; }
+.lid-opt.is-right .lid-letter { background: var(--green); color: var(--on-tone); }
 .lid-opt.is-wrong { border-color: var(--red); background: var(--red-soft); }
-.lid-opt.is-wrong .lid-letter { background: var(--red); color: #fff; }
-.lid-opt.chosen:not(.is-right):not(.is-wrong):not(.is-picked) { opacity: .6; }
+.lid-opt.is-wrong .lid-letter { background: var(--red); color: var(--on-tone); }
+.lid-opt.chosen:not(.is-right):not(.is-wrong):not(.is-picked) { opacity: .66; }
 
 /* the translation and the meaning of a word */
 .lid-tr { display: grid; gap: 8px; }
@@ -78,7 +78,7 @@
 /* the exam's clock: bigger than the other screens' counters (.session-top em in app.css) */
 .session-top em.lid-timer { font-weight: 800; font-size: 16px; line-height: 1; color: var(--ink); white-space: nowrap;
   padding: 7px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
-.session-top em.lid-timer.low { color: #fff; background: var(--red); border-color: var(--red); animation: lid-pulse 1s ease-in-out infinite alternate; }
+.session-top em.lid-timer.low { color: var(--on-tone); background: var(--red); border-color: var(--red); animation: lid-pulse 1s ease-in-out infinite alternate; }
 @keyframes lid-pulse { to { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .session-top em.lid-timer.low { animation: none; } }
 .lid-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; }
