@@ -5544,8 +5544,8 @@
   const glass = window.visualViewport;
   function fitKeyboard() {
     const input = $("otpInput");
-    if (!input) { if (glass) glass.removeEventListener("resize", fitKeyboard); return; }
-    const open = document.activeElement === input && window.innerHeight - glass.height > 120;
+    if (!input && glass) glass.removeEventListener("resize", fitKeyboard);   // another screen by now: only the traces go
+    const open = Boolean(input) && document.activeElement === input && window.innerHeight - glass.height > 120;
     view.classList.toggle("keys", open);
     view.style.minHeight = open ? `${Math.round(glass.height)}px` : "";
     if (open) window.scrollTo(0, 0);
@@ -5618,7 +5618,7 @@
         </div>
       </div>`;
     const box = $("otp"), input = $("otpInput"), status = $("loginStatus");
-    let busy = false, sent = false, done = false;
+    let busy = false, sent = false, done = false, replied = 0;
     const say = (text, cls) => { status.className = `login-status ${cls || ""}`; status.textContent = text; };
     const draw = () => {
       const digits = input.value;
@@ -5690,7 +5690,9 @@
     if (glass) {
       glass.addEventListener("resize", fitKeyboard);   // it lets go by itself once this screen is gone
       input.addEventListener("focus", fitKeyboard);
-      input.addEventListener("blur", fitKeyboard);
+      // A tap on a button takes the focus away first: a page that jumps at that moment has moved the button from under the
+      // finger, and the tap is lost.
+      input.addEventListener("blur", () => setTimeout(fitKeyboard, 50));
     }
     draw();
     // Has Sophie sent it? Asked every few seconds while this screen is in front.
@@ -5705,7 +5707,7 @@
         if (answer.closed && !busy && !done) { done = true; clearInterval(loginPoll); keep.drop(LOGIN_KEY); loginClosed(); return; }
         if (answer.sent && !sent && !busy && !done) { sent = true; say(t("login_sent"), "good"); $("loginLead").textContent = keepDash(t("g_code_here")); haptic("tap"); input.focus(); }
       } catch (e) { /* the next try */ }
-      if (!sent && !busy && !done && (Date.now() - started > 40000 || (returned && Date.now() - returned > 5000)) && !status.classList.contains("bad")) say(t("login_nocode"));
+      if (!sent && !busy && !done && (Date.now() - started > 40000 || (returned && Date.now() - returned > 5000)) && Date.now() - replied > 10000 && !status.classList.contains("bad")) say(t("login_nocode"));
     };
     loginPoll = setInterval(ask, 3000);
     ask();
@@ -5719,13 +5721,14 @@
         if (busy || done) return;
         haptic("tap");
         const waits = () => !busy && !done && view.contains(status);
-        const silent = setTimeout(() => { if (waits()) say(t("ip_paste_no")); }, 8000);   // no answer at all; a late one still counts
+        const reply = (key) => { if (waits()) { replied = Date.now(); say(t(key)); } };   // stays readable: «no code?» waits for it
+        const silent = setTimeout(() => reply("ip_paste_no"), 8000);   // no answer at all; a late one still counts
         P.clipboard.read().then((text) => {
           clearTimeout(silent);
           if (!waits()) return;
           const code = sixDigits(text);
-          if (code) fill(code); else say(t("ip_paste_none"));
-        }, () => { clearTimeout(silent); if (waits()) say(t("ip_paste_no")); });
+          if (code) fill(code); else reply("ip_paste_none");
+        }, () => { clearTimeout(silent); reply("ip_paste_no"); });
       },
       again: () => { haptic("tap"); loginAsk(); },
       cancel: () => { haptic("tap"); keep.drop(LOGIN_KEY); loginScreen(); },

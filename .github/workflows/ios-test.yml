@@ -3,6 +3,7 @@
 # lane/ios, lane/iphone or app-next that changes something of it, and by hand. What it does: tools/ios/run.sh.
 # Other iPhones or languages: a line «iphones: large:de small:uz» in the commit message. «small:ru@macos-15» also says which of
 # GitHub's Macs: macos-26 has the newest iOS, but a job can wait there for a long time; macos-15 has iOS 26.2 and 18.5.
+# Only some of the walks: «small:ru@macos-15/Guide+Shell» (the classes in tools/ios/Shots), so a Mac isn't kept longer than needed.
 # The pictures and a table of results go to the branch «ios-shots», one folder per branch, after every group of walks:
 #   git fetch origin ios-shots && git show origin/ios-shots:lane-ios/README.md
 name: ios-test
@@ -33,11 +34,12 @@ jobs:
         env:
           WANTED: ${{ inputs.iphones }}
         run: |
-          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'a-z0-9:@ -')
+          [ -n "$WANTED" ] || WANTED=$(git log -1 --format=%B | sed -n 's/^iphones: *//p' | tr -cd 'A-Za-z0-9:@/+ -')
           for phone in ${WANTED:-large:en small:ru@macos-15 old:ru}; do
-            mac=${phone#*@}; name=${phone%@*}
+            walks=""; case $phone in */*) walks=${phone#*/};; esac
+            phone=${phone%%/*}; mac=${phone#*@}; name=${phone%@*}
             [ "$mac" = "$phone" ] && case $phone in old:*) mac=macos-15;; *) mac=macos-26;; esac
-            jq -nc --arg mac "$mac" --arg iphone "$name" '{mac: $mac, iphone: $iphone, without: (if ($iphone | startswith("old")) then "1" else "" end)}'
+            jq -nc --arg mac "$mac" --arg iphone "$name" --arg walks "${walks//+/ }" '{mac: $mac, iphone: $iphone, walks: $walks, without: (if ($iphone | startswith("old")) then "1" else "" end)}'
           done | jq -sc '"macs=\(.)"' -r >> "$GITHUB_OUTPUT"
 
   look:
@@ -53,8 +55,7 @@ jobs:
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     env:
-      # lane/ios has no app of its own: it looks at the one lane A is building
-      APP_REF: ${{ github.ref_name == 'lane/ios' && 'lane/iphone' || '' }}
+      WALKS: ${{ matrix.walks }}
       GH_TOKEN: ${{ github.token }}
       AFTER: bash tools/ios/publish.sh shots
       BUILT: ${{ github.workspace }}/built

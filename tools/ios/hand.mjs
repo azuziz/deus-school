@@ -4,6 +4,7 @@
 //   /text?large                     its text size (large is normal; extra-small ... accessibility-extra-extra-extra-large)
 //   /paste?123456                   puts it on the phone's clipboard, as if copied in Telegram
 //   /shot?name                      a picture of the screen from outside, FOLDER/name.png
+//   /burst?name                     one after the other for twelve seconds, FOLDER/name-01.png ...; answers at once
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import https from "node:https";
@@ -17,8 +18,18 @@ const ORDERS = {
   shot: (value) => [["io", id, "screenshot", `${folder}/${value.replace(/[^\w-]/g, "")}.png`]],
 };
 
+async function burst(name) {
+  const start = Date.now();
+  for (let n = 1; n <= 30 && Date.now() - start < 12000; n += 1) {
+    const at = Date.now() - start;
+    await new Promise((done) => spawn("xcrun", ["simctl", ...ORDERS.shot(`${name}-${String(n).padStart(2, "0")}`)[0]], { stdio: "ignore", timeout: 5000 }).on("close", done).on("error", done));
+    console.log(`${name}-${String(n).padStart(2, "0")} taken between ${at} and ${Date.now() - start} ms`);
+  }
+}
+
 https.createServer({ cert: readFileSync(option("cert")), key: readFileSync(option("key")) }, (request, response) => {
   const url = new URL(request.url, "https://localhost"), order = ORDERS[url.pathname.slice(1)];
+  if (url.pathname === "/burst") { burst(url.search.slice(1)); response.writeHead(200); response.end("started"); return; }
   if (!order) { response.writeHead(404); response.end("unknown"); return; }
   const [command, input] = order(decodeURIComponent(url.search.slice(1))), start = Date.now();
   const child = spawn("xcrun", ["simctl", ...command], { stdio: ["pipe", "inherit", "inherit"], timeout: 12000 });   // a busy Mac can hang here
