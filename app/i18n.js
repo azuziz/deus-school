@@ -1289,7 +1289,7 @@ window.DEUS_I18N = {
   off_h_lessons: ["Wortkiste lessons: {n}", "Wortkiste-Lektionen: {n}", "уроки Wortkiste: {n}", "Wortkiste darslari: {n}"],
   off_h_verbs: ["the verbs", "die Verben", "глаголы", "fe'llar"],
   off_h_grammar: ["grammar topics: {n}", "Grammatikthemen: {n}", "темы грамматики: {n}", "grammatika mavzulari: {n}"],
-  off_size: ["{mb} MB", "{mb} MB", "{mb} МБ", "{mb} MB"],
+  off_size: ["{mb}\u00a0MB", "{mb}\u00a0MB", "{mb}\u00a0МБ", "{mb}\u00a0MB"],
   off_dl: ["Download my level", "Mein Niveau herunterladen", "Скачать мой уровень", "Darajamni yuklab olish"],
   off_dl_sub: ["All lessons of {level}", "Alle Lektionen von {level}", "Все уроки {level}", "{level}: barcha darslar"],
   off_dl_run: ["Downloading: {i} of {n}", "Wird geladen: {i} von {n}", "Скачиваю: {i} из {n}", "Yuklanmoqda: {i} / {n}"],
