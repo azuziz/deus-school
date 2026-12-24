@@ -220,10 +220,26 @@ function adapt(file, data) {
 }
 
 /** What the phone itself wants and not the page: the icon, the app's name, the launch pictures. Who fetches them, and when? */
-const PHONES_OWN = /\/(icons\/|manifest\.webmanifest$)/;
+const PHONES_OWN = /\/(icons\/|icon-rgb\/icon\.png$|apple-touch-icon|favicon\.|manifest\.webmanifest$)/;
+
+/** Why does an iPhone sometimes put a letter on the Home Screen instead of our icon? Small pages that differ in one line of their
+ *  head, /app/icon-alone/ and so on; the lines are those of app/index.html. Each has a letter of its own (A, M, S, R, P). */
+const ICON_PAGES = { alone: "", manifest: '<link rel="manifest" href="manifest.webmanifest">\n', svg: '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n', rgb: "", plain: "" };
+
+function iconPage(response, kind, file) {
+  const name = kind[0].toUpperCase() + kind.slice(1), send = (type, data) => { response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-cache" }); response.end(data); };
+  if (file === "icon.png") send("image/png", fs.readFileSync(path.join(HERE, "icon-rgb.png")));   // our icon as ordinary RGB; the app's own has a palette
+  else if (file) {   // our manifest, for this page and under its name
+    const ours = JSON.parse(fs.readFileSync(path.join(APP, "manifest.webmanifest"), "utf8")), here = `/app/icon-${kind}/`;
+    send(TYPES.webmanifest, JSON.stringify({ ...ours, id: here, start_url: here, scope: here, name, short_name: name, icons: ours.icons.map((icon) => ({ ...icon, src: `/app/${icon.src}` })) }));
+  } else {
+    send(TYPES.html, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${name}</title>\n`
+      + `${ICON_PAGES[kind]}<link rel="apple-touch-icon" href="${kind === "rgb" ? "icon.png" : `/app/icons/apple-touch-icon.png?${kind}`}">\n</head>\n<body><h1>Icon page: ${kind}</h1></body>\n</html>\n`);
+  }
+}
 
 function page(request, response, url) {
-  if (PHONES_OWN.test(url.pathname)) response.on("finish", () => say(`[file] ${new Date().toISOString().slice(11, 19)} ${response.statusCode} ${url.pathname}   ${(request.headers["user-agent"] || "?").slice(0, 70)}`));
+  if (PHONES_OWN.test(url.pathname)) response.on("finish", () => say(`[file] ${new Date().toISOString().slice(11, 19)} ${response.statusCode} ${url.pathname}${url.search}   ${(request.headers["user-agent"] || "?").slice(0, 70)}`));
   if (url.pathname === "/") { response.writeHead(302, { Location: "/app/" }); response.end(); return; }
   if (url.pathname.startsWith("/files/")) {   // the certificate's download
     response.writeHead(200, { "Content-Type": "image/png", "Access-Control-Allow-Origin": "*" });
@@ -235,6 +251,8 @@ function page(request, response, url) {
     response.end(PHONE_WORKER);
     return;
   }
+  const trial = /^\/app\/icon-([a-z]+)\/(manifest\.webmanifest|icon\.png)?$/.exec(url.pathname);
+  if (trial && Object.hasOwn(ICON_PAGES, trial[1])) { iconPage(response, trial[1], trial[2]); return; }
   let file = mode.page === "phone" && /^\/app(-next)?\/$/.test(url.pathname) ? path.join(HERE, "phone.html") : fileFor(url.pathname);
   let info = file && fs.statSync(file, { throwIfNoEntry: false });
   if (info && info.isDirectory()) {
@@ -334,9 +352,11 @@ const paper = option("cert", "") && option("key", "") ? { cert: fs.readFileSync(
 const SECURE = Number(option("secure", 0));
 const fail = (error) => { console.error(`The stand-in can't start: ${error.message}`); process.exit(1); };
 const plain = !paper || SECURE;
-(plain ? http.createServer(handle) : https.createServer(paper, handle)).on("error", fail).listen(PORT, HOST, () => {
+// a phone that doesn't trust the certificate, or gives up before it has asked for anything: no request would show that
+const secure = () => https.createServer(paper, handle).on("tlsClientError", (error, socket) => say(`[tls] ${new Date().toISOString().slice(11, 19)} ${error.code || error.message}   ${socket.servername || "no name"}`));
+(plain ? http.createServer(handle) : secure()).on("error", fail).listen(PORT, HOST, () => {
   const at = `${plain ? "http" : "https"}://localhost:${PORT}`;
   console.log(`DEUS Lernen with a stand-in for the bot: ${at}/app/   (the log-in screen: ${at}/app/?login, code 123456)`);
 });
-if (paper && SECURE) https.createServer(paper, handle).on("error", fail).listen(SECURE, HOST, () => console.log(`... and with your certificate on port ${SECURE}`));
+if (paper && SECURE) secure().on("error", fail).listen(SECURE, HOST, () => console.log(`... and with your certificate on port ${SECURE}`));
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(0));

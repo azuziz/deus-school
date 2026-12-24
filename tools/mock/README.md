@@ -38,7 +38,8 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=ok                            all is well again
     /mock/set?watch=on                             the page says which taps reach it, where the focus goes, what the clipboard
                                                    answers and how long it stood still: here as «[page] …», and in /mock/log
-    (always: «[file] …» says who fetches the icon, the manifest and the launch pictures, and when)
+    (always: «[file] …» says who fetches the icon, the manifest and the launch pictures, and when; «[tls] …» is a
+     connection that broke off before the first request, for example because the phone doesn't trust the certificate)
     /mock/set?hold=3                               a page itself comes three seconds later, as on a slow line
     /mock/set?page=phone&then=/app/                in the app's place a page with buttons: what can this phone do? (haptics,
                                                    saving a picture, microphone, service worker, screenshots off, links out;
@@ -60,3 +61,8 @@ The same as options at the start: `--answer slow --seconds 8 --for start --login
 `data.mjs`: lighthouses, tree houses and a flea market. **Nothing from the course belongs in here**, this repository is
 public: invent new words when you need more. `student.mjs` has the answers; a question the app asks and the stand-in
 doesn't know gets a 404 `unknown action`, like from the bot. `node tools/mock/check.mjs` checks the lot in a second.
+
+## A letter or our icon on the Home Screen?
+Why does an iPhone sometimes put a letter there? Pages that differ in one line of their head, for «Add to Home Screen»:
+`/app/icon-alone/` (only our icon), `/app/icon-manifest/` (and our manifest), `/app/icon-svg/` (and the SVG favicon), `/app/icon-rgb/` (our icon as
+ordinary RGB instead of a palette), `/app/icon-plain/` (like the first, meant for http without a certificate). Each name begins with another letter.

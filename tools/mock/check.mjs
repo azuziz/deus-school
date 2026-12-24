@@ -33,6 +33,15 @@ try {
     && (await (await get("/mock/log")).json()).heard.some((entry) => entry.line === "1.00 click button[paste]"));
   await get("/mock/set?watch=off");
 
+  // letter or icon? Pages that differ in one line
+  const trials = await Promise.all(["alone", "manifest", "svg", "rgb", "plain"].map(async (kind) => (await get(`/app/icon-${kind}/`)).text()));
+  const having = (words) => trials.filter((page) => page.includes(words)).length;
+  check("the icon pages", having('rel="apple-touch-icon"') === 5 && having('rel="manifest"') === 1 && having("favicon.svg") === 1);
+  const own = await (await get("/app/icon-manifest/manifest.webmanifest")).json();
+  check("our manifest under another name", own.name === "Manifest" && own.icons.length === 3 && (await get(own.icons[0].src)).status === 200);
+  check("our icon as ordinary RGB", Buffer.from(await (await get("/app/icon-rgb/icon.png")).arrayBuffer())[25] === 2);
+  check("no other page of that kind", (await get("/app/icon-constructor/")).status === 404);
+
   // logging in
   let key = nonce();
   check("the code is on its way", (await ask("login_wait", { nonce: key }))[1].sent === true);
