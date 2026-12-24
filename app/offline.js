@@ -797,7 +797,8 @@
     .off-note b, .off-note span { display: block; }
     .off-note span { margin-top: 6px; color: var(--muted); }
     .off-need > *:not(small):not(.row-text), .off-need .row-text > b { opacity: .45; }
-    .off-wait { margin: -6px 4px 16px; color: var(--muted); font-size: 14px; line-height: 1.4; }`;
+    .off-wait { margin: -6px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .off-set { display: flex; flex-direction: column; gap: 16px; }`;
   // what only works with the bot; the phrases too, until they are on the phone
   const NEEDS = ["wb", "vocab", "spr", "sophie", "club", "kaskade", "final", "place"];
   let pill = null, phrases = false;
