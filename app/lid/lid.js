@@ -77,7 +77,7 @@
       mine.answers[n] = [right + (ok ? 1 : 0), wrong + (ok ? 0 : 1), ok ? 1 : 0, now];
     }
     mine.learned = own().filter(isLearned).length;
-    state.me.lid = { land: mine.land, learned: mine.learned, total: mine.total };
+    state.me.lid = { land: mine.land, learned: mine.learned, total: mine.total, open: true };
   }
 
   // ------------------------------------------------------------------ translations
