@@ -61,7 +61,15 @@ async function logIn() {
     await sleep(1000);
     return there();
   }, { timeout: 40000 });
-  await page.waitFor(".tiles", { timeout: 25000 });
+  // The line broke while the code was on its way (a slow emulator does that): the digits stay and the button at the bottom tries again.
+  for (;;) {
+    const next = await until(".tiles on the page", () => page.eval(`document.querySelector(".tiles") ? "in" : document.querySelector('.login-bottom [data-act="retry"]:not([disabled])') ? "retry" : ""`), { timeout: 25000 });
+    if (next === "in") return;
+    about.again = (about.again || 0) + 1;
+    check(about.again < 6, "the code is sent again and again, and nobody gets in");
+    await page.tap('[data-act="retry"]');
+    await sleep(400);
+  }
 }
 // Telegram's activity on top is enough: a launcher that hangs («Pixel Launcher isn't responding», Android 14 on a slow
 // emulator) can hold the window focus meanwhile, so that window is put away instead of waiting for the focus.
@@ -944,7 +952,7 @@ for (const { id, title, run } of steps) {
 about.unknown = [...bot.unknown];
 about.refused = [...world.refused];
 fs.writeFileSync(path.join(args.shots, `${args.name}.json`), JSON.stringify({ about, results }, null, 1));
-console.log(`${results.length - failed} of ${results.length} steps fine; asked in vain: ${about.unknown.join(", ") || "nothing"}; put away: ${[...phone.inTheWay].join(", ") || "nothing"}; hosts turned away: ${about.refused.join(", ") || "none"}`);
+console.log(`${results.length - failed} of ${results.length} steps fine; asked in vain: ${about.unknown.join(", ") || "nothing"}; put away: ${[...phone.inTheWay].join(", ") || "nothing"}; the code sent again after a broken line: ${about.again || 0}; hosts turned away: ${about.refused.join(", ") || "none"}`);
 if (page) page.close();
 world.close();
 process.exit(failed ? 1 : 0);
