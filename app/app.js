@@ -5633,8 +5633,9 @@
       busy = true;
       box.classList.add("busy");
       say(t("login_checking"));
+      const slow = setTimeout(() => say(t("load_slow")), LOAD_SLOW);   // the bot takes its time: the same calm line as everywhere
       try {
-        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() });
+        const answer = await api("login_code", { nonce: pending.nonce, code: input.value, device: deviceId(), name: deviceName() }).finally(() => clearTimeout(slow));
         done = true;
         clearInterval(loginPoll);
         keep.drop(LOGIN_KEY);
