@@ -17,6 +17,7 @@
   let now = null;       // the bot's last word
   let acct = "";        // whose: results of somebody else may still wait on this phone
   let renewing = false;
+  let turn = 0, sure = 0, before = Promise.resolve();   // which question to the bot is the newest; the newest one when a choice was stored
 
   const DAY = 86400;
   const today = () => new Date().toISOString().slice(0, 10);   // the bot counts days in UTC
@@ -27,14 +28,24 @@
   }
 
   // ---- how things stand
-  /** Every answer of the bot comes by here (app.js, askBot). */
-  function answered(action, answer) {
+  /** Every question to the bot and its answer come by here (app.js, askBot). An answer that was asked for before the last choice was
+   *  stored may not know of that choice: then what the choice's own answer said goes on counting. */
+  const asking = () => { turn += 1; return turn; };
+  function answered(action, answer, asked) {
     if (!way || !app) return;
     if (answer.acct) acct = answer.acct;
-    if (answer.remind) heard(answer.remind);
-    else if (action === "set_language") ask();   // the sentences in the other language
+    if (action === "set_language") ask();   // the sentences in the other language
+    if (!answer.remind) return;
+    if (action === "remind_set") sure = turn;
+    else if (asked <= sure && now) { answer.remind = app.state.me.remind || answer.remind; return; }
+    heard(answer.remind);
   }
-  const set = (body) => app.ask("remind_set", { ...app.where(), ...body });   // the bot has to know which phone it is
+  /** One after the other. The bot has to know which phone it is. */
+  function set(body) {
+    const answer = before.then(() => app.ask("remind_set", { ...app.where(), ...body }));
+    before = answer.catch(() => {});
+    return answer;
+  }
   function heard(remind) {
     now = { ...remind, push: remind.push || (now && now.push) };   // (the light question's answer comes without the key)
     if (app.state.me) app.state.me.remind = remind;
@@ -58,12 +69,12 @@
   }
   /** Asked with the ticket alone: a light question. */
   async function ask() {
-    const mine = now && now.ticket;
+    const mine = now && now.ticket, asked = asking();
     if (!mine) return;
     try {
       const response = await fetch(`${app.api}today`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ticket: mine }) });
       const answer = response.ok ? await response.json() : {};
-      if (answer.remind && now && now.ticket === mine) heard(answer.remind);
+      if (now && now.ticket === mine) answered("today", answer, asked);
     } catch (e) { /* no internet: the next start brings it */ }
   }
   /** The phone was chosen: can it still? Notifications switched off in the phone's settings: Sophie writes again. */
@@ -145,5 +156,5 @@
       .rem-ask p[role] { color: var(--ink); }`;
     document.head.appendChild(style);
   }
-  window.DEUS_TODAY = { begin: (given) => { app = given; }, answered, exercise, rewarded, choice, chosen, clear };
+  window.DEUS_TODAY = { begin: (given) => { app = given; }, asking, answered, exercise, rewarded, choice, chosen, clear };
 })();

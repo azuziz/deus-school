@@ -106,6 +106,7 @@
   const api = (action, body) => (OFFLINE ? OFFLINE.api(action, body) : askBot(action, body));
 
   async function askBot(action, body, signal) {
+    const turn = TODAY && TODAY.asking();
     const response = await fetch(API + action, {
       method: "POST",
       headers: { "Content-Type": "text/plain" }, // a "simple" request: no CORS preflight round trip
@@ -120,7 +121,7 @@
       error.data = data;   // why the bot refused (e.g. the class schedule's {error: "busy", name, at, end})
       throw error;
     }
-    if (TODAY) TODAY.answered(action, data);
+    if (TODAY) TODAY.answered(action, data, turn);
     return data;
   }
 
