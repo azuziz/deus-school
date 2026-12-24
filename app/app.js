@@ -6113,7 +6113,8 @@
 
   if (OFFLINE) {
     OFFLINE.begin({
-      state, api: API, ask: askBot, session: () => session, outbox: { read: outboxRead, write: outboxWrite }, newRid, shuffle, toast, t, esc, drawStreak,
+      state, api: API, ask: askBot, session: () => session, outbox: { read: outboxRead, write: outboxWrite }, newRid, shuffle, toast, t, esc, drawStreak, confirm: confirmThen,
+      view: () => (current() || {}).view,
       reward: (reward) => showReward(reward, null, null), fresh: newMe,
       expired: async () => { await endSession(); stack.length = 0; loginScreen(); },
       lastLesson: () => (([...(place.paths.wk || [])].reverse().find((item) => item.view === "wkLesson") || {}).params),

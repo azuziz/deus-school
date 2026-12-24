@@ -9,7 +9,8 @@
    4. A copy from yesterday, and exercises the bot doesn't have yet: how the start answer is brought up to date. Points
       and the streak are the bot's: nothing here makes them higher.
    5. Results: they wait in the outbox (app.js) and go out one after the other, oldest first, each until the bot has it.
-   6. In a calm moment the phone fetches what is needed next. */
+   6. In a calm moment the phone fetches what is needed next.
+   7. On the screen: a small «offline» at the top, dimmed tiles for what needs internet, a part of the settings. */
 (() => {
   "use strict";
 
@@ -701,17 +702,18 @@
     // the grammar topics looked at last, with a round of tasks for each
     const topics = (await store.copies.all()).filter((row) => /^grammar_(topic|round)\|/.test(row.key)).sort((a, b) => b.at - a.at).map((row) => row.key.split("|")[1]);
     for (const id of [...new Set(topics)].slice(0, 3)) out.push(["grammar_topic", { id }], ["grammar_round", { id }]);
+    out.push(["redemittel", {}]);
     if (me.lid && me.lid.open) out.push(["lid_state", {}]);
     return out;
   }
 
   const AHEAD = { ahead: true };   // says to the bot: for later, nobody is practising
-  let fetching = null;
+  let fetching = null, emptied = false;
   /** Fetch it, one by one, never while somebody is tapping; `wanted`: this list instead, at once (the settings). */
   function ahead(wanted, told) {
     fetching = (fetching || Promise.resolve()).then(async () => {
       const line = navigator.connection || {};
-      if (!wanted && (line.saveData || /2g/.test(line.effectiveType || ""))) return 0;
+      if (!wanted && (emptied || line.saveData || /2g/.test(line.effectiveType || ""))) return 0;
       const all = wanted || await wishes();
       let done = 0;
       for (const [action, body] of all) {
@@ -787,6 +789,105 @@
     };
   }
 
+  // ------------------------------------------------------------------ 7. on the screen
+  const view = document.getElementById("view");
+  const STYLE = `
+    .off-pill { flex: none; padding: 5px 11px; border: 0; border-radius: 999px; background: var(--bg-alt); color: var(--muted); font: inherit; font-weight: 800; font-size: 14px; }
+    .off-note { position: fixed; z-index: 55; left: 16px; right: 16px; max-width: 420px; margin: 0 auto; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); font: inherit; line-height: 1.4; text-align: left; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+    .off-note b, .off-note span { display: block; }
+    .off-note span { margin-top: 6px; color: var(--muted); }
+    .off-need > *:not(small):not(.row-text), .off-need .row-text > b { opacity: .45; }
+    .off-wait { margin: -6px 4px 16px; color: var(--muted); font-size: 14px; line-height: 1.4; }`;
+  // what only works with the bot; the phrases too, until they are on the phone
+  const NEEDS = ["wb", "vocab", "spr", "sophie", "club", "kaskade", "final", "place"];
+  let pill = null, phrases = false;
+  function decorate() {
+    if (!app || !pill) return;
+    const { t, esc } = app, inside = Boolean(app.state.me) && !document.body.classList.contains("login-open");
+    pill.hidden = !net.off || !inside;
+    pill.textContent = t("off_pill");
+    if (pill.hidden) unsay();
+    if (!inside) return;
+    for (const node of view.querySelectorAll(".tile[data-act], .row[data-act]")) {
+      const need = net.off && (NEEDS.includes(node.dataset.act) || (node.dataset.act === "rm" && !phrases)), small = node.querySelector("small");
+      if (need === node.classList.contains("off-need")) continue;
+      node.classList.toggle("off-need", need);
+      if (small && need) { small.dataset.off = small.textContent; small.textContent = t("off_need"); }
+      else if (small) small.textContent = small.dataset.off;
+    }
+    // today's goal is reached on this phone, the bot doesn't know it yet
+    const goal = app.view() === "home" && view.querySelector(".goal"), line = view.querySelector(".off-wait");
+    const items = goal ? waiting().filter((item) => net.off || now() - item.body.at > 15) : [];
+    if (line && !items.length) line.remove();
+    else if (items.length) {
+      const said = esc(t("off_wait", { n: items.length }));
+      if (line) line.innerHTML = said; else goal.insertAdjacentHTML("afterend", `<p class="off-wait">${said}</p>`);
+    }
+    if (app.view() === "settings" && !view.querySelector(".off-set")) settings();
+  }
+  const unsay = () => { const note = document.querySelector(".off-note"); if (note) note.remove(); };
+  function explain() {
+    if (document.querySelector(".off-note")) { unsay(); return; }
+    const note = document.createElement("button");
+    note.type = "button";
+    note.className = "off-note";
+    note.style.top = `${Math.round(document.getElementById("bar").getBoundingClientRect().bottom + 8)}px`;
+    note.innerHTML = `<b>${app.esc(app.t("off_note_1"))}</b><span>${app.esc(app.t("off_note_2"))}</span>`;
+    note.addEventListener("click", unsay);
+    document.body.appendChild(note);
+  }
+
+  /** «For practising without internet» in the settings: what is on the phone, how much room it takes, two buttons. */
+  async function settings() {
+    const { t, esc } = app, before = view.querySelector('[data-act="fb"]'), me = app.state.me, path = me.student && me.progress.path;
+    if (!before) return;
+    const box = document.createElement("div"), list = before.closest(".list");
+    box.className = "off-set";
+    list.parentNode.insertBefore(box, list.previousElementSibling || list);
+    const rows = (await store.copies.all()).filter((row) => row.owner === owner());
+    const count = (name) => new Set(rows.filter((row) => row.key.startsWith(`${name}|`)).map((row) => row.key.split("|").slice(1, name === "wk_lesson" ? 3 : 2).join())).size;
+    const have = [];
+    if (count("wk_lesson")) have.push(t("off_h_lessons", { n: count("wk_lesson") }));
+    if (rows.some((row) => row.key === "content")) have.push(t("off_h_verbs"));
+    if (count("grammar_topic")) have.push(t("off_h_grammar", { n: count("grammar_topic") }));
+    if (rows.some((row) => row.key === "lid_state")) have.push("Leben in Deutschland");
+    let bytes = rows.reduce((sum, row) => sum + 2 * row.text.length, 0);
+    try { bytes = Math.max(bytes, (await within(navigator.storage.estimate(), 1000, {})).usage || 0); } catch (e) { /* an older phone doesn't say it */ }
+    const size = t("off_size", { mb: (Math.max(1, Math.round(bytes / 104857.6)) / 10).toLocaleString(app.state.lang) });
+    const button = (what, icon, name, sub) => `<button class="row" type="button" data-off="${what}"><span class="row-text"><b>${icon} ${esc(name)}</b><small>${esc(sub)}</small></span></button>`;
+    box.innerHTML = `<h3 class="section">${esc(t("off_set_h"))}</h3>
+      <p class="fine">${esc(have.length ? `${t("off_have", { list: have.join(", ") })} · ${size}` : t("off_none"))}</p>
+      <div class="list">
+        ${path ? button("load", "⬇️", t("off_dl"), t("off_dl_sub", { level: path.label })) : ""}
+        ${have.length ? button("drop", "🗑", t("off_del"), t("off_del_sub")) : ""}
+      </div>`;
+  }
+  async function pressed(node) {
+    const { t } = app, again = () => { const box = view.querySelector(".off-set"); if (box) { box.remove(); decorate(); } };
+    if (node.dataset.off === "drop") {
+      app.confirm(t("off_del_q"), async () => { emptied = true; await store.copies.clear(); app.toast(t("off_del_done")); again(); });
+      return;
+    }
+    const path = app.state.me.progress.path, level = app.state.me.wortkiste.levels.find((item) => item.id === path.id), small = node.querySelector("small");
+    node.disabled = true;
+    const told = (i, n) => { small.textContent = t("off_dl_run", { i, n }); };
+    told(0, level.lessons.length);
+    const done = await ahead(level.lessons.map((lesson) => ["wk_lesson", { level: level.id, lesson: lesson.n }]), told);
+    app.toast(done === level.lessons.length ? t("off_dl_done", { level: level.label }) : t("off_dl_part"));
+    again();
+  }
+  function screens() {
+    document.head.appendChild(Object.assign(document.createElement("style"), { textContent: STYLE }));
+    pill = Object.assign(document.createElement("button"), { type: "button", className: "off-pill", hidden: true });
+    const streak = document.getElementById("streak");
+    streak.parentNode.insertBefore(pill, streak);
+    pill.addEventListener("click", explain);
+    view.addEventListener("click", (event) => { unsay(); const node = event.target.closest("[data-off]"); if (node && node.tagName === "BUTTON" && !node.disabled) quiet(pressed(node)); });
+    new MutationObserver(decorate).observe(view, { childList: true });
+    listeners.push(() => { quiet(store.copies.names().then((names) => { phrases = names.includes("redemittel"); decorate(); })); });
+    decorate();
+  }
+
   window.DEUS_OFFLINE = {
     files, checkVerb, dress,
     /** app.js, when it has been read to its end: {state, ask(action, body, signal), api, session(), outbox, ...}. */
@@ -797,6 +898,7 @@
       window.addEventListener("online", () => { if (net.off || waiting().length) { tries = 0; quiet(attempt()); } });
       window.addEventListener("offline", () => connection(false));
       document.addEventListener("visibilitychange", comeBack);
+      screens();
     },
     early,
     /** The screen is drawn from the phone's copy: now the bot's own answer. */
@@ -835,6 +937,7 @@
     started() {
       placed = placed || quiet(putInPlace());   // no worker here: the app works as without one
       if (net.off || waiting().length) again();
+      changed();
       quiet(wait(5000).then(() => ahead()).then(sweep));
       return placed;
     },
