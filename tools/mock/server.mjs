@@ -208,7 +208,7 @@ const EAR = `<script>(() => {
     return answer;
   };
   // the evening reminder: may we (the phone's own question), is there an address already, and a new one from the push service
-  const timed = (owner, what, name) => {
+  const timed = (owner, what, name, no) => {
     const real = owner && owner[what];
     if (!real) { tell(name + ": this phone can't"); return; }
     owner[what] = function (...given) {
@@ -216,13 +216,16 @@ const EAR = `<script>(() => {
       const word = (value) => (value && value.endpoint ? "an address at " + new URL(value.endpoint).host : value === null ? "none" : String(value));
       tell(name + " asked" + (navigator.userActivation ? ", a tap: " + navigator.userActivation.isActive : ""));
       const answer = real.apply(this, given);
-      Promise.resolve(answer).then((value) => tell(name + ": " + word(value) + after()), (error) => tell(name + " refused: " + error + after()));
+      Promise.resolve(answer).then((value) => tell(name + ": " + word(value) + after()), (error) => { tell(name + " refused: " + error + after()); if (no) no(this); });
       return answer;
     };
   };
   timed(window.Notification, "requestPermission", "permission");
   timed(window.PushManager && PushManager.prototype, "getSubscription", "kept address");
-  timed(window.PushManager && PushManager.prototype, "subscribe", "new address");
+  timed(window.PushManager && PushManager.prototype, "subscribe", "new address", (manager) => {   // and what does the phone think of the permission then?
+    const about = (state) => tell("permission then: " + Notification.permission + ", for the push: " + state);
+    manager.permissionState({ userVisibleOnly: true }).then(about, about);
+  });
   // how it looks to the student: the choice in the settings, the question under a result, and the short message at the bottom
   let reminder = "settings: closed, question: none", toast = null;
   setInterval(() => {
