@@ -89,7 +89,7 @@
    *    plan(data)   how things stand: the next days, and whether today is done
    *    clear()      nobody is logged in here any more
    *    subscribe(key, anew)   only an iPhone: {sub: what the bot needs for a push, made: it is a new one}; null when Apple gives no
-   *                           address: it said no, or nothing for APPLE ms. Without the app's worker it rejects. */
+   *                           address: it said no, or nothing for APPLE seconds. Without the app's worker it rejects. */
   const remind = (() => {
     const native = nativeApp && window.Capacitor;
     if (native && ((native.Plugins && native.Plugins.DeusToday) || (native.PluginHeaders || []).some((plugin) => plugin.name === "DeusToday"))) {
@@ -111,7 +111,7 @@
     }
     if (!(iphone && standalone && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return null;
     const home = new URL("./", location.href), kept = `deus-files|${home.pathname}|today`;   // sw.js reads it (TODAY)
-    const APPLE = 15000;   // its push service may stay silent for good, and somebody is looking at the button they have tapped
+    const APPLE = 15;   // seconds: its push service may stay silent for good, and somebody is looking at the button they have tapped
     const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((resolve, reject) => { setTimeout(() => reject(new Error("no worker")), 8000); })]);
     const close = async (registration) => { for (const shown of await registration.getNotifications({ tag: "deus-today" })) shown.close(); };
     const bytes = (word) => Uint8Array.from(atob(word.replace(/-/g, "+").replace(/_/g, "/")), (letter) => letter.charCodeAt(0));
@@ -121,7 +121,10 @@
       fine: async () => Notification.permission === "granted",
       async subscribe(key, anew) {
         let over = false;   // from then on nothing new is begun. An address that comes all the same lies there unused, the next «yes» finds it
-        const end = new Promise((resolve) => { setTimeout(() => { over = true; resolve(null); }, APPLE); });
+        const end = new Promise((resolve) => {   // counted second by second: a page that was put away sleeps, and Apple's answer must not lose against that time
+          let left = APPLE;
+          const clock = setInterval(() => { left -= 1; if (left > 0) return; clearInterval(clock); over = true; resolve(null); }, 1000);
+        });
         const { pushManager } = await worker();
         const address = async () => {
           let sub = await pushManager.getSubscription();
