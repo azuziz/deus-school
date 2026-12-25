@@ -118,6 +118,18 @@ const button = (nodes, ...ids) => nodes.find((node) => ids.some((id) => node.id.
 /** The colour at the left edge, where every screen of the app shows its background, picture after picture. */
 const edge = (frame) => frame.at(5, frame.height * 0.62);
 const isLight = ([r, g, b]) => Math.min(r, g, b) > 200, isDark = ([r, g, b]) => Math.max(r, g, b) < 50;
+/** The page on the glass, not only in the browser: right after a start the emulator needs a second or two to paint it. */
+async function onTheGlass() {
+  const began = Date.now();
+  await until("the page to be seen on the screen", async () => {
+    const frame = await phone.pixels(), ground = edge(frame).join();
+    let other = 0;
+    for (let x = 1; x < 12; x++) for (let y = 4; y < 17; y++) if (frame.at(Math.round((frame.width * x) / 12), Math.round((frame.height * y) / 20)).join() !== ground) other += 1;
+    return other > 6;
+  }, { timeout: 6000, every: 200 });
+  await sleep(300);
+  return ((Date.now() - began) / 1000).toFixed(1);
+}
 /** A cold start on film: from the first picture of the app on, no flash of the other light. */
 async function coldStart(label, dark) {
   await phone.kill();
@@ -998,8 +1010,7 @@ step("remind", "The evening reminder: Android asks only after the tap; with the 
   await sleep(1200);
   const line = await until("the reminder in the list", async () => (await phone.ui()).find((node) => node.text.startsWith(text.slice(0, 16))), { timeout: 15000 });
   await phone.tap(line.x, line.y);
-  const search = await atWortkiste();
-  await sleep(500);
+  const search = await atWortkiste(), painted = await onTheGlass();
   await phone.shot("53-reminder-tapped");
   check(/open=wk/.test(search) && /src=nudge/.test(search), `the app opened with «${search}»`);
   check(!(await phone.notes()).length, "the reminder is still there after the tap");
@@ -1007,10 +1018,10 @@ step("remind", "The evening reminder: Android asks only after the tap; with the 
   await phone.ring();
   await sleep(1500);
   check(!(await phone.notes()).length, "a second reminder on the same day");
-  return `«${note.text}» ${late} s after its time, in the channel «${note.channel}»; one question to the bot; no second one that day`;
+  return `«${note.text}» ${late} s after its time, in the channel «${note.channel}»; one question to the bot; after the tap the exercise is on the screen (${painted} s to paint it); no second one that day`;
 });
 
-step("remind-done", "No reminder after an exercise, whatever the bot says; set again after a restart; nothing left after the log-out", async () => {
+step("remind-done", "No reminder while the app is open or after an exercise, whatever the bot says; set again after a restart; nothing left after the log-out", async () => {
   await mayShow();
   bot.language = SPOKEN;
   bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: [] };
@@ -1019,9 +1030,13 @@ step("remind-done", "No reminder after an exercise, whatever the bot says; set a
   bot.remind.plan = list(seconds() + 45);
   await atHome();
   await alarms("the next reminder's alarms", REMIND);
-  await phone.close();
   await until("its time", () => seconds() > bot.remind.plan[0].at, { timeout: 60000 });
   await phone.ring();                                      // (Android may take a minute longer; the first step waits for it)
+  await sleep(2500);
+  check(!(await phone.notes()).length, "a reminder popped up while the app is open");
+  await alarms("the alarms for a quarter of an hour later", REMIND);
+  await phone.close();
+  await phone.ring();                                      // that quarter of an hour is over, and the app is closed
   await shown();                                           // so the way works; and now an exercise
   await openAgain();
   check((await phone.notes()).length === 1, "it went away although nothing was done yet");
@@ -1045,7 +1060,7 @@ step("remind-done", "No reminder after an exercise, whatever the bot says; set a
   await phone.ring();
   await sleep(1500);
   check(!(await phone.notes()).length && bot.todays.length === before, "after the log-out the phone still asks or reminds");
-  return "shown, gone with the exercise, silent the rest of the day; back after the restart; after the log-out no alarm and no question";
+  return "not while the app is open, later yes; gone with the exercise, silent the rest of the day; back after the restart; after the log-out no alarm and no question";
 });
 
 part = "asleep";
@@ -1199,7 +1214,7 @@ step("widget", "Today's fire on the home screen: from the settings, in every sta
   await phone.tap(spot.x, spot.y);
   const search = await atWortkiste();
   check(/src=widget/.test(search), `the app opened with «${search}»`);
-  await sleep(500);
+  await onTheGlass();
   await phone.shot("60-widget-tapped");
   // and while the app is open somewhere else
   await atHome({ fresh: false });

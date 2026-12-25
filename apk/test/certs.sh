@@ -91,9 +91,10 @@ import java.io.FileOutputStream;
 import org.json.JSONObject;
 
 public class TodaySheet extends Activity {
-    /** What the app says, the small one's size and the wide one's (dp). The last ones: the smallest a launcher makes, and a long streak. */
+    /** What the app says, the small one's size and the wide one's (dp). The last ones: a long streak, and the smallest a launcher makes,
+     *  where the words are only there as long as each of them has room. */
     private static final Object[][] ROWS = {
-        { "done", 9, 150, 150, 320 }, { "yet", 9, 150, 150, 320 }, { "over", 0, 150, 150, 320 }, { "out", 0, 150, 150, 320 }, { "done", 365, 150, 150, 320 }, { "yet", 128, 110, 110, 250 },
+        { "done", 9, 150, 150, 320 }, { "yet", 9, 150, 150, 320 }, { "over", 0, 150, 150, 320 }, { "out", 0, 150, 150, 320 }, { "done", 365, 150, 150, 320 }, { "yet", 128, 110, 110, 250 }, { "yet", 12, 110, 110, 230 },
     };
 
     @Override
@@ -142,7 +143,7 @@ public class TodaySheet extends Activity {
         today.lang = lang;
         for (boolean wide : new boolean[] { false, true }) {
             FrameLayout place = new FrameLayout(this);
-            place.addView(TodayWidget.picture(light, today, wide, (int) row[3], now).apply(light, place));
+            place.addView(TodayWidget.picture(light, today, (int) row[wide ? 4 : 2], (int) row[3], now).apply(light, place));
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(px((int) row[wide ? 4 : 2]), px((int) row[3]));
             size.setMargins(px(6), px(6), px(6), px(6));
             both.addView(place, size);

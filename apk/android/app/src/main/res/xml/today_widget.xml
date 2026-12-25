@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Today's fire on the home screen (TodayWidget): two by two fields, or wider with words. Android never wakes it by itself
-     (updatePeriodMillis 0): TodayReminder knows when there is something new. -->
+     (updatePeriodMillis 0): TodayReminder knows when there is something new. minResizeHeight: without it Android 14 makes it
+     three fields high, although it can only be pulled wider. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/today_about"
     android:initialLayout="@layout/today_start"
     android:minWidth="110dp"
     android:minHeight="110dp"
     android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
     android:previewImage="@drawable/today_preview"
     android:previewLayout="@layout/today_small"
     android:resizeMode="horizontal"
