@@ -10,6 +10,7 @@ import XCTest
 final class Paste: Behind {
 
     private var place = CGRect.zero   // where «Paste the code» is
+    private var heading = CGRect.zero   // and the heading over it: a finger there hits nothing
     private var dead = 0
 
     /// The code screen, with a word on the clipboard that is no code. The login runs out for it, so the app asks for the code again.
@@ -29,6 +30,13 @@ final class Paste: Behind {
         return true
     }
 
+    /// Where the button is now: with the first try the keyboard closes, and everything moves down. Only while the page lives.
+    private func find() {
+        let one = thing(text("ip_paste"), in: icon, .button), over = thing(text("login_code_h"), in: icon)
+        if one.exists { place = one.frame }
+        if over.exists { heading = over.frame }
+    }
+
     /// Does the page still hear a finger? Left of the button there is nothing that could happen.
     private func lives() -> Bool {
         let from = Date()
@@ -40,6 +48,7 @@ final class Paste: Behind {
     /// lives. `meanwhile`: the bubble is there, and somebody does something else than tapping on it.
     @discardableResult
     private func attempt(_ name: String, after seconds: Double, pictures: Bool, meanwhile: (() -> Void)? = nil) -> Bool {
+        find()
         mark(name)
         let from = Date()
         var how = ""
@@ -55,14 +64,19 @@ final class Paste: Behind {
         }
         let answer = hear(["clipboard: ", "clipboard refused"], since: from, 12)
         pause(0.5)
+        let alive = lives()   // (a finger on the page is also a no, if iOS still asks)
+        pause(0.5)
         let lines = heard(since: from)
         let asked = lines.contains(where: { (line: Line) -> Bool in line.text.contains("clipboard asked") })
         let still = lines.last(where: { (line: Line) -> Bool in line.text.contains("stood still") })
-        let says = now("log-in says"), alive = lives()
+        let late = lines.first(where: { (line: Line) -> Bool in line.text.contains("clipboard: ") || line.text.contains("clipboard refused") })
+        let says = now("log-in says")
         var told = "\(name): \(how). "
         if let answer {
             let took = String(format: "%.1f s", answer.at.timeIntervalSince(from))
             told += "The clipboard answered \(took) after the first tap: \(answer.text)"
+        } else if let late {
+            told += "The clipboard answered only when a finger came on the page: \(late.text)"
         } else {
             told += asked ? "THE CLIPBOARD NEVER ANSWERED" : "the page never asked for the clipboard"
         }
@@ -97,12 +111,12 @@ final class Paste: Behind {
     func test3_NextToTheBubble() {
         guard codeScreen("paste-3") else { return }
         for number in 1...2 {
-            attempt("paste-3-\(number)", after: 2, pictures: true) { self.finger(self.place.midX, self.place.minY - 190) }
+            attempt("paste-3-\(number)", after: 2, pictures: true) { self.finger(self.heading.midX, self.heading.midY) }
         }
     }
 
-    /// The app is put away while iOS asks, and opened again by its icon: after three seconds, then after twenty. And the way with the
-    /// keyboard, on the same page.
+    /// The app is put away while iOS asks, and opened again by its icon: after three seconds, and then «Paste» on the bubble that is still
+    /// there; after twenty, and then a finger next to it. And the way with the keyboard, on the same page.
     func test4_PutAwayWhileIOSAsks() {
         guard codeScreen("paste-4") else { return }
         for number in 1...2 {
@@ -112,6 +126,8 @@ final class Paste: Behind {
                 _ = self.tapThePicture()
                 self.pause(2.5)
                 self.shot("paste-4-\(number)-back", after: 0)
+                let asks = self.bubble(over: self.place)
+                if number == 1 { self.finger(asks.midX, asks.midY) }
             }
         }
         typeTheCode("paste-4-typed")
