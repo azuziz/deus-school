@@ -1,0 +1,702 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.5-arm64.xctestrun -destination id=62D1E7DB-6388-4605-A16D-8810BF128B4F -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.VfaCGUDsJY/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/HomeScreen/test1_FromSafariToTheIconAndBackAgain"
+
+2026-12-24 21:36:45.721 xcodebuild[7160:25977] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 21:36:45.755 xcodebuild[7160:25977] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:62D1E7DB-6388-4605-A16D-8810BF128B4F, OS:26.5, name:DEUS large }
+{ platform:iOS Simulator, arch:x86_64, id:62D1E7DB-6388-4605-A16D-8810BF128B4F, OS:26.5, name:DEUS large }
+2026-12-24 21:36:53.989 xcodebuild[7160:25977] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 21:37:18.439659+0000 Shots-Runner[8018:28359] [Default] Running tests...
+objc[8018]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1083b4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108848398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 21:37:25.760.
+Test Suite 'Shots.xctest' started at 2026-12-24 21:37:25.762.
+Test Suite 'HomeScreen' started at 2026-12-24 21:37:25.762.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-24 21:37:25.767
+    t =     1.07s Set Up
+    t =     1.77s Open com.apple.mobilesafari
+    t =     1.77s     Launch com.apple.mobilesafari
+    t =     3.01s         Setting up automation session
+    t =     4.47s         Wait for com.apple.mobilesafari to idle
+    t =    10.39s Opening default application for URL https://deus-school.com/app/
+    t =    10.89s     Wait for com.apple.mobilesafari to idle
+    t =    11.46s Checking existence of `Any (First Match)`
+    t =    11.79s Checking existence of `Any (First Match)`
+    t =    11.88s Checking existence of `Any (First Match)`
+    t =    12.13s Checking existence of `Any (First Match)`
+    t =    12.34s Checking existence of `Any (First Match)`
+    t =    13.07s Checking existence of `Any (First Match)`
+    t =    13.15s Checking existence of `Any (First Match)`
+    t =    13.22s Checking existence of `Any (First Match)`
+    t =    13.32s Checking existence of `Any (First Match)`
+    t =    13.38s Checking existence of `Any (First Match)`
+    t =    13.97s Checking existence of `Any (First Match)`
+    t =    14.16s Checking existence of `Any (First Match)`
+    t =    14.28s Checking existence of `Any (First Match)`
+    t =    14.40s Checking existence of `Any (First Match)`
+    t =    14.50s Checking existence of `Any (First Match)`
+    t =    15.08s Checking existence of `Any (First Match)`
+    t =    15.17s Checking existence of `Any (First Match)`
+    t =    15.22s Checking existence of `Any (First Match)`
+    t =    15.28s Checking existence of `Any (First Match)`
+    t =    15.36s Checking existence of `Any (First Match)`
+    t =    15.99s Checking existence of `Any (First Match)`
+    t =    16.11s Checking existence of `Any (First Match)`
+    t =    16.29s Checking existence of `Any (First Match)`
+    t =    16.40s Checking existence of `Any (First Match)`
+    t =    16.47s Checking existence of `Any (First Match)`
+    t =    17.08s Checking existence of `Any (First Match)`
+    t =    17.13s Checking existence of `Any (First Match)`
+    t =    17.20s Checking existence of `Any (First Match)`
+    t =    17.31s Checking existence of `Any (First Match)`
+    t =    17.36s Checking existence of `Any (First Match)`
+    t =    17.97s Checking existence of `Any (First Match)`
+    t =    18.06s Checking existence of `Any (First Match)`
+    t =    18.15s Checking existence of `Any (First Match)`
+    t =    18.25s Checking existence of `Any (First Match)`
+    t =    18.36s Checking existence of `Any (First Match)`
+    t =    19.05s Checking existence of `Any (First Match)`
+    t =    19.19s Checking existence of `Any (First Match)`
+    t =    19.31s Checking existence of `Any (First Match)`
+    t =    19.40s Checking existence of `Any (First Match)`
+    t =    19.46s Checking existence of `Any (First Match)`
+    t =    20.05s Checking existence of `Any (First Match)`
+    t =    20.14s Checking existence of `Any (First Match)`
+    t =    20.26s Checking existence of `Any (First Match)`
+    t =    20.36s Checking existence of `Any (First Match)`
+    t =    20.44s Checking existence of `Any (First Match)`
+    t =    21.05s Checking existence of `Any (First Match)`
+    t =    21.66s Checking existence of `Any (First Match)`
+    t =    22.62s Checking existence of `Any (First Match)`
+    t =    22.72s Checking existence of `Any (First Match)`
+    t =    22.83s Checking existence of `Any (First Match)`
+    t =    23.41s Checking existence of `Any (First Match)`
+    t =    23.52s Checking existence of `Any (First Match)`
+    t =    23.60s Checking existence of `Any (First Match)`
+    t =    23.68s Checking existence of `Any (First Match)`
+    t =    23.72s Checking existence of `Any (First Match)`
+    t =    24.29s Checking existence of `Any (First Match)`
+    t =    24.35s Checking existence of `Any (First Match)`
+    t =    24.39s Checking existence of `Any (First Match)`
+    t =    24.43s Checking existence of `Any (First Match)`
+    t =    24.48s Checking existence of `Any (First Match)`
+    t =    25.05s Checking existence of `Any (First Match)`
+    t =    25.10s Checking existence of `Any (First Match)`
+    t =    25.16s Checking existence of `Any (First Match)`
+    t =    25.19s Checking existence of `Any (First Match)`
+    t =    25.25s Checking existence of `Any (First Match)`
+    t =    25.79s Checking existence of `Any (First Match)`
+    t =    25.96s Checking existence of `Any (First Match)`
+    t =    26.04s Checking existence of `Any (First Match)`
+    t =    26.07s Checking existence of `Any (First Match)`
+    t =    26.11s Checking existence of `Any (First Match)`
+    t =    26.67s Checking existence of `Any (First Match)`
+    t =    31.13s Checking existence of `Alert (First Match)`
+    t =    35.87s Checking existence of `Alert (First Match)`
+    t =    36.38s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    37.47s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    37.50s         Checking existence of `"xmark.circle.fill" Button`
+    t =    38.48s Find the "xmark.circle.fill" Button
+    t =    39.38s Tap "xmark.circle.fill" Button
+    t =    39.38s     Wait for com.apple.mobilesafari to idle
+    t =    39.46s     Find the "xmark.circle.fill" Button
+    t =    39.54s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =    39.82s     Synthesize event
+    t =    42.38s     Wait for com.apple.mobilesafari to idle
+NOTE first screen in Safari: ip_h
+    t =    45.13s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =    48.46s Requesting snapshot of accessibility hierarchy for app with pid 8348
+NOTE no answer from https://deus-school.com:8444/look?dark: 0 too slow
+    t =    79.43s Checking existence of `Button (First Match)`
+    t =    79.66s Waiting 5.0s for Button (First Match) to exist
+    t =    80.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    80.70s         Checking existence of `Button (First Match)`
+    t =    80.74s Find the Button (First Match)
+    t =    80.85s Tap "MoreMenuButton" Button
+    t =    80.85s     Wait for com.apple.mobilesafari to idle
+    t =    80.85s     Find the "MoreMenuButton" Button
+    t =    80.89s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    81.01s     Synthesize event
+    t =    81.37s     Wait for com.apple.mobilesafari to idle
+    t =    84.73s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =    85.50s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =    85.58s Waiting 6.0s for Button (First Match) to exist
+    t =    86.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    86.62s         Checking existence of `Button (First Match)`
+    t =    86.67s Find the Button (First Match)
+NOTE Safari's own name for it: «Share»
+    t =    86.73s Find the "ShareButton" Button
+    t =    86.81s Tap "ShareButton" Button
+    t =    86.81s     Wait for com.apple.mobilesafari to idle
+    t =    86.82s     Find the "ShareButton" Button
+    t =    86.91s     Check for interrupting elements affecting "ShareButton" Button
+    t =    87.03s     Synthesize event
+    t =    87.38s     Wait for com.apple.mobilesafari to idle
+    t =   147.44s         App event loop idle notification not received, will attempt to continue.
+    t =   147.45s App animations complete notification not received, will attempt to continue.
+    t =   147.45s Waiting 90.0s for "actionGroupCell" Cell to exist
+    t =   148.46s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   148.46s         Checking existence of `"actionGroupCell" Cell`
+    t =   168.36s         Capturing element debug description
+    t =   168.47s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   168.47s         Checking existence of `"actionGroupCell" Cell`
+    t =   169.45s         Capturing element debug description
+    t =   169.47s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   169.47s         Checking existence of `"actionGroupCell" Cell`
+    t =   169.72s         Capturing element debug description
+    t =   170.46s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   170.46s         Checking existence of `"actionGroupCell" Cell`
+    t =   170.62s         Capturing element debug description
+    t =   171.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   171.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   171.62s         Capturing element debug description
+    t =   172.55s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   172.55s         Checking existence of `"actionGroupCell" Cell`
+    t =   172.87s         Capturing element debug description
+    t =   173.48s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   173.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   173.73s         Capturing element debug description
+    t =   174.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   174.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   174.84s         Capturing element debug description
+    t =   175.54s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   175.54s         Checking existence of `"actionGroupCell" Cell`
+    t =   175.71s         Capturing element debug description
+    t =   176.47s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   176.48s         Checking existence of `"actionGroupCell" Cell`
+    t =   176.64s         Capturing element debug description
+    t =   177.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   177.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   177.75s         Capturing element debug description
+    t =   178.48s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   178.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   178.75s         Capturing element debug description
+    t =   179.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   179.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   179.95s         Capturing element debug description
+    t =   180.48s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   180.48s         Checking existence of `"actionGroupCell" Cell`
+    t =   180.63s         Capturing element debug description
+    t =   181.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   181.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   181.71s         Capturing element debug description
+    t =   182.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   182.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   182.70s         Capturing element debug description
+    t =   183.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   183.55s         Checking existence of `"actionGroupCell" Cell`
+    t =   183.74s         Capturing element debug description
+    t =   184.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   184.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   184.75s         Capturing element debug description
+    t =   185.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   185.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   185.66s         Capturing element debug description
+    t =   186.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   186.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   186.82s         Capturing element debug description
+    t =   187.54s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   187.55s         Checking existence of `"actionGroupCell" Cell`
+    t =   187.89s         Capturing element debug description
+    t =   188.56s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   188.56s         Checking existence of `"actionGroupCell" Cell`
+    t =   188.92s         Capturing element debug description
+    t =   189.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   189.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   189.70s         Capturing element debug description
+    t =   190.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   190.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   190.80s         Capturing element debug description
+    t =   191.54s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   191.54s         Checking existence of `"actionGroupCell" Cell`
+    t =   191.83s         Capturing element debug description
+    t =   192.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   192.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   192.74s         Capturing element debug description
+    t =   193.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   193.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   193.68s         Capturing element debug description
+    t =   194.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   194.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   194.75s         Capturing element debug description
+    t =   195.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   195.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   195.71s         Capturing element debug description
+    t =   196.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   196.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   196.69s         Capturing element debug description
+    t =   197.55s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   197.55s         Checking existence of `"actionGroupCell" Cell`
+    t =   197.67s         Capturing element debug description
+    t =   198.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   198.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   198.66s         Capturing element debug description
+    t =   199.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   199.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   199.61s         Capturing element debug description
+    t =   200.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   200.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   200.73s         Capturing element debug description
+    t =   201.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   201.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   201.68s         Capturing element debug description
+    t =   202.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   202.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   202.67s         Capturing element debug description
+    t =   203.55s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   203.55s         Checking existence of `"actionGroupCell" Cell`
+    t =   203.74s         Capturing element debug description
+    t =   204.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   204.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   204.58s         Capturing element debug description
+    t =   205.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   205.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   205.66s         Capturing element debug description
+    t =   206.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   206.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   206.66s         Capturing element debug description
+    t =   207.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   207.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   207.67s         Capturing element debug description
+    t =   208.55s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   208.57s         Checking existence of `"actionGroupCell" Cell`
+    t =   208.79s         Capturing element debug description
+    t =   209.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   209.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   209.69s         Capturing element debug description
+    t =   210.53s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   210.54s         Checking existence of `"actionGroupCell" Cell`
+    t =   210.71s         Capturing element debug description
+    t =   211.57s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   211.57s         Checking existence of `"actionGroupCell" Cell`
+    t =   211.75s         Capturing element debug description
+    t =   212.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   212.49s         Checking existence of `"actionGroupCell" Cell`
+    t =   212.58s         Capturing element debug description
+    t =   213.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   213.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   213.65s         Capturing element debug description
+    t =   214.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   214.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   214.68s         Capturing element debug description
+    t =   215.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   215.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   215.64s         Capturing element debug description
+    t =   216.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   216.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   216.61s         Capturing element debug description
+    t =   217.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   217.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   217.66s         Capturing element debug description
+    t =   218.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   218.52s         Checking existence of `"actionGroupCell" Cell`
+    t =   218.62s         Capturing element debug description
+    t =   219.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   219.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   219.69s         Capturing element debug description
+    t =   220.51s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   220.51s         Checking existence of `"actionGroupCell" Cell`
+    t =   220.75s         Capturing element debug description
+    t =   221.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   221.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   221.57s         Capturing element debug description
+    t =   222.50s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   222.50s         Checking existence of `"actionGroupCell" Cell`
+    t =   222.66s         Capturing element debug description
+    t =   223.56s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   223.56s         Checking existence of `"actionGroupCell" Cell`
+    t =   224.31s         Capturing element debug description
+    t =   224.52s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   224.53s         Checking existence of `"actionGroupCell" Cell`
+    t =   224.64s         Capturing element debug description
+    t =   225.58s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =   225.59s         Checking existence of `"actionGroupCell" Cell`
+    t =   228.95s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   234.47s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   234.72s Checking existence of `Cell (First Match)`
+    t =   235.00s Checking existence of `StaticText (First Match)`
+    t =   235.27s Checking existence of `Button (First Match)`
+    t =   235.52s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =   236.74s Checking existence of `Cell (First Match)`
+    t =   236.98s Checking existence of `StaticText (First Match)`
+    t =   237.30s Checking existence of `Button (First Match)`
+    t =   237.65s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =   237.90s Find the StaticText (First Match)
+NOTE «Add to Home Screen» is behind the round button «View More»
+    t =   238.18s Find the "actionGroupCell" Cell
+    t =   238.41s Tap "actionGroupCell" Cell
+    t =   238.41s     Wait for com.apple.mobilesafari to idle
+    t =   238.46s     Find the "actionGroupCell" Cell
+    t =   238.74s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   239.24s     Synthesize event
+    t =   239.84s     Wait for com.apple.mobilesafari to idle
+    t =   241.96s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   247.27s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   248.82s Checking existence of `Cell (First Match)`
+    t =   249.21s Find the Cell (First Match)
+    t =   249.69s Find the "actionGroupCell" Cell
+NOTE Safari's own name for it: «Add to Home Screen»
+    t =   250.89s Find the "actionGroupCell" Cell
+    t =   251.40s Tap "actionGroupCell" Cell
+    t =   251.40s     Wait for com.apple.mobilesafari to idle
+    t =   251.50s     Find the "actionGroupCell" Cell
+    t =   251.84s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   252.17s     Synthesize event
+    t =   252.94s     Wait for com.apple.mobilesafari to idle
+    t =   255.99s Waiting 60.0s for TextField (First Match) to exist
+    t =   257.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   257.04s         Checking existence of `TextField (First Match)`
+    t =   258.28s         Capturing element debug description
+    t =   259.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   259.08s         Checking existence of `TextField (First Match)`
+    t =   262.40s Find the TextField (First Match)
+NOTE the dialog is filled in after 8 s, name: «DEUS Lernen»
+    t =   265.27s Checking existence of `Cell (Element at index 1)`
+    t =   266.08s Find the Cell (Element at index 0)
+    t =   267.31s Find the Cell (Element at index 1)
+    t =   270.47s Find the Application 'com.apple.springboard'
+    t =   274.13s Checking existence of `Cell (Element at index 1)`
+    t =   275.32s Find the Cell (Element at index 0)
+    t =   276.16s Find the Cell (Element at index 1)
+    t =   278.06s Find the Application 'com.apple.springboard'
+    t =   281.70s Checking existence of `Cell (Element at index 1)`
+    t =   282.36s Find the Cell (Element at index 0)
+    t =   287.75s Find the Cell (Element at index 1)
+    t =   289.01s Find the Application 'com.apple.springboard'
+    t =   290.87s Checking existence of `Cell (Element at index 1)`
+    t =   291.41s Find the Cell (Element at index 0)
+    t =   291.96s Find the Cell (Element at index 1)
+    t =   293.20s Find the Application 'com.apple.springboard'
+    t =   295.09s Checking existence of `Cell (Element at index 1)`
+    t =   295.74s Find the Cell (Element at index 0)
+    t =   296.30s Find the Cell (Element at index 1)
+    t =   297.37s Find the Application 'com.apple.springboard'
+    t =   299.15s Checking existence of `Cell (Element at index 1)`
+    t =   299.74s Find the Cell (Element at index 0)
+    t =   300.35s Find the Cell (Element at index 1)
+    t =   301.59s Find the Application 'com.apple.springboard'
+    t =   303.62s Checking existence of `Cell (Element at index 1)`
+    t =   304.21s Find the Cell (Element at index 0)
+    t =   304.70s Find the Cell (Element at index 1)
+    t =   305.84s Find the Application 'com.apple.springboard'
+    t =   307.75s Checking existence of `Cell (Element at index 1)`
+    t =   308.24s Find the Cell (Element at index 0)
+    t =   308.59s Find the Cell (Element at index 1)
+    t =   310.00s Find the Application 'com.apple.springboard'
+    t =   312.02s Checking existence of `Cell (Element at index 1)`
+    t =   312.84s Find the Cell (Element at index 0)
+    t =   313.45s Find the Cell (Element at index 1)
+    t =   314.50s Find the Application 'com.apple.springboard'
+    t =   316.22s Checking existence of `Cell (Element at index 1)`
+    t =   330.78s Find the Cell (Element at index 0)
+    t =   332.05s Find the Cell (Element at index 1)
+    t =   333.01s Find the Application 'com.apple.springboard'
+    t =   334.99s Checking existence of `Cell (Element at index 1)`
+    t =   335.38s Find the Cell (Element at index 0)
+    t =   336.05s Find the Cell (Element at index 1)
+    t =   337.08s Find the Application 'com.apple.springboard'
+    t =   338.91s Checking existence of `Cell (Element at index 1)`
+    t =   339.38s Find the Cell (Element at index 0)
+    t =   339.83s Find the Cell (Element at index 1)
+    t =   340.96s Find the Application 'com.apple.springboard'
+    t =   343.17s Checking existence of `Cell (Element at index 1)`
+    t =   343.54s Find the Cell (Element at index 0)
+    t =   343.84s Find the Cell (Element at index 1)
+    t =   344.83s Find the Application 'com.apple.springboard'
+    t =   346.62s Checking existence of `Cell (Element at index 1)`
+    t =   346.98s Find the Cell (Element at index 0)
+    t =   347.60s Find the Cell (Element at index 1)
+    t =   348.59s Find the Application 'com.apple.springboard'
+    t =   350.32s Checking existence of `Cell (Element at index 1)`
+    t =   350.75s Find the Cell (Element at index 0)
+    t =   351.48s Find the Cell (Element at index 1)
+    t =   352.40s Find the Application 'com.apple.springboard'
+    t =   354.28s Checking existence of `Cell (Element at index 1)`
+    t =   354.65s Find the Cell (Element at index 0)
+    t =   355.45s Find the Cell (Element at index 1)
+    t =   356.61s Find the Application 'com.apple.springboard'
+    t =   358.55s Checking existence of `Cell (Element at index 1)`
+    t =   359.03s Find the Cell (Element at index 0)
+    t =   359.50s Find the Cell (Element at index 1)
+    t =   360.49s Find the Application 'com.apple.springboard'
+    t =   362.19s Checking existence of `Cell (Element at index 1)`
+    t =   362.57s Find the Cell (Element at index 0)
+    t =   362.89s Find the Cell (Element at index 1)
+    t =   363.72s Find the Application 'com.apple.springboard'
+    t =   365.45s Checking existence of `Cell (Element at index 1)`
+    t =   365.79s Find the Cell (Element at index 0)
+    t =   366.35s Find the Cell (Element at index 1)
+    t =   367.19s Find the Application 'com.apple.springboard'
+    t =   368.90s Checking existence of `Cell (Element at index 1)`
+    t =   369.44s Find the Cell (Element at index 0)
+    t =   370.13s Find the Cell (Element at index 1)
+    t =   371.14s Find the Application 'com.apple.springboard'
+NOTE our icon never showed up in the dialog after 119 s
+    t =   374.26s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   385.95s Requesting snapshot of accessibility hierarchy for app with pid 8348
+    t =   388.00s Waiting 6.0s for Button (First Match) to exist
+    t =   389.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   389.13s         Checking existence of `Button (First Match)`
+    t =   389.78s Find the Button (First Match)
+    t =   391.05s Tap "Add" Button
+    t =   391.05s     Wait for com.apple.mobilesafari to idle
+    t =   391.22s     Find the "Add" Button
+    t =   392.03s     Check for interrupting elements affecting "Add" Button
+    t =   393.02s     Synthesize event
+    t =   413.12s     Wait for com.apple.mobilesafari to idle
+    t =   418.58s Open com.apple.mobilesafari
+    t =   418.59s     Activate com.apple.mobilesafari
+    t =   420.50s         Wait for com.apple.mobilesafari to idle
+    t =   422.77s Pressing Home button
+    t =   424.76s Waiting 10.0s for Icon (First Match) to exist
+    t =   425.82s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   425.83s         Checking existence of `Icon (First Match)`
+    t =   425.98s Find the Icon (First Match)
+NOTE icon on the Home Screen: «DEUS Lernen»
+    t =   426.05s Find the Icon (First Match)
+    t =   426.18s Find the Icon (First Match)
+    t =   426.29s Find the Icon (First Match)
+    t =   427.63s Checking existence of `Icon (First Match)`
+    t =   427.70s Find the Icon (First Match)
+    t =   428.21s Find the Application 'com.apple.springboard'
+NOTE the icon on the Home Screen is our own: false
+    t =   428.44s Pressing Home button
+    t =   430.43s Checking existence of `Icon (First Match)`
+    t =   430.53s Find the Icon (First Match)
+    t =   430.66s Swipe left Application 'com.apple.springboard'
+    t =   430.66s     Wait for com.apple.springboard to idle
+    t =   430.67s     Find the Application 'com.apple.springboard'
+    t =   431.02s     Check for interrupting elements affecting " " Application
+    t =   431.21s     Synthesize event
+    t =   431.68s     Wait for com.apple.springboard to idle
+    t =   432.96s Checking existence of `Icon (First Match)`
+    t =   433.07s Find the Icon (First Match)
+    t =   433.24s Checking existence of `Icon (First Match)`
+    t =   433.30s Find the Icon (First Match)
+    t =   433.38s Checking existence of `Icon (First Match)`
+    t =   433.45s Find the Icon (First Match)
+    t =   433.54s Tap "DEUS Lernen" Icon
+    t =   433.54s     Wait for com.apple.springboard to idle
+    t =   433.54s     Find the "DEUS Lernen" Icon
+    t =   433.59s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   433.66s     Synthesize event
+    t =   434.56s     Wait for com.apple.springboard to idle
+    t =   435.78s Waiting 40.0s for Any (First Match) to exist
+    t =   436.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   436.86s         Checking existence of `Any (First Match)`
+    t =   438.47s         Capturing element debug description
+    t =   438.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   438.85s         Checking existence of `Any (First Match)`
+    t =   438.94s         Capturing element debug description
+    t =   439.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   439.87s         Checking existence of `Any (First Match)`
+    t =   440.06s         Capturing element debug description
+    t =   440.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   440.84s         Checking existence of `Any (First Match)`
+    t =   440.89s         Capturing element debug description
+    t =   441.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   441.84s         Checking existence of `Any (First Match)`
+    t =   441.88s         Capturing element debug description
+    t =   442.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   442.82s         Checking existence of `Any (First Match)`
+    t =   442.87s         Capturing element debug description
+    t =   443.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   443.83s         Checking existence of `Any (First Match)`
+    t =   445.57s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   445.78s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   445.81s Waiting 20.0s for Any (First Match) to exist
+    t =   446.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   446.83s         Checking existence of `Any (First Match)`
+    t =   446.87s Find the Any (First Match)
+    t =   446.97s Tap "Log in with Telegram" Button
+    t =   446.97s     Wait for com.apple.webapp to idle
+    t =   446.97s     Find the "Log in with Telegram" Button
+    t =   447.03s     Check for interrupting elements affecting "Log in with Telegram" Button
+    t =   447.13s     Synthesize event
+    t =   447.49s     Wait for com.apple.webapp to idle
+NOTE after «log in with Telegram»: icon app 4, Safari 3 (4 = in front)
+    t =   451.77s Checking existence of `"SFDialogView" Other`
+    t =   452.59s Get all elements bound by index for: Descendants matching type Button
+    t =   452.69s Get all elements bound by index for: Descendants matching type StaticText
+    t =   452.76s Get all elements bound by index for: Descendants matching type TextView
+    t =   452.84s Find the StaticText (Element at index 0)
+    t =   452.92s Find the StaticText (Element at index 1)
+    t =   453.00s Find the TextView (Element at index 0)
+    t =   453.09s Find the TextView (Element at index 1)
+    t =   453.17s Find the Button (Element at index 0)
+NOTE home-12-no-telegram: OK | Safari cannot open the page because the address is invalid. [OK]
+    t =   453.25s Find the "OK" Button
+    t =   453.36s Tap "OK" Button
+    t =   453.36s     Wait for com.apple.webapp to idle
+    t =   453.36s     Find the "OK" Button
+    t =   453.45s     Check for interrupting elements affecting "OK" Button
+    t =   453.52s     Synthesize event
+    t =   453.89s     Wait for com.apple.webapp to idle
+    t =   454.91s Checking existence of `Button (First Match)`
+    t =   455.69s Find the Button (First Match)
+    t =   455.85s Tap "Done" Button
+    t =   455.85s     Wait for com.apple.webapp to idle
+    t =   455.85s     Find the "Done" Button
+    t =   456.02s     Check for interrupting elements affecting "Done" Button
+    t =   456.14s     Synthesize event
+    t =   456.54s     Wait for com.apple.webapp to idle
+    t =   457.58s Waiting 30.0s for Any (First Match) to exist
+    t =   458.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   458.64s         Checking existence of `Any (First Match)`
+    t =   460.99s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   461.46s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   461.52s Checking existence of `"SFDialogView" Other`
+    t =   461.60s Checking existence of `Alert (First Match)`
+    t =   461.64s Checking existence of `Alert (First Match)`
+    t =   462.24s Checking existence of `"SFDialogView" Other`
+    t =   462.29s Checking existence of `Alert (First Match)`
+    t =   462.32s Checking existence of `Alert (First Match)`
+    t =   468.08s Waiting 3.0s for Button (First Match) to exist
+    t =   469.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   469.13s         Checking existence of `Button (First Match)`
+    t =   469.18s Find the Button (First Match)
+    t =   469.23s Tap "Paste the code" Button
+    t =   469.24s     Wait for com.apple.webapp to idle
+    t =   469.24s     Find the "Paste the code" Button
+    t =   469.30s     Check for interrupting elements affecting "Paste the code" Button
+    t =   469.40s     Synthesize event
+    t =   469.77s     Wait for com.apple.webapp to idle
+    t =   471.24s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   476.55s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   481.66s Waiting 2.0s for Any (First Match) to exist
+    t =   482.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   482.72s         Checking existence of `Any (First Match)`
+    t =   483.98s         Capturing element debug description
+    t =   483.99s     Checking existence of `Any (First Match)`
+    t =   492.82s Find the Any (First Match)
+NOTE iOS asks before pasting: «Paste»
+    t =   497.88s Find the "Paste" MenuItem
+    t =   502.99s Tap "Paste" MenuItem
+    t =   502.99s     Wait for com.apple.webapp to idle
+    t =   503.00s     Find the "Paste" MenuItem
+    t =   508.07s     Check for interrupting elements affecting "Paste" MenuItem
+    t =   513.19s     Synthesize event
+    t =   513.53s     Wait for com.apple.webapp to idle
+    t =   513.54s Checking existence of `Any (First Match)`
+    t =   513.78s Checking existence of `Any (First Match)`
+    t =   514.33s Checking existence of `Any (First Match)`
+    t =   514.38s Checking existence of `Any (First Match)`
+    t =   514.92s Checking existence of `Any (First Match)`
+NOTE the code was pasted
+    t =   515.07s Checking existence of `Any (First Match)`
+    t =   515.13s Waiting 30.0s for Any (First Match) to exist
+    t =   516.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   516.18s         Checking existence of `Any (First Match)`
+    t =   518.46s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   518.90s Requesting snapshot of accessibility hierarchy for app with pid 13516
+    t =   518.96s Pressing Home button
+    t =   520.94s Terminate com.apple.webapp:13516
+    t =   522.97s Pressing Home button
+    t =   525.07s Checking existence of `Icon (First Match)`
+    t =   525.13s Find the Icon (First Match)
+    t =   525.18s Swipe left Application 'com.apple.springboard'
+    t =   525.18s     Wait for com.apple.springboard to idle
+    t =   525.19s     Find the Application 'com.apple.springboard'
+    t =   525.26s     Check for interrupting elements affecting " " Application
+    t =   525.35s     Synthesize event
+    t =   525.78s     Wait for com.apple.springboard to idle
+    t =   527.06s Checking existence of `Icon (First Match)`
+    t =   527.15s Find the Icon (First Match)
+    t =   527.25s Checking existence of `Icon (First Match)`
+    t =   527.30s Find the Icon (First Match)
+    t =   527.43s Checking existence of `Icon (First Match)`
+    t =   527.53s Find the Icon (First Match)
+    t =   527.68s Tap "DEUS Lernen" Icon
+    t =   527.68s     Wait for com.apple.springboard to idle
+    t =   527.69s     Find the "DEUS Lernen" Icon
+    t =   527.80s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   527.89s     Synthesize event
+    t =   528.38s     Wait for com.apple.springboard to idle
+    t =   529.21s Waiting 40.0s for Any (First Match) to exist
+    t =   530.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   530.27s         Checking existence of `Any (First Match)`
+    t =   530.45s         Capturing element debug description
+    t =   531.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   531.22s         Checking existence of `Any (First Match)`
+    t =   531.25s         Capturing element debug description
+    t =   532.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   532.28s         Checking existence of `Any (First Match)`
+    t =   532.35s Checking existence of `Any (First Match)`
+NOTE Home Screen app closed and opened again: still logged in
+    t =   538.75s Pressing Home button
+    t =   540.80s Terminate com.apple.webapp:16415
+    t =   542.89s Pressing Home button
+    t =   545.07s Checking existence of `Icon (First Match)`
+    t =   545.11s Find the Icon (First Match)
+    t =   545.14s Swipe left Application 'com.apple.springboard'
+    t =   545.14s     Wait for com.apple.springboard to idle
+    t =   545.14s     Find the Application 'com.apple.springboard'
+    t =   545.20s     Check for interrupting elements affecting " " Application
+    t =   545.26s     Synthesize event
+    t =   545.69s     Wait for com.apple.springboard to idle
+    t =   547.00s Checking existence of `Icon (First Match)`
+    t =   547.03s Find the Icon (First Match)
+    t =   547.08s Checking existence of `Icon (First Match)`
+    t =   547.11s Find the Icon (First Match)
+    t =   547.15s Checking existence of `Icon (First Match)`
+    t =   547.19s Find the Icon (First Match)
+    t =   547.23s Tap "DEUS Lernen" Icon
+    t =   547.23s     Wait for com.apple.springboard to idle
+    t =   547.24s     Find the "DEUS Lernen" Icon
+    t =   547.27s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   547.31s     Synthesize event
+    t =   547.73s     Wait for com.apple.springboard to idle
+    t =   553.43s Pressing Home button
+    t =   555.56s Pressing Home button
+    t =   557.64s Checking existence of `Icon (First Match)`
+    t =   557.69s Find the Icon (First Match)
+    t =   557.81s Swipe left Application 'com.apple.springboard'
+    t =   557.81s     Wait for com.apple.springboard to idle
+    t =   557.82s     Find the Application 'com.apple.springboard'
+    t =   557.92s     Check for interrupting elements affecting " " Application
+    t =   558.00s     Synthesize event
+    t =   558.44s     Wait for com.apple.springboard to idle
+    t =   559.75s Checking existence of `Icon (First Match)`
+    t =   559.79s Find the Icon (First Match)
+    t =   559.85s Checking existence of `Icon (First Match)`
+    t =   559.90s Find the Icon (First Match)
+    t =   559.96s Checking existence of `Icon (First Match)`
+    t =   560.02s Find the Icon (First Match)
+    t =   560.10s Tap "DEUS Lernen" Icon
+    t =   560.10s     Wait for com.apple.springboard to idle
+    t =   560.10s     Find the "DEUS Lernen" Icon
+    t =   560.18s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   560.24s     Synthesize event
+    t =   560.90s     Wait for com.apple.springboard to idle
+    t =   565.39s Pressing Home button
+    t =   567.38s Terminate com.apple.webapp:17306
+    t =   569.39s Find the Icon (First Match)
+    t =   569.46s Find the Icon (First Match)
+    t =   569.53s Find the Icon (First Match)
+    t =   570.67s Checking existence of `Icon (First Match)`
+    t =   570.70s Find the Icon (First Match)
+    t =   570.98s Find the Application 'com.apple.springboard'
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/HomeScreen.swift:150: error: -[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain] : XCTAssertTrue failed - the icon on the Home Screen is not ours, but iOS's own letter
+    t =   571.43s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' failed (572.297 seconds).
+Test Suite 'HomeScreen' failed at 2026-12-24 21:46:58.065.
+	 Executed 1 test, with 1 failure (0 unexpected) in 572.297 (572.303) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-24 21:46:58.066.
+	 Executed 1 test, with 1 failure (0 unexpected) in 572.297 (572.305) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 21:46:58.066.
+	 Executed 1 test, with 1 failure (0 unexpected) in 572.297 (572.306) seconds
+2026-12-24 21:47:00.434 xcodebuild[7160:25977] [MT] IDETestOperationsObserverDebug: 606.417 elapsed -- Testing started completed.
+2026-12-24 21:47:00.434 xcodebuild[7160:25977] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 21:47:00.434 xcodebuild[7160:25977] [MT] IDETestOperationsObserverDebug: 606.417 sec, +606.417 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.VfaCGUDsJY/runs/Logs/Test/Test-Shots-2026.12.24_21-36-45-+0000.xcresult
+
+Failing tests:
+	HomeScreen.test1_FromSafariToTheIconAndBackAgain()
+
+** TEST EXECUTE FAILED **
+
+Testing started

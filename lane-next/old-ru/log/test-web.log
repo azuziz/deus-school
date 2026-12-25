@@ -1,0 +1,425 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=73CBAB13-95B6-4B55-A736-A5FEF9538648 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.5cMbALq3yv/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/Guide" "-only-testing:Shots/Paste" "-only-testing:Shots/SafariWalk"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:73CBAB13-95B6-4B55-A736-A5FEF9538648, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:73CBAB13-95B6-4B55-A736-A5FEF9538648, OS:18.5, name:DEUS old }
+2026-12-24 19:29:14.057057+0000 Shots-Runner[24504:71764] [Default] Running tests...
+2026-12-24 19:29:14.127670+0000 Shots-Runner[24504:72103] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 19:29:14.245765+0000 Shots-Runner[24504:72100] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 19:29:16.340.
+Test Suite 'Shots.xctest' started at 2026-12-24 19:29:16.342.
+Test Suite 'Guide' started at 2026-12-24 19:29:16.342.
+Test Case '-[Shots.Guide test1_ThreeStepsAndWhatIsBehindThem]' started.
+    t =     0.00s Start Test at 2026-12-24 19:29:16.342
+    t =     0.24s Set Up
+    t =     1.32s Open com.apple.mobilesafari
+    t =     1.32s     Launch com.apple.mobilesafari
+    t =     1.32s         Terminate com.apple.mobilesafari:9521
+    t =     5.17s         Setting up automation session
+    t =     5.59s         Wait for com.apple.mobilesafari to idle
+2026-12-24 19:29:24.213621+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:29:24.261760+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:29:24.505257+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:29:24.578827+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =     9.83s Opening default application for URL https://deus-school.com/app/
+    t =    10.14s     Wait for com.apple.mobilesafari to idle
+    t =    10.24s Checking existence of `Any (First Match)`
+    t =    10.38s Checking existence of `Any (First Match)`
+    t =    11.00s Checking existence of `Any (First Match)`
+    t =    11.14s Checking existence of `Any (First Match)`
+    t =    11.72s Checking existence of `Any (First Match)`
+    t =    11.88s Checking existence of `Any (First Match)`
+    t =    12.50s Checking existence of `Any (First Match)`
+    t =    12.64s Checking existence of `Any (First Match)`
+    t =    13.23s Checking existence of `Any (First Match)`
+    t =    13.39s Checking existence of `Any (First Match)`
+    t =    13.55s Waiting 20.0s for Any (First Match) to exist
+    t =    14.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.57s         Checking existence of `Any (First Match)`
+    t =    14.68s Find the Any (First Match)
+    t =    14.81s Tap "Показать шаги ещё раз" Button
+    t =    14.81s     Wait for com.apple.mobilesafari to idle
+    t =    14.81s     Find the "Показать шаги ещё раз" Button
+    t =    14.90s     Check for interrupting elements affecting "Показать шаги ещё раз" Button
+    t =    15.03s     Synthesize event
+    t =    15.36s     Wait for com.apple.mobilesafari to idle
+    t =    15.37s Waiting 20.0s for Any (First Match) to exist
+    t =    16.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.44s         Checking existence of `Any (First Match)`
+    t =    19.66s Checking existence of `Alert (First Match)`
+    t =    19.78s Checking existence of `Alert (First Match)`
+    t =    19.84s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    20.90s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    20.90s         Checking existence of `"xmark.circle.fill" Button`
+    t =    21.06s         Capturing element debug description
+    t =    21.90s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    21.90s         Checking existence of `"xmark.circle.fill" Button`
+    t =    22.04s         Capturing element debug description
+    t =    22.90s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    22.90s         Checking existence of `"xmark.circle.fill" Button`
+    t =    23.07s         Capturing element debug description
+    t =    23.85s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    23.85s         Checking existence of `"xmark.circle.fill" Button`
+    t =    23.96s         Capturing element debug description
+    t =    23.96s     Checking existence of `"xmark.circle.fill" Button`
+    t =    24.08s Collecting debug information to assist test failure triage
+    t =    24.08s     Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =    25.33s Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =    25.69s Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =    39.56s Find the Button (First Match)
+    t =    39.68s Tap "У меня другие кнопки" Button
+    t =    39.68s     Wait for com.apple.mobilesafari to idle
+    t =    39.69s     Find the "У меня другие кнопки" Button
+    t =    39.76s     Check for interrupting elements affecting "У меня другие кнопки" Button
+    t =    39.83s     Synthesize event
+    t =    40.16s     Wait for com.apple.mobilesafari to idle
+    t =    40.16s Waiting 20.0s for Any (First Match) to exist
+    t =    41.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.23s         Checking existence of `Any (First Match)`
+    t =    42.40s Find the Button (First Match)
+    t =    42.51s Tap "Ничего похожего" Button
+    t =    42.51s     Wait for com.apple.mobilesafari to idle
+    t =    42.51s     Find the "Ничего похожего" Button
+    t =    42.56s     Check for interrupting elements affecting "Ничего похожего" Button
+    t =    42.61s     Synthesize event
+    t =    42.91s     Wait for com.apple.mobilesafari to idle
+    t =    42.92s Waiting 20.0s for Any (First Match) to exist
+    t =    43.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.95s         Checking existence of `Any (First Match)`
+2026-12-24 19:30:00.912129+0000 Shots-Runner[24504:72100] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:00.912867+0000 Shots-Runner[24504:72100] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:00.913454+0000 Shots-Runner[24504:72100] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:00.913869+0000 Shots-Runner[24504:72100] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    45.67s Tear Down
+Test Case '-[Shots.Guide test1_ThreeStepsAndWhatIsBehindThem]' passed (45.949 seconds).
+Test Case '-[Shots.Guide test2_BackAgain]' started.
+    t =     0.00s Start Test at 2026-12-24 19:30:02.293
+    t =     0.08s Set Up
+    t =     0.27s Opening default application for URL https://deus-school.com/app/get/
+    t =     0.58s     Wait for com.apple.mobilesafari to idle
+    t =     1.94s Waiting 40.0s for Any (First Match) to exist
+    t =     3.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.04s         Checking existence of `Any (First Match)`
+    t =     3.31s         Capturing element debug description
+    t =     3.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.96s         Checking existence of `Any (First Match)`
+    t =     4.08s         Capturing element debug description
+    t =     4.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.96s         Checking existence of `Any (First Match)`
+    t =     5.30s Pressing Home button
+2026-12-24 19:30:08.580300+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:08.580557+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:08.580790+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:08.580874+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+NOTE on the Home Screen, Safari is 3 (2, 3 = behind)
+    t =     9.78s Open com.apple.mobilesafari
+    t =     9.78s     Activate com.apple.mobilesafari
+    t =    11.35s         Wait for com.apple.mobilesafari to idle
+    t =    11.37s Waiting 20.0s for Any (First Match) to exist
+    t =    12.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.42s         Checking existence of `Any (First Match)`
+    t =    14.08s Find the Button (First Match)
+    t =    14.16s Tap "Показать шаги ещё раз" Button
+    t =    14.16s     Wait for com.apple.mobilesafari to idle
+    t =    14.16s     Find the "Показать шаги ещё раз" Button
+    t =    14.22s     Check for interrupting elements affecting "Показать шаги ещё раз" Button
+    t =    14.28s     Synthesize event
+    t =    14.58s     Wait for com.apple.mobilesafari to idle
+    t =    14.58s Waiting 20.0s for Any (First Match) to exist
+    t =    15.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.64s         Checking existence of `Any (First Match)`
+    t =    15.77s Tear Down
+Test Case '-[Shots.Guide test2_BackAgain]' passed (15.783 seconds).
+Test Case '-[Shots.Guide test3_StayInTheBrowser]' started.
+    t =     0.00s Start Test at 2026-12-24 19:30:18.077
+    t =     0.05s Set Up
+    t =     0.20s Opening default application for URL https://deus-school.com/app/get/
+    t =     0.36s     Wait for com.apple.mobilesafari to idle
+    t =     0.60s Waiting 40.0s for Any (First Match) to exist
+    t =     1.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.69s         Checking existence of `Any (First Match)`
+    t =     1.80s Find the Button (First Match)
+    t =     1.90s Tap "Остаться в браузере" Button
+    t =     1.90s     Wait for com.apple.mobilesafari to idle
+    t =     1.94s     Find the "Остаться в браузере" Button
+    t =     2.03s     Check for interrupting elements affecting "Остаться в браузере" Button
+    t =     2.08s     Synthesize event
+    t =     2.39s     Wait for com.apple.mobilesafari to idle
+    t =     2.39s Waiting 20.0s for Any (First Match) to exist
+    t =     3.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.42s         Checking existence of `Any (First Match)`
+    t =     5.08s Find the Button (First Match)
+    t =     5.16s Tap "Войти через Telegram" Button
+    t =     5.16s     Wait for com.apple.mobilesafari to idle
+    t =     5.16s     Find the "Войти через Telegram" Button
+    t =     5.21s     Check for interrupting elements affecting "Войти через Telegram" Button
+    t =     5.27s     Synthesize event
+    t =     5.64s     Wait for com.apple.mobilesafari to idle
+2026-12-24 19:30:24.287616+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:24.289364+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:24.289775+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:24.290067+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    11.19s Opening default application for URL https://deus-school.com/app/
+    t =    11.38s     Wait for com.apple.mobilesafari to idle
+    t =    11.71s Waiting 30.0s for Any (First Match) to exist
+    t =    12.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.76s         Checking existence of `Any (First Match)`
+    t =    22.24s Find the Button (First Match)
+    t =    22.37s Tap "Вставить код" Button
+    t =    22.37s     Wait for com.apple.mobilesafari to idle
+    t =    22.38s     Find the "Вставить код" Button
+    t =    22.47s     Check for interrupting elements affecting "Вставить код" Button
+    t =    22.52s     Synthesize event
+    t =    22.83s     Wait for com.apple.mobilesafari to idle
+    t =    24.80s Requesting snapshot of accessibility hierarchy for app with pid 24678
+2026-12-24 19:30:46.331261+0000 Shots-Runner[24504:72296] [connection] nw_protocol_socket_set_no_wake_from_sleep [C5.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:46.331462+0000 Shots-Runner[24504:72296] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:46.331706+0000 Shots-Runner[24504:72296] [connection] nw_protocol_socket_set_no_wake_from_sleep [C5.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:30:46.331750+0000 Shots-Runner[24504:72296] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    30.47s Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =    35.59s Waiting 2.0s for Any (First Match) to exist
+    t =    36.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.60s         Checking existence of `Any (First Match)`
+    t =    36.73s Find the Any (First Match)
+NOTE Safari asks before pasting: «Вставить»
+    t =    36.84s Find the "Вставить" MenuItem
+    t =    36.97s Tap "Вставить" MenuItem
+    t =    36.97s     Wait for com.apple.mobilesafari to idle
+    t =    36.98s     Find the "Вставить" MenuItem
+    t =    37.07s     Check for interrupting elements affecting "Вставить" MenuItem
+    t =    97.22s     Synthesize event
+    t =    97.64s     Wait for com.apple.mobilesafari to idle
+    t =    98.41s Checking existence of `Any (First Match)`
+NOTE after «Paste the code»: ip_paste_none
+    t =   100.16s Find the TextField (First Match)
+    t =   100.28s Tap "Введи код из Telegram" TextField
+    t =   100.28s     Wait for com.apple.mobilesafari to idle
+    t =   100.29s     Find the "Введи код из Telegram" TextField
+    t =   100.38s     Check for interrupting elements affecting "Введи код из Telegram" TextField
+    t =   100.45s     Synthesize event
+    t =   100.79s     Wait for com.apple.mobilesafari to idle
+    t =   103.57s Find the Button (First Match)
+    t =   103.65s Tap "Назад" Button
+    t =   103.65s     Wait for com.apple.mobilesafari to idle
+    t =   103.66s     Find the "Назад" Button
+    t =   103.74s     Check for interrupting elements affecting "Назад" Button
+    t =   103.81s     Synthesize event
+    t =   104.14s     Wait for com.apple.mobilesafari to idle
+    t =   104.56s Waiting 2.0s for Button (First Match) to exist
+    t =   105.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   105.61s         Checking existence of `Button (First Match)`
+    t =   105.71s         Capturing element debug description
+    t =   106.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   106.57s         Checking existence of `Button (First Match)`
+    t =   106.65s         Capturing element debug description
+    t =   106.65s     Checking existence of `Button (First Match)`
+    t =   106.73s Collecting debug information to assist test failure triage
+    t =   106.73s     Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =   106.80s Find the Button (First Match)
+    t =   106.89s Tap "Назад" Button
+    t =   106.89s     Wait for com.apple.mobilesafari to idle
+    t =   106.90s     Find the "Назад" Button
+    t =   106.97s     Check for interrupting elements affecting "Назад" Button
+    t =   107.02s     Synthesize event
+    t =   107.42s     Wait for com.apple.mobilesafari to idle
+    t =   107.43s Waiting 20.0s for Any (First Match) to exist
+    t =   108.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.48s         Checking existence of `Any (First Match)`
+    t =   108.58s Tear Down
+Test Case '-[Shots.Guide test3_StayInTheBrowser]' passed (108.705 seconds).
+Test Suite 'Guide' passed at 2026-12-24 19:32:06.784.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 170.437 (170.442) seconds
+Test Suite 'Paste' started at 2026-12-24 19:32:06.788.
+Test Case '-[Shots.Paste test1_CodeIsThere]' started.
+    t =     0.00s Start Test at 2026-12-24 19:32:06.792
+    t =     0.12s Set Up
+    t =     0.18s Opening default application for URL https://deus-school.com/app/
+    t =     0.47s     Wait for com.apple.mobilesafari to idle
+    t =     0.56s Checking existence of `Any (First Match)`
+    t =     0.71s Checking existence of `Any (First Match)`
+    t =     0.80s Waiting 20.0s for Any (First Match) to exist
+    t =     1.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.88s         Checking existence of `Any (First Match)`
+    t =     2.00s Find the Any (First Match)
+    t =     2.13s Tap "Остаться в браузере" Button
+    t =     2.13s     Wait for com.apple.mobilesafari to idle
+    t =     2.38s     Find the "Остаться в браузере" Button
+    t =     2.46s     Check for interrupting elements affecting "Остаться в браузере" Button
+    t =     2.55s     Synthesize event
+    t =     2.85s     Wait for com.apple.mobilesafari to idle
+    t =     4.36s Checking existence of `Any (First Match)`
+    t =     4.44s Checking existence of `Any (First Match)`
+    t =     4.51s Checking existence of `Any (First Match)`
+    t =     4.60s Waiting 20.0s for Any (First Match) to exist
+    t =     5.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.67s         Checking existence of `Any (First Match)`
+    t =     5.77s Find the Any (First Match)
+    t =     5.89s Tap "Войти через Telegram" Button
+    t =     5.89s     Wait for com.apple.mobilesafari to idle
+    t =     5.90s     Find the "Войти через Telegram" Button
+    t =     6.01s     Check for interrupting elements affecting "Войти через Telegram" Button
+    t =     6.11s     Synthesize event
+    t =     6.43s     Wait for com.apple.mobilesafari to idle
+2026-12-24 19:32:14.996990+0000 Shots-Runner[24504:72100] [connection] nw_protocol_socket_set_no_wake_from_sleep [C6.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:14.997157+0000 Shots-Runner[24504:72100] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:14.997427+0000 Shots-Runner[24504:72100] [connection] nw_protocol_socket_set_no_wake_from_sleep [C6.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:14.997507+0000 Shots-Runner[24504:72100] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    11.73s Checking existence of `"SFDialogView" Other`
+    t =    12.49s Get all elements bound by index for: Descendants matching type Button
+    t =    12.68s Get all elements bound by index for: Descendants matching type StaticText
+    t =    12.79s Get all elements bound by index for: Descendants matching type TextView
+    t =    12.93s Find the StaticText (Element at index 0)
+    t =    13.05s Find the StaticText (Element at index 1)
+    t =    13.15s Find the TextView (Element at index 0)
+    t =    13.25s Find the TextView (Element at index 1)
+    t =    13.36s Find the Button (Element at index 0)
+NOTE paste-no-telegram: ОК | Safari не удается открыть страницу, так как адрес недействителен. [ОК]
+    t =    13.46s Find the "ОК" Button
+    t =    13.58s Tap "ОК" Button
+    t =    13.58s     Wait for com.apple.mobilesafari to idle
+    t =    13.59s     Find the "ОК" Button
+    t =    13.70s     Check for interrupting elements affecting "ОК" Button
+    t =    13.78s     Synthesize event
+    t =    14.09s     Wait for com.apple.mobilesafari to idle
+    t =    15.46s Opening default application for URL https://deus-school.com/app/
+    t =    15.60s     Wait for com.apple.mobilesafari to idle
+    t =    15.77s Waiting 30.0s for Any (First Match) to exist
+    t =    16.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.77s         Checking existence of `Any (First Match)`
+    t =    24.18s Find the Button (First Match)
+    t =    24.40s Tap "Вставить код" Button[0.50, 0.50]
+    t =    24.40s     Wait for com.apple.mobilesafari to idle
+    t =    24.41s     Find the "Вставить код" Button
+    t =    24.50s     Check for interrupting elements affecting "Вставить код" Button
+    t =    24.63s     Synthesize event
+    t =    24.63s         Find the "Вставить код" Button
+    t =    24.76s         Find the "Вставить код" Button
+    t =    24.88s         Find the "Вставить код" Button
+    t =    25.27s     Wait for com.apple.mobilesafari to idle
+    t =    26.85s Checking existence of `Any (First Match)`
+    t =    27.33s Find the Any (First Match)
+    t =    27.73s Find the "Вставить" MenuItem
+    t =    27.85s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (218.5, 187.0)
+    t =    27.85s     Wait for com.apple.mobilesafari to idle
+    t =    27.85s     Find the Application 'com.apple.mobilesafari'
+2026-12-24 19:32:36.828789+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C7.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:36.829263+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:36.829556+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C7.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:32:36.829644+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    89.03s         Find the Application 'com.apple.mobilesafari' (retry 1)
+    t =   150.22s         Find the Application 'com.apple.mobilesafari' (retry 2)
+    t =   210.39s         Collecting debug information to assist test failure triage
+    t =   210.40s             Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =   215.64s         Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =   221.05s         Requesting snapshot of accessibility hierarchy for app with pid 24678
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Paste.swift:53: error: -[Shots.Paste test1_CodeIsThere] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 24687, elementOrHash.elementID: 10522538633740170973.9999. (Underlying Error: XCTPerformOnMainRunLoop work timed out after 60.0s)
+    t =   226.61s Tear Down
+Test Case '-[Shots.Paste test1_CodeIsThere]' failed (226.726 seconds).
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' started.
+    t =     0.00s Start Test at 2026-12-24 19:35:53.518
+    t =     0.14s Set Up
+    t =     0.33s         Opening default application for URL https://deus-school.com/app/
+    t =     0.90s             Wait for com.apple.mobilesafari to idle
+    t =     1.06s         Checking existence of `Any (First Match)`
+2026-12-24 19:35:59.842090+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C8.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:35:59.842497+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:35:59.842850+0000 Shots-Runner[24504:72105] [connection] nw_protocol_socket_set_no_wake_from_sleep [C8.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:35:59.843407+0000 Shots-Runner[24504:72105] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    62.28s         Checking existence of `Any (First Match)` (retry 1)
+    t =   122.44s Ignoring failure to get hierarchy for remote element in process 24687 (Error getting main window kAXErrorIPCTimeout)
+    t =   182.46s         Checking existence of `Any (First Match)`
+    t =   243.63s         Checking existence of `Any (First Match)` (retry 1)
+    t =   304.77s         Checking existence of `Any (First Match)` (retry 2)
+    t =   364.92s         Checking existence of `Any (First Match)`
+    t =   426.12s         Checking existence of `Any (First Match)` (retry 1)
+    t =   487.31s         Checking existence of `Any (First Match)` (retry 2)
+    t =   547.43s         Checking existence of `Any (First Match)`
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' exceeded execution time allowance of 10 минут. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+    t =   608.64s         Checking existence of `Any (First Match)` (retry 1)
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.5cMbALq3yv/runs/Logs/Test/Test-Shots-2026.12.24_19-28-57-+0000.xcresult
+
+2026-12-24 19:47:03.302790+0000 Shots-Runner[72029:182470] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 19:47:07.046.
+Test Suite 'Shots.xctest' started at 2026-12-24 19:47:07.049.
+Test Suite 'Paste' started at 2026-12-24 19:47:07.049.
+Test Case '-[Shots.Paste test3_AfterAnotherTap]' started.
+    t =     0.00s Start Test at 2026-12-24 19:47:07.050
+    t =     0.16s Set Up
+    t =     1.23s Opening default application for URL https://deus-school.com/app/
+    t =     1.80s     Wait for com.apple.mobilesafari to idle
+    t =     1.85s Checking existence of `Any (First Match)`
+    t =     2.07s Ignoring failure to get hierarchy for remote element in process 24687 (Error getting main window kAXErrorCannotComplete)
+    t =     2.15s Checking existence of `Any (First Match)`
+    t =     3.31s Ignoring failure to get hierarchy for remote element in process 26009 ((null))
+    t =     3.32s Checking existence of `Any (First Match)`
+    t =     3.51s Checking existence of `Any (First Match)`
+    t =     3.67s Checking existence of `Any (First Match)`
+    t =     4.24s Checking existence of `Any (First Match)`
+    t =     4.57s Checking existence of `Any (First Match)`
+    t =     4.78s Checking existence of `Any (First Match)`
+    t =     5.01s Checking existence of `Any (First Match)`
+    t =     5.16s Checking existence of `Any (First Match)`
+    t =     5.82s Checking existence of `Any (First Match)`
+    t =     6.06s Checking existence of `Any (First Match)`
+    t =     6.19s Checking existence of `Any (First Match)`
+    t =     6.29s Checking existence of `Any (First Match)`
+    t =     6.39s Waiting 30.0s for Any (First Match) to exist
+    t =     7.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.42s         Checking existence of `Any (First Match)`
+2026-12-24 19:47:15.639475+0000 Shots-Runner[72029:182621] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:15.640357+0000 Shots-Runner[72029:182621] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:15.641303+0000 Shots-Runner[72029:182621] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:15.641586+0000 Shots-Runner[72029:182621] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    18.37s Find the Any (First Match)
+    t =    18.57s Tap "Введи код из Telegram" Other
+    t =    18.57s     Wait for com.apple.mobilesafari to idle
+    t =    18.58s     Find the "Введи код из Telegram" Other
+    t =    18.67s     Check for interrupting elements affecting "Введи код из Telegram" Other
+    t =    18.76s     Synthesize event
+    t =    19.11s     Wait for com.apple.mobilesafari to idle
+    t =    21.83s Find the Button (First Match)
+    t =    21.93s Tap "Вставить код" Button
+    t =    21.93s     Wait for com.apple.mobilesafari to idle
+    t =    21.94s     Find the "Вставить код" Button
+    t =    22.03s     Check for interrupting elements affecting "Вставить код" Button
+    t =    22.07s     Synthesize event
+    t =    22.37s     Wait for com.apple.mobilesafari to idle
+    t =    23.96s Checking existence of `Any (First Match)`
+    t =    24.07s Find the Any (First Match)
+    t =    24.15s Find the "Вставить" MenuItem
+    t =    24.23s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (218.5, 440.0)
+    t =    24.23s     Wait for com.apple.mobilesafari to idle
+    t =    24.23s     Find the Application 'com.apple.mobilesafari'
+2026-12-24 19:47:31.416319+0000 Shots-Runner[72029:182625] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:31.416635+0000 Shots-Runner[72029:182625] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:31.418777+0000 Shots-Runner[72029:182625] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:47:31.418878+0000 Shots-Runner[72029:182625] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    85.30s         Find the Application 'com.apple.mobilesafari' (retry 1)
+    t =   146.44s         Find the Application 'com.apple.mobilesafari' (retry 2)
+    t =   206.52s         Collecting debug information to assist test failure triage
+    t =   206.52s             Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =   211.69s         Requesting snapshot of accessibility hierarchy for app with pid 24678
+    t =   216.98s         Requesting snapshot of accessibility hierarchy for app with pid 24678
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Paste.swift:53: error: -[Shots.Paste test3_AfterAnotherTap] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 26009, elementOrHash.elementID: 7527824859717660469.9999. (Underlying Error: XCTPerformOnMainRunLoop work timed out after 60.0s)
+    t =   222.48s Tear Down
+Test Case '-[Shots.Paste test3_AfterAnotherTap]' failed (222.517 seconds).
+Test Case '-[Shots.Paste test4_BackFromAnotherApp]' started.
+    t =     0.00s Start Test at 2026-12-24 19:50:49.569
+    t =     0.08s Set Up
+    t =     0.36s         Opening default application for URL https://deus-school.com/app/
+    t =     0.64s             Wait for com.apple.mobilesafari to idle
+    t =     0.84s         Checking existence of `Any (First Match)`
+2026-12-24 19:50:56.007270+0000 Shots-Runner[72029:205743] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:50:56.007859+0000 Shots-Runner[72029:205743] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:50:56.008320+0000 Shots-Runner[72029:205743] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-24 19:50:56.009237+0000 Shots-Runner[72029:205743] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    61.97s         Checking existence of `Any (First Match)` (retry 1)
+    t =   123.13s         Checking existence of `Any (First Match)` (retry 2)

@@ -1,0 +1,561 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.2-arm64.xctestrun -destination id=2D186499-C816-4B19-82F0-D00F96DDAA10 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.blXL40hyQr/runs -collect-test-diagnostics never "-only-testing:Shots/Paste"
+
+2026-12-23 23:59:29.719 xcodebuild[26664:76768] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:59:29.827 xcodebuild[26664:76768] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2D186499-C816-4B19-82F0-D00F96DDAA10, OS:26.2, name:DEUS small }
+{ platform:iOS Simulator, arch:x86_64, id:2D186499-C816-4B19-82F0-D00F96DDAA10, OS:26.2, name:DEUS small }
+2026-12-23 23:59:36.839 xcodebuild[26664:76768] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 23:59:46.296998+0000 Shots-Runner[27582:79337] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 23:59:48.882.
+Test Suite 'Shots.xctest' started at 2026-12-23 23:59:48.887.
+Test Suite 'Paste' started at 2026-12-23 23:59:48.887.
+Test Case '-[Shots.Paste test1_CodeIsThere]' started.
+    t =     0.01s Start Test at 2026-12-23 23:59:48.897
+    t =     0.17s Set Up
+2026-12-23 23:59:49.885065+0000 Shots-Runner[27582:79813] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-23 23:59:49.885338+0000 Shots-Runner[27582:79813] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-23 23:59:49.888684+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-23 23:59:49.889741+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-23 23:59:49.915742+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-23 23:59:49.916166+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.03s Opening default application for URL https://deus-school.com/app/
+    t =     1.75s     Wait for com.apple.webapp to idle
+    t =     1.95s     Wait for com.apple.mobilesafari to idle
+    t =     1.97s Checking existence of `Any (First Match)`
+    t =     2.97s Checking existence of `Any (First Match)` (retry 1)
+    t =     3.32s Checking existence of `Any (First Match)`
+    t =     4.98s Checking existence of `Any (First Match)`
+    t =     5.59s Checking existence of `Any (First Match)`
+    t =     6.01s Checking existence of `Any (First Match)`
+    t =     7.60s Checking existence of `Any (First Match)`
+    t =     7.71s Checking existence of `Any (First Match)`
+    t =     7.79s Checking existence of `Any (First Match)`
+    t =     7.85s Checking existence of `Any (First Match)`
+    t =     7.91s Checking existence of `Any (First Match)`
+    t =     8.48s Checking existence of `Any (First Match)`
+    t =     8.56s Checking existence of `Any (First Match)`
+    t =     8.61s Checking existence of `Any (First Match)`
+    t =     8.66s Checking existence of `Any (First Match)`
+    t =     8.72s Checking existence of `Any (First Match)`
+    t =     9.31s Checking existence of `Any (First Match)`
+    t =     9.35s Checking existence of `Any (First Match)`
+    t =     9.42s Checking existence of `Any (First Match)`
+    t =     9.48s Checking existence of `Any (First Match)`
+    t =     9.54s Checking existence of `Any (First Match)`
+    t =    10.10s Checking existence of `Any (First Match)`
+    t =    10.14s Checking existence of `Any (First Match)`
+    t =    10.20s Checking existence of `Any (First Match)`
+    t =    10.26s Checking existence of `Any (First Match)`
+    t =    10.36s Checking existence of `Any (First Match)`
+    t =    11.03s Checking existence of `Any (First Match)`
+    t =    11.18s Checking existence of `Any (First Match)`
+    t =    11.42s Checking existence of `Any (First Match)`
+    t =    11.50s Checking existence of `Any (First Match)`
+    t =    11.84s Checking existence of `Any (First Match)`
+    t =    12.89s Checking existence of `Any (First Match)`
+    t =    12.98s Checking existence of `Any (First Match)`
+    t =    13.06s Checking existence of `Any (First Match)`
+    t =    13.15s Checking existence of `Any (First Match)`
+    t =    13.21s Checking existence of `Any (First Match)`
+    t =    13.79s Checking existence of `Any (First Match)`
+    t =    13.87s Checking existence of `Any (First Match)`
+    t =    13.93s Checking existence of `Any (First Match)`
+    t =    14.01s Checking existence of `Any (First Match)`
+    t =    14.08s Checking existence of `Any (First Match)`
+    t =    14.67s Checking existence of `Any (First Match)`
+    t =    14.75s Checking existence of `Any (First Match)`
+    t =    14.93s Checking existence of `Any (First Match)`
+    t =    15.04s Checking existence of `Any (First Match)`
+    t =    15.16s Checking existence of `Any (First Match)`
+    t =    15.78s Checking existence of `Any (First Match)`
+    t =    16.03s Checking existence of `Any (First Match)`
+    t =    16.51s Checking existence of `Any (First Match)`
+    t =    16.89s Checking existence of `Any (First Match)`
+    t =    17.08s Waiting 20.0s for Any (First Match) to exist
+    t =    18.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.17s         Checking existence of `Any (First Match)`
+    t =    18.25s Find the Any (First Match)
+    t =    18.42s Tap "Показать шаги ещё раз" Button
+    t =    18.42s     Wait for com.apple.mobilesafari to idle
+    t =    18.42s     Find the "Показать шаги ещё раз" Button
+    t =    18.49s     Check for interrupting elements affecting "Показать шаги ещё раз" Button
+    t =    18.61s     Synthesize event
+    t =    18.94s     Wait for com.apple.mobilesafari to idle
+    t =    20.45s Checking existence of `Any (First Match)`
+    t =    20.56s Waiting 20.0s for Any (First Match) to exist
+    t =    21.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.65s         Checking existence of `Any (First Match)`
+    t =    21.83s Find the Any (First Match)
+    t =    22.02s Tap "Остаться в браузере" Button
+    t =    22.02s     Wait for com.apple.mobilesafari to idle
+    t =    22.03s     Find the "Остаться в браузере" Button
+    t =    22.14s     Check for interrupting elements affecting "Остаться в браузере" Button
+    t =    22.25s     Synthesize event
+    t =    22.55s     Wait for com.apple.mobilesafari to idle
+    t =    24.06s Checking existence of `Any (First Match)`
+    t =    24.12s Checking existence of `Any (First Match)`
+    t =    24.18s Checking existence of `Any (First Match)`
+    t =    24.23s Waiting 20.0s for Any (First Match) to exist
+    t =    25.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.28s         Checking existence of `Any (First Match)`
+    t =    25.35s Find the Any (First Match)
+    t =    25.42s Tap "Войти через Telegram" Button
+    t =    25.42s     Wait for com.apple.mobilesafari to idle
+    t =    25.42s     Find the "Войти через Telegram" Button
+    t =    25.47s     Check for interrupting elements affecting "Войти через Telegram" Button
+    t =    25.58s     Synthesize event
+    t =    25.90s     Wait for com.apple.mobilesafari to idle
+    t =    32.26s Checking existence of `"SFDialogView" Other`
+    t =    32.58s Checking existence of `Alert (First Match)`
+    t =    32.66s Checking existence of `Alert (First Match)`
+    t =    33.55s Checking existence of `"SFDialogView" Other`
+    t =    33.69s Checking existence of `Alert (First Match)`
+    t =    33.76s Checking existence of `Alert (First Match)`
+    t =    34.36s Opening default application for URL https://deus-school.com/app/
+    t =    34.67s     Wait for com.apple.mobilesafari to idle
+    t =    34.86s Waiting 30.0s for Any (First Match) to exist
+    t =    35.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.87s         Checking existence of `Any (First Match)`
+2026-12-24 00:00:30.985442+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:00:30.986120+0000 Shots-Runner[27582:79548] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    42.23s Find the Button (First Match)
+    t =    42.41s Tap "Вставить код" Button[0.50, 0.50]
+    t =    42.41s     Wait for com.apple.mobilesafari to idle
+    t =    42.42s     Find the "Вставить код" Button
+    t =    42.49s     Check for interrupting elements affecting "Вставить код" Button
+    t =    42.57s     Synthesize event
+    t =    42.58s         Find the "Вставить код" Button
+    t =    42.64s         Find the "Вставить код" Button
+    t =    42.75s         Find the "Вставить код" Button
+    t =    43.11s     Wait for com.apple.mobilesafari to idle
+    t =    44.82s Checking existence of `Any (First Match)`
+    t =    44.89s Find the Any (First Match)
+    t =    44.98s Tap "Вставить" MenuItem
+    t =    44.98s     Wait for com.apple.mobilesafari to idle
+    t =    44.99s     Find the "Вставить" MenuItem
+    t =    45.04s     Check for interrupting elements affecting "Вставить" MenuItem
+    t =   105.18s     Synthesize event
+    t =   105.64s     Wait for com.apple.mobilesafari to idle
+    t =   107.34s Checking existence of `Any (First Match)`
+NOTE paste paste-1: iOS asks: true, then: ip_paste_none
+    t =   107.60s Find the Button (First Match)
+    t =   107.68s Tap "Вставить код" Button[0.50, 0.50]
+    t =   107.68s     Wait for com.apple.mobilesafari to idle
+    t =   107.69s     Find the "Вставить код" Button
+    t =   107.75s     Check for interrupting elements affecting "Вставить код" Button
+    t =   107.84s     Synthesize event
+    t =   107.84s         Find the "Вставить код" Button
+    t =   107.90s         Find the "Вставить код" Button
+    t =   107.98s         Find the "Вставить код" Button
+    t =   108.35s     Wait for com.apple.mobilesafari to idle
+    t =   109.96s Checking existence of `Any (First Match)`
+    t =   110.00s Find the Any (First Match)
+    t =   110.06s Tap "Вставить" MenuItem
+    t =   110.06s     Wait for com.apple.mobilesafari to idle
+    t =   110.06s     Find the "Вставить" MenuItem
+    t =   110.11s     Check for interrupting elements affecting "Вставить" MenuItem
+    t =   170.29s     Synthesize event
+    t =   170.76s     Wait for com.apple.mobilesafari to idle
+    t =   171.54s Checking existence of `Any (First Match)`
+NOTE paste paste-1b: iOS asks: true, then: ip_paste_none
+    t =   171.69s Tear Down
+Test Case '-[Shots.Paste test1_CodeIsThere]' passed (171.908 seconds).
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' started.
+    t =     0.00s Start Test at 2026-12-24 00:02:40.805
+    t =     0.11s Set Up
+2026-12-24 00:02:40.988263+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:02:40.989629+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:02:40.992367+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:02:40.994050+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:02:41.005050+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.20s Opening default application for URL https://deus-school.com/app/
+2026-12-24 00:02:41.009124+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.45s     Wait for com.apple.mobilesafari to idle
+    t =     0.50s Checking existence of `Any (First Match)`
+    t =     0.63s Checking existence of `Any (First Match)`
+    t =     0.74s Checking existence of `Any (First Match)`
+    t =     0.84s Checking existence of `Any (First Match)`
+    t =     0.95s Waiting 30.0s for Any (First Match) to exist
+    t =     2.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.03s         Checking existence of `Any (First Match)`
+2026-12-24 00:02:50.308451+0000 Shots-Runner[27582:79543] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:02:50.309374+0000 Shots-Runner[27582:79543] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     9.57s Find the Button (First Match)
+    t =     9.70s Tap "Вставить код" Button[0.50, 0.50]
+    t =     9.70s     Wait for com.apple.mobilesafari to idle
+    t =     9.70s     Find the "Вставить код" Button
+    t =     9.81s     Check for interrupting elements affecting "Вставить код" Button
+    t =     9.89s     Synthesize event
+    t =     9.89s         Find the "Вставить код" Button
+    t =     9.97s         Find the "Вставить код" Button
+    t =    10.07s         Find the "Вставить код" Button
+    t =    10.42s     Wait for com.apple.mobilesafari to idle
+    t =    12.02s Checking existence of `Any (First Match)`
+    t =    12.07s Find the Any (First Match)
+    t =    12.17s Tap "Вставить" MenuItem
+    t =    12.17s     Wait for com.apple.mobilesafari to idle
+    t =    12.17s     Find the "Вставить" MenuItem
+    t =    12.21s     Check for interrupting elements affecting "Вставить" MenuItem
+    t =    72.28s Ignoring failure to get hierarchy for remote element in process 27814 (Error getting main window kAXErrorIPCTimeout)
+    t =   132.40s     Synthesize event
+    t =   132.82s     Wait for com.apple.mobilesafari to idle
+    t =   133.68s Checking existence of `Any (First Match)`
+    t =   133.80s Checking existence of `Any (First Match)`
+    t =   133.87s Checking existence of `Any (First Match)`
+    t =   134.00s Checking existence of `Any (First Match)`
+    t =   134.57s Checking existence of `Any (First Match)`
+    t =   134.62s Checking existence of `Any (First Match)`
+    t =   134.67s Checking existence of `Any (First Match)`
+    t =   134.73s Checking existence of `Any (First Match)`
+    t =   135.30s Checking existence of `Any (First Match)`
+    t =   135.35s Checking existence of `Any (First Match)`
+    t =   135.39s Checking existence of `Any (First Match)`
+    t =   135.44s Checking existence of `Any (First Match)`
+    t =   136.00s Checking existence of `Any (First Match)`
+    t =   136.06s Checking existence of `Any (First Match)`
+    t =   136.11s Checking existence of `Any (First Match)`
+    t =   136.18s Checking existence of `Any (First Match)`
+    t =   136.77s Checking existence of `Any (First Match)`
+    t =   136.83s Checking existence of `Any (First Match)`
+    t =   136.92s Checking existence of `Any (First Match)`
+    t =   137.04s Checking existence of `Any (First Match)`
+    t =   137.62s Checking existence of `Any (First Match)`
+    t =   137.69s Checking existence of `Any (First Match)`
+    t =   137.74s Checking existence of `Any (First Match)`
+    t =   137.79s Checking existence of `Any (First Match)`
+    t =   138.37s Checking existence of `Any (First Match)`
+    t =   138.44s Checking existence of `Any (First Match)`
+    t =   138.50s Checking existence of `Any (First Match)`
+    t =   138.56s Checking existence of `Any (First Match)`
+    t =   139.13s Checking existence of `Any (First Match)`
+    t =   139.19s Checking existence of `Any (First Match)`
+    t =   139.28s Checking existence of `Any (First Match)`
+    t =   139.33s Checking existence of `Any (First Match)`
+    t =   139.92s Checking existence of `Any (First Match)`
+    t =   139.97s Checking existence of `Any (First Match)`
+    t =   140.04s Checking existence of `Any (First Match)`
+    t =   140.08s Checking existence of `Any (First Match)`
+    t =   140.64s Checking existence of `Any (First Match)`
+    t =   140.69s Checking existence of `Any (First Match)`
+    t =   140.73s Checking existence of `Any (First Match)`
+    t =   140.77s Checking existence of `Any (First Match)`
+    t =   141.33s Checking existence of `Any (First Match)`
+    t =   141.39s Checking existence of `Any (First Match)`
+    t =   141.45s Checking existence of `Any (First Match)`
+    t =   141.52s Checking existence of `Any (First Match)`
+    t =   142.07s Checking existence of `Any (First Match)`
+    t =   142.13s Checking existence of `Any (First Match)`
+    t =   142.18s Checking existence of `Any (First Match)`
+    t =   142.22s Checking existence of `Any (First Match)`
+    t =   142.78s Checking existence of `Any (First Match)`
+    t =   142.83s Checking existence of `Any (First Match)`
+    t =   142.88s Checking existence of `Any (First Match)`
+    t =   142.92s Checking existence of `Any (First Match)`
+    t =   143.48s Checking existence of `Any (First Match)`
+    t =   143.53s Checking existence of `Any (First Match)`
+    t =   143.58s Checking existence of `Any (First Match)`
+    t =   143.63s Checking existence of `Any (First Match)`
+    t =   144.20s Checking existence of `Any (First Match)`
+    t =   144.27s Checking existence of `Any (First Match)`
+    t =   144.32s Checking existence of `Any (First Match)`
+    t =   144.38s Checking existence of `Any (First Match)`
+    t =   144.95s Checking existence of `Any (First Match)`
+    t =   145.00s Checking existence of `Any (First Match)`
+    t =   145.04s Checking existence of `Any (First Match)`
+    t =   145.10s Checking existence of `Any (First Match)`
+NOTE paste paste-2: iOS asks: true, then: nothing
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Paste.swift:38: error: -[Shots.Paste test2_CodeIsNotThereYet] : failed - «Paste the code» says nothing (paste-2)
+    t =   145.98s Find the Button (First Match)
+    t =   146.10s Tap "Вставить код" Button[0.50, 0.50]
+    t =   146.11s     Wait for com.apple.mobilesafari to idle
+    t =   146.11s     Find the "Вставить код" Button
+    t =   146.18s     Check for interrupting elements affecting "Вставить код" Button
+    t =   146.34s     Synthesize event
+    t =   146.34s         Find the "Вставить код" Button
+    t =   146.42s         Find the "Вставить код" Button
+    t =   146.49s         Find the "Вставить код" Button
+    t =   146.83s     Wait for com.apple.mobilesafari to idle
+    t =   148.48s Checking existence of `Any (First Match)`
+    t =   148.52s Find the Any (First Match)
+    t =   148.56s Tap "Вставить" MenuItem
+    t =   148.56s     Wait for com.apple.mobilesafari to idle
+    t =   148.57s     Find the "Вставить" MenuItem
+    t =   148.60s     Check for interrupting elements affecting "Вставить" MenuItem
+    t =   208.67s     Synthesize event
+    t =   209.06s     Wait for com.apple.mobilesafari to idle
+    t =   209.76s Checking existence of `Any (First Match)`
+    t =   209.82s Checking existence of `Any (First Match)`
+    t =   209.88s Checking existence of `Any (First Match)`
+    t =   209.95s Checking existence of `Any (First Match)`
+    t =   210.53s Checking existence of `Any (First Match)`
+    t =   210.61s Checking existence of `Any (First Match)`
+    t =   210.68s Checking existence of `Any (First Match)`
+    t =   210.75s Checking existence of `Any (First Match)`
+    t =   211.31s Checking existence of `Any (First Match)`
+    t =   211.39s Checking existence of `Any (First Match)`
+    t =   211.46s Checking existence of `Any (First Match)`
+    t =   211.54s Checking existence of `Any (First Match)`
+    t =   212.11s Checking existence of `Any (First Match)`
+    t =   212.20s Checking existence of `Any (First Match)`
+    t =   212.26s Checking existence of `Any (First Match)`
+    t =   212.34s Checking existence of `Any (First Match)`
+    t =   212.92s Checking existence of `Any (First Match)`
+    t =   213.00s Checking existence of `Any (First Match)`
+    t =   213.08s Checking existence of `Any (First Match)`
+    t =   213.15s Checking existence of `Any (First Match)`
+    t =   213.73s Checking existence of `Any (First Match)`
+    t =   213.79s Checking existence of `Any (First Match)`
+    t =   213.85s Checking existence of `Any (First Match)`
+    t =   213.93s Checking existence of `Any (First Match)`
+    t =   214.50s Checking existence of `Any (First Match)`
+    t =   214.55s Checking existence of `Any (First Match)`
+    t =   214.61s Checking existence of `Any (First Match)`
+    t =   214.67s Checking existence of `Any (First Match)`
+    t =   215.25s Checking existence of `Any (First Match)`
+    t =   215.30s Checking existence of `Any (First Match)`
+    t =   215.36s Checking existence of `Any (First Match)`
+    t =   215.42s Checking existence of `Any (First Match)`
+    t =   216.00s Checking existence of `Any (First Match)`
+    t =   216.07s Checking existence of `Any (First Match)`
+    t =   216.14s Checking existence of `Any (First Match)`
+    t =   216.19s Checking existence of `Any (First Match)`
+    t =   216.75s Checking existence of `Any (First Match)`
+    t =   216.82s Checking existence of `Any (First Match)`
+    t =   216.89s Checking existence of `Any (First Match)`
+    t =   216.96s Checking existence of `Any (First Match)`
+    t =   217.53s Checking existence of `Any (First Match)`
+    t =   217.59s Checking existence of `Any (First Match)`
+    t =   217.67s Checking existence of `Any (First Match)`
+    t =   217.74s Checking existence of `Any (First Match)`
+    t =   218.31s Checking existence of `Any (First Match)`
+    t =   218.38s Checking existence of `Any (First Match)`
+    t =   218.43s Checking existence of `Any (First Match)`
+    t =   218.49s Checking existence of `Any (First Match)`
+    t =   219.07s Checking existence of `Any (First Match)`
+    t =   219.15s Checking existence of `Any (First Match)`
+    t =   219.22s Checking existence of `Any (First Match)`
+    t =   219.30s Checking existence of `Any (First Match)`
+    t =   219.89s Checking existence of `Any (First Match)`
+    t =   219.96s Checking existence of `Any (First Match)`
+    t =   220.03s Checking existence of `Any (First Match)`
+    t =   220.08s Checking existence of `Any (First Match)`
+    t =   220.65s Checking existence of `Any (First Match)`
+    t =   220.73s Checking existence of `Any (First Match)`
+    t =   220.79s Checking existence of `Any (First Match)`
+    t =   220.86s Checking existence of `Any (First Match)`
+    t =   221.43s Checking existence of `Any (First Match)`
+    t =   221.50s Checking existence of `Any (First Match)`
+    t =   221.57s Checking existence of `Any (First Match)`
+    t =   221.64s Checking existence of `Any (First Match)`
+NOTE paste paste-2b: iOS asks: true, then: nothing
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Paste.swift:38: error: -[Shots.Paste test2_CodeIsNotThereYet] : failed - «Paste the code» says nothing (paste-2b)
+    t =   221.88s Tear Down
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' failed (222.127 seconds).
+Test Case '-[Shots.Paste test3_AfterAnotherTap]' started.
+    t =     0.00s Start Test at 2026-12-24 00:06:22.934
+    t =     0.09s Set Up
+2026-12-24 00:06:23.095420+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:23.095789+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:23.099327+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:23.101702+0000 Shots-Runner[27582:79815] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:23.128223+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.20s Opening default application for URL https://deus-school.com/app/
+2026-12-24 00:06:23.129254+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.59s     Wait for com.apple.mobilesafari to idle
+    t =     0.71s Checking existence of `Any (First Match)`
+    t =     0.87s Checking existence of `Any (First Match)`
+    t =     0.97s Checking existence of `Any (First Match)`
+    t =     1.05s Checking existence of `Any (First Match)`
+    t =     1.15s Waiting 30.0s for Any (First Match) to exist
+    t =     2.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.32s         Checking existence of `Any (First Match)`
+2026-12-24 00:06:30.987667+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     8.06s Find the Any (First Match)
+2026-12-24 00:06:30.989244+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     9.18s     Find the Any (First Match) (retry 1)
+    t =    10.28s     Find the Any (First Match) (retry 2)
+    t =    10.38s Tap Any (First Match)[0.50, 0.50]
+    t =    10.38s     Wait for com.apple.mobilesafari to idle
+    t =    10.39s     Find the Any (First Match)
+    t =    11.48s         Find the Any (First Match) (retry 1)
+    t =    12.59s         Find the Any (First Match) (retry 2)
+    t =    12.68s         Collecting debug information to assist test failure triage
+    t =    12.68s             Requesting snapshot of accessibility hierarchy for app with pid 27799
+    t =    12.81s         Requesting snapshot of accessibility hierarchy for app with pid 27799
+    t =    12.92s         Requesting snapshot of accessibility hierarchy for app with pid 27799
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Look.swift:98: error: -[Shots.Paste test3_AfterAnotherTap] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate 'label CONTAINS "Sophie пришлёт тебе код из 6 цифр. Он действует 5"'`, given input App element pid: 27799
+    t =    13.02s Tear Down
+Test Case '-[Shots.Paste test3_AfterAnotherTap]' failed (13.049 seconds).
+Test Case '-[Shots.Paste test4_BackFromAnotherApp]' started.
+    t =     0.00s Start Test at 2026-12-24 00:06:35.982
+    t =     0.04s Set Up
+2026-12-24 00:06:36.040871+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:36.042101+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:36.044804+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:36.045565+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:36.047566+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:36.047853+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.07s         Opening default application for URL https://deus-school.com/app/
+    t =     0.19s             Wait for com.apple.mobilesafari to idle
+    t =     0.45s         Checking existence of `Any (First Match)`
+    t =     0.87s         Checking existence of `Any (First Match)`
+    t =     0.96s         Checking existence of `Any (First Match)`
+    t =     1.08s         Checking existence of `Any (First Match)`
+    t =     1.15s         Checking existence of `Any (First Match)`
+    t =     1.73s         Checking existence of `Any (First Match)`
+    t =     2.09s         Checking existence of `Any (First Match)`
+    t =     2.41s         Checking existence of `Any (First Match)`
+    t =     2.58s         Checking existence of `Any (First Match)`
+    t =     2.72s         Waiting 30.0s for Any (First Match) to exist
+    t =     3.80s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.80s                 Checking existence of `Any (First Match)`
+    t =     6.90s         Pressing Home button
+2026-12-24 00:06:47.189312+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:06:47.189663+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    12.21s         Open com.apple.mobilesafari
+    t =    12.21s             Activate com.apple.mobilesafari
+    t =    13.87s                 Wait for com.apple.mobilesafari to idle
+    t =    15.97s         Find the Button (First Match)
+    t =    16.10s         Tap "Вставить код" Button[0.50, 0.50]
+    t =    16.10s             Wait for com.apple.mobilesafari to idle
+    t =    16.10s             Find the "Вставить код" Button
+    t =    16.19s             Check for interrupting elements affecting "Вставить код" Button
+    t =    16.25s             Synthesize event
+    t =    16.25s                 Find the "Вставить код" Button
+    t =    16.35s                 Find the "Вставить код" Button
+    t =    16.43s                 Find the "Вставить код" Button
+    t =    16.82s             Wait for com.apple.mobilesafari to idle
+    t =    18.46s         Checking existence of `Any (First Match)`
+    t =    18.52s         Find the Any (First Match)
+    t =    18.60s         Tap "Вставить" MenuItem
+    t =    18.60s             Wait for com.apple.mobilesafari to idle
+    t =    18.60s             Find the "Вставить" MenuItem
+    t =    18.67s             Check for interrupting elements affecting "Вставить" MenuItem
+    t =    78.77s             Synthesize event
+    t =    79.16s             Wait for com.apple.mobilesafari to idle
+    t =    80.69s         Checking existence of `Any (First Match)`
+NOTE paste paste-4: iOS asks: true, then: ip_paste_none
+    t =    80.89s Tear Down
+Test Case '-[Shots.Paste test4_BackFromAnotherApp]' passed (81.507 seconds).
+Test Case '-[Shots.Paste test5_WithTheKeyboard]' started.
+    t =     0.00s Start Test at 2026-12-24 00:07:57.491
+    t =     0.05s Set Up
+2026-12-24 00:07:57.655053+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:07:57.655624+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:07:57.656576+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:07:57.656878+0000 Shots-Runner[27582:111898] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:07:57.658077+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.17s         Opening default application for URL https://deus-school.com/app/
+2026-12-24 00:07:57.658866+0000 Shots-Runner[27582:122116] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.28s             Wait for com.apple.mobilesafari to idle
+    t =     2.19s         Checking existence of `Any (First Match)`
+    t =     2.35s         Checking existence of `Any (First Match)`
+    t =     2.45s         Checking existence of `Any (First Match)`
+    t =     2.60s         Checking existence of `Any (First Match)`
+    t =     2.69s         Waiting 30.0s for Any (First Match) to exist
+    t =     3.78s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.79s                 Checking existence of `Any (First Match)`
+2026-12-24 00:08:06.006442+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:08:06.009328+0000 Shots-Runner[27582:96846] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     8.52s         Find the TextField (First Match)
+    t =     8.65s         Tap "Введи код из Telegram" TextField[0.50, 0.50]
+    t =     8.65s             Wait for com.apple.mobilesafari to idle
+    t =     8.65s             Find the "Введи код из Telegram" TextField
+    t =     8.74s             Check for interrupting elements affecting "Введи код из Telegram" TextField
+    t =     8.84s             Synthesize event
+    t =     8.84s                 Find the "Введи код из Telegram" TextField
+    t =     8.93s                 Find the "Введи код из Telegram" TextField
+    t =     9.02s                 Find the "Введи код из Telegram" TextField
+    t =     9.42s             Wait for com.apple.mobilesafari to idle
+    t =     9.43s         Waiting 6.0s for Keyboard (First Match) to exist
+    t =    10.49s             Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    10.50s                 Checking existence of `Keyboard (First Match)`
+NOTE keyboard: true
+    t =    12.64s         Find the Application 'com.apple.mobilesafari'
+    t =    12.68s         Find the Button (First Match)
+NOTE the finger goes to 187, 201; the phone says the button is at (108.0, 178.0, 158.0, 44.0)
+    t =    13.56s         Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (187.5, 201.0)
+    t =    13.56s             Wait for com.apple.mobilesafari to idle
+    t =    13.57s             Find the Application 'com.apple.mobilesafari'
+    t =    13.62s             Check for interrupting elements affecting "Safari" Application
+    t =    13.67s             Synthesize event
+    t =    13.68s                 Find the Application 'com.apple.mobilesafari'
+    t =    13.70s                 Find the Application 'com.apple.mobilesafari'
+    t =    13.74s                 Find the Application 'com.apple.mobilesafari'
+    t =    14.06s             Wait for com.apple.mobilesafari to idle
+    t =    15.73s         Checking existence of `Any (First Match)`
+    t =    15.84s         Find the Any (First Match)
+    t =    15.95s         Tap "Вставить" MenuItem
+    t =    15.95s             Wait for com.apple.mobilesafari to idle
+    t =    15.95s             Find the "Вставить" MenuItem
+    t =    16.02s             Check for interrupting elements affecting "Вставить" MenuItem
+    t =    76.11s Ignoring failure to get hierarchy for remote element in process 27814 (Error getting main window kAXErrorIPCTimeout)
+    t =   136.17s             Synthesize event
+    t =   136.56s             Wait for com.apple.mobilesafari to idle
+    t =   137.42s         Checking existence of `Any (First Match)`
+NOTE paste paste-5-keyboard: iOS asks: true, then: ip_paste_none
+    t =   137.57s Tear Down
+Test Case '-[Shots.Paste test5_WithTheKeyboard]' passed (137.721 seconds).
+Test Case '-[Shots.Paste test6_TheCode]' started.
+    t =     0.00s Start Test at 2026-12-24 00:10:15.214
+    t =     0.08s Set Up
+2026-12-24 00:10:15.403095+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:15.403946+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:15.404953+0000 Shots-Runner[27582:135308] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:15.405795+0000 Shots-Runner[27582:135308] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:15.407258+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:15.407592+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.20s         Opening default application for URL https://deus-school.com/app/
+    t =     0.49s             Wait for com.apple.mobilesafari to idle
+    t =     0.56s         Checking existence of `Any (First Match)`
+    t =     0.70s         Checking existence of `Any (First Match)`
+    t =     0.83s         Checking existence of `Any (First Match)`
+    t =     0.91s         Checking existence of `Any (First Match)`
+    t =     1.00s         Waiting 30.0s for Any (First Match) to exist
+    t =     2.11s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.12s                 Checking existence of `Any (First Match)`
+2026-12-24 00:10:22.877111+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 00:10:22.878101+0000 Shots-Runner[27582:122542] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     7.75s         Find the Button (First Match)
+    t =     7.88s         Tap "Вставить код" Button[0.50, 0.50]
+    t =     7.88s             Wait for com.apple.mobilesafari to idle
+    t =     7.88s             Find the "Вставить код" Button
+    t =     7.95s             Check for interrupting elements affecting "Вставить код" Button
+    t =     8.01s             Synthesize event
+    t =     8.01s                 Find the "Вставить код" Button
+    t =     8.10s                 Find the "Вставить код" Button
+    t =     8.18s                 Find the "Вставить код" Button
+    t =     8.55s             Wait for com.apple.mobilesafari to idle
+    t =    10.12s         Checking existence of `Any (First Match)`
+    t =    10.16s         Find the Any (First Match)
+    t =    10.22s         Tap "Вставить" MenuItem
+    t =    10.22s             Wait for com.apple.mobilesafari to idle
+    t =    10.22s             Find the "Вставить" MenuItem
+    t =    10.27s             Check for interrupting elements affecting "Вставить" MenuItem
+    t =    70.36s             Synthesize event
+    t =    70.75s             Wait for com.apple.mobilesafari to idle
+    t =    71.95s         Checking existence of `Any (First Match)`
+    t =    72.06s         Checking existence of `Any (First Match)`
+    t =    72.13s         Checking existence of `Any (First Match)`
+NOTE paste paste-6: iOS asks: true, then: login_done
+    t =    72.32s Tear Down
+Test Case '-[Shots.Paste test6_TheCode]' passed (72.437 seconds).
+Test Suite 'Paste' failed at 2026-12-24 00:11:27.654.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 698.748 (698.767) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-24 00:11:27.663.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 698.748 (698.776) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 00:11:27.663.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 698.748 (698.782) seconds
+2026-12-24 00:11:29.173 xcodebuild[26664:76768] [MT] IDETestOperationsObserverDebug: 712.159 elapsed -- Testing started completed.
+2026-12-24 00:11:29.173 xcodebuild[26664:76768] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 00:11:29.173 xcodebuild[26664:76768] [MT] IDETestOperationsObserverDebug: 712.159 sec, +712.159 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.blXL40hyQr/runs/Logs/Test/Test-Shots-2026.12.23_23-59-29-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

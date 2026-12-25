@@ -1,0 +1,389 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[tls] 06:09:08 ECONNRESET   deus-school.com
+[file] 06:09:11 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 06:09:27 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[tls] 06:09:28 ECONNRESET   deus-school.com
+[file] 06:10:15 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:10:16 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:10:16 200 /assets/favicon.svg   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:10:16 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:10:16 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[tls] 06:11:03 ECONNRESET   deus-school.com
+[file] 06:11:04 200 /app/icons/apple-touch-icon.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 06:11:04 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[tls] 06:11:06 ECONNRESET   deus-school.com
+[file] 06:11:06 200 /app/icons/start/1320x2868.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[tls] 06:11:06 ECONNRESET   deus-school.com
+[tls] 06:11:46 ECONNRESET   deus-school.com
+[file] 06:11:46 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+200 login_wait
+200 login_code
+[tls] 06:13:20 ECONNRESET   deus-school.com
+200 start
+200 content
+200 wk_lesson
+200 wk_lesson
+200 wk_lesson
+200 wk_mix
+200 redemittel
+[file] 06:13:39 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 start
+[file] 06:14:00 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 start
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 0.31 opened /app/, focus: true
+[file] 06:15:09 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.73 heights: window 894, html 894, body 894, #app 1378, #view 1326
+200 start
+[page] 0.46 heights: window 956, html 956, body 956, #app 956, #view 904, the logo's middle at 436
+[page] 0.46 visible height 956 of 956
+[page] 0.69 visible height 894 of 894
+[page] 2.61 pointerdown svg at 360,827
+[page] 2.61 touchstart svg at 360,827
+[page] 2.68 pointerup svg at 360,827
+[page] 2.68 touchend svg at 360,827
+[page] 2.68 mousedown svg at 360,827
+[page] 2.68 mouseup svg at 360,827
+[page] 2.68 click svg at 360,827
+[page] 2.75 heights: window 894, html 894, body 894, #app 982, #view 930
+[page] 4.15 pointerdown span at 220,754
+[page] 4.15 touchstart span at 220,754
+[page] 4.23 pointerup span at 220,754
+[page] 4.23 touchend span at 220,754
+[page] 4.23 mousedown span at 220,754
+[page] 4.23 mouseup span at 220,754
+[page] 4.23 click span at 220,754
+[page] 4.29 heights: window 894, html 894, body 894, #app 1148, #view 1096
+[page] 4.29 reminder, settings: phone | telegram chosen | off, question: none
+[page] 8.40 pointerdown button[remind] at 86,393
+[page] 8.40 touchstart button[remind] at 86,393
+[page] 8.48 pointerup button[remind] at 86,393
+[page] 8.48 touchend button[remind] at 86,393
+[page] 8.48 reminder, settings: phone grey | telegram chosen grey | off grey, question: none
+[page] 8.48 mousedown button[remind] at 86,393
+[page] 8.48 mouseup button[remind] at 86,393
+[page] 8.48 click button[remind] at 86,393
+[page] 8.48 permission asked, a tap: true
+[page] 10.18 permission: denied after 1.7 s
+200 remind_set {"place":"telegram"}
+[page] 10.23 message: Fine, Sophie will remind you on Telegram.
+[page] 10.32 reminder, settings: phone | telegram chosen | off, question: none
+[page] 13.09 pointerdown button[remind] at 86,393
+[page] 13.10 touchstart button[remind] at 86,393
+[page] 13.18 pointerup button[remind] at 86,393
+[page] 13.18 touchend button[remind] at 86,393
+[page] 13.18 mousedown button[remind] at 86,393
+[page] 13.18 mouseup button[remind] at 86,393
+[page] 13.21 permission: denied after 0.0 s
+200 remind_set {"place":"telegram"}
+[page] 13.27 message: Fine, Sophie will remind you on Telegram.
+[page] 13.18 click button[remind] at 86,393
+[page] 13.19 permission asked, a tap: true
+[page] 15.57 pointerdown button[remind] at 354,393
+[page] 15.57 touchstart button[remind] at 354,393
+[page] 15.64 pointerup button[remind] at 354,393
+[page] 15.64 touchend button[remind] at 354,393
+[page] 15.65 mousedown button[remind] at 354,393
+[page] 15.65 mouseup button[remind] at 354,393
+[page] 15.65 click button[remind] at 354,393
+200 remind_set {"place":"off"}
+[page] 15.77 reminder, settings: phone | telegram | off chosen, question: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 16.82 window blur
+[page] 16.89 page hidden
+[page] 0.17 opened /app/, focus: true
+[page] 0.26 visible height 956 of 956
+[page] 0.32 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 408
+[page] 0.33 visible height 894 of 894
+[file] 06:15:33 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.48 heights: window 894, html 894, body 894, #app 1378, #view 1326
+200 start
+[page] 19.21 pointerdown svg at 360,827
+[page] 19.21 touchstart svg at 360,827
+[page] 19.29 pointerup svg at 360,827
+[page] 19.29 touchend svg at 360,827
+[page] 19.29 mousedown svg at 360,827
+[page] 19.29 mouseup svg at 360,827
+[page] 19.29 click svg at 360,827
+[page] 20.73 pointerdown span at 220,754
+[page] 20.73 touchstart span at 220,754
+[page] 20.82 pointerup span at 220,754
+[page] 20.82 touchend span at 220,754
+[page] 20.82 mousedown span at 220,754
+[page] 20.82 mouseup span at 220,754
+[page] 20.82 click span at 220,754
+[page] 20.96 reminder, settings: phone | telegram | off chosen, question: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 23.49 window blur
+[page] 24.16 page hidden
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 0.15 opened /app/, focus: true
+[file] 06:16:05 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.46 heights: window 894, html 894, body 894, #app 1378, #view 1326
+[page] 0.23 visible height 956 of 956
+[page] 0.31 visible height 894 of 894
+[page] 0.31 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 388
+200 start
+[page] 2.26 pointerdown span at 36,733
+[page] 2.27 touchstart span at 36,733
+[page] 2.35 pointerup span at 36,733
+[page] 2.35 touchend span at 36,733
+[page] 2.35 mousedown span at 36,733
+[page] 2.35 mouseup span at 36,733
+[page] 2.35 click span at 36,733
+[page] 2.45 heights: window 894, html 894, body 894, #app 894, #view 842
+[page] 3.77 pointerdown span at 220,156
+[page] 3.77 touchstart span at 220,156
+[page] 3.85 pointerup span at 220,156
+[page] 3.85 touchend span at 220,156
+[page] 3.85 mousedown span at 220,156
+[page] 3.85 mouseup span at 220,156
+[page] 3.85 click span at 220,156
+[page] 6.11 pointerdown button[reveal] at 220,806
+[page] 6.12 touchstart button[reveal] at 220,806
+[page] 6.18 pointerup button[reveal] at 220,806
+[page] 6.18 touchend button[reveal] at 220,806
+[page] 6.18 mousedown button[reveal] at 220,806
+[page] 6.18 mouseup button[reveal] at 220,806
+[page] 6.18 click button[reveal] at 220,806
+[page] 7.63 pointerdown button[rate] at 359,806
+[page] 7.63 touchstart button[rate] at 359,806
+[page] 7.70 pointerup button[rate] at 359,806
+[page] 7.70 touchend button[rate] at 359,806
+[page] 7.70 mousedown button[rate] at 359,806
+[page] 7.70 mouseup button[rate] at 359,806
+[page] 7.70 click button[rate] at 359,806
+[page] 10.54 pointerdown button[reveal] at 220,806
+[page] 10.54 touchstart button[reveal] at 220,806
+[page] 10.61 pointerup button[reveal] at 220,806
+[page] 10.61 touchend button[reveal] at 220,806
+[page] 10.61 mousedown button[reveal] at 220,806
+[page] 10.61 mouseup button[reveal] at 220,806
+[page] 10.61 click button[reveal] at 220,806
+[page] 12.03 pointerdown button[rate] at 359,806
+[page] 12.03 touchstart button[rate] at 359,806
+[page] 12.10 pointerup button[rate] at 359,806
+[page] 12.10 touchend button[rate] at 359,806
+[page] 12.10 mousedown button[rate] at 359,806
+[page] 12.10 mouseup button[rate] at 359,806
+[page] 12.10 click button[rate] at 359,806
+200 deck_done
+200 remind_set {"asked":true}
+[page] 12.36 reminder, settings: closed, question: phone | telegram
+[page] 17.90 pointerdown button at 220,583
+[page] 17.90 touchstart button at 220,583
+[page] 17.97 pointerup button at 220,583
+[page] 17.97 touchend button at 220,583
+[page] 18.00 permission: denied after 0.0 s
+200 remind_set {"place":"telegram"}
+[page] 18.07 reminder, settings: closed, question: answered with «Fine, Sophie will remind you on Telegram.»
+[page] 17.98 mousedown button at 220,583
+[page] 17.98 mouseup button at 220,583
+[page] 17.98 click button at 220,583
+[page] 17.98 permission asked, a tap: true
+[page] 20.24 pointerdown button#back at 26,26
+[page] 20.24 touchstart button#back at 26,26
+[page] 20.32 pointerup button#back at 26,26
+[page] 20.32 touchend button#back at 26,26
+[page] 20.32 mousedown button#back at 26,26
+[page] 20.32 mouseup button#back at 26,26
+[page] 20.32 click button#back at 26,26
+[page] 20.37 reminder, settings: closed, question: none
+[page] 21.80 pointerdown span at 220,343
+[page] 21.80 touchstart span at 220,343
+[page] 21.86 pointerup span at 220,343
+[page] 21.86 touchend span at 220,343
+[page] 21.87 mousedown span at 220,343
+[page] 21.87 mouseup span at 220,343
+[page] 21.87 click span at 220,343
+[page] 23.35 pointerdown small at 220,138
+[page] 23.35 touchstart small at 220,138
+[page] 23.41 pointerup small at 220,138
+[page] 23.42 touchend small at 220,138
+[page] 23.42 mousedown small at 220,138
+[page] 23.42 mouseup small at 220,138
+[page] 23.42 click small at 220,138
+[page] 25.90 pointerdown button[reveal] at 220,806
+[page] 25.90 touchstart button[reveal] at 220,806
+[page] 25.97 pointerup button[reveal] at 220,806
+[page] 25.97 touchend button[reveal] at 220,806
+[page] 25.97 mousedown button[reveal] at 220,806
+[page] 25.97 mouseup button[reveal] at 220,806
+[page] 25.97 click button[reveal] at 220,806
+[page] 27.38 pointerdown button[rate] at 359,806
+[page] 27.38 touchstart button[rate] at 359,806
+[page] 27.46 pointerup button[rate] at 359,806
+[page] 27.46 touchend button[rate] at 359,806
+[page] 27.46 mousedown button[rate] at 359,806
+[page] 27.46 mouseup button[rate] at 359,806
+[page] 27.46 click button[rate] at 359,806
+[page] 30.22 pointerdown button[reveal] at 220,806
+[page] 30.22 touchstart button[reveal] at 220,806
+[page] 30.30 pointerup button[reveal] at 220,806
+[page] 30.30 touchend button[reveal] at 220,806
+[page] 30.31 mousedown button[reveal] at 220,806
+[page] 30.31 mouseup button[reveal] at 220,806
+[page] 30.31 click button[reveal] at 220,806
+[page] 31.73 pointerdown button[rate] at 359,806
+[page] 31.73 touchstart button[rate] at 359,806
+[page] 31.80 pointerup button[rate] at 359,806
+[page] 31.80 touchend button[rate] at 359,806
+[page] 31.80 mousedown button[rate] at 359,806
+[page] 31.80 mouseup button[rate] at 359,806
+[page] 31.80 click button[rate] at 359,806
+[page] 34.51 pointerdown button[reveal] at 220,806
+[page] 34.51 touchstart button[reveal] at 220,806
+[page] 34.59 pointerup button[reveal] at 220,806
+[page] 34.59 touchend button[reveal] at 220,806
+[page] 34.59 mousedown button[reveal] at 220,806
+[page] 34.59 mouseup button[reveal] at 220,806
+[page] 34.59 click button[reveal] at 220,806
+[page] 36.09 pointerdown button[rate] at 359,806
+[page] 36.09 touchstart button[rate] at 359,806
+[page] 36.17 pointerup button[rate] at 359,806
+[page] 36.17 touchend button[rate] at 359,806
+[page] 36.18 mousedown button[rate] at 359,806
+[page] 36.18 mouseup button[rate] at 359,806
+[page] 36.18 click button[rate] at 359,806
+[page] 38.91 pointerdown button[reveal] at 220,806
+[page] 38.91 touchstart button[reveal] at 220,806
+[page] 38.98 pointerup button[reveal] at 220,806
+[page] 38.98 touchend button[reveal] at 220,806
+[page] 38.98 mousedown button[reveal] at 220,806
+[page] 38.99 mouseup button[reveal] at 220,806
+[page] 38.99 click button[reveal] at 220,806
+[page] 40.54 pointerdown button[rate] at 359,806
+[page] 40.54 touchstart button[rate] at 359,806
+[page] 40.60 pointerup button[rate] at 359,806
+[page] 40.60 touchend button[rate] at 359,806
+[page] 40.61 mousedown button[rate] at 359,806
+[page] 40.61 mouseup button[rate] at 359,806
+[page] 40.61 click button[rate] at 359,806
+[page] 43.48 pointerdown button[reveal] at 220,806
+[page] 43.48 touchstart button[reveal] at 220,806
+[page] 43.55 pointerup button[reveal] at 220,806
+[page] 43.55 touchend button[reveal] at 220,806
+[page] 43.55 mousedown button[reveal] at 220,806
+[page] 43.55 mouseup button[reveal] at 220,806
+[page] 43.55 click button[reveal] at 220,806
+[page] 45.00 pointerdown button[rate] at 359,806
+[page] 45.00 touchstart button[rate] at 359,806
+[page] 45.08 pointerup button[rate] at 359,806
+[page] 45.08 touchend button[rate] at 359,806
+[page] 45.08 mousedown button[rate] at 359,806
+[page] 45.09 mouseup button[rate] at 359,806
+[page] 45.09 click button[rate] at 359,806
+[page] 47.96 pointerdown button[reveal] at 220,806
+[page] 47.96 touchstart button[reveal] at 220,806
+[page] 48.04 pointerup button[reveal] at 220,806
+[page] 48.04 touchend button[reveal] at 220,806
+[page] 48.04 mousedown button[reveal] at 220,806
+[page] 48.04 mouseup button[reveal] at 220,806
+[page] 48.04 click button[reveal] at 220,806
+[page] 49.48 pointerdown button[rate] at 359,806
+[page] 49.48 touchstart button[rate] at 359,806
+[page] 49.55 pointerup button[rate] at 359,806
+[page] 49.55 touchend button[rate] at 359,806
+[page] 49.55 mousedown button[rate] at 359,806
+[page] 49.56 mouseup button[rate] at 359,806
+[page] 49.56 click button[rate] at 359,806
+200 deck_done
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 54.45 window blur
+[page] 54.75 page hidden
+[page] 0.20 opened /app/, focus: true
+[file] 06:17:09 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.33 visible height 894 of 894
+[page] 0.36 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 408
+200 start
+[page] 0.52 heights: window 894, html 894, body 894, #app 897, #view 845
+[page] 1.32 pointerdown button#back at 26,26
+[page] 1.32 touchstart button#back at 26,26
+[page] 1.39 pointerup button#back at 26,26
+[page] 1.39 touchend button#back at 26,26
+[page] 1.40 mousedown button#back at 26,26
+[page] 1.40 mouseup button#back at 26,26
+[page] 1.40 click button#back at 26,26
+[page] 1.46 heights: window 894, html 894, body 894, #app 894, #view 842
+[page] 2.76 pointerdown button#back at 26,26
+[page] 2.76 touchstart button#back at 26,26
+[page] 2.82 pointerup button#back at 26,26
+[page] 2.82 touchend button#back at 26,26
+[page] 2.82 mousedown button#back at 26,26
+[page] 2.82 mouseup button#back at 26,26
+[page] 2.83 click button#back at 26,26
+[page] 2.87 heights: window 894, html 894, body 894, #app 1398, #view 1346
+[page] 5.41 pointerdown svg at 360,827
+[page] 5.41 touchstart svg at 360,827
+[page] 5.45 pointerup svg at 360,827
+[page] 5.45 touchend svg at 360,827
+[page] 5.46 mousedown svg at 360,827
+[page] 5.46 mouseup svg at 360,827
+[page] 5.46 click svg at 360,827
+[page] 5.51 heights: window 894, html 894, body 894, #app 982, #view 930
+[page] 7.00 pointerdown span at 220,754
+[page] 7.00 touchstart span at 220,754
+[page] 7.05 pointerup span at 220,754
+[page] 7.05 touchend span at 220,754
+[page] 7.06 mousedown span at 220,754
+[page] 7.06 mouseup span at 220,754
+[page] 7.06 click span at 220,754
+[page] 7.19 heights: window 894, html 894, body 894, #app 1148, #view 1096
+[page] 7.19 reminder, settings: phone | telegram chosen | off, question: none
+[page] 8.51 pointerdown main#view at 220,316
+[page] 8.51 touchstart main#view at 220,316
+[page] 8.54 pointercancel main#view at 0,0
+[page] 8.72 touchend main#view at 220,505
+[page] 9.01 pointerdown main#view at 220,316
+[page] 9.01 touchstart main#view at 220,316
+[page] 9.04 pointercancel main#view at 0,0
+[page] 9.20 touchend main#view at 220,505
+[page] 9.48 pointerdown main#view at 220,316
+[page] 9.48 touchstart main#view at 220,316
+[page] 9.50 pointercancel main#view at 0,0
+[page] 9.67 touchend main#view at 220,505
+[page] 11.60 pointerdown b at 220,516
+[page] 11.60 touchstart b at 220,516
+[page] 11.65 pointercancel b at 0,0
+[page] 11.87 touchend b at 220,323
+[page] 13.77 pointerdown b at 220,516
+[page] 13.77 touchstart b at 220,516
+[page] 13.84 pointercancel b at 0,0
+[page] 14.04 touchend b at 220,323
+[page] 15.96 pointerdown b at 220,516
+[page] 15.96 touchstart b at 220,516
+[page] 16.00 pointercancel b at 0,0
+[page] 16.24 touchend b at 220,323
+[page] 18.68 pointerdown h3 at 220,316
+[page] 18.68 touchstart h3 at 220,316
+[page] 18.72 pointercancel h3 at 0,0
+[page] 18.89 touchend h3 at 220,505
+[page] 20.00 pointerdown main#view at 220,316
+[page] 20.00 touchstart main#view at 220,316
+[page] 20.03 pointercancel main#view at 0,0
+[page] 20.17 touchend main#view at 220,505
+[page] 20.46 pointerdown main#view at 220,316
+[page] 20.46 touchstart main#view at 220,316
+[page] 20.50 pointercancel main#view at 0,0
+[page] 20.67 touchend main#view at 220,505
+[page] 22.60 pointerdown b at 220,516
+[page] 22.60 touchstart b at 220,516
+[page] 22.64 pointercancel b at 0,0
+[page] 22.86 touchend b at 220,323
+[page] 24.76 pointerdown b at 220,516
+[page] 24.76 touchstart b at 220,516
+[page] 24.80 pointercancel b at 0,0
+[page] 25.02 touchend b at 220,323
+[page] 27.68 pointerdown b at 220,516
+[page] 27.68 touchstart b at 220,516
+[page] 27.72 pointercancel b at 0,0
+[page] 27.94 touchend b at 220,323

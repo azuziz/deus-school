@@ -1,0 +1,44 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[tls] 05:41:07 ERR_SSL_TLSV1_ALERT_UNKNOWN_CA   mw2c5sew2c.execute-api.ap-south-1.amazonaws.com
+[tls] 05:41:07 ERR_SSL_TLSV1_ALERT_UNKNOWN_CA   rk472b3dcm4lf5h7dhoxp5d4sm0ptqmt.lambda-url.ap-south-1.on.aws
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0}
+[tls] 05:42:41 ERR_SSL_TLS_ALERT_CERTIFICATE_UNKNOWN   static.cloudflareinsights.com
+[tls] 05:42:43 ECONNRESET   static.cloudflareinsights.com
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0}
+[tls] 05:50:14 ECONNRESET   deus-school.com
+[file] 05:50:21 404 /favicon.ico   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:50:35 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:50:36 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:50:36 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:50:36 200 /app/icons/apple-touch-icon.png?alone   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:50:51 200 /app/icons/apple-touch-icon.png?alone   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[tls] 05:52:07 ECONNRESET   deus-school.com
+[file] 05:53:23 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[tls] 05:53:23 ECONNRESET   no name
+[file] 05:53:24 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:53:24 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:53:24 200 /assets/favicon.svg   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:53:24 200 /app/icons/apple-touch-icon.png?svg   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:53:39 200 /app/icons/apple-touch-icon.png?svg   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[tls] 05:53:39 ECONNRESET   deus-school.com
+[tls] 05:54:38 ECONNRESET   deus-school.com
+[file] 05:54:39 200 /app/icon-manifest/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:54:56 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:54:57 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:54:57 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:54:57 200 /app/icons/apple-touch-icon.png?manifest   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:55:08 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:55:09 200 /app/icons/apple-touch-icon.png?manifest   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 05:56:04 200 /app/icon-manifest/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:56:23 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:56:23 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:56:23 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:56:23 200 /app/icon-rgb/icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:56:37 200 /app/icon-rgb/icon.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 05:57:31 404 /favicon.ico   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:57:50 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:57:50 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:57:50 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:57:53 200 /app/icons/apple-touch-icon.png?plain   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:58:06 200 /app/icons/apple-touch-icon.png?plain   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0

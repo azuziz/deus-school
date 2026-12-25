@@ -1,0 +1,1806 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[tls] 19:48:08 ECONNRESET   deus-school.com
+[file] 19:48:13 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 19:48:23 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 19:48:50 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 19:48:52 404 /apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 19:48:55 404 /favicon.ico   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 19:48:56 200 /assets/favicon.svg   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 19:48:57 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[tls] 19:49:14 ECONNRESET   deus-school.com
+[file] 19:49:15 200 /app/icons/apple-touch-icon.png   SafariViewService/8621.2.5.10.10 CFNetwork/3826.500.131 Darwin/24.6.0
+[file] 19:49:15 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[tls] 19:49:15 ECONNRESET   deus-school.com
+[tls] 19:49:17 ECONNRESET   deus-school.com
+[file] 19:49:17 200 /app/icons/start/828x1792.png   SafariViewService/8621.2.5.10.10 CFNetwork/3826.500.131 Darwin/24.6.0
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.51 opened /app/, focus: true, the phone says internet: true, began at 1798228192080
+[page] 0.76 heights: window 848, html 0, body -1, #app -1, #view -1
+[page] 0.79 on the phone: 0 files, answers: none
+[file] 19:49:53 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 1.09 heights: window 848, html 8, body 0, #app 0, #view 0
+[page] 1.10 screen: nothing yet
+[page] 1.10 offline mark: none
+[page] 1.10 line under the goal: none
+[page] 1.10 result: none
+[page] 1.11 days in a row: none
+[page] 1.11 log-in says: none
+[page] 1.11 waits here: nothing
+[page] 1.11 worker: no
+[page] 1.12 runs: not yet
+[page] 1.71 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 1.96 screen: the log-in
+[page] 1.96 runs: app.js?v=82
+[page] 1.96 heights: window 848, html 848, body 848, #app 848, #view 848
+[page] 1.97 visible height 848 of 848
+[page] 5.51 pointerdown button[ask] at 207,738
+[page] 5.51 touchstart button[ask] at 207,738
+[page] 5.58 pointerup button[ask] at 207,738
+[page] 5.58 touchend button[ask] at 207,738
+[page] 5.58 mousedown button[ask] at 207,738
+[page] 5.58 mouseup button[ask] at 207,738
+[page] 5.59 click button[ask] at 207,738
+200 login_wait
+[page] 5.64 screen: the code
+[page] 5.64 log-in says: Ждём код…
+[page] 5.79 window blur
+200 login_wait
+[page] 8.70 focusin input#otpInput
+[page] 8.72 log-in says: ✓ Код уже в Telegram
+[page] 11.32 window focus
+[page] 12.12 visible height 503 of 848
+[page] 12.94 focusout input#otpInput
+[page] 13.11 visible height 848 of 848
+[page] 24.54 pointerdown button[paste] at 207,469
+[page] 24.64 click button[paste] at 207,470
+[page] 24.66 clipboard asked, a tap: true
+[page] 24.54 touchstart button[paste] at 207,469
+[page] 24.63 touchend button[paste] at 207,469
+[page] 24.63 pointerup button[paste] at 207,469
+[page] 24.64 mousedown button[paste] at 207,470
+[page] 24.64 mouseup button[paste] at 207,470
+[page] 32.34 clipboard: 6 characters
+200 login_code
+[page] 32.37 log-in says: Проверяем…
+[page] 32.37 stood still for 7.3 s
+[page] 33.10 log-in says: Готово!
+[page] 33.73 screen: the mark
+[page] 33.73 log-in says: none
+200 start
+[page] 34.27 screen: home
+[page] 34.27 days in a row: 🧊 9
+200 content
+[page] 34.55 on the phone: 0 files, answers: start
+[page] 35.25 on the phone: 0 files, answers: content start
+[page] 37.40 on the phone: 8 files, answers: content start
+[page] 37.44 worker: yes
+[page] 38.11 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 40.22 window blur
+[page] 40.23 page hidden
+200 wk_lesson
+[page] 41.17 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru
+[page] 0.99 opened /app/, focus: true, the phone says internet: true, began at 1798228242221
+[file] 19:50:43 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 1.24 screen: the mark
+[page] 1.26 waits here: nothing
+[page] 1.26 worker: yes
+[page] 1.24 offline mark: none
+[page] 1.26 runs: app.js?v=82
+[page] 1.31 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 1.24 line under the goal: none
+[page] 1.32 visible height 848 of 848
+[page] 1.48 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.68 screen: home
+[page] 1.68 days in a row: 🧊 9
+[page] 1.68 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.26 days in a row: none
+[page] 1.26 result: none
+[page] 1.79 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru
+[page] 1.26 log-in says: none
+200 wk_lesson
+[page] 6.77 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru
+200 wk_mix
+[page] 7.48 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 redemittel
+[page] 8.18 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 14.77 window blur
+[page] 14.77 page hidden
+[page] 0.36 opened /app/, focus: true, the phone says internet: true, began at 1798228269416
+[file] 19:51:10 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.84 screen: the mark
+[page] 0.84 offline mark: none
+[page] 0.85 worker: yes
+[page] 0.85 runs: app.js?v=82
+[page] 0.84 line under the goal: none
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.86 visible height 848 of 848
+[page] 0.85 days in a row: none
+[page] 0.85 result: none
+[page] 1.15 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.31 screen: home
+[page] 1.31 days in a row: 🧊 9
+[page] 0.85 log-in says: none
+[page] 1.31 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.32 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 0.85 waits here: nothing
+[page] 14.27 window focus
+[page] 14.35 page visible
+[page] 14.28 window focus
+[page] 14.44 heights: window 848, html 848, body 848, #app 1731, #view 1678
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.49 opened /app/, focus: true, the phone says internet: true, began at 1798228344874
+[file] 19:52:25 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.96 screen: the mark
+[page] 0.96 offline mark: none
+[page] 0.96 waits here: nothing
+[page] 0.96 runs: app.js?v=82
+[page] 0.96 worker: yes
+[page] 0.98 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 1.00 visible height 848 of 848
+[page] 0.96 line under the goal: none
+[page] 1.17 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.30 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 start
+[page] 1.49 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.54 screen: home
+[page] 1.55 days in a row: 🧊 9
+[page] 0.96 result: none
+[page] 0.96 log-in says: none
+[page] 0.96 days in a row: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"off","release":"1","remind":"none"}
+[page] 3.47 window blur
+[page] 3.70 page hidden
+[page] 0.18 opened /app/, focus: true, the phone says internet: true, began at 1798228365376
+[file] 19:52:45 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.25 offline mark: none
+[page] 0.25 screen: nothing yet
+[page] 0.26 waits here: nothing
+[page] 0.26 worker: yes
+[page] 0.26 runs: not yet
+[page] 0.34 screen: the mark
+[page] 0.25 line under the goal: none
+[page] 0.25 result: none
+[page] 0.25 days in a row: none
+[page] 0.26 log-in says: none
+[page] 0.34 runs: app.js?v=82
+[page] 0.35 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.35 visible height 848 of 848
+[page] 0.49 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 0.92 screen: home
+[page] 0.93 days in a row: 🧊 9
+[page] 1.00 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.34 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 2.77 on the phone: 0 files, answers: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 3.23 window blur
+[page] 3.28 page hidden
+[page] 0.16 opened /app/, focus: true, the phone says internet: true, began at 1798228375911
+[page] 0.20 on the phone: 0 files, answers: none
+[page] 0.31 heights: window 848, html 0, body -1, #app -1, #view -1
+200 start
+[page] 0.65 line under the goal: none
+[page] 0.65 result: none
+[page] 0.50 heights: window 848, html 8, body 0, #app 0, #view 0
+[page] 0.50 screen: nothing yet
+[page] 0.65 offline mark: none
+[file] 19:52:57 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.65 days in a row: none
+[page] 0.65 log-in says: none
+[page] 0.66 waits here: nothing
+[page] 0.66 worker: no
+[page] 0.66 runs: not yet
+[page] 0.97 screen: the mark
+[page] 0.97 runs: app.js?v=82
+[page] 0.98 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.98 visible height 848 of 848
+[page] 1.13 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.44 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 content
+[page] 1.68 screen: home
+[page] 1.68 days in a row: 🧊 9
+[page] 1.74 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[walk] 19:53:00.944 metro-10: the first start on an empty phone
+[page] 5.09 window blur
+[page] 0.09 opened /app/, focus: true, the phone says internet: true, began at 1798228388569
+[page] 0.16 on the phone: 0 files, answers: none
+[page] 0.24 heights: window 848, html 8, body 0, #app 0, #view 0
+[file] 19:53:09 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.27 screen: nothing yet
+[page] 0.28 offline mark: none
+[page] 0.28 line under the goal: none
+[page] 0.28 result: none
+[page] 0.28 days in a row: none
+[page] 0.28 log-in says: none
+[page] 0.28 waits here: nothing
+[page] 0.28 worker: no
+[page] 0.28 runs: not yet
+200 start
+[page] 0.39 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.62 screen: the mark
+[page] 0.62 runs: app.js?v=82
+[page] 0.63 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.63 visible height 848 of 848
+[page] 0.78 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.09 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.40 screen: home
+[page] 1.41 days in a row: 🧊 9
+[page] 1.41 heights: window 848, html 848, body 848, #app 1384, #view 1332
+200 content
+[page] 1.63 on the phone: 0 files, answers: content start
+[page] 4.77 worker: yes
+[page] 5.16 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 6.57 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+200 wk_lesson
+[page] 7.29 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru
+200 wk_lesson
+200 wk_mix
+[page] 8.00 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 redemittel
+[page] 8.71 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 24.46 pointerdown button[level] at 207,300
+[page] 24.47 touchstart button[level] at 207,300
+[page] 24.47 pointercancel button[level] at 0,0
+[page] 24.60 touchend button[level] at 207,492
+[page] 26.86 pointerdown svg at 339,781
+[page] 26.86 touchstart svg at 339,781
+[page] 26.92 pointerup svg at 339,781
+[page] 26.92 touchend svg at 339,781
+[page] 26.92 mousedown svg at 339,781
+[page] 26.92 mouseup svg at 339,781
+[page] 26.98 screen: DEUS: DEUS Сделай мечту реальностью 🇩🇪 Курсы и цены Группа, част
+[page] 26.92 click svg at 339,781
+[page] 28.61 pointerdown button[settings] at 55,727
+[page] 28.61 touchstart button[settings] at 55,727
+[page] 28.69 pointerup button[settings] at 55,727
+[page] 28.69 touchend button[settings] at 55,727
+[page] 28.69 mousedown button[settings] at 55,728
+[page] 28.70 mouseup button[settings] at 55,728
+[page] 28.70 click button[settings] at 55,728
+[page] 28.72 screen: Настройки: ОФОРМЛЕНИЕ Авто Светлая Тёмная «Авто» — как на всём телефоне
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"off","release":"1","remind":"none"}
+[page] 31.71 window blur
+[page] 31.89 page hidden
+[page] 0.16 opened /app/, focus: true, the phone says internet: true, began at 1798228428485
+[page] 0.29 screen: the mark
+[page] 0.29 log-in says: none
+[file] 19:53:49 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.29 result: none
+[page] 0.29 waits here: nothing
+[page] 0.29 worker: yes
+[page] 0.29 offline mark: none
+[page] 0.29 line under the goal: none
+[page] 0.30 runs: app.js?v=82
+[page] 0.30 visible height 848 of 848
+[page] 0.33 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.46 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 0.48 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 0.76 screen: home
+[page] 0.76 days in a row: 🧊 9
+[page] 0.29 days in a row: none
+[page] 0.76 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 2.12 on the phone: 0 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 2.82 on the phone: 0 files, answers: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 3.03 window blur
+[page] 3.07 page hidden
+[page] 0.21 opened /app/, focus: true, the phone says internet: true, began at 1798228439908
+[page] 0.32 on the phone: 0 files, answers: none
+[file] 19:54:00 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.37 heights: window 848, html 8, body 0, #app 0, #view 0
+[page] 0.41 screen: nothing yet
+[page] 0.42 offline mark: none
+[page] 0.42 line under the goal: none
+[page] 0.42 result: none
+[page] 0.42 days in a row: none
+[page] 0.42 log-in says: none
+[page] 0.42 waits here: nothing
+[page] 0.42 worker: no
+[page] 0.43 runs: not yet
+[page] 0.80 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.81 visible height 848 of 848
+200 start
+[page] 0.80 screen: the mark
+[page] 0.80 runs: app.js?v=82
+[page] 1.13 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.43 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 content
+[page] 1.90 screen: home
+[page] 1.90 days in a row: 🧊 9
+[page] 1.91 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 5.49 window blur
+[page] 0.09 opened /app/, focus: true, the phone says internet: true, began at 1798228452409
+200 start
+[page] 0.14 on the phone: 0 files, answers: none
+[page] 0.24 heights: window 848, html 0, body -1, #app -1, #view -1
+[page] 0.27 screen: nothing yet
+[page] 0.27 offline mark: none
+[page] 0.27 line under the goal: none
+[page] 0.27 result: none
+[file] 19:54:13 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.27 days in a row: none
+[page] 0.27 log-in says: none
+[page] 0.27 waits here: nothing
+[page] 0.28 worker: no
+[page] 0.28 runs: not yet
+[page] 0.39 visible height 848 of 848
+[page] 0.42 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.42 screen: the mark
+[page] 0.42 runs: app.js?v=82
+[page] 0.57 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+200 content
+[page] 0.72 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 0.92 heights: window 848, html 848, body 848, #app 1343, #view 1291
+[page] 0.92 screen: home
+[page] 0.92 days in a row: 🧊 9
+[page] 1.52 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.55 on the phone: 0 files, answers: content start
+[page] 4.10 worker: yes
+[page] 4.38 on the phone: 20 files, answers: content start
+200 wk_lesson
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 5.98 window blur
+[mock] down: POST /api/usage
+[page] 6.11 page hidden
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.26 opened /app/, focus: true, the phone says internet: true, began at 1798228484713
+[page] 0.33 screen: nothing yet
+[page] 0.33 offline mark: none
+[file] 19:54:45 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.33 line under the goal: none
+[page] 0.33 result: none
+[page] 0.33 days in a row: none
+[page] 0.33 log-in says: none
+[page] 0.33 waits here: nothing
+[page] 0.33 worker: yes
+[page] 0.57 visible height 848 of 848
+[page] 0.75 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 0.33 runs: not yet
+200 start
+[page] 0.97 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 0.97 screen: home
+[page] 0.97 days in a row: 🧊 9
+[page] 0.97 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+[page] 0.42 screen: the mark
+[page] 0.57 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.56 runs: app.js?v=82
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"off","release":"1","remind":"none"}
+[page] 3.50 window blur
+[page] 3.64 page hidden
+[page] 0.22 opened /app/, focus: true, the phone says internet: true, began at 1798228513898
+[page] 0.37 heights: window 848, html 0, body -1, #app -1, #view -1
+[file] 19:55:14 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.72 screen: the mark
+[page] 0.72 offline mark: none
+[page] 0.72 line under the goal: none
+[page] 0.72 result: none
+[page] 0.73 runs: app.js?v=82
+[page] 0.73 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.72 days in a row: none
+[page] 0.73 log-in says: none
+[page] 0.73 waits here: nothing
+[page] 0.73 worker: yes
+[page] 0.73 visible height 848 of 848
+[page] 0.87 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.02 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.15 screen: home
+[page] 1.16 days in a row: 🧊 9
+[page] 1.18 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.32 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+[page] 2.05 on the phone: 0 files, answers: content start wk_lesson|a2_1|4|ru
+[page] 2.76 on the phone: 0 files, answers: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 2.86 window blur
+[page] 2.89 page hidden
+[page] 0.07 opened /app/, focus: true, the phone says internet: true, began at 1798228524303
+[page] 0.14 on the phone: 0 files, answers: none
+[file] 19:55:24 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.23 heights: window 848, html 8, body 0, #app 0, #view 0
+[page] 0.26 screen: nothing yet
+[page] 0.26 offline mark: none
+[page] 0.26 line under the goal: none
+[page] 0.26 result: none
+[page] 0.26 days in a row: none
+[page] 0.26 log-in says: none
+[page] 0.26 waits here: nothing
+[page] 0.26 worker: no
+[page] 0.26 runs: not yet
+200 start
+[page] 0.92 screen: the mark
+[page] 0.92 runs: app.js?v=82
+[page] 0.93 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+200 content
+[page] 1.33 days in a row: 🧊 9
+[page] 0.93 visible height 848 of 848
+[page] 1.10 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.33 screen: home
+[page] 1.39 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 4.89 window blur
+[page] 0.10 opened /app/, focus: true, the phone says internet: true, began at 1798228536152
+[page] 0.15 on the phone: 0 files, answers: none
+200 start
+[page] 0.28 offline mark: none
+[page] 0.28 line under the goal: none
+[page] 0.28 result: none
+[page] 0.25 heights: window 848, html 8, body 0, #app 0, #view 0
+[page] 0.28 screen: nothing yet
+[file] 19:55:37 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.28 days in a row: none
+[page] 0.28 log-in says: none
+[page] 0.28 waits here: nothing
+[page] 0.29 worker: no
+[page] 0.29 runs: not yet
+[page] 0.80 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.95 screen: the mark
+[page] 0.95 runs: app.js?v=82
+[page] 0.95 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.96 visible height 848 of 848
+[page] 1.10 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.25 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.40 screen: home
+[page] 1.43 days in a row: 🧊 9
+[page] 1.45 heights: window 848, html 848, body 848, #app 1384, #view 1332
+200 content
+[page] 1.56 on the phone: 0 files, answers: start
+[page] 2.28 on the phone: 0 files, answers: content start
+[page] 4.65 worker: yes
+[page] 5.10 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 6.52 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+200 wk_lesson
+[page] 7.23 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru
+200 wk_lesson
+200 wk_mix
+[page] 7.95 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 redemittel
+[page] 8.67 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 9.49 window blur
+[mock] down: POST /api/usage
+[page] 9.64 page hidden
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 0.58 opened /app/, focus: true, the phone says internet: true, began at 1798228553046
+[page] 0.76 screen: the mark
+[page] 0.76 log-in says: none
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.76 offline mark: none
+[page] 0.76 line under the goal: none
+[page] 0.78 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.76 days in a row: none
+[page] 0.77 waits here: nothing
+[page] 0.77 worker: yes
+[page] 0.76 result: none
+[page] 0.79 visible height 848 of 848
+[page] 0.92 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[mock] down: POST /api/start
+[page] 1.02 screen: home
+[page] 1.05 days in a row: 🧊 9
+[page] 1.07 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.12 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] down: GET /api/
+[page] 0.77 runs: app.js?v=82
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /app/sw.js
+[page] 1.58 offline mark: Офлайн
+[page] 1.69 heights: window 848, html 848, body 848, #app 1378, #view 1326
+[mock] down: GET /app/sw.js
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 2.38 window blur
+[page] 9.24 page hidden
+[page] 0.17 opened /app/, focus: true, the phone says internet: true, began at 1798228562767
+[page] 0.24 screen: nothing yet
+[file] 19:56:03 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.24 days in a row: none
+[page] 0.24 log-in says: none
+200 start
+[page] 0.25 waits here: nothing
+[page] 0.25 worker: yes
+[page] 0.30 visible height 848 of 848
+[page] 0.32 screen: the mark
+[page] 0.25 runs: not yet
+[page] 0.24 offline mark: none
+[page] 0.32 runs: app.js?v=82
+[page] 0.32 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.42 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 0.63 screen: home
+[page] 0.24 result: none
+[page] 0.24 line under the goal: none
+[page] 0.63 days in a row: 🧊 9
+[page] 0.63 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"off","release":"1","remind":"none"}
+[page] 3.17 window blur
+[page] 3.31 page hidden
+[page] 0.17 opened /app/, focus: true, the phone says internet: true, began at 1798228575311
+[file] 19:56:15 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[page] 0.23 screen: nothing yet
+[page] 0.24 line under the goal: none
+[page] 0.23 offline mark: none
+[page] 0.24 days in a row: none
+[page] 0.24 result: none
+[page] 0.24 runs: not yet
+[page] 0.30 screen: the mark
+[page] 0.30 runs: app.js?v=82
+[page] 0.24 log-in says: none
+[page] 0.30 visible height 848 of 848
+[page] 0.36 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.42 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 0.24 waits here: nothing
+[page] 0.50 screen: home
+[page] 0.54 days in a row: 🧊 9
+[page] 0.72 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 0.24 worker: yes
+[page] 1.86 on the phone: 0 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 2.57 on the phone: 0 files, answers: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 2.79 window blur
+[page] 2.82 page hidden
+[page] 0.14 opened /app/, focus: true, the phone says internet: true, began at 1798228586678
+[page] 0.21 on the phone: 0 files, answers: none
+[page] 0.29 heights: window 848, html 0, body -1, #app -1, #view -1
+[file] 19:56:27 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.32 screen: nothing yet
+[page] 0.32 offline mark: none
+[page] 0.32 line under the goal: none
+[page] 0.32 result: none
+[page] 0.32 days in a row: none
+[page] 0.32 log-in says: none
+200 start
+[page] 0.32 waits here: nothing
+[page] 0.32 worker: no
+200 content
+[page] 0.68 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.68 screen: the mark
+[page] 0.68 runs: app.js?v=82
+[page] 0.68 visible height 848 of 848
+[page] 0.32 runs: not yet
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.00 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.28 screen: home
+[page] 1.32 days in a row: 🧊 9
+[page] 1.36 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 157.30 stood still for 129.7 s
+[page] 4.90 window blur
+[page] 0.11 opened /app/, focus: true, the phone says internet: true, began at 1798228599601
+[page] 0.19 on the phone: 0 files, answers: none
+[page] 0.26 heights: window 848, html 8, body 0, #app 0, #view 0
+[file] 19:56:40 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.29 screen: nothing yet
+[page] 0.29 offline mark: none
+[page] 0.29 line under the goal: none
+[page] 0.29 result: none
+[page] 0.29 days in a row: none
+[page] 0.29 worker: no
+[page] 0.29 runs: not yet
+[page] 0.58 screen: the mark
+200 start
+[page] 0.29 log-in says: none
+[page] 0.29 waits here: nothing
+[page] 0.58 runs: app.js?v=82
+[page] 0.58 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.58 visible height 848 of 848
+[page] 0.74 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.04 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.39 screen: home
+[page] 1.39 days in a row: 🧊 9
+[page] 1.40 heights: window 848, html 848, body 848, #app 1384, #view 1332
+200 content
+[page] 1.79 on the phone: 0 files, answers: content start
+[page] 380.19 stood still for 328.4 s
+[page] 4.60 worker: yes
+[page] 4.63 on the phone: 12 files, answers: content start
+[page] 5.35 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 6.77 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+200 wk_lesson
+200 wk_lesson
+[page] 7.49 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru
+200 wk_mix
+[page] 8.20 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 redemittel
+[page] 8.92 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] down: POST /api/usage
+[page] 13.82 page hidden
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 0.67 opened /app/, focus: true, the phone says internet: true, began at 1798228621184
+[page] 0.89 days in a row: none
+[page] 0.89 log-in says: none
+[mock] down: GET /app/
+[page] 0.90 waits here: nothing
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.90 worker: yes
+[page] 0.89 screen: the mark
+[page] 0.92 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.92 visible height 848 of 848
+[page] 0.89 line under the goal: none
+[page] 0.89 offline mark: none
+[page] 1.06 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[mock] down: POST /api/start
+[page] 1.21 screen: home
+[page] 1.23 days in a row: 🧊 9
+[page] 0.89 result: none
+[page] 1.23 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[mock] down: GET /api/
+[mock] down: GET /app/
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.90 runs: app.js?v=82
+[page] 1.37 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[page] 2.02 offline mark: Офлайн
+[mock] down: GET /app/sw.js
+[page] 2.16 heights: window 848, html 848, body 848, #app 1378, #view 1326
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 2.84 window blur
+[page] 9.77 page hidden
+[page] 0.63 opened /app/, focus: true, the phone says internet: true, began at 1798228631735
+[file] 19:57:13 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.81 result: none
+[page] 0.81 days in a row: none
+[page] 0.81 log-in says: none
+[page] 0.81 waits here: nothing
+[page] 0.82 worker: yes
+[page] 0.82 runs: app.js?v=82
+[page] 0.80 screen: the mark
+200 start
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.85 visible height 848 of 848
+[page] 0.97 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.06 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 0.81 offline mark: none
+[page] 1.06 screen: home
+[page] 1.08 days in a row: 🧊 9
+[page] 0.81 line under the goal: none
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 4.28 window blur
+[page] 4.46 page hidden
+[page] 0.57 opened /app/, focus: true, the phone says internet: true, began at 1798228643587
+[file] 19:57:24 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.76 screen: the mark
+[page] 0.78 waits here: nothing
+[page] 0.77 offline mark: none
+[page] 0.77 line under the goal: none
+[page] 0.79 worker: yes
+[page] 0.79 runs: app.js?v=82
+[page] 0.77 result: none
+[page] 0.82 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.82 visible height 848 of 848
+[page] 0.94 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 0.77 days in a row: none
+200 start
+[page] 0.78 log-in says: none
+[page] 1.03 screen: home
+[page] 1.03 days in a row: 🧊 9
+[page] 1.09 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 1.11 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[walk] 19:57:26.781 metro-31: no internet from here on
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 3.23 window blur
+[mock] down: POST /api/usage
+[page] 3.34 page hidden
+[page] 0.62 opened /app/, focus: true, the phone says internet: true, began at 1798228655018
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.86 screen: the mark
+[page] 0.86 waits here: nothing
+[page] 0.86 worker: yes
+[page] 0.86 offline mark: none
+[page] 0.86 runs: app.js?v=82
+[page] 0.86 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.86 line under the goal: none
+[page] 0.86 visible height 848 of 848
+[page] 1.01 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.86 result: none
+[page] 1.14 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] down: POST /api/start
+[page] 0.86 days in a row: none
+[page] 1.21 days in a row: 🧊 9
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[page] 1.21 heights: window 848, html 848, body 848, #app 1384, #view 1332
+[page] 0.86 log-in says: none
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[page] 1.21 screen: home
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /app/sw.js
+[page] 2.76 offline mark: Офлайн
+[page] 2.79 heights: window 848, html 848, body 848, #app 1378, #view 1326
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/
+[page] 4.47 pointerdown button[level] at 207,300
+[page] 4.48 touchstart button[level] at 207,300
+[mock] down: GET /app/
+[page] 4.64 touchend button[level] at 207,492
+[page] 4.51 pointercancel button[level] at 0,0
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 8.15 pointerdown b at 207,500
+[page] 8.15 touchstart b at 207,500
+[page] 8.20 pointercancel b at 0,0
+[page] 8.42 touchend b at 207,307
+[mock] down: POST /api/usage
+[page] 371.10 page hidden
+[page] 13.01 pointerdown section at 207,299
+[page] 13.01 touchstart section at 207,300
+[page] 13.02 pointercancel section at 0,0
+[page] 13.17 touchend section at 207,492
+[page] 370.09 page hidden
+[page] 15.47 pointerdown span at 34,734
+[page] 15.47 touchstart span at 34,734
+[page] 15.55 pointerup span at 34,734
+[page] 15.56 click span at 35,734
+[page] 15.62 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[page] 15.55 touchend span at 34,734
+[page] 15.56 mousedown span at 35,734
+[page] 15.56 mouseup span at 35,734
+[page] 17.21 pointerdown small at 207,166
+[page] 17.21 touchstart small at 207,166
+[page] 17.29 pointerup small at 207,166
+[page] 17.29 touchend small at 207,166
+[page] 17.29 mousedown small at 207,166
+[page] 17.29 mouseup small at 207,166
+[page] 17.29 click small at 207,166
+[page] 17.34 screen: Мои ошибки: ↩ Назад niesen Вспомни Präteritum, Perfekt и значение, затем
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 18.64 pointerdown button[reveal] at 207,760
+[page] 18.64 touchstart button[reveal] at 207,760
+[page] 18.71 pointerup button[reveal] at 207,760
+[page] 18.71 touchend button[reveal] at 207,760
+[page] 18.71 mousedown button[reveal] at 207,760
+[page] 18.71 mouseup button[reveal] at 207,760
+[page] 18.71 click button[reveal] at 207,760
+[page] 18.76 screen: Мои ошибки: ↩ Назад niesen nieste hat geniest чихать to sneeze Не знаю С
+[page] 20.30 pointerdown button[rate] at 337,760
+[page] 20.30 touchstart button[rate] at 337,760
+[page] 20.36 pointerup button[rate] at 337,760
+[page] 20.36 touchend button[rate] at 337,760
+[page] 20.36 mousedown button[rate] at 337,760
+[page] 20.36 mouseup button[rate] at 337,760
+[page] 20.37 click button[rate] at 337,760
+[page] 20.42 screen: Мои ошибки: ↩ Назад purzeln Вспомни Präteritum, Perfekt и значение, зате
+[page] 22.07 pointerdown button[reveal] at 207,760
+[page] 22.07 touchstart button[reveal] at 207,760
+[page] 22.15 pointerup button[reveal] at 207,760
+[page] 22.16 touchend button[reveal] at 207,760
+[page] 22.16 mousedown button[reveal] at 207,760
+[page] 22.16 mouseup button[reveal] at 207,760
+[page] 22.16 click button[reveal] at 207,760
+[page] 22.20 screen: Мои ошибки: ↩ Назад purzeln purzelte ist gepurzelt кувыркаться to tumble
+[page] 23.71 pointerdown button[rate] at 337,760
+[page] 23.71 touchstart button[rate] at 337,760
+[page] 23.79 pointerup button[rate] at 337,760
+[page] 23.79 touchend button[rate] at 337,760
+[page] 23.79 mousedown button[rate] at 337,760
+[page] 23.79 mouseup button[rate] at 337,760
+[page] 23.79 click button[rate] at 337,760
+[page] 23.90 screen: a result
+[page] 23.90 waits here: deck_done my3excpo-ag5g2x6b
+[mock] down: POST /api/deck_done
+[mock] down: GET /api/
+[page] 23.96 result: Сохранено на телефоне. Засчитаем, когда появится интернет.
+[page] 23.96 days in a row: 🔥 9
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 24.44 window blur
+[page] 24.70 page hidden
+[mock] down: POST /api/usage
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 0.33 opened /app/, focus: true, the phone says internet: true, began at 1798228691565
+[page] 0.41 screen: nothing yet
+[page] 0.42 offline mark: none
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.42 line under the goal: none
+[page] 0.42 result: none
+[page] 0.42 days in a row: none
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.51 screen: the mark
+[page] 0.52 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.42 log-in says: none
+[page] 0.52 visible height 848 of 848
+[page] 0.96 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 0.97 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.42 worker: yes
+[page] 0.42 waits here: deck_done my3excpo-ag5g2x6b
+[page] 1.12 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[mock] down: POST /api/deck_done
+[page] 1.13 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.42 runs: not yet
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: POST /api/start
+[page] 0.52 runs: app.js?v=82
+[mock] down: GET /app/sw.js
+[page] 1.12 days in a row: 🔥 9
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[page] 2.54 offline mark: Офлайн
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[page] 2.81 pointerdown button#back at 26,26
+[page] 2.88 click button#back at 26,26
+[page] 2.93 screen: home
+[page] 2.93 line under the goal: Сохранено на телефоне: 1. Засчитаем, когда появится интернет.
+[page] 2.81 touchstart button#back at 26,26
+[page] 2.97 heights: window 848, html 848, body 848, #app 1485, #view 1433
+[page] 2.88 pointerup button#back at 26,26
+[page] 2.88 mousedown button#back at 26,26
+[page] 2.88 touchend button#back at 26,26
+[page] 2.88 mouseup button#back at 26,26
+[page] 4.04 pointerdown p at 207,300
+[page] 4.04 touchstart p at 207,300
+[page] 4.06 pointercancel p at 0,0
+[page] 4.20 touchend p at 207,492
+[mock] down: POST /api/usage
+[walk] 19:58:17.991 metro-35: internet again, the app is open
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 495.34 page hidden
+200 deck_done
+200 start
+[page] 27.68 offline mark: none
+[page] 27.87 days in a row: 🔥 10
+[page] 27.68 line under the goal: none
+[page] 27.68 waits here: nothing
+[walk] 19:58:41.097 metro-36: no internet once more
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 29.70 window blur
+[tls] 19:58:50 ERR_SSL_SSL/TLS_ALERT_CERTIFICATE_UNKNOWN   deus-school.com
+[page] 0.63 opened /app/, focus: true, the phone says internet: true, began at 1798228730403
+[page] 0.84 days in a row: none
+[page] 0.84 log-in says: none
+[mock] down: GET /app/manifest.webmanifest
+[tls] 19:58:52 ERR_SSL_SSL/TLS_ALERT_CERTIFICATE_UNKNOWN   deus-school.com
+[page] 0.84 waits here: nothing
+[page] 0.83 screen: the mark
+[page] 0.85 runs: app.js?v=82
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.83 offline mark: none
+[page] 0.85 visible height 848 of 848
+[page] 0.99 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.14 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 0.83 line under the goal: none
+[mock] down: POST /api/start
+[page] 1.23 screen: home
+[page] 1.23 days in a row: 🔥 10
+[page] 1.28 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 0.84 result: none
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[page] 0.85 worker: yes
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /api/
+[mock] down: GET /app/manifest.webmanifest
+[page] 1.29 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[mock] down: GET /app/sw.js
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[page] 2.20 heights: window 848, html 848, body 848, #app 1437, #view 1385
+[mock] down: GET /app/sw.js
+[page] 2.23 offline mark: Офлайн
+[page] 3.25 touchend button[tour] at 207,492
+[mock] down: GET /app/offline-switch.js
+[page] 3.10 pointerdown button[tour] at 207,300
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/
+[page] 3.10 touchstart button[tour] at 207,300
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/offline-switch.js
+[page] 3.12 pointercancel button[tour] at 0,0
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 5.43 pointerdown main#view at 207,500
+[page] 5.43 touchstart main#view at 207,500
+[page] 5.48 pointercancel main#view at 0,0
+[page] 5.72 touchend main#view at 207,307
+[page] 14.07 pointerdown small at 109,333
+[page] 14.15 click small at 109,333
+[page] 14.27 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[page] 14.07 touchstart small at 109,333
+[page] 14.14 pointerup small at 109,333
+[page] 14.15 mousedown small at 109,333
+[page] 14.14 touchend small at 109,333
+[page] 14.15 mouseup small at 109,333
+[page] 16.60 pointerdown span at 207,276
+[page] 16.60 touchstart span at 207,276
+[page] 16.67 pointerup span at 207,276
+[page] 16.67 touchend span at 207,276
+[page] 16.67 mousedown span at 207,276
+[page] 16.67 mouseup span at 207,276
+[page] 16.67 click span at 207,276
+[page] 16.73 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 18.37 pointerdown small at 207,138
+[page] 18.37 touchstart small at 207,138
+[page] 18.45 pointerup small at 207,138
+[page] 18.45 touchend small at 207,138
+[page] 18.51 screen: Уровень 1: ↩ Назад kegeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 18.45 mousedown small at 207,138
+[page] 18.46 mouseup small at 207,138
+[page] 18.46 click small at 207,138
+[page] 19.95 pointerdown button[reveal] at 207,760
+[page] 19.95 touchstart button[reveal] at 207,760
+[page] 20.04 pointerup button[reveal] at 207,760
+[page] 20.04 touchend button[reveal] at 207,760
+[page] 20.04 mousedown button[reveal] at 207,760
+[page] 20.04 mouseup button[reveal] at 207,760
+[page] 20.04 click button[reveal] at 207,760
+[page] 20.06 screen: Уровень 1: ↩ Назад kegeln kegelte hat gekegelt играть в кегли to go bow
+[page] 21.57 pointerdown button[rate] at 337,760
+[page] 21.58 touchstart button[rate] at 337,760
+[page] 21.66 pointerup button[rate] at 337,760
+[page] 21.66 touchend button[rate] at 337,760
+[page] 21.66 mousedown button[rate] at 337,760
+[page] 21.66 mouseup button[rate] at 337,760
+[page] 21.66 click button[rate] at 337,760
+[page] 21.71 screen: Уровень 1: ↩ Назад hobeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 23.63 pointerdown button[reveal] at 207,760
+[page] 23.63 touchstart button[reveal] at 207,760
+[page] 23.72 mouseup button[reveal] at 207,760
+[page] 23.71 pointerup button[reveal] at 207,760
+[page] 23.72 click button[reveal] at 207,760
+[page] 23.71 touchend button[reveal] at 207,760
+[page] 23.75 screen: Уровень 1: ↩ Назад hobeln hobelte hat gehobelt строгать to plane Не зна
+[page] 23.71 mousedown button[reveal] at 207,760
+[page] 25.25 pointerdown button[rate] at 337,760
+[page] 25.25 touchstart button[rate] at 337,760
+[page] 25.32 pointerup button[rate] at 337,760
+[page] 25.32 touchend button[rate] at 337,760
+[page] 25.32 mousedown button[rate] at 337,760
+[page] 25.32 mouseup button[rate] at 337,760
+[page] 25.32 click button[rate] at 337,760
+[page] 25.36 screen: Уровень 1: ↩ Назад blinzeln Вспомни Präteritum, Perfekt и значение, зат
+[page] 26.99 pointerdown button[reveal] at 207,760
+[page] 26.99 touchstart button[reveal] at 207,760
+[page] 27.05 pointerup button[reveal] at 207,760
+[page] 27.05 touchend button[reveal] at 207,760
+[page] 27.05 mousedown button[reveal] at 207,760
+[page] 27.06 mouseup button[reveal] at 207,760
+[page] 27.06 click button[reveal] at 207,760
+[page] 27.08 screen: Уровень 1: ↩ Назад blinzeln blinzelte hat geblinzelt моргать to blink Н
+[page] 28.58 pointerdown button[rate] at 337,760
+[page] 28.58 touchstart button[rate] at 337,760
+[page] 28.66 pointerup button[rate] at 337,760
+[page] 28.66 touchend button[rate] at 337,760
+[page] 28.66 mousedown button[rate] at 337,760
+[page] 28.66 mouseup button[rate] at 337,760
+[page] 28.66 click button[rate] at 337,760
+[page] 28.68 screen: Уровень 1: ↩ Назад gähnen Вспомни Präteritum, Perfekt и значение, затем
+[page] 30.32 pointerdown button[reveal] at 207,760
+[page] 30.32 touchstart button[reveal] at 207,760
+[page] 30.38 pointerup button[reveal] at 207,760
+[page] 30.38 touchend button[reveal] at 207,760
+[page] 30.39 mousedown button[reveal] at 207,760
+[page] 30.39 mouseup button[reveal] at 207,760
+[page] 30.39 click button[reveal] at 207,760
+[page] 30.41 screen: Уровень 1: ↩ Назад gähnen gähnte hat gegähnt зевать to yawn Не знаю Сом
+[page] 31.89 pointerdown button[rate] at 337,760
+[page] 31.89 touchstart button[rate] at 337,760
+[page] 31.98 click button[rate] at 337,760
+[page] 32.00 screen: Уровень 1: ↩ Назад hopsen Вспомни Präteritum, Perfekt и значение, затем
+[page] 31.97 pointerup button[rate] at 337,760
+[page] 31.97 touchend button[rate] at 337,760
+[page] 31.97 mousedown button[rate] at 337,760
+[page] 31.97 mouseup button[rate] at 337,760
+[page] 33.52 pointerdown button[reveal] at 207,760
+[page] 33.52 touchstart button[reveal] at 207,760
+[page] 33.59 pointerup button[reveal] at 207,760
+[page] 33.59 touchend button[reveal] at 207,760
+[page] 33.59 mousedown button[reveal] at 207,760
+[page] 33.59 mouseup button[reveal] at 207,760
+[page] 33.59 click button[reveal] at 207,760
+[page] 33.62 screen: Уровень 1: ↩ Назад hopsen hopste ist gehopst скакать to hop Не знаю Сом
+[page] 35.04 pointerdown button[rate] at 337,760
+[page] 35.04 touchstart button[rate] at 337,760
+[page] 35.12 pointerup button[rate] at 337,760
+[page] 35.12 touchend button[rate] at 337,760
+[page] 35.12 mousedown button[rate] at 337,760
+[page] 35.12 mouseup button[rate] at 337,760
+[page] 35.12 click button[rate] at 337,760
+[page] 35.16 screen: Уровень 1: ↩ Назад jubeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 36.62 pointerdown button[reveal] at 207,760
+[page] 36.62 touchstart button[reveal] at 207,760
+[page] 36.68 pointerup button[reveal] at 207,760
+[page] 36.68 touchend button[reveal] at 207,760
+[page] 36.69 mousedown button[reveal] at 207,760
+[page] 36.69 mouseup button[reveal] at 207,760
+[page] 36.69 click button[reveal] at 207,760
+[page] 36.70 screen: Уровень 1: ↩ Назад jubeln jubelte hat gejubelt ликовать to cheer Не зна
+[page] 38.14 pointerdown button[rate] at 337,760
+[page] 38.15 touchstart button[rate] at 337,760
+[page] 38.22 pointerup button[rate] at 337,760
+[page] 38.22 touchend button[rate] at 337,760
+[page] 38.22 mousedown button[rate] at 337,760
+[page] 38.22 mouseup button[rate] at 337,760
+[page] 38.22 click button[rate] at 337,760
+[mock] down: POST /api/deck_done
+[page] 38.32 screen: a result
+[page] 38.32 waits here: deck_done my3eza0p-6pe4tho4
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 38.38 result: Сохранено на телефоне. Засчитаем, когда появится интернет.
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 39.35 window blur
+[mock] down: POST /api/usage
+[page] 39.52 page hidden
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.64 opened /app/, focus: true, the phone says internet: true, began at 1798228781330
+[page] 0.79 screen: the mark
+[file] 19:59:42 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.79 line under the goal: none
+[page] 0.79 result: none
+[page] 0.79 offline mark: none
+[page] 0.79 log-in says: none
+[page] 0.79 days in a row: none
+[page] 0.80 runs: app.js?v=82
+[page] 0.80 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.80 waits here: deck_done my3eza0p-6pe4tho4
+[page] 0.80 worker: yes
+[page] 0.80 visible height 848 of 848
+[page] 0.94 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.02 screen: waiting
+[page] 1.02 days in a row: 🔥 10
+200 deck_done
+[page] 1.03 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.09 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 1.09 heights: window 848, html 848, body 848, #app 897, #view 845
+200 start
+[page] 2.09 waits here: nothing
+[page] 4.24 window blur
+[page] 4.36 page hidden
+[page] 0.36 opened /app/, focus: true, the phone says internet: true, began at 1798228793061
+[file] 19:59:53 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.67 screen: the mark
+[page] 0.67 offline mark: none
+[page] 0.68 line under the goal: none
+[page] 0.68 worker: yes
+[page] 0.68 runs: app.js?v=82
+[page] 0.68 result: none
+[page] 0.68 days in a row: none
+[page] 0.68 log-in says: none
+[page] 0.68 waits here: nothing
+[page] 0.69 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.69 visible height 848 of 848
+[page] 0.85 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.01 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.07 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 start
+[page] 1.11 screen: waiting
+[page] 1.11 days in a row: 🔥 10
+[page] 1.16 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 1.17 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 6.67 window blur
+[page] 6.82 page hidden
+[page] 0.28 opened /app/, focus: true, the phone says internet: true, began at 1798228807478
+[file] 20:00:08 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.43 days in a row: none
+[page] 0.43 screen: the mark
+[page] 0.43 offline mark: none
+[page] 0.43 line under the goal: none
+[page] 0.43 result: none
+[page] 0.43 log-in says: none
+[page] 0.43 worker: yes
+[page] 0.43 runs: app.js?v=82
+[page] 0.43 waits here: nothing
+[page] 0.58 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 0.78 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.09 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.44 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.44 visible height 848 of 848
+[page] 1.09 screen: waiting
+[page] 1.09 days in a row: 🔥 10
+[page] 1.16 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 1.17 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.24 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 7.39 pointerdown button#back at 26,26
+[page] 7.39 touchstart button#back at 26,26
+[page] 7.45 pointerup button#back at 26,26
+[page] 7.45 touchend button#back at 26,26
+[page] 7.46 mousedown button#back at 26,26
+[page] 7.46 mouseup button#back at 26,26
+[page] 7.47 click button#back at 26,26
+[page] 7.51 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 7.52 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[page] 8.69 pointerdown button#back at 26,26
+[page] 8.69 touchstart button#back at 26,26
+[page] 8.76 pointerup button#back at 26,26
+[page] 8.76 touchend button#back at 26,26
+[page] 8.76 mousedown button#back at 26,26
+[page] 8.76 mouseup button#back at 26,26
+[page] 8.76 click button#back at 26,26
+[page] 8.87 screen: home
+[page] 8.87 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[page] 9.86 pointerdown button[tour] at 207,300
+[page] 9.86 touchstart button[tour] at 207,300
+[page] 9.91 pointercancel button[tour] at 0,0
+[page] 10.04 touchend button[tour] at 207,492
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 11.59 window blur
+[page] 11.77 page hidden
+[page] 0.61 opened /app/, focus: true, the phone says internet: true, began at 1798228826445
+[page] 0.77 screen: the mark
+[page] 0.78 offline mark: none
+[page] 0.78 line under the goal: none
+[file] 20:00:27 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.78 result: none
+[page] 0.78 days in a row: none
+[page] 0.78 log-in says: none
+[page] 0.78 waits here: nothing
+[page] 0.78 worker: yes
+[page] 0.78 runs: app.js?v=82
+[page] 0.78 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.78 visible height 848 of 848
+[page] 1.02 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.12 screen: home
+[page] 1.14 days in a row: 🔥 10
+[page] 1.16 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.17 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[page] 3.96 pointerdown button[tour] at 207,300
+[page] 3.96 touchstart button[tour] at 207,300
+[page] 3.97 pointercancel button[tour] at 0,0
+[page] 4.12 touchend button[tour] at 207,492
+[page] 6.24 pointerdown main#view at 207,500
+[page] 6.24 touchstart main#view at 207,500
+[page] 6.29 pointercancel main#view at 0,0
+[page] 6.52 touchend main#view at 207,307
+[page] 15.00 pointerdown small at 109,341
+[page] 15.08 click small at 109,341
+[page] 15.14 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 15.00 touchstart small at 109,341
+[page] 15.08 touchend small at 109,341
+[page] 15.08 pointerup small at 109,341
+[page] 15.08 mouseup small at 109,341
+[page] 15.08 mousedown small at 109,341
+[page] 18.57 pointerdown small at 207,138
+[page] 18.57 touchstart small at 207,138
+[page] 18.64 pointerup small at 207,138
+[page] 18.64 touchend small at 207,138
+[page] 18.65 mousedown small at 207,138
+[page] 18.65 mouseup small at 207,138
+[page] 18.65 click small at 207,138
+[page] 18.66 screen: Уровень 1: ↩ Назад kegeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 20.07 pointerdown button[reveal] at 207,760
+[page] 20.07 touchstart button[reveal] at 207,760
+[page] 20.15 pointerup button[reveal] at 207,760
+[page] 20.15 touchend button[reveal] at 207,760
+[page] 20.15 mousedown button[reveal] at 207,760
+[page] 20.15 mouseup button[reveal] at 207,760
+[page] 20.15 click button[reveal] at 207,760
+[page] 20.18 screen: Уровень 1: ↩ Назад kegeln kegelte hat gekegelt играть в кегли to go bow
+[page] 21.58 pointerdown button[rate] at 337,760
+[page] 21.58 touchstart button[rate] at 337,760
+[page] 21.66 pointerup button[rate] at 337,760
+[page] 21.66 touchend button[rate] at 337,760
+[page] 21.66 mousedown button[rate] at 337,760
+[page] 21.66 mouseup button[rate] at 337,760
+[page] 21.66 click button[rate] at 337,760
+[page] 21.72 screen: Уровень 1: ↩ Назад hobeln Вспомни Präteritum, Perfekt и значение, затем
+[walk] 20:00:48.309 metro-40: the line dies after the first card
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 23.24 pointerdown button[reveal] at 207,760
+[page] 23.24 touchstart button[reveal] at 207,760
+[page] 23.33 pointerup button[reveal] at 207,760
+[page] 23.33 touchend button[reveal] at 207,760
+[page] 23.33 mousedown button[reveal] at 207,760
+[page] 23.33 mouseup button[reveal] at 207,760
+[page] 23.33 click button[reveal] at 207,760
+[page] 23.37 screen: Уровень 1: ↩ Назад hobeln hobelte hat gehobelt строгать to plane Не зна
+[page] 24.87 pointerdown button[rate] at 337,760
+[page] 24.87 touchstart button[rate] at 337,760
+[page] 24.95 pointerup button[rate] at 337,760
+[page] 24.95 touchend button[rate] at 337,760
+[page] 24.95 mousedown button[rate] at 337,760
+[page] 24.95 mouseup button[rate] at 337,760
+[page] 24.95 click button[rate] at 337,760
+[page] 24.97 screen: Уровень 1: ↩ Назад blinzeln Вспомни Präteritum, Perfekt и значение, зат
+[page] 26.91 pointerdown button[reveal] at 207,760
+[page] 26.91 touchstart button[reveal] at 207,760
+[page] 26.98 pointerup button[reveal] at 207,760
+[page] 26.98 touchend button[reveal] at 207,760
+[page] 26.98 mousedown button[reveal] at 207,760
+[page] 26.98 mouseup button[reveal] at 207,760
+[page] 26.98 click button[reveal] at 207,760
+[page] 27.00 screen: Уровень 1: ↩ Назад blinzeln blinzelte hat geblinzelt моргать to blink Н
+[page] 28.43 pointerdown button[rate] at 337,760
+[page] 28.43 touchstart button[rate] at 337,760
+[page] 28.51 pointerup button[rate] at 337,760
+[page] 28.51 touchend button[rate] at 337,760
+[page] 28.52 mousedown button[rate] at 337,760
+[page] 28.52 mouseup button[rate] at 337,760
+[page] 28.52 click button[rate] at 337,760
+[page] 28.54 screen: Уровень 1: ↩ Назад gähnen Вспомни Präteritum, Perfekt и значение, затем
+[page] 30.04 pointerdown button[reveal] at 207,760
+[page] 30.04 touchstart button[reveal] at 207,760
+[page] 30.11 pointerup button[reveal] at 207,760
+[page] 30.11 touchend button[reveal] at 207,760
+[page] 30.11 mousedown button[reveal] at 207,760
+[page] 30.11 mouseup button[reveal] at 207,760
+[page] 30.11 click button[reveal] at 207,760
+[page] 30.14 screen: Уровень 1: ↩ Назад gähnen gähnte hat gegähnt зевать to yawn Не знаю Сом
+[page] 31.64 pointerdown button[rate] at 337,760
+[page] 31.64 touchstart button[rate] at 337,760
+[page] 31.73 pointerup button[rate] at 337,760
+[page] 31.73 touchend button[rate] at 337,760
+[page] 31.73 mousedown button[rate] at 337,760
+[page] 31.73 mouseup button[rate] at 337,760
+[page] 31.73 click button[rate] at 337,760
+[page] 31.74 screen: Уровень 1: ↩ Назад hopsen Вспомни Präteritum, Perfekt и значение, затем
+[page] 33.29 pointerdown button[reveal] at 207,760
+[page] 33.29 touchstart button[reveal] at 207,760
+[page] 33.36 pointerup button[reveal] at 207,760
+[page] 33.36 touchend button[reveal] at 207,760
+[page] 33.36 mousedown button[reveal] at 207,760
+[page] 33.36 mouseup button[reveal] at 207,760
+[page] 33.36 click button[reveal] at 207,760
+[page] 33.40 screen: Уровень 1: ↩ Назад hopsen hopste ist gehopst скакать to hop Не знаю Сом
+[page] 34.81 pointerdown button[rate] at 337,760
+[page] 34.81 touchstart button[rate] at 337,760
+[page] 34.89 pointerup button[rate] at 337,760
+[page] 34.89 touchend button[rate] at 337,760
+[page] 34.90 mousedown button[rate] at 337,760
+[page] 34.90 mouseup button[rate] at 337,760
+[page] 34.90 click button[rate] at 337,760
+[page] 34.94 screen: Уровень 1: ↩ Назад jubeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 36.33 pointerdown button[reveal] at 207,760
+[page] 36.33 touchstart button[reveal] at 207,760
+[page] 36.39 pointerup button[reveal] at 207,760
+[page] 36.39 touchend button[reveal] at 207,760
+[page] 36.40 mousedown button[reveal] at 207,760
+[page] 36.40 mouseup button[reveal] at 207,760
+[page] 36.40 click button[reveal] at 207,760
+[page] 36.41 screen: Уровень 1: ↩ Назад jubeln jubelte hat gejubelt ликовать to cheer Не зна
+[page] 37.84 pointerdown button[rate] at 337,760
+[page] 37.84 touchstart button[rate] at 337,760
+[page] 37.91 pointerup button[rate] at 337,760
+[page] 37.91 touchend button[rate] at 337,760
+[page] 37.91 mousedown button[rate] at 337,760
+[page] 37.91 mouseup button[rate] at 337,760
+[page] 37.91 click button[rate] at 337,760
+[mock] down: POST /api/deck_done
+[page] 38.04 screen: a result
+[page] 38.04 waits here: deck_done my3f1bvy-zdbycnsf
+[mock] down: GET /api/
+[page] 38.11 result: Сохранено на телефоне. Засчитаем, когда появится интернет.
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[page] 38.17 offline mark: Офлайн
+[page] 38.98 window blur
+[mock] down: POST /api/usage
+[page] 39.17 page hidden
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.63 opened /app/, focus: true, the phone says internet: true, began at 1798228875091
+[file] 20:01:15 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.84 screen: the mark
+[page] 0.84 offline mark: none
+[page] 0.84 line under the goal: none
+[page] 0.84 result: none
+[page] 0.84 days in a row: none
+[page] 0.84 log-in says: none
+[page] 0.86 waits here: deck_done my3f1bvy-zdbycnsf
+[page] 0.86 worker: yes
+[page] 0.86 runs: app.js?v=82
+[page] 0.87 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.87 visible height 848 of 848
+[page] 1.06 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.20 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.23 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.25 screen: waiting
+[page] 1.26 days in a row: 🔥 10
+200 deck_done
+[page] 1.51 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 1.35 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 1.44 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+200 start
+[page] 1.62 waits here: nothing
+[page] 3.87 window blur
+[page] 4.04 page hidden
+[page] 0.69 opened /app/, focus: true, the phone says internet: true, began at 1798228887091
+[file] 20:01:28 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.85 offline mark: none
+[page] 0.86 result: none
+[page] 0.86 log-in says: none
+[page] 0.86 line under the goal: none
+[page] 0.85 screen: nothing yet
+[page] 0.87 waits here: nothing
+[page] 0.87 worker: yes
+[page] 0.87 runs: not yet
+[page] 1.06 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 1.07 runs: app.js?v=82
+[page] 1.08 visible height 848 of 848
+[page] 1.22 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.28 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.06 screen: the mark
+200 start
+[page] 0.86 days in a row: none
+[page] 1.33 screen: waiting
+[page] 1.33 days in a row: 🔥 10
+[page] 1.37 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 1.51 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 1.52 heights: window 848, html 848, body 848, #app 897, #view 845
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 6.83 window blur
+[page] 7.09 page hidden
+[page] 0.35 opened /app/, focus: true, the phone says internet: true, began at 1798228901760
+[file] 20:01:42 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.92 screen: the mark
+[page] 0.92 offline mark: none
+[page] 0.92 line under the goal: none
+[page] 0.92 result: none
+[page] 0.92 days in a row: none
+[page] 0.92 log-in says: none
+[page] 0.93 waits here: nothing
+[page] 0.93 worker: yes
+[page] 0.93 runs: app.js?v=82
+[page] 0.93 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.93 visible height 848 of 848
+[page] 1.11 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.41 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.56 screen: waiting
+[page] 1.56 days in a row: 🔥 10
+[page] 1.56 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 1.68 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.70 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 1.71 heights: window 848, html 848, body 848, #app 897, #view 845
+[walk] 20:01:45.550 metro-50: the line hangs from here on
+[mock] {"answer":"silent","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 3.84 window blur
+[mock] silent: POST /api/usage
+[page] 3.96 page hidden
+[mock] silent: GET /app/
+[page] 0.67 opened /app/, focus: true, the phone says internet: true, began at 1798228912970
+[tls] 20:01:54 ECONNRESET   no name
+[page] 0.85 screen: the mark
+[page] 0.85 offline mark: none
+[page] 0.85 line under the goal: none
+[page] 0.85 result: none
+[page] 0.85 days in a row: none
+[page] 0.85 log-in says: none
+[page] 0.85 waits here: nothing
+[page] 0.85 worker: yes
+[page] 0.86 runs: app.js?v=82
+[page] 0.89 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[mock] silent: GET /app/manifest.webmanifest
+[page] 0.89 visible height 848 of 848
+[page] 1.03 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[mock] silent: POST /api/start
+[page] 1.13 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 1.13 days in a row: 🔥 10
+[mock] silent: GET /app/sw.js
+[page] 1.19 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 1.19 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] silent: GET /app/offline-switch.js
+[page] 3.04 pointerdown button#back at 26,26
+[page] 3.04 touchstart button#back at 26,26
+[page] 3.10 pointerup button#back at 26,26
+[page] 3.10 touchend button#back at 26,26
+[page] 3.10 mousedown button#back at 26,26
+[page] 3.10 mouseup button#back at 26,26
+[page] 3.10 click button#back at 26,26
+[page] 3.12 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[page] 3.15 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 4.22 pointerdown button#back at 26,26
+[page] 4.22 touchstart button#back at 26,26
+[page] 4.30 pointerup button#back at 26,26
+[page] 4.30 touchend button#back at 26,26
+[page] 4.30 mousedown button#back at 26,26
+[page] 4.30 mouseup button#back at 26,26
+[page] 4.30 click button#back at 26,26
+[page] 4.36 screen: home
+[page] 4.36 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[page] 5.44 pointerdown button[tour] at 207,300
+[page] 5.44 touchstart button[tour] at 207,300
+[page] 5.48 pointercancel button[tour] at 0,0
+[page] 5.60 touchend button[tour] at 207,492
+[mock] silent: GET /api/
+[page] 7.85 pointerdown main#view at 207,500
+[page] 7.85 touchstart main#view at 207,500
+[page] 7.90 pointercancel main#view at 0,0
+[page] 8.14 touchend main#view at 207,307
+[page] 13.14 offline mark: Офлайн
+[page] 16.34 pointerdown small at 109,349
+[page] 16.43 pointerup small at 109,349
+[page] 16.43 touchend small at 109,349
+[page] 16.34 touchstart small at 109,349
+[page] 16.43 mousedown small at 109,349
+[page] 16.43 mouseup small at 109,349
+[page] 16.43 click small at 109,349
+[page] 16.48 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 19.77 pointerdown small at 207,138
+[page] 19.77 touchstart small at 207,138
+[page] 19.85 pointerup small at 207,138
+[page] 19.85 touchend small at 207,138
+[page] 19.86 mousedown small at 207,138
+[page] 19.86 mouseup small at 207,138
+[page] 19.86 click small at 207,138
+[page] 19.91 screen: Уровень 1: ↩ Назад kegeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 21.08 pointerdown button[reveal] at 207,760
+[page] 21.08 touchstart button[reveal] at 207,760
+[page] 21.16 pointerup button[reveal] at 207,760
+[page] 21.16 touchend button[reveal] at 207,760
+[page] 21.16 mousedown button[reveal] at 207,760
+[page] 21.16 mouseup button[reveal] at 207,760
+[page] 21.16 click button[reveal] at 207,760
+[page] 21.21 screen: Уровень 1: ↩ Назад kegeln kegelte hat gekegelt играть в кегли to go bow
+[page] 22.72 pointerdown button[rate] at 337,760
+[page] 22.72 touchstart button[rate] at 337,760
+[page] 22.79 pointerup button[rate] at 337,760
+[page] 22.79 touchend button[rate] at 337,760
+[page] 22.79 mousedown button[rate] at 337,760
+[page] 22.79 mouseup button[rate] at 337,760
+[page] 22.79 click button[rate] at 337,760
+[page] 22.80 screen: Уровень 1: ↩ Назад hobeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 24.49 pointerdown button[reveal] at 207,760
+[page] 24.49 touchstart button[reveal] at 207,760
+[page] 24.57 pointerup button[reveal] at 207,760
+[page] 24.57 touchend button[reveal] at 207,760
+[page] 24.57 mousedown button[reveal] at 207,760
+[page] 24.57 mouseup button[reveal] at 207,760
+[page] 24.57 click button[reveal] at 207,760
+[page] 24.58 screen: Уровень 1: ↩ Назад hobeln hobelte hat gehobelt строгать to plane Не зна
+[mock] silent: GET /api/
+[page] 26.09 pointerdown button[rate] at 337,760
+[page] 26.09 touchstart button[rate] at 337,760
+[page] 26.17 pointerup button[rate] at 337,760
+[page] 26.17 touchend button[rate] at 337,760
+[page] 26.17 mousedown button[rate] at 337,760
+[page] 26.18 mouseup button[rate] at 337,760
+[page] 26.18 click button[rate] at 337,760
+[page] 26.18 screen: Уровень 1: ↩ Назад blinzeln Вспомни Präteritum, Perfekt и значение, зат
+[page] 27.73 pointerdown button[reveal] at 207,760
+[page] 27.73 touchstart button[reveal] at 207,760
+[page] 27.80 pointerup button[reveal] at 207,760
+[page] 27.80 touchend button[reveal] at 207,760
+[page] 27.80 mousedown button[reveal] at 207,760
+[page] 27.80 mouseup button[reveal] at 207,760
+[page] 27.80 click button[reveal] at 207,760
+[page] 27.84 screen: Уровень 1: ↩ Назад blinzeln blinzelte hat geblinzelt моргать to blink Н
+[page] 29.32 pointerdown button[rate] at 337,760
+[page] 29.32 touchstart button[rate] at 337,760
+[page] 29.41 pointerup button[rate] at 337,760
+[page] 29.41 touchend button[rate] at 337,760
+[page] 29.41 mousedown button[rate] at 337,760
+[page] 29.41 mouseup button[rate] at 337,760
+[page] 29.41 click button[rate] at 337,760
+[page] 29.44 screen: Уровень 1: ↩ Назад gähnen Вспомни Präteritum, Perfekt и значение, затем
+[page] 30.94 pointerdown button[reveal] at 207,760
+[page] 30.94 touchstart button[reveal] at 207,760
+[page] 31.02 pointerup button[reveal] at 207,760
+[page] 31.02 touchend button[reveal] at 207,760
+[page] 31.02 mousedown button[reveal] at 207,760
+[page] 31.02 mouseup button[reveal] at 207,760
+[page] 31.02 click button[reveal] at 207,760
+[page] 31.04 screen: Уровень 1: ↩ Назад gähnen gähnte hat gegähnt зевать to yawn Не знаю Сом
+[page] 32.50 pointerdown button[rate] at 337,760
+[page] 32.50 touchstart button[rate] at 337,760
+[page] 32.57 pointerup button[rate] at 337,760
+[page] 32.57 touchend button[rate] at 337,760
+[page] 32.57 mousedown button[rate] at 337,760
+[page] 32.58 click button[rate] at 337,760
+[page] 32.57 mouseup button[rate] at 337,760
+[page] 32.58 screen: Уровень 1: ↩ Назад hopsen Вспомни Präteritum, Perfekt и значение, затем
+[page] 34.07 pointerdown button[reveal] at 207,760
+[page] 34.07 touchstart button[reveal] at 207,760
+[page] 34.13 pointerup button[reveal] at 207,760
+[page] 34.13 touchend button[reveal] at 207,760
+[page] 34.13 mousedown button[reveal] at 207,760
+[page] 34.13 mouseup button[reveal] at 207,760
+[page] 34.14 click button[reveal] at 207,760
+[page] 34.16 screen: Уровень 1: ↩ Назад hopsen hopste ist gehopst скакать to hop Не знаю Сом
+[page] 35.59 pointerdown button[rate] at 337,760
+[page] 35.59 touchstart button[rate] at 337,760
+[page] 35.65 pointerup button[rate] at 337,760
+[page] 35.65 touchend button[rate] at 337,760
+[page] 35.66 mousedown button[rate] at 337,760
+[page] 35.66 mouseup button[rate] at 337,760
+[page] 35.66 click button[rate] at 337,760
+[page] 35.68 screen: Уровень 1: ↩ Назад jubeln Вспомни Präteritum, Perfekt и значение, затем
+[page] 37.14 pointerdown button[reveal] at 207,760
+[page] 37.14 touchstart button[reveal] at 207,760
+[page] 37.22 pointerup button[reveal] at 207,760
+[page] 37.22 touchend button[reveal] at 207,760
+[page] 37.22 mousedown button[reveal] at 207,760
+[page] 37.22 mouseup button[reveal] at 207,760
+[page] 37.22 click button[reveal] at 207,760
+[page] 37.27 screen: Уровень 1: ↩ Назад jubeln jubelte hat gejubelt ликовать to cheer Не зна
+[page] 38.66 pointerdown button[rate] at 337,760
+[page] 38.66 touchstart button[rate] at 337,760
+[page] 38.74 pointerup button[rate] at 337,760
+[page] 38.74 touchend button[rate] at 337,760
+[page] 38.74 mousedown button[rate] at 337,760
+[page] 38.74 mouseup button[rate] at 337,760
+[page] 38.74 click button[rate] at 337,760
+[page] 38.97 screen: a result
+[page] 38.97 waits here: deck_done my3f37ae-n0o64kbz
+[mock] silent: POST /api/deck_done
+[page] 41.31 result: Сохранено на телефоне. Засчитаем, когда появится интернет.
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+200 deck_done
+[page] 42.05 offline mark: none
+[file] 20:02:35 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 42.11 result: +10 XP 4 упражнения сегодня. Ты в потоке. На этой неделе ты впереди 75% учеников DEUS.
+[page] 42.11 waits here: nothing
+200 start
+[page] 42.67 window blur
+[page] 49.61 page hidden
+[page] 0.32 opened /app/, focus: true, the phone says internet: true, began at 1798228963547
+[file] 20:02:44 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.67 screen: the mark
+[page] 0.68 offline mark: none
+[page] 0.68 line under the goal: none
+[page] 0.68 result: none
+[page] 0.69 days in a row: none
+[page] 0.69 log-in says: none
+[page] 0.69 waits here: nothing
+[page] 0.69 worker: yes
+[page] 0.69 runs: app.js?v=82
+[page] 0.72 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.72 visible height 848 of 848
+[page] 0.88 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 368
+[page] 1.03 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+200 start
+[page] 1.34 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 1.35 screen: waiting
+[page] 1.35 days in a row: 🔥 10
+[page] 1.39 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.49 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 1.44 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 6.01 window blur
+[page] 6.20 page hidden
+[page] 0.25 opened /app/, focus: true, the phone says internet: true, began at 1798228977498
+[file] 20:02:57 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.32 screen: nothing yet
+[page] 0.32 offline mark: none
+[page] 0.32 line under the goal: none
+[page] 0.32 result: none
+[page] 0.32 days in a row: none
+[page] 0.32 log-in says: none
+[page] 0.32 waits here: nothing
+[page] 0.32 worker: yes
+[page] 0.33 runs: not yet
+[page] 0.38 visible height 848 of 848
+[page] 0.41 screen: the mark
+[page] 0.42 runs: app.js?v=82
+[page] 0.42 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.57 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 385
+[page] 0.64 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+200 start
+[page] 0.74 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.75 screen: waiting
+[page] 0.75 days in a row: 🔥 10
+[page] 1.60 heights: window 848, html 848, body 848, #app 897, #view 845
+[page] 1.63 screen: Уровень 1: УПРАЖНЕНИЯ 🃏 Карточки Вспомни формы, переверни карточку, оц
+[page] 4.05 pointerdown button#back at 26,26
+[page] 4.05 touchstart button#back at 26,26
+[page] 4.11 pointerup button#back at 26,26
+[page] 4.11 touchend button#back at 26,26
+[page] 4.11 mousedown button#back at 26,26
+[page] 4.11 mouseup button#back at 26,26
+[page] 4.11 click button#back at 26,26
+[page] 4.13 screen: Глаголы: 18 глаголов на 10 уровнях. Выучи уровень по карточкам, затем
+[page] 4.14 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 5.36 pointerdown button#back at 26,26
+[page] 5.36 touchstart button#back at 26,26
+[page] 5.42 pointerup button#back at 26,26
+[page] 5.42 touchend button#back at 26,26
+[page] 5.42 mousedown button#back at 26,26
+[page] 5.43 mouseup button#back at 26,26
+[page] 5.43 click button#back at 26,26
+[page] 5.49 screen: home
+[page] 5.51 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[page] 6.51 pointerdown button[tour] at 207,300
+[page] 6.51 touchstart button[tour] at 207,300
+[page] 6.52 pointercancel button[tour] at 0,0
+[page] 6.69 touchend button[tour] at 207,492
+[page] 8.98 touchstart svg at 339,781
+[page] 8.97 pointerdown svg at 339,781
+[page] 9.04 pointerup svg at 339,781
+[page] 9.04 touchend svg at 339,781
+[page] 9.04 mousedown svg at 339,781
+[page] 9.04 mouseup svg at 339,781
+[page] 9.04 click svg at 339,781
+[page] 9.10 screen: DEUS: DEUS Сделай мечту реальностью 🇩🇪 Курсы и цены Группа, част
+[page] 9.14 heights: window 848, html 848, body 848, #app 982, #view 930
+[page] 10.81 pointerdown button[settings] at 55,727
+[page] 10.81 touchstart button[settings] at 55,727
+[page] 10.87 pointerup button[settings] at 55,727
+[page] 10.87 touchend button[settings] at 55,727
+[page] 10.88 mousedown button[settings] at 55,728
+[page] 10.88 mouseup button[settings] at 55,728
+[page] 10.88 click button[settings] at 55,728
+[page] 10.90 screen: Настройки: ОФОРМЛЕНИЕ Авто Светлая Тёмная «Авто» — как на всём телефоне
+[page] 12.59 pointerdown b at 207,765
+[page] 12.59 touchstart b at 207,765
+[page] 12.66 touchend b at 207,765
+[page] 12.66 mousedown b at 207,765
+[page] 12.66 mouseup b at 207,765
+[page] 12.66 click b at 207,765
+[page] 12.66 pointerup b at 207,765
+200 wk_lesson
+200 wk_lesson
+200 wk_lesson
+[page] 15.40 message: Готово. A2.1 теперь на телефоне.
+[page] 15.65 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|1|ru wk_lesson|a2_1|2|ru wk_lesson|a2_1|3|ru wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] {"answer":"down","seconds":8,"for":"all","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 17.35 window blur
+[mock] down: POST /api/usage
+[page] 25.10 page hidden
+[mock] down: GET /app/
+[mock] down: GET /app/
+[mock] down: GET /app/
+[page] 0.66 opened /app/, focus: true, the phone says internet: true, began at 1798229004161
+[mock] down: GET /app/manifest.webmanifest
+[tls] 20:03:25 ECONNRESET   deus-school.com
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /app/
+[page] 0.91 screen: the mark
+[mock] down: POST /api/start
+[page] 0.91 offline mark: none
+[page] 0.91 log-in says: none
+[page] 0.91 worker: yes
+[page] 0.92 runs: app.js?v=82
+[page] 0.93 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 388
+[page] 0.91 line under the goal: none
+[page] 0.93 visible height 848 of 848
+[page] 1.11 heights: window 848, html 848, body 848, #app 848, #view 796, the logo's middle at 90
+[page] 1.22 screen: home
+[page] 0.91 result: none
+[page] 1.23 days in a row: 🔥 10
+[page] 1.27 heights: window 848, html 848, body 848, #app 1443, #view 1391
+[page] 1.34 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|1|ru wk_lesson|a2_1|2|ru wk_lesson|a2_1|3|ru wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[mock] down: GET /app/manifest.webmanifest
+[page] 0.91 days in a row: none
+[mock] down: GET /api/
+[mock] down: GET /app/manifest.webmanifest
+[mock] down: GET /app/
+[page] 0.91 waits here: nothing
+[mock] down: GET /api/
+[mock] down: GET /app/sw.js
+[mock] down: GET /api/
+[mock] down: GET /app/
+[mock] down: GET /app/offline-switch.js
+[page] 2.71 pointerdown button[tour] at 207,300
+[page] 2.71 touchstart button[tour] at 207,300
+[page] 2.86 touchend button[tour] at 207,492
+[mock] down: GET /app/sw.js
+[page] 2.72 pointercancel button[tour] at 0,0
+[mock] down: GET /api/
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/sw.js
+[mock] down: GET /app/offline-switch.js
+[page] 3.01 offline mark: Офлайн
+[mock] down: GET /app/offline-switch.js
+[mock] down: GET /app/sw.js
+[page] 3.09 heights: window 848, html 848, body 848, #app 1437, #view 1385
+[page] 5.18 pointerdown small at 109,689
+[page] 5.26 click small at 109,689
+[page] 5.29 screen: Wortkiste: Слова твоего курса, урок за уроком: карточки, артикли, связи
+[page] 5.36 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 5.25 pointerup small at 109,689
+[page] 5.18 touchstart small at 109,689
+[page] 5.25 touchend small at 109,689
+[page] 5.26 mousedown small at 109,689
+[page] 5.26 mouseup small at 109,689
+[page] 7.75 pointerdown span at 207,290
+[page] 7.75 touchstart span at 207,290
+[page] 7.83 pointerup span at 207,290
+[page] 7.83 touchend span at 207,290
+[page] 7.83 mousedown span at 207,290
+[page] 7.83 mouseup span at 207,290
+[page] 7.83 click span at 207,290
+[page] 7.88 screen: Wortkiste · A2.1: Проходи все задания урока по порядку. 80% в любом упражнении
+[page] 7.95 heights: window 848, html 848, body 848, #app 954, #view 902
+[page] 9.42 pointerdown span at 207,180
+[page] 9.42 touchstart span at 207,180
+[page] 9.48 pointerup span at 207,180
+[page] 9.48 touchend span at 207,180
+[page] 9.48 mousedown span at 207,180
+[page] 9.48 mouseup span at 207,180
+[page] 9.48 click span at 207,180
+[page] 9.54 screen: A2.1 · Lektion 1: ‹ A1.2 · Lektion 6 Lektion 2 › Следующий урок · Lektion 2 За
+[page] 9.61 heights: window 848, html 848, body 848, #app 930, #view 878
+[page] 11.08 pointerdown small at 207,347
+[page] 11.08 touchstart small at 207,347
+[page] 11.16 pointerup small at 207,347
+[page] 11.16 touchend small at 207,347
+[page] 11.16 mousedown small at 207,347
+[page] 11.16 mouseup small at 207,347
+[page] 11.17 click small at 207,347
+[mock] down: POST /api/wk_lesson
+[page] 11.20 screen: Карточки · L1: ↩ Назад der Leuchtturm Знаешь значение? Нажми, чтобы провери
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] down: GET /api/
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}

@@ -1,0 +1,60 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[file] 06:17:11 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 06:17:15 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 06:17:46 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:17:46 404 /apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:17:46 404 /favicon.ico   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:17:47 200 /assets/favicon.svg   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:17:47 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:18:07 200 /app/icons/apple-touch-icon.png   SafariViewService/8621.2.5.10.10 CFNetwork/3826.500.131 Darwin/24.6.0
+[file] 06:18:08 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[tls] 06:18:13 ECONNRESET   deus-school.com
+[file] 06:18:13 200 /app/icons/start/828x1792.png   SafariViewService/8621.2.5.10.10 CFNetwork/3826.500.131 Darwin/24.6.0
+[file] 06:18:45 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 login_wait
+200 login_wait
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 0.15 opened /app/, focus: true
+[file] 06:22:32 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 login_wait
+[page] 0.41 heights: window 848, html 848, body 848, #app 848, #view 848
+[page] 0.42 visible height 848 of 848
+[page] 1.54 pointerdown button[cancel] at 51,44
+[page] 1.55 touchstart button[cancel] at 51,44
+[page] 1.59 click button[cancel] at 51,44
+[page] 1.58 pointerup button[cancel] at 51,44
+[page] 1.58 touchend button[cancel] at 51,44
+[page] 1.58 mousedown button[cancel] at 51,44
+[page] 1.59 mouseup button[cancel] at 51,44
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 47.57 window blur
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[file] 06:23:30 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.19 opened /app/, focus: true
+[page] 0.38 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.86 heights: window 848, html 848, body 848, #app 848, #view 848
+[page] 0.86 visible height 848 of 848
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 48.01 window blur
+[page] 50.91 page hidden
+[file] 06:24:25 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.16 opened /app/, focus: true
+[page] 0.36 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.69 visible height 848 of 848
+[page] 0.76 heights: window 848, html 848, body 848, #app 848, #view 848
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 46.02 window blur
+[page] 48.50 page hidden
+[file] 06:25:18 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[page] 0.11 opened /app/, focus: true
+[page] 0.27 heights: window 848, html 848, body 848, #app 848, #view 796
+[page] 0.55 heights: window 848, html 848, body 848, #app 848, #view 848
+[page] 0.55 visible height 848 of 848

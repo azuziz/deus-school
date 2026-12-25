@@ -1,0 +1,510 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=7745EE5D-5637-4C16-8095-E879DECB7892 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.0MgZFMfJvX/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/Bell"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7745EE5D-5637-4C16-8095-E879DECB7892, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:7745EE5D-5637-4C16-8095-E879DECB7892, OS:18.5, name:DEUS old }
+2026-12-25 06:22:21.206053+0000 Shots-Runner[21376:61573] [Default] Running tests...
+2026-12-25 06:22:21.282400+0000 Shots-Runner[21376:61972] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-25 06:22:23.018047+0000 Shots-Runner[21376:61978] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-25 06:22:23.137.
+Test Suite 'Shots.xctest' started at 2026-12-25 06:22:23.138.
+Test Suite 'Bell' started at 2026-12-25 06:22:23.139.
+Test Case '-[Shots.Bell test1_TheFirstQuestionIsUnderAnExercise]' started.
+    t =     0.00s Start Test at 2026-12-25 06:22:23.139
+    t =     0.15s Set Up
+    t =     0.86s Terminate com.apple.webapp:11208
+    t =     2.91s Terminate com.apple.webapp:0
+    t =     2.91s Pressing Home button
+    t =     4.97s Checking existence of `Icon (First Match)`
+    t =     5.04s Find the Icon (First Match)
+    t =     5.09s Swipe left Application 'com.apple.springboard'
+    t =     5.09s     Wait for com.apple.springboard to idle
+    t =     5.09s     Find the Application 'com.apple.springboard'
+    t =     5.17s     Check for interrupting elements affecting " " Application
+    t =     5.24s     Synthesize event
+    t =     5.66s     Wait for com.apple.springboard to idle
+    t =     6.62s Checking existence of `Icon (First Match)`
+    t =     6.65s Find the Icon (First Match)
+    t =     6.68s Checking existence of `Icon (First Match)`
+    t =     6.72s Find the Icon (First Match)
+    t =     6.76s Checking existence of `Icon (First Match)`
+    t =     6.81s Find the Icon (First Match)
+    t =     6.90s Tap "DEUS Lernen" Icon
+    t =     6.90s     Wait for com.apple.springboard to idle
+    t =     6.90s     Find the "DEUS Lernen" Icon
+    t =     6.93s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     6.97s     Synthesize event
+    t =     7.36s     Wait for com.apple.springboard to idle
+    t =    10.33s Checking existence of `Button (First Match)`
+    t =    10.53s Checking existence of `Button (First Match)`
+    t =    10.59s Find the Button (First Match)
+    t =    10.73s Tap "Назад" Button
+    t =    10.73s     Wait for com.apple.webapp to idle
+    t =    10.74s     Find the "Назад" Button
+    t =    10.78s     Check for interrupting elements affecting "Назад" Button
+    t =    10.83s     Synthesize event
+    t =    11.14s     Wait for com.apple.webapp to idle
+    t =    12.17s Checking existence of `Button (First Match)`
+    t =    12.22s Checking existence of `"Назад" Button`
+    t =    13.26s Checking existence of `Button (First Match)`
+    t =    13.33s Checking existence of `"Назад" Button`
+    t =    14.38s Checking existence of `Button (First Match)`
+    t =    14.43s Checking existence of `"Назад" Button`
+    t =    15.47s Checking existence of `Button (First Match)`
+    t =    15.50s Checking existence of `"Назад" Button`
+2026-12-25 06:22:39.232700+0000 Shots-Runner[21376:61977] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:22:39.233383+0000 Shots-Runner[21376:61977] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:22:39.234182+0000 Shots-Runner[21376:61977] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:22:39.234258+0000 Shots-Runner[21376:61977] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    16.55s Checking existence of `Button (First Match)`
+    t =    16.58s Checking existence of `"Назад" Button`
+    t =    17.62s Checking existence of `Button (First Match)`
+    t =    17.65s Checking existence of `"Назад" Button`
+    t =    18.68s Checking existence of `Button (First Match)`
+    t =    18.70s Checking existence of `"Назад" Button`
+    t =    19.73s Checking existence of `Button (First Match)`
+    t =    19.76s Checking existence of `"Назад" Button`
+    t =    20.80s Checking existence of `Button (First Match)`
+    t =    20.83s Checking existence of `"Назад" Button`
+    t =    21.87s Checking existence of `Button (First Match)`
+    t =    21.90s Checking existence of `"Назад" Button`
+    t =    22.95s Checking existence of `Button (First Match)`
+    t =    22.98s Checking existence of `"Назад" Button`
+    t =    24.02s Checking existence of `Button (First Match)`
+    t =    24.06s Checking existence of `"Назад" Button`
+    t =    25.10s Checking existence of `Button (First Match)`
+    t =    25.12s Checking existence of `"Назад" Button`
+    t =    26.16s Checking existence of `Button (First Match)`
+    t =    26.19s Checking existence of `"Назад" Button`
+    t =    27.21s Checking existence of `Button (First Match)`
+    t =    27.24s Checking existence of `"Назад" Button`
+    t =    28.26s Checking existence of `Button (First Match)`
+    t =    28.32s Checking existence of `"Назад" Button`
+    t =    29.39s Checking existence of `Button (First Match)`
+    t =    29.43s Checking existence of `"Назад" Button`
+    t =    30.46s Checking existence of `Button (First Match)`
+    t =    30.50s Checking existence of `"Назад" Button`
+    t =    31.53s Checking existence of `Button (First Match)`
+    t =    31.55s Checking existence of `"Назад" Button`
+    t =    32.59s Checking existence of `Button (First Match)`
+    t =    32.64s Checking existence of `"Назад" Button`
+    t =    33.69s Checking existence of `Button (First Match)`
+    t =    33.72s Checking existence of `"Назад" Button`
+    t =    34.76s Checking existence of `Button (First Match)`
+    t =    34.80s Checking existence of `"Назад" Button`
+    t =    35.84s Checking existence of `Button (First Match)`
+    t =    35.88s Checking existence of `"Назад" Button`
+    t =    36.91s Checking existence of `Button (First Match)`
+    t =    37.02s Checking existence of `"Назад" Button`
+    t =    38.13s Checking existence of `Button (First Match)`
+    t =    38.19s Checking existence of `"Назад" Button`
+    t =    39.23s Checking existence of `Button (First Match)`
+    t =    39.27s Checking existence of `"Назад" Button`
+    t =    40.31s Checking existence of `Button (First Match)`
+    t =    40.37s Checking existence of `"Назад" Button`
+    t =    41.50s Checking existence of `Button (First Match)`
+    t =    41.56s Checking existence of `"Назад" Button`
+    t =    42.61s Checking existence of `Button (First Match)`
+    t =    42.66s Checking existence of `"Назад" Button`
+    t =    43.72s Checking existence of `Button (First Match)`
+    t =    43.80s Checking existence of `"Назад" Button`
+    t =    44.86s Checking existence of `Button (First Match)`
+    t =    44.89s Checking existence of `"Назад" Button`
+    t =    45.98s Checking existence of `Button (First Match)`
+    t =    46.01s Checking existence of `"Назад" Button`
+    t =    47.04s Checking existence of `Button (First Match)`
+    t =    47.10s Checking existence of `"Назад" Button`
+    t =    48.14s Checking existence of `Button (First Match)`
+    t =    48.18s Checking existence of `"Назад" Button`
+    t =    49.22s Checking existence of `Button (First Match)`
+    t =    49.27s Checking existence of `"Назад" Button`
+    t =    50.30s Checking existence of `Button (First Match)`
+    t =    50.35s Checking existence of `"Назад" Button`
+    t =    51.39s Checking existence of `Button (First Match)`
+    t =    51.44s Checking existence of `"Назад" Button`
+    t =    52.49s Checking existence of `Button (First Match)`
+    t =    52.52s Checking existence of `"Назад" Button`
+    t =    53.56s Checking existence of `Button (First Match)`
+    t =    53.60s Checking existence of `"Назад" Button`
+    t =    55.55s Requesting snapshot of accessibility hierarchy for app with pid 22101
+    t =    55.96s Requesting snapshot of accessibility hierarchy for app with pid 22101
+LOST home-screen
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Bell.swift:103: error: -[Shots.Bell test1_TheFirstQuestionIsUnderAnExercise] : failed - the app opened, but its first screen didn't come
+    t =    56.42s Tear Down
+Test Case '-[Shots.Bell test1_TheFirstQuestionIsUnderAnExercise]' failed (56.563 seconds).
+Test Case '-[Shots.Bell test2_TheChoiceInTheSettings]' started.
+    t =     0.00s Start Test at 2026-12-25 06:23:19.706
+    t =     0.09s Set Up
+    t =     0.28s Terminate com.apple.webapp:22101
+    t =     2.33s Terminate com.apple.webapp:0
+    t =     2.34s Pressing Home button
+    t =     4.52s Checking existence of `Icon (First Match)`
+    t =     4.56s Find the Icon (First Match)
+    t =     4.60s Swipe left Application 'com.apple.springboard'
+    t =     4.60s     Wait for com.apple.springboard to idle
+    t =     4.61s     Find the Application 'com.apple.springboard'
+    t =     4.67s     Check for interrupting elements affecting " " Application
+    t =     4.73s     Synthesize event
+    t =     5.17s     Wait for com.apple.springboard to idle
+    t =     6.13s Checking existence of `Icon (First Match)`
+    t =     6.20s Find the Icon (First Match)
+    t =     6.33s Checking existence of `Icon (First Match)`
+    t =     6.40s Find the Icon (First Match)
+    t =     6.45s Checking existence of `Icon (First Match)`
+    t =     6.52s Find the Icon (First Match)
+    t =     6.64s Tap "DEUS Lernen" Icon
+    t =     6.64s     Wait for com.apple.springboard to idle
+    t =     6.64s     Find the "DEUS Lernen" Icon
+    t =     6.68s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     6.76s     Synthesize event
+    t =     7.25s     Wait for com.apple.springboard to idle
+    t =    12.44s Checking existence of `Button (First Match)`
+    t =    13.02s Checking existence of `Button (First Match)`
+    t =    14.15s Checking existence of `Button (First Match)`
+    t =    14.20s Checking existence of `Button (First Match)`
+    t =    15.24s Checking existence of `Button (First Match)`
+    t =    15.28s Checking existence of `Button (First Match)`
+    t =    16.34s Checking existence of `Button (First Match)`
+    t =    16.40s Checking existence of `Button (First Match)`
+    t =    17.44s Checking existence of `Button (First Match)`
+    t =    17.48s Checking existence of `Button (First Match)`
+2026-12-25 06:23:38.128774+0000 Shots-Runner[21376:61970] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:23:38.129745+0000 Shots-Runner[21376:61970] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:23:38.130803+0000 Shots-Runner[21376:61970] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:23:38.131373+0000 Shots-Runner[21376:61970] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    18.52s Checking existence of `Button (First Match)`
+    t =    18.58s Checking existence of `Button (First Match)`
+    t =    19.67s Checking existence of `Button (First Match)`
+    t =    19.72s Checking existence of `Button (First Match)`
+    t =    20.78s Checking existence of `Button (First Match)`
+    t =    20.84s Checking existence of `Button (First Match)`
+    t =    21.87s Checking existence of `Button (First Match)`
+    t =    21.92s Checking existence of `Button (First Match)`
+    t =    22.96s Checking existence of `Button (First Match)`
+    t =    23.02s Checking existence of `Button (First Match)`
+    t =    24.05s Checking existence of `Button (First Match)`
+    t =    24.09s Checking existence of `Button (First Match)`
+    t =    25.13s Checking existence of `Button (First Match)`
+    t =    25.17s Checking existence of `Button (First Match)`
+    t =    26.21s Checking existence of `Button (First Match)`
+    t =    26.26s Checking existence of `Button (First Match)`
+    t =    27.30s Checking existence of `Button (First Match)`
+    t =    27.32s Checking existence of `Button (First Match)`
+    t =    28.35s Checking existence of `Button (First Match)`
+    t =    28.39s Checking existence of `Button (First Match)`
+    t =    29.42s Checking existence of `Button (First Match)`
+    t =    29.45s Checking existence of `Button (First Match)`
+    t =    30.48s Checking existence of `Button (First Match)`
+    t =    30.52s Checking existence of `Button (First Match)`
+    t =    31.56s Checking existence of `Button (First Match)`
+    t =    31.59s Checking existence of `Button (First Match)`
+    t =    32.62s Checking existence of `Button (First Match)`
+    t =    32.65s Checking existence of `Button (First Match)`
+    t =    33.68s Checking existence of `Button (First Match)`
+    t =    33.73s Checking existence of `Button (First Match)`
+    t =    34.78s Checking existence of `Button (First Match)`
+    t =    34.82s Checking existence of `Button (First Match)`
+    t =    35.87s Checking existence of `Button (First Match)`
+    t =    35.90s Checking existence of `Button (First Match)`
+    t =    36.94s Checking existence of `Button (First Match)`
+    t =    36.97s Checking existence of `Button (First Match)`
+    t =    38.00s Checking existence of `Button (First Match)`
+    t =    38.03s Checking existence of `Button (First Match)`
+    t =    39.07s Checking existence of `Button (First Match)`
+    t =    39.11s Checking existence of `Button (First Match)`
+    t =    40.14s Checking existence of `Button (First Match)`
+    t =    40.17s Checking existence of `Button (First Match)`
+    t =    41.20s Checking existence of `Button (First Match)`
+    t =    41.23s Checking existence of `Button (First Match)`
+    t =    42.26s Checking existence of `Button (First Match)`
+    t =    42.29s Checking existence of `Button (First Match)`
+    t =    43.32s Checking existence of `Button (First Match)`
+    t =    43.37s Checking existence of `Button (First Match)`
+    t =    44.40s Checking existence of `Button (First Match)`
+    t =    44.46s Checking existence of `Button (First Match)`
+    t =    45.50s Checking existence of `Button (First Match)`
+    t =    45.56s Checking existence of `Button (First Match)`
+    t =    46.60s Checking existence of `Button (First Match)`
+    t =    46.65s Checking existence of `Button (First Match)`
+    t =    47.70s Checking existence of `Button (First Match)`
+    t =    47.72s Checking existence of `Button (First Match)`
+    t =    48.75s Checking existence of `Button (First Match)`
+    t =    48.80s Checking existence of `Button (First Match)`
+    t =    49.85s Checking existence of `Button (First Match)`
+    t =    49.88s Checking existence of `Button (First Match)`
+    t =    50.93s Checking existence of `Button (First Match)`
+    t =    50.96s Checking existence of `Button (First Match)`
+    t =    51.99s Checking existence of `Button (First Match)`
+    t =    52.02s Checking existence of `Button (First Match)`
+    t =    53.05s Checking existence of `Button (First Match)`
+    t =    53.09s Checking existence of `Button (First Match)`
+    t =    54.11s Checking existence of `Button (First Match)`
+    t =    54.15s Checking existence of `Button (First Match)`
+    t =    55.19s Checking existence of `Button (First Match)`
+    t =    55.23s Checking existence of `Button (First Match)`
+    t =    57.13s Requesting snapshot of accessibility hierarchy for app with pid 24770
+    t =    57.29s Requesting snapshot of accessibility hierarchy for app with pid 24770
+LOST home-screen
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Bell.swift:103: error: -[Shots.Bell test2_TheChoiceInTheSettings] : failed - the app opened, but its first screen didn't come
+    t =    57.35s Tear Down
+Test Case '-[Shots.Bell test2_TheChoiceInTheSettings]' failed (57.398 seconds).
+Test Case '-[Shots.Bell test3_ClosedAndOpenedAgain]' started.
+    t =     0.00s Start Test at 2026-12-25 06:24:17.104
+    t =     0.07s Set Up
+    t =     0.28s Terminate com.apple.webapp:24770
+    t =     1.36s Pressing Home button
+    t =     3.50s Checking existence of `Icon (First Match)`
+    t =     3.56s Find the Icon (First Match)
+    t =     3.64s Swipe left Application 'com.apple.springboard'
+    t =     3.64s     Wait for com.apple.springboard to idle
+    t =     3.64s     Find the Application 'com.apple.springboard'
+    t =     3.75s     Check for interrupting elements affecting " " Application
+    t =     3.82s     Synthesize event
+    t =     4.27s     Wait for com.apple.springboard to idle
+    t =     5.26s Checking existence of `Icon (First Match)`
+    t =     5.32s Find the Icon (First Match)
+    t =     5.39s Checking existence of `Icon (First Match)`
+    t =     5.43s Find the Icon (First Match)
+    t =     5.48s Checking existence of `Icon (First Match)`
+    t =     5.52s Find the Icon (First Match)
+    t =     5.57s Tap "DEUS Lernen" Icon
+    t =     5.57s     Wait for com.apple.springboard to idle
+    t =     5.58s     Find the "DEUS Lernen" Icon
+    t =     5.62s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     5.65s     Synthesize event
+    t =     6.12s     Wait for com.apple.springboard to idle
+    t =     9.60s Checking existence of `Button (First Match)`
+    t =     9.84s Checking existence of `Button (First Match)`
+    t =    10.87s Checking existence of `Button (First Match)`
+    t =    10.94s Checking existence of `Button (First Match)`
+    t =    11.98s Checking existence of `Button (First Match)`
+    t =    12.02s Checking existence of `Button (First Match)`
+    t =    13.07s Checking existence of `Button (First Match)`
+    t =    13.10s Checking existence of `Button (First Match)`
+    t =    14.15s Checking existence of `Button (First Match)`
+    t =    14.18s Checking existence of `Button (First Match)`
+    t =    15.23s Checking existence of `Button (First Match)`
+    t =    15.26s Checking existence of `Button (First Match)`
+2026-12-25 06:24:32.773064+0000 Shots-Runner[21376:61970] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:24:32.773226+0000 Shots-Runner[21376:61970] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:24:32.773388+0000 Shots-Runner[21376:61970] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:24:32.773463+0000 Shots-Runner[21376:61970] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    16.30s Checking existence of `Button (First Match)`
+    t =    16.34s Checking existence of `Button (First Match)`
+    t =    17.36s Checking existence of `Button (First Match)`
+    t =    17.39s Checking existence of `Button (First Match)`
+    t =    18.41s Checking existence of `Button (First Match)`
+    t =    18.46s Checking existence of `Button (First Match)`
+    t =    19.49s Checking existence of `Button (First Match)`
+    t =    19.53s Checking existence of `Button (First Match)`
+    t =    20.55s Checking existence of `Button (First Match)`
+    t =    20.59s Checking existence of `Button (First Match)`
+    t =    21.61s Checking existence of `Button (First Match)`
+    t =    21.64s Checking existence of `Button (First Match)`
+    t =    22.67s Checking existence of `Button (First Match)`
+    t =    22.70s Checking existence of `Button (First Match)`
+    t =    23.73s Checking existence of `Button (First Match)`
+    t =    23.76s Checking existence of `Button (First Match)`
+    t =    24.78s Checking existence of `Button (First Match)`
+    t =    24.81s Checking existence of `Button (First Match)`
+    t =    25.84s Checking existence of `Button (First Match)`
+    t =    25.86s Checking existence of `Button (First Match)`
+    t =    26.89s Checking existence of `Button (First Match)`
+    t =    26.94s Checking existence of `Button (First Match)`
+    t =    27.98s Checking existence of `Button (First Match)`
+    t =    28.00s Checking existence of `Button (First Match)`
+    t =    29.03s Checking existence of `Button (First Match)`
+    t =    29.05s Checking existence of `Button (First Match)`
+    t =    30.08s Checking existence of `Button (First Match)`
+    t =    30.10s Checking existence of `Button (First Match)`
+    t =    31.13s Checking existence of `Button (First Match)`
+    t =    31.16s Checking existence of `Button (First Match)`
+    t =    32.18s Checking existence of `Button (First Match)`
+    t =    32.23s Checking existence of `Button (First Match)`
+    t =    33.27s Checking existence of `Button (First Match)`
+    t =    33.33s Checking existence of `Button (First Match)`
+    t =    34.36s Checking existence of `Button (First Match)`
+    t =    34.39s Checking existence of `Button (First Match)`
+    t =    35.41s Checking existence of `Button (First Match)`
+    t =    35.45s Checking existence of `Button (First Match)`
+    t =    36.48s Checking existence of `Button (First Match)`
+    t =    36.51s Checking existence of `Button (First Match)`
+    t =    37.54s Checking existence of `Button (First Match)`
+    t =    37.57s Checking existence of `Button (First Match)`
+    t =    38.60s Checking existence of `Button (First Match)`
+    t =    38.62s Checking existence of `Button (First Match)`
+    t =    39.67s Checking existence of `Button (First Match)`
+    t =    39.70s Checking existence of `Button (First Match)`
+    t =    40.73s Checking existence of `Button (First Match)`
+    t =    40.76s Checking existence of `Button (First Match)`
+    t =    41.79s Checking existence of `Button (First Match)`
+    t =    41.82s Checking existence of `Button (First Match)`
+    t =    42.85s Checking existence of `Button (First Match)`
+    t =    42.96s Checking existence of `Button (First Match)`
+    t =    44.06s Checking existence of `Button (First Match)`
+    t =    44.09s Checking existence of `Button (First Match)`
+    t =    45.12s Checking existence of `Button (First Match)`
+    t =    45.15s Checking existence of `Button (First Match)`
+    t =    46.18s Checking existence of `Button (First Match)`
+    t =    46.21s Checking existence of `Button (First Match)`
+    t =    47.25s Checking existence of `Button (First Match)`
+    t =    47.28s Checking existence of `Button (First Match)`
+    t =    48.32s Checking existence of `Button (First Match)`
+    t =    48.36s Checking existence of `Button (First Match)`
+    t =    49.39s Checking existence of `Button (First Match)`
+    t =    49.44s Checking existence of `Button (First Match)`
+    t =    50.47s Checking existence of `Button (First Match)`
+    t =    50.52s Checking existence of `Button (First Match)`
+    t =    51.55s Checking existence of `Button (First Match)`
+    t =    51.58s Checking existence of `Button (First Match)`
+    t =    53.48s Requesting snapshot of accessibility hierarchy for app with pid 27982
+    t =    53.67s Requesting snapshot of accessibility hierarchy for app with pid 27982
+LOST home-screen
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Bell.swift:103: error: -[Shots.Bell test3_ClosedAndOpenedAgain] : failed - the app opened, but its first screen didn't come
+    t =    53.70s Tear Down
+Test Case '-[Shots.Bell test3_ClosedAndOpenedAgain]' failed (53.738 seconds).
+Test Case '-[Shots.Bell test4_TheQuestionUnderAnExercise]' started.
+    t =     0.00s Start Test at 2026-12-25 06:25:10.841
+    t =     0.04s Set Up
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Bell.swift:320: -[Shots.Bell test4_TheQuestionUnderAnExercise] : Test skipped - was the first one here
+    t =     0.14s Tear Down
+Test Case '-[Shots.Bell test4_TheQuestionUnderAnExercise]' skipped (0.164 seconds).
+Test Case '-[Shots.Bell test5_TheSettingsInLightAndDark]' started.
+    t =     0.00s Start Test at 2026-12-25 06:25:11.005
+    t =     0.03s Set Up
+    t =     0.03s Terminate com.apple.webapp:27982
+    t =     1.05s Pressing Home button
+    t =     3.02s Checking existence of `Icon (First Match)`
+    t =     3.05s Find the Icon (First Match)
+    t =     3.09s Swipe left Application 'com.apple.springboard'
+    t =     3.09s     Wait for com.apple.springboard to idle
+    t =     3.09s     Find the Application 'com.apple.springboard'
+    t =     3.13s     Check for interrupting elements affecting " " Application
+    t =     3.17s     Synthesize event
+    t =     3.60s     Wait for com.apple.springboard to idle
+    t =     4.54s Checking existence of `Icon (First Match)`
+    t =     4.58s Find the Icon (First Match)
+    t =     4.62s Checking existence of `Icon (First Match)`
+    t =     4.65s Find the Icon (First Match)
+    t =     4.72s Checking existence of `Icon (First Match)`
+    t =     4.75s Find the Icon (First Match)
+    t =     4.79s Tap "DEUS Lernen" Icon
+    t =     4.79s     Wait for com.apple.springboard to idle
+    t =     4.79s     Find the "DEUS Lernen" Icon
+    t =     4.85s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     4.89s     Synthesize event
+    t =     5.30s     Wait for com.apple.springboard to idle
+    t =     7.80s Checking existence of `Button (First Match)`
+    t =     8.12s Checking existence of `Button (First Match)`
+    t =     9.23s Checking existence of `Button (First Match)`
+    t =     9.25s Checking existence of `Button (First Match)`
+    t =    10.29s Checking existence of `Button (First Match)`
+    t =    10.32s Checking existence of `Button (First Match)`
+    t =    11.34s Checking existence of `Button (First Match)`
+    t =    11.38s Checking existence of `Button (First Match)`
+    t =    12.42s Checking existence of `Button (First Match)`
+    t =    12.46s Checking existence of `Button (First Match)`
+    t =    13.49s Checking existence of `Button (First Match)`
+    t =    13.52s Checking existence of `Button (First Match)`
+2026-12-25 06:25:24.808472+0000 Shots-Runner[21376:61969] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:25:24.808656+0000 Shots-Runner[21376:61969] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:25:24.809326+0000 Shots-Runner[21376:61969] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:25:24.809533+0000 Shots-Runner[21376:61969] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    14.56s Checking existence of `Button (First Match)`
+    t =    14.58s Checking existence of `Button (First Match)`
+    t =    15.61s Checking existence of `Button (First Match)`
+    t =    15.64s Checking existence of `Button (First Match)`
+    t =    16.67s Checking existence of `Button (First Match)`
+    t =    16.72s Checking existence of `Button (First Match)`
+    t =    17.76s Checking existence of `Button (First Match)`
+    t =    17.79s Checking existence of `Button (First Match)`
+    t =    18.82s Checking existence of `Button (First Match)`
+    t =    18.85s Checking existence of `Button (First Match)`
+    t =    19.89s Checking existence of `Button (First Match)`
+    t =    19.93s Checking existence of `Button (First Match)`
+    t =    20.98s Checking existence of `Button (First Match)`
+    t =    21.01s Checking existence of `Button (First Match)`
+    t =    22.04s Checking existence of `Button (First Match)`
+    t =    22.07s Checking existence of `Button (First Match)`
+    t =    23.10s Checking existence of `Button (First Match)`
+    t =    23.13s Checking existence of `Button (First Match)`
+    t =    24.16s Checking existence of `Button (First Match)`
+    t =    24.20s Checking existence of `Button (First Match)`
+    t =    25.23s Checking existence of `Button (First Match)`
+    t =    25.26s Checking existence of `Button (First Match)`
+    t =    26.31s Checking existence of `Button (First Match)`
+    t =    26.33s Checking existence of `Button (First Match)`
+    t =    27.36s Checking existence of `Button (First Match)`
+    t =    27.38s Checking existence of `Button (First Match)`
+    t =    28.41s Checking existence of `Button (First Match)`
+    t =    28.46s Checking existence of `Button (First Match)`
+    t =    29.51s Checking existence of `Button (First Match)`
+    t =    29.55s Checking existence of `Button (First Match)`
+    t =    30.59s Checking existence of `Button (First Match)`
+    t =    30.66s Checking existence of `Button (First Match)`
+    t =    31.71s Checking existence of `Button (First Match)`
+    t =    31.78s Checking existence of `Button (First Match)`
+    t =    32.86s Checking existence of `Button (First Match)`
+    t =    32.90s Checking existence of `Button (First Match)`
+    t =    33.93s Checking existence of `Button (First Match)`
+    t =    33.96s Checking existence of `Button (First Match)`
+    t =    34.99s Checking existence of `Button (First Match)`
+    t =    35.02s Checking existence of `Button (First Match)`
+    t =    36.06s Checking existence of `Button (First Match)`
+    t =    36.09s Checking existence of `Button (First Match)`
+    t =    37.12s Checking existence of `Button (First Match)`
+    t =    37.17s Checking existence of `Button (First Match)`
+    t =    38.21s Checking existence of `Button (First Match)`
+    t =    38.24s Checking existence of `Button (First Match)`
+    t =    39.26s Checking existence of `Button (First Match)`
+    t =    39.31s Checking existence of `Button (First Match)`
+    t =    40.34s Checking existence of `Button (First Match)`
+    t =    40.37s Checking existence of `Button (First Match)`
+    t =    41.40s Checking existence of `Button (First Match)`
+    t =    41.43s Checking existence of `Button (First Match)`
+    t =    42.46s Checking existence of `Button (First Match)`
+    t =    42.48s Checking existence of `Button (First Match)`
+    t =    43.52s Checking existence of `Button (First Match)`
+    t =    43.57s Checking existence of `Button (First Match)`
+    t =    44.61s Checking existence of `Button (First Match)`
+    t =    44.63s Checking existence of `Button (First Match)`
+    t =    45.66s Checking existence of `Button (First Match)`
+    t =    45.68s Checking existence of `Button (First Match)`
+    t =    46.71s Checking existence of `Button (First Match)`
+    t =    46.74s Checking existence of `Button (First Match)`
+    t =    47.77s Checking existence of `Button (First Match)`
+    t =    47.80s Checking existence of `Button (First Match)`
+    t =    48.84s Checking existence of `Button (First Match)`
+    t =    48.90s Checking existence of `Button (First Match)`
+    t =    49.93s Checking existence of `Button (First Match)`
+    t =    50.03s Checking existence of `Button (First Match)`
+    t =    52.01s Requesting snapshot of accessibility hierarchy for app with pid 31258
+    t =    52.31s Requesting snapshot of accessibility hierarchy for app with pid 31258
+LOST home-screen
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Bell.swift:103: error: -[Shots.Bell test5_TheSettingsInLightAndDark] : failed - the app opened, but its first screen didn't come
+    t =    52.38s Tear Down
+Test Case '-[Shots.Bell test5_TheSettingsInLightAndDark]' failed (52.425 seconds).
+Test Suite 'Bell' failed at 2026-12-25 06:26:03.432.
+	 Executed 5 tests, with 1 test skipped and 4 failures (0 unexpected) in 220.287 (220.293) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 06:26:03.436.
+	 Executed 5 tests, with 1 test skipped and 4 failures (0 unexpected) in 220.287 (220.298) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 06:26:03.436.
+	 Executed 5 tests, with 1 test skipped and 4 failures (0 unexpected) in 220.287 (220.299) seconds
+2026-12-25 06:26:04.982 xcodebuild[20514:59328] [MT] IDETestOperationsObserverDebug: 238.790 elapsed -- Testing started completed.
+2026-12-25 06:26:04.982 xcodebuild[20514:59328] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 06:26:04.982 xcodebuild[20514:59328] [MT] IDETestOperationsObserverDebug: 238.790 sec, +238.790 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.0MgZFMfJvX/runs/Logs/Test/Test-Shots-2026.12.25_06-22-05-+0000.xcresult
+
+Failing tests:
+	Bell.test1_TheFirstQuestionIsUnderAnExercise()
+	Bell.test2_TheChoiceInTheSettings()
+	Bell.test3_ClosedAndOpenedAgain()
+	Bell.test5_TheSettingsInLightAndDark()
+
+** TEST EXECUTE FAILED **
+
+Testing started

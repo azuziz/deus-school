@@ -1,0 +1,10 @@
+
+added 93 packages in 2m
+✔ Copying web assets from www to ios/App/App/public in 4.01ms
+✔ Creating capacitor.config.json in ios/App/App in 503.79μs
+✔ copy ios in 16.12ms
+✔ Updating iOS plugins in 650.08μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+✔ update ios in 102.87ms
+[info] Sync finished in 0.155s

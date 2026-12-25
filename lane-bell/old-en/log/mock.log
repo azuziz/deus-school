@@ -1,0 +1,150 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[file] 06:33:59 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 06:34:08 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[file] 06:34:38 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:34:38 404 /apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:34:38 200 /assets/favicon.svg   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:34:38 404 /favicon.ico   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:34:43 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8621.2.5.10.10 Network/4277.122.6 iOS/18.5
+[file] 06:35:10 200 /app/icons/apple-touch-icon.png   SafariViewService/8621.2.5.10.10 CFNetwork/3826.500.131 Darwin/24.6.0
+[tls] 06:35:17 ECONNRESET   deus-school.com
+[file] 06:35:26 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[tls] 06:35:26 ECONNRESET   deus-school.com
+[tls] 06:35:26 ECONNRESET   deus-school.com
+[tls] 06:35:27 ECONNRESET   deus-school.com
+[file] 06:35:47 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 login_wait
+200 login_wait
+200 login_code
+200 start
+200 content
+200 wk_lesson
+[file] 06:37:35 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+200 wk_lesson
+200 wk_lesson
+200 wk_mix
+200 redemittel
+[file] 06:37:56 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"on","remind":"none"}
+[file] 06:39:03 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+[work] start: 539 ms (worker yes, offline part yes)
+200 deck_done
+200 start
+[work] round 1, at once: 333 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 1, 5 s later: 17 ms (worker yes, offline part yes)
+200 deck_done
+[tls] 06:40:51 ECONNRESET   deus-school.com
+[work] round 2, at once: 305 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 2, 5 s later: 18 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 3, at once: 440 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 3, 5 s later: 13 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 4, at once: 412 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 4, 5 s later: 36 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 5, at once: 227 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 5, 5 s later: 56 ms (worker yes, offline part yes)
+200 deck_done
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"on","remind":"none"}
+[file] 06:45:20 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[work] start: 64 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 1, at once: 988 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 1, 5 s later: 44 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 2, at once: 335 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 2, 5 s later: 31 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 3, at once: 455 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 3, 5 s later: 36 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 4, at once: 562 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 4, 5 s later: 64 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 5, at once: 309 ms (worker yes, offline part yes)
+200 deck_done
+[work] round 5, 5 s later: 16 ms (worker yes, offline part yes)
+200 deck_done
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"off","remind":"none"}
+[file] 06:53:10 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[work] start: 224 ms (worker yes, offline part yes)
+200 deck_done
+200 wk_lesson
+200 wk_lesson
+200 wk_lesson
+200 wk_mix
+200 redemittel
+[file] 06:53:29 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[work] start: 182 ms (worker no, offline part no)
+200 deck_done
+200 content
+[work] round 1, at once: 295 ms (worker no, offline part no)
+200 deck_done
+[work] round 1, 5 s later: 6 ms (worker no, offline part no)
+200 deck_done
+[work] round 2, at once: 317 ms (worker no, offline part no)
+200 deck_done
+[work] round 2, 5 s later: 32 ms (worker no, offline part no)
+200 deck_done
+[work] round 3, at once: 340 ms (worker no, offline part no)
+200 deck_done
+[work] round 3, 5 s later: 5 ms (worker no, offline part no)
+200 deck_done
+[work] round 4, at once: 245 ms (worker no, offline part no)
+200 deck_done
+[work] round 4, 5 s later: 5 ms (worker no, offline part no)
+200 deck_done
+[work] round 5, at once: 156 ms (worker no, offline part no)
+200 deck_done
+[work] round 5, 5 s later: 10 ms (worker no, offline part no)
+200 deck_done
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"off","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"on","offline":"off","remind":"none"}
+[file] 06:59:46 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605
+200 start
+[work] start: 198 ms (worker no, offline part no)
+200 deck_done
+200 content
+[work] round 1, at once: 380 ms (worker no, offline part no)
+200 deck_done
+[work] round 1, 5 s later: 15 ms (worker no, offline part no)
+200 deck_done
+[work] round 2, at once: 340 ms (worker no, offline part no)
+200 deck_done
+[work] round 2, 5 s later: 8 ms (worker no, offline part no)
+200 deck_done
+[work] round 3, at once: 493 ms (worker no, offline part no)
+200 deck_done
+[work] round 3, 5 s later: 14 ms (worker no, offline part no)
+200 deck_done
+[work] round 4, at once: 445 ms (worker no, offline part no)
+200 deck_done
+[work] round 4, 5 s later: 18 ms (worker no, offline part no)
+200 deck_done
+[work] round 5, at once: 752 ms (worker no, offline part no)
+200 deck_done
+[work] round 5, 5 s later: 73 ms (worker no, offline part no)
+200 deck_done

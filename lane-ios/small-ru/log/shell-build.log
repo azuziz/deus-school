@@ -1,0 +1,31 @@
+23:59:17 npm ci --no-audit --no-fund
+
+added 93 packages in 5s
+23:59:23 npx cap sync ios
+✔ Copying web assets from www to ios/App/App/public in 4.38ms
+✔ Creating capacitor.config.json in ios/App/App in 1.02ms
+✔ copy ios in 11.30ms
+✔ Updating iOS plugins in 556.38μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+✔ update ios in 55.60ms
+[info] Sync finished in 0.092s
+23:59:26 xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ -clonedSourcePackagesDirPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ/packages
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ -clonedSourcePackagesDirPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ/packages
+
+Resolve Package Graph
+
+Fetching from https://github.com/ionic-team/capacitor-swift-pm.git
+
+Creating working copy of package ‘capacitor-swift-pm’
+
+Checking out 8.7.2 of package ‘capacitor-swift-pm’
+
+tools/ios/shell.sh: line 10: 26836 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"
+00:03:26 xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ -clonedSourcePackagesDirPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ/packages -scmProvider system
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ -clonedSourcePackagesDirPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.nJEARmVnXJ/packages -scmProvider system
+
+Resolve Package Graph
+tools/ios/shell.sh: line 10: 36686 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"

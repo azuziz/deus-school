@@ -1,0 +1,685 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.2-arm64.xctestrun -destination id=698E32EB-47BF-43D2-9AC0-1F7500F9E63D -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.v0jw4wwNvD/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/Paste"
+
+2026-12-25 19:56:28.046 xcodebuild[8573:29741] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 19:56:28.090 xcodebuild[8573:29741] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:698E32EB-47BF-43D2-9AC0-1F7500F9E63D, OS:26.2, name:DEUS small }
+{ platform:iOS Simulator, arch:x86_64, id:698E32EB-47BF-43D2-9AC0-1F7500F9E63D, OS:26.2, name:DEUS small }
+2026-12-25 19:56:31.899 xcodebuild[8573:29741] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 19:56:37.136409+0000 Shots-Runner[9271:31651] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 19:56:38.603.
+Test Suite 'Shots.xctest' started at 2026-12-25 19:56:38.604.
+Test Suite 'Paste' started at 2026-12-25 19:56:38.604.
+Test Case '-[Shots.Paste test1_TwoSecondsLater]' started.
+    t =     0.00s Start Test at 2026-12-25 19:56:38.606
+    t =     0.10s Set Up
+2026-12-25 19:56:39.044642+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.045438+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.051964+0000 Shots-Runner[9271:31741] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.052393+0000 Shots-Runner[9271:31741] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.065824+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.066331+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.068627+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.069014+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.072174+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:39.072887+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:40.174991+0000 Shots-Runner[9271:31787] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:56:40.175410+0000 Shots-Runner[9271:31787] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.57s Terminate com.apple.webapp:0
+    t =     1.58s Pressing Home button
+    t =     3.15s Checking existence of `Icon (First Match)`
+    t =     3.33s Swipe left Application 'com.apple.springboard'
+    t =     3.33s     Wait for com.apple.springboard to idle
+    t =     3.45s     Find the Application 'com.apple.springboard'
+    t =     3.50s     Check for interrupting elements affecting " " Application
+    t =     3.54s     Synthesize event
+    t =     3.98s     Wait for com.apple.springboard to idle
+    t =     5.03s Checking existence of `Icon (First Match)`
+    t =     5.11s Swipe left Application 'com.apple.springboard'
+    t =     5.11s     Wait for com.apple.springboard to idle
+    t =     5.11s     Find the Application 'com.apple.springboard'
+    t =     5.14s     Check for interrupting elements affecting " " Application
+    t =     5.19s     Synthesize event
+    t =     5.61s     Wait for com.apple.springboard to idle
+    t =     6.60s Checking existence of `Icon (First Match)`
+    t =     6.66s Swipe left Application 'com.apple.springboard'
+    t =     6.66s     Wait for com.apple.springboard to idle
+    t =     6.66s     Find the Application 'com.apple.springboard'
+    t =     6.69s     Check for interrupting elements affecting " " Application
+    t =     6.71s     Synthesize event
+    t =     7.14s     Wait for com.apple.springboard to idle
+    t =     8.12s Checking existence of `Icon (First Match)`
+    t =     9.13s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =     9.42s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test1_TwoSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     9.83s Terminate com.apple.webapp:0
+    t =     9.83s Pressing Home button
+    t =    11.31s Checking existence of `Icon (First Match)`
+    t =    11.57s Swipe left Application 'com.apple.springboard'
+    t =    11.57s     Wait for com.apple.springboard to idle
+    t =    11.66s     Find the Application 'com.apple.springboard'
+    t =    11.78s     Check for interrupting elements affecting " " Application
+    t =    11.84s     Synthesize event
+    t =    12.26s     Wait for com.apple.springboard to idle
+    t =    13.18s Checking existence of `Icon (First Match)`
+    t =    13.25s Swipe left Application 'com.apple.springboard'
+    t =    13.25s     Wait for com.apple.springboard to idle
+    t =    13.25s     Find the Application 'com.apple.springboard'
+    t =    13.27s     Check for interrupting elements affecting " " Application
+    t =    13.31s     Synthesize event
+    t =    13.73s     Wait for com.apple.springboard to idle
+    t =    14.71s Checking existence of `Icon (First Match)`
+    t =    14.79s Swipe left Application 'com.apple.springboard'
+    t =    14.79s     Wait for com.apple.springboard to idle
+    t =    14.79s     Find the Application 'com.apple.springboard'
+    t =    14.81s     Check for interrupting elements affecting " " Application
+    t =    14.84s     Synthesize event
+    t =    15.27s     Wait for com.apple.springboard to idle
+    t =    16.23s Checking existence of `Icon (First Match)`
+    t =    17.19s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    17.38s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test1_TwoSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    17.45s Terminate com.apple.webapp:0
+    t =    17.45s Pressing Home button
+    t =    18.92s Checking existence of `Icon (First Match)`
+    t =    19.03s Swipe left Application 'com.apple.springboard'
+    t =    19.03s     Wait for com.apple.springboard to idle
+    t =    19.05s     Find the Application 'com.apple.springboard'
+    t =    19.15s     Check for interrupting elements affecting " " Application
+    t =    19.25s     Synthesize event
+    t =    19.68s     Wait for com.apple.springboard to idle
+    t =    20.66s Checking existence of `Icon (First Match)`
+    t =    20.73s Swipe left Application 'com.apple.springboard'
+    t =    20.73s     Wait for com.apple.springboard to idle
+    t =    20.73s     Find the Application 'com.apple.springboard'
+    t =    20.76s     Check for interrupting elements affecting " " Application
+    t =    20.79s     Synthesize event
+    t =    21.21s     Wait for com.apple.springboard to idle
+    t =    22.20s Checking existence of `Icon (First Match)`
+    t =    22.27s Swipe left Application 'com.apple.springboard'
+    t =    22.28s     Wait for com.apple.springboard to idle
+    t =    22.28s     Find the Application 'com.apple.springboard'
+    t =    22.31s     Check for interrupting elements affecting " " Application
+    t =    22.34s     Synthesize event
+    t =    22.77s     Wait for com.apple.springboard to idle
+    t =    23.75s Checking existence of `Icon (First Match)`
+    t =    24.70s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    24.90s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test1_TwoSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    24.97s Terminate com.apple.webapp:0
+    t =    24.97s Pressing Home button
+    t =    26.43s Checking existence of `Icon (First Match)`
+    t =    26.54s Swipe left Application 'com.apple.springboard'
+    t =    26.54s     Wait for com.apple.springboard to idle
+    t =    26.57s     Find the Application 'com.apple.springboard'
+    t =    26.68s     Check for interrupting elements affecting " " Application
+    t =    26.78s     Synthesize event
+    t =    27.20s     Wait for com.apple.springboard to idle
+    t =    28.15s Checking existence of `Icon (First Match)`
+    t =    28.24s Swipe left Application 'com.apple.springboard'
+    t =    28.24s     Wait for com.apple.springboard to idle
+    t =    28.24s     Find the Application 'com.apple.springboard'
+    t =    28.27s     Check for interrupting elements affecting " " Application
+    t =    28.30s     Synthesize event
+    t =    28.73s     Wait for com.apple.springboard to idle
+    t =    29.70s Checking existence of `Icon (First Match)`
+    t =    29.79s Swipe left Application 'com.apple.springboard'
+    t =    29.79s     Wait for com.apple.springboard to idle
+    t =    29.79s     Find the Application 'com.apple.springboard'
+    t =    29.81s     Check for interrupting elements affecting " " Application
+    t =    29.84s     Synthesize event
+    t =    30.26s     Wait for com.apple.springboard to idle
+    t =    31.24s Checking existence of `Icon (First Match)`
+    t =    32.19s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    32.40s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test1_TwoSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+LOST paste-1-watch
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:88: error: -[Shots.Paste test1_TwoSecondsLater] : failed - paste-1: the page never told anything
+    t =    33.36s Tear Down
+Test Case '-[Shots.Paste test1_TwoSecondsLater]' failed (33.439 seconds).
+Test Case '-[Shots.Paste test2_FortyFiveSecondsLater]' started.
+    t =     0.00s Start Test at 2026-12-25 19:57:12.047
+    t =     0.06s Set Up
+2026-12-25 19:57:12.316042+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.316315+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.317870+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.318617+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.333050+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.333676+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.334852+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.335087+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.336751+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:12.337119+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:13.954828+0000 Shots-Runner[9271:31741] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:13.955592+0000 Shots-Runner[9271:31741] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.91s Terminate com.apple.webapp:0
+    t =     1.91s Pressing Home button
+    t =     3.40s Checking existence of `Icon (First Match)`
+    t =     3.63s Swipe left Application 'com.apple.springboard'
+    t =     3.63s     Wait for com.apple.springboard to idle
+    t =     3.67s     Find the Application 'com.apple.springboard'
+    t =     3.79s     Check for interrupting elements affecting " " Application
+    t =     3.85s     Synthesize event
+    t =     4.27s     Wait for com.apple.springboard to idle
+    t =     5.20s Checking existence of `Icon (First Match)`
+    t =     5.31s Swipe left Application 'com.apple.springboard'
+    t =     5.31s     Wait for com.apple.springboard to idle
+    t =     5.31s     Find the Application 'com.apple.springboard'
+    t =     5.34s     Check for interrupting elements affecting " " Application
+    t =     5.37s     Synthesize event
+    t =     5.80s     Wait for com.apple.springboard to idle
+    t =     6.78s Checking existence of `Icon (First Match)`
+    t =     6.87s Swipe left Application 'com.apple.springboard'
+    t =     6.87s     Wait for com.apple.springboard to idle
+    t =     6.87s     Find the Application 'com.apple.springboard'
+    t =     6.90s     Check for interrupting elements affecting " " Application
+    t =     6.94s     Synthesize event
+    t =     7.37s     Wait for com.apple.springboard to idle
+    t =     8.35s Checking existence of `Icon (First Match)`
+    t =     9.35s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =     9.56s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test2_FortyFiveSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     9.63s Terminate com.apple.webapp:0
+    t =     9.63s Pressing Home button
+    t =    11.11s Checking existence of `Icon (First Match)`
+    t =    11.21s Swipe left Application 'com.apple.springboard'
+    t =    11.21s     Wait for com.apple.springboard to idle
+    t =    11.24s     Find the Application 'com.apple.springboard'
+    t =    11.35s     Check for interrupting elements affecting " " Application
+    t =    11.44s     Synthesize event
+    t =    11.87s     Wait for com.apple.springboard to idle
+    t =    12.84s Checking existence of `Icon (First Match)`
+    t =    12.91s Swipe left Application 'com.apple.springboard'
+    t =    12.91s     Wait for com.apple.springboard to idle
+    t =    12.91s     Find the Application 'com.apple.springboard'
+    t =    12.94s     Check for interrupting elements affecting " " Application
+    t =    12.97s     Synthesize event
+    t =    13.39s     Wait for com.apple.springboard to idle
+    t =    14.37s Checking existence of `Icon (First Match)`
+    t =    14.44s Swipe left Application 'com.apple.springboard'
+    t =    14.44s     Wait for com.apple.springboard to idle
+    t =    14.45s     Find the Application 'com.apple.springboard'
+    t =    14.47s     Check for interrupting elements affecting " " Application
+    t =    14.50s     Synthesize event
+    t =    14.92s     Wait for com.apple.springboard to idle
+    t =    15.89s Checking existence of `Icon (First Match)`
+    t =    16.87s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    17.09s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test2_FortyFiveSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    17.17s Terminate com.apple.webapp:0
+    t =    17.17s Pressing Home button
+    t =    18.64s Checking existence of `Icon (First Match)`
+    t =    18.75s Swipe left Application 'com.apple.springboard'
+    t =    18.75s     Wait for com.apple.springboard to idle
+    t =    18.78s     Find the Application 'com.apple.springboard'
+    t =    18.88s     Check for interrupting elements affecting " " Application
+    t =    18.99s     Synthesize event
+    t =    19.41s     Wait for com.apple.springboard to idle
+    t =    20.37s Checking existence of `Icon (First Match)`
+    t =    20.46s Swipe left Application 'com.apple.springboard'
+    t =    20.46s     Wait for com.apple.springboard to idle
+    t =    20.46s     Find the Application 'com.apple.springboard'
+    t =    20.50s     Check for interrupting elements affecting " " Application
+    t =    20.53s     Synthesize event
+    t =    20.96s     Wait for com.apple.springboard to idle
+    t =    21.96s Checking existence of `Icon (First Match)`
+    t =    22.02s Swipe left Application 'com.apple.springboard'
+    t =    22.02s     Wait for com.apple.springboard to idle
+    t =    22.02s     Find the Application 'com.apple.springboard'
+    t =    22.05s     Check for interrupting elements affecting " " Application
+    t =    22.08s     Synthesize event
+    t =    22.50s     Wait for com.apple.springboard to idle
+    t =    23.49s Checking existence of `Icon (First Match)`
+    t =    24.44s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    24.65s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test2_FortyFiveSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    24.72s Terminate com.apple.webapp:0
+    t =    24.72s Pressing Home button
+    t =    26.19s Checking existence of `Icon (First Match)`
+    t =    26.30s Swipe left Application 'com.apple.springboard'
+    t =    26.30s     Wait for com.apple.springboard to idle
+    t =    26.32s     Find the Application 'com.apple.springboard'
+    t =    26.42s     Check for interrupting elements affecting " " Application
+    t =    26.52s     Synthesize event
+    t =    26.93s     Wait for com.apple.springboard to idle
+    t =    27.87s Checking existence of `Icon (First Match)`
+    t =    27.98s Swipe left Application 'com.apple.springboard'
+    t =    27.98s     Wait for com.apple.springboard to idle
+    t =    27.98s     Find the Application 'com.apple.springboard'
+    t =    28.00s     Check for interrupting elements affecting " " Application
+    t =    28.03s     Synthesize event
+    t =    28.46s     Wait for com.apple.springboard to idle
+    t =    29.44s Checking existence of `Icon (First Match)`
+    t =    29.57s Swipe left Application 'com.apple.springboard'
+    t =    29.57s     Wait for com.apple.springboard to idle
+    t =    29.57s     Find the Application 'com.apple.springboard'
+    t =    29.60s     Check for interrupting elements affecting " " Application
+    t =    29.64s     Synthesize event
+    t =    30.06s     Wait for com.apple.springboard to idle
+    t =    31.04s Checking existence of `Icon (First Match)`
+    t =    32.05s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    32.34s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test2_FortyFiveSecondsLater] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+LOST paste-2-watch
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:88: error: -[Shots.Paste test2_FortyFiveSecondsLater] : failed - paste-2: the page never told anything
+    t =    33.32s Tear Down
+Test Case '-[Shots.Paste test2_FortyFiveSecondsLater]' failed (33.440 seconds).
+Test Case '-[Shots.Paste test3_NextToTheBubble]' started.
+    t =     0.00s Start Test at 2026-12-25 19:57:45.489
+    t =     0.07s Set Up
+2026-12-25 19:57:46.086090+0000 Shots-Runner[9271:31740] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.086368+0000 Shots-Runner[9271:31740] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.086902+0000 Shots-Runner[9271:31740] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.087388+0000 Shots-Runner[9271:31740] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.089129+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.090140+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.090564+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.090991+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.092181+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:46.093070+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:57:48.136039+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     2.65s Terminate com.apple.webapp:0
+2026-12-25 19:57:48.136931+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     2.65s Pressing Home button
+    t =     4.12s Checking existence of `Icon (First Match)`
+    t =     4.31s Swipe left Application 'com.apple.springboard'
+    t =     4.31s     Wait for com.apple.springboard to idle
+    t =     4.32s     Find the Application 'com.apple.springboard'
+    t =     4.44s     Check for interrupting elements affecting " " Application
+    t =     4.59s     Synthesize event
+    t =     5.01s     Wait for com.apple.springboard to idle
+    t =     5.94s Checking existence of `Icon (First Match)`
+    t =     6.07s Swipe left Application 'com.apple.springboard'
+    t =     6.07s     Wait for com.apple.springboard to idle
+    t =     6.07s     Find the Application 'com.apple.springboard'
+    t =     6.10s     Check for interrupting elements affecting " " Application
+    t =     6.13s     Synthesize event
+    t =     6.55s     Wait for com.apple.springboard to idle
+    t =     7.54s Checking existence of `Icon (First Match)`
+    t =     7.65s Swipe left Application 'com.apple.springboard'
+    t =     7.65s     Wait for com.apple.springboard to idle
+    t =     7.66s     Find the Application 'com.apple.springboard'
+    t =     7.79s     Check for interrupting elements affecting " " Application
+    t =     7.82s     Synthesize event
+    t =     8.24s     Wait for com.apple.springboard to idle
+    t =     9.21s Checking existence of `Icon (First Match)`
+    t =    10.20s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    10.51s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test3_NextToTheBubble] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    10.58s Terminate com.apple.webapp:0
+    t =    10.58s Pressing Home button
+    t =    12.06s Checking existence of `Icon (First Match)`
+    t =    12.21s Swipe left Application 'com.apple.springboard'
+    t =    12.21s     Wait for com.apple.springboard to idle
+    t =    12.23s     Find the Application 'com.apple.springboard'
+    t =    12.34s     Check for interrupting elements affecting " " Application
+    t =    12.47s     Synthesize event
+    t =    12.90s     Wait for com.apple.springboard to idle
+    t =    13.83s Checking existence of `Icon (First Match)`
+    t =    13.94s Swipe left Application 'com.apple.springboard'
+    t =    13.94s     Wait for com.apple.springboard to idle
+    t =    13.94s     Find the Application 'com.apple.springboard'
+    t =    13.96s     Check for interrupting elements affecting " " Application
+    t =    14.00s     Synthesize event
+    t =    14.42s     Wait for com.apple.springboard to idle
+    t =    15.42s Checking existence of `Icon (First Match)`
+    t =    15.50s Swipe left Application 'com.apple.springboard'
+    t =    15.50s     Wait for com.apple.springboard to idle
+    t =    15.51s     Find the Application 'com.apple.springboard'
+    t =    15.53s     Check for interrupting elements affecting " " Application
+    t =    15.56s     Synthesize event
+    t =    15.98s     Wait for com.apple.springboard to idle
+    t =    16.97s Checking existence of `Icon (First Match)`
+    t =    17.94s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    18.20s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test3_NextToTheBubble] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    18.30s Terminate com.apple.webapp:0
+    t =    18.30s Pressing Home button
+    t =    19.77s Checking existence of `Icon (First Match)`
+    t =    19.89s Swipe left Application 'com.apple.springboard'
+    t =    19.89s     Wait for com.apple.springboard to idle
+    t =    19.92s     Find the Application 'com.apple.springboard'
+    t =    20.03s     Check for interrupting elements affecting " " Application
+    t =    20.14s     Synthesize event
+    t =    20.56s     Wait for com.apple.springboard to idle
+    t =    21.55s Checking existence of `Icon (First Match)`
+    t =    21.63s Swipe left Application 'com.apple.springboard'
+    t =    21.63s     Wait for com.apple.springboard to idle
+    t =    21.63s     Find the Application 'com.apple.springboard'
+    t =    21.66s     Check for interrupting elements affecting " " Application
+    t =    21.70s     Synthesize event
+    t =    22.12s     Wait for com.apple.springboard to idle
+    t =    23.09s Checking existence of `Icon (First Match)`
+    t =    23.17s Swipe left Application 'com.apple.springboard'
+    t =    23.17s     Wait for com.apple.springboard to idle
+    t =    23.18s     Find the Application 'com.apple.springboard'
+    t =    23.20s     Check for interrupting elements affecting " " Application
+    t =    23.23s     Synthesize event
+    t =    23.65s     Wait for com.apple.springboard to idle
+    t =    24.64s Checking existence of `Icon (First Match)`
+    t =    25.62s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    25.86s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test3_NextToTheBubble] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    25.95s Terminate com.apple.webapp:0
+    t =    25.95s Pressing Home button
+    t =    27.42s Checking existence of `Icon (First Match)`
+    t =    27.53s Swipe left Application 'com.apple.springboard'
+    t =    27.53s     Wait for com.apple.springboard to idle
+    t =    27.56s     Find the Application 'com.apple.springboard'
+    t =    27.66s     Check for interrupting elements affecting " " Application
+    t =    27.78s     Synthesize event
+    t =    28.20s     Wait for com.apple.springboard to idle
+    t =    29.20s Checking existence of `Icon (First Match)`
+    t =    29.33s Swipe left Application 'com.apple.springboard'
+    t =    29.33s     Wait for com.apple.springboard to idle
+    t =    29.33s     Find the Application 'com.apple.springboard'
+    t =    29.37s     Check for interrupting elements affecting " " Application
+    t =    29.42s     Synthesize event
+    t =    29.84s     Wait for com.apple.springboard to idle
+    t =    30.81s Checking existence of `Icon (First Match)`
+    t =    30.89s Swipe left Application 'com.apple.springboard'
+    t =    30.89s     Wait for com.apple.springboard to idle
+    t =    30.90s     Find the Application 'com.apple.springboard'
+    t =    30.92s     Check for interrupting elements affecting " " Application
+    t =    30.95s     Synthesize event
+    t =    31.36s     Wait for com.apple.springboard to idle
+    t =    32.34s Checking existence of `Icon (First Match)`
+    t =    33.35s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    33.56s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test3_NextToTheBubble] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+LOST paste-3-watch
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:88: error: -[Shots.Paste test3_NextToTheBubble] : failed - paste-3: the page never told anything
+    t =    34.51s Tear Down
+Test Case '-[Shots.Paste test3_NextToTheBubble]' failed (34.638 seconds).
+Test Case '-[Shots.Paste test4_PutAwayWhileIOSAsks]' started.
+    t =     0.00s Start Test at 2026-12-25 19:58:20.128
+    t =     0.07s Set Up
+2026-12-25 19:58:20.346461+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.347278+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.347838+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.348098+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.349031+0000 Shots-Runner[9271:43599] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.349349+0000 Shots-Runner[9271:43599] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.424590+0000 Shots-Runner[9271:43599] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.424778+0000 Shots-Runner[9271:43599] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.426042+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:20.426372+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:22.180686+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     2.06s Terminate com.apple.webapp:0
+    t =     2.06s Pressing Home button
+2026-12-25 19:58:22.182440+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     3.55s Checking existence of `Icon (First Match)`
+    t =     3.67s Swipe left Application 'com.apple.springboard'
+    t =     3.67s     Wait for com.apple.springboard to idle
+    t =     3.70s     Find the Application 'com.apple.springboard'
+    t =     3.80s     Check for interrupting elements affecting " " Application
+    t =     3.91s     Synthesize event
+    t =     4.32s     Wait for com.apple.springboard to idle
+    t =     5.32s Checking existence of `Icon (First Match)`
+    t =     5.41s Swipe left Application 'com.apple.springboard'
+    t =     5.41s     Wait for com.apple.springboard to idle
+    t =     5.41s     Find the Application 'com.apple.springboard'
+    t =     5.44s     Check for interrupting elements affecting " " Application
+    t =     5.47s     Synthesize event
+    t =     5.89s     Wait for com.apple.springboard to idle
+    t =     6.86s Checking existence of `Icon (First Match)`
+    t =     6.95s Swipe left Application 'com.apple.springboard'
+    t =     6.95s     Wait for com.apple.springboard to idle
+    t =     6.95s     Find the Application 'com.apple.springboard'
+    t =     6.98s     Check for interrupting elements affecting " " Application
+    t =     7.03s     Synthesize event
+    t =     7.46s     Wait for com.apple.springboard to idle
+    t =     8.43s Checking existence of `Icon (First Match)`
+    t =     9.40s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =     9.61s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test4_PutAwayWhileIOSAsks] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     9.68s Terminate com.apple.webapp:0
+    t =     9.68s Pressing Home button
+    t =    11.15s Checking existence of `Icon (First Match)`
+    t =    11.31s Swipe left Application 'com.apple.springboard'
+    t =    11.31s     Wait for com.apple.springboard to idle
+    t =    11.34s     Find the Application 'com.apple.springboard'
+    t =    11.44s     Check for interrupting elements affecting " " Application
+    t =    11.54s     Synthesize event
+    t =    11.97s     Wait for com.apple.springboard to idle
+    t =    12.88s Checking existence of `Icon (First Match)`
+    t =    13.00s Swipe left Application 'com.apple.springboard'
+    t =    13.00s     Wait for com.apple.springboard to idle
+    t =    13.00s     Find the Application 'com.apple.springboard'
+    t =    13.04s     Check for interrupting elements affecting " " Application
+    t =    13.08s     Synthesize event
+    t =    13.50s     Wait for com.apple.springboard to idle
+    t =    14.49s Checking existence of `Icon (First Match)`
+    t =    14.58s Swipe left Application 'com.apple.springboard'
+    t =    14.58s     Wait for com.apple.springboard to idle
+    t =    14.58s     Find the Application 'com.apple.springboard'
+    t =    14.61s     Check for interrupting elements affecting " " Application
+    t =    14.64s     Synthesize event
+    t =    15.07s     Wait for com.apple.springboard to idle
+    t =    16.03s Checking existence of `Icon (First Match)`
+    t =    17.00s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    17.22s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test4_PutAwayWhileIOSAsks] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    17.29s Terminate com.apple.webapp:0
+    t =    17.29s Pressing Home button
+    t =    18.77s Checking existence of `Icon (First Match)`
+    t =    18.88s Swipe left Application 'com.apple.springboard'
+    t =    18.88s     Wait for com.apple.springboard to idle
+    t =    18.91s     Find the Application 'com.apple.springboard'
+    t =    19.01s     Check for interrupting elements affecting " " Application
+    t =    19.11s     Synthesize event
+    t =    19.53s     Wait for com.apple.springboard to idle
+    t =    20.47s Checking existence of `Icon (First Match)`
+    t =    20.56s Swipe left Application 'com.apple.springboard'
+    t =    20.56s     Wait for com.apple.springboard to idle
+    t =    20.56s     Find the Application 'com.apple.springboard'
+    t =    20.58s     Check for interrupting elements affecting " " Application
+    t =    20.61s     Synthesize event
+    t =    21.03s     Wait for com.apple.springboard to idle
+    t =    22.02s Checking existence of `Icon (First Match)`
+    t =    22.10s Swipe left Application 'com.apple.springboard'
+    t =    22.10s     Wait for com.apple.springboard to idle
+    t =    22.10s     Find the Application 'com.apple.springboard'
+    t =    22.13s     Check for interrupting elements affecting " " Application
+    t =    22.16s     Synthesize event
+    t =    22.57s     Wait for com.apple.springboard to idle
+    t =    23.55s Checking existence of `Icon (First Match)`
+    t =    24.49s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    24.68s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test4_PutAwayWhileIOSAsks] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    24.75s Terminate com.apple.webapp:0
+    t =    24.75s Pressing Home button
+    t =    26.22s Checking existence of `Icon (First Match)`
+    t =    26.38s Swipe left Application 'com.apple.springboard'
+    t =    26.38s     Wait for com.apple.springboard to idle
+    t =    26.40s     Find the Application 'com.apple.springboard'
+    t =    26.51s     Check for interrupting elements affecting " " Application
+    t =    26.61s     Synthesize event
+    t =    27.03s     Wait for com.apple.springboard to idle
+    t =    27.96s Checking existence of `Icon (First Match)`
+    t =    28.04s Swipe left Application 'com.apple.springboard'
+    t =    28.04s     Wait for com.apple.springboard to idle
+    t =    28.04s     Find the Application 'com.apple.springboard'
+    t =    28.07s     Check for interrupting elements affecting " " Application
+    t =    28.10s     Synthesize event
+    t =    28.52s     Wait for com.apple.springboard to idle
+    t =    29.50s Checking existence of `Icon (First Match)`
+    t =    29.59s Swipe left Application 'com.apple.springboard'
+    t =    29.59s     Wait for com.apple.springboard to idle
+    t =    29.59s     Find the Application 'com.apple.springboard'
+    t =    29.62s     Check for interrupting elements affecting " " Application
+    t =    29.64s     Synthesize event
+    t =    30.07s     Wait for com.apple.springboard to idle
+    t =    31.04s Checking existence of `Icon (First Match)`
+    t =    31.99s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    32.18s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test4_PutAwayWhileIOSAsks] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+LOST paste-4-watch
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:88: error: -[Shots.Paste test4_PutAwayWhileIOSAsks] : failed - paste-4: the page never told anything
+    t =    33.13s Tear Down
+Test Case '-[Shots.Paste test4_PutAwayWhileIOSAsks]' failed (33.239 seconds).
+Test Case '-[Shots.Paste test5_TheCode]' started.
+    t =     0.00s Start Test at 2026-12-25 19:58:53.369
+    t =     0.07s Set Up
+2026-12-25 19:58:53.583134+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.583361+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.584312+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.584511+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.585567+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.585760+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.610858+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.611026+0000 Shots-Runner[9271:31744] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.612186+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:53.612489+0000 Shots-Runner[9271:31737] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:58:55.084131+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.72s Terminate com.apple.webapp:0
+2026-12-25 19:58:55.084936+0000 Shots-Runner[9271:31788] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.72s Pressing Home button
+    t =     3.18s Checking existence of `Icon (First Match)`
+    t =     3.31s Swipe left Application 'com.apple.springboard'
+    t =     3.31s     Wait for com.apple.springboard to idle
+    t =     3.34s     Find the Application 'com.apple.springboard'
+    t =     3.44s     Check for interrupting elements affecting " " Application
+    t =     3.55s     Synthesize event
+    t =     3.96s     Wait for com.apple.springboard to idle
+    t =     4.91s Checking existence of `Icon (First Match)`
+    t =     5.00s Swipe left Application 'com.apple.springboard'
+    t =     5.00s     Wait for com.apple.springboard to idle
+    t =     5.00s     Find the Application 'com.apple.springboard'
+    t =     5.04s     Check for interrupting elements affecting " " Application
+    t =     5.08s     Synthesize event
+    t =     5.50s     Wait for com.apple.springboard to idle
+    t =     6.47s Checking existence of `Icon (First Match)`
+    t =     6.53s Swipe left Application 'com.apple.springboard'
+    t =     6.53s     Wait for com.apple.springboard to idle
+    t =     6.54s     Find the Application 'com.apple.springboard'
+    t =     6.57s     Check for interrupting elements affecting " " Application
+    t =     6.60s     Synthesize event
+    t =     7.03s     Wait for com.apple.springboard to idle
+    t =     8.01s Checking existence of `Icon (First Match)`
+    t =     9.03s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =     9.26s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test5_TheCode] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     9.33s Terminate com.apple.webapp:0
+    t =     9.33s Pressing Home button
+    t =    10.80s Checking existence of `Icon (First Match)`
+    t =    10.91s Swipe left Application 'com.apple.springboard'
+    t =    10.91s     Wait for com.apple.springboard to idle
+    t =    10.93s     Find the Application 'com.apple.springboard'
+    t =    11.04s     Check for interrupting elements affecting " " Application
+    t =    11.14s     Synthesize event
+    t =    11.56s     Wait for com.apple.springboard to idle
+    t =    12.50s Checking existence of `Icon (First Match)`
+    t =    12.59s Swipe left Application 'com.apple.springboard'
+    t =    12.59s     Wait for com.apple.springboard to idle
+    t =    12.59s     Find the Application 'com.apple.springboard'
+    t =    12.61s     Check for interrupting elements affecting " " Application
+    t =    12.65s     Synthesize event
+    t =    13.08s     Wait for com.apple.springboard to idle
+    t =    14.06s Checking existence of `Icon (First Match)`
+    t =    14.18s Swipe left Application 'com.apple.springboard'
+    t =    14.18s     Wait for com.apple.springboard to idle
+    t =    14.18s     Find the Application 'com.apple.springboard'
+    t =    14.21s     Check for interrupting elements affecting " " Application
+    t =    14.24s     Synthesize event
+    t =    14.66s     Wait for com.apple.springboard to idle
+    t =    15.64s Checking existence of `Icon (First Match)`
+    t =    16.62s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    16.92s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test5_TheCode] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    17.01s Terminate com.apple.webapp:0
+    t =    17.01s Pressing Home button
+    t =    18.47s Checking existence of `Icon (First Match)`
+    t =    18.58s Swipe left Application 'com.apple.springboard'
+    t =    18.58s     Wait for com.apple.springboard to idle
+    t =    18.62s     Find the Application 'com.apple.springboard'
+    t =    18.71s     Check for interrupting elements affecting " " Application
+    t =    18.81s     Synthesize event
+    t =    19.24s     Wait for com.apple.springboard to idle
+    t =    20.17s Checking existence of `Icon (First Match)`
+    t =    20.25s Swipe left Application 'com.apple.springboard'
+    t =    20.25s     Wait for com.apple.springboard to idle
+    t =    20.25s     Find the Application 'com.apple.springboard'
+    t =    20.28s     Check for interrupting elements affecting " " Application
+    t =    20.31s     Synthesize event
+    t =    20.72s     Wait for com.apple.springboard to idle
+    t =    21.73s Checking existence of `Icon (First Match)`
+    t =    21.81s Swipe left Application 'com.apple.springboard'
+    t =    21.81s     Wait for com.apple.springboard to idle
+    t =    21.81s     Find the Application 'com.apple.springboard'
+    t =    21.84s     Check for interrupting elements affecting " " Application
+    t =    21.87s     Synthesize event
+    t =    22.29s     Wait for com.apple.springboard to idle
+    t =    23.27s Checking existence of `Icon (First Match)`
+    t =    24.29s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    24.54s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test5_TheCode] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =    24.64s Terminate com.apple.webapp:0
+    t =    24.64s Pressing Home button
+    t =    26.11s Checking existence of `Icon (First Match)`
+    t =    26.23s Swipe left Application 'com.apple.springboard'
+    t =    26.23s     Wait for com.apple.springboard to idle
+    t =    26.26s     Find the Application 'com.apple.springboard'
+    t =    26.36s     Check for interrupting elements affecting " " Application
+    t =    26.46s     Synthesize event
+    t =    26.88s     Wait for com.apple.springboard to idle
+    t =    27.82s Checking existence of `Icon (First Match)`
+    t =    27.88s Swipe left Application 'com.apple.springboard'
+    t =    27.88s     Wait for com.apple.springboard to idle
+    t =    27.89s     Find the Application 'com.apple.springboard'
+    t =    27.91s     Check for interrupting elements affecting " " Application
+    t =    27.94s     Synthesize event
+    t =    28.36s     Wait for com.apple.springboard to idle
+    t =    29.34s Checking existence of `Icon (First Match)`
+    t =    29.40s Swipe left Application 'com.apple.springboard'
+    t =    29.40s     Wait for com.apple.springboard to idle
+    t =    29.41s     Find the Application 'com.apple.springboard'
+    t =    29.43s     Check for interrupting elements affecting " " Application
+    t =    29.47s     Synthesize event
+    t =    29.88s     Wait for com.apple.springboard to idle
+    t =    30.86s Checking existence of `Icon (First Match)`
+    t =    31.82s Requesting snapshot of accessibility hierarchy for app with pid 2490
+    t =    32.04s Requesting snapshot of accessibility hierarchy for app with pid 2490
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:36: error: -[Shots.Paste test5_TheCode] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+LOST paste-5-watch
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Behind.swift:88: error: -[Shots.Paste test5_TheCode] : failed - paste-5: the page never told anything
+    t =    32.99s Tear Down
+Test Case '-[Shots.Paste test5_TheCode]' failed (33.085 seconds).
+Test Suite 'Paste' failed at 2026-12-25 19:59:26.455.
+	 Executed 5 tests, with 25 failures (0 unexpected) in 167.843 (167.851) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 19:59:26.456.
+	 Executed 5 tests, with 25 failures (0 unexpected) in 167.843 (167.853) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 19:59:26.457.
+	 Executed 5 tests, with 25 failures (0 unexpected) in 167.843 (167.854) seconds
+2026-12-25 19:59:28.089 xcodebuild[8573:29741] [MT] IDETestOperationsObserverDebug: 176.090 elapsed -- Testing started completed.
+2026-12-25 19:59:28.089 xcodebuild[8573:29741] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 19:59:28.089 xcodebuild[8573:29741] [MT] IDETestOperationsObserverDebug: 176.090 sec, +176.090 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.v0jw4wwNvD/runs/Logs/Test/Test-Shots-2026.12.25_19-56-28-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

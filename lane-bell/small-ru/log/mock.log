@@ -1,0 +1,84 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[file] 06:04:06 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 06:04:25 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 06:05:04 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:05:04 404 /apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:05:05 404 /favicon.ico   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:05:06 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:05:06 200 /assets/favicon.svg   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 06:05:36 200 /app/icons/apple-touch-icon.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[tls] 06:05:38 ECONNRESET   deus-school.com
+[file] 06:05:38 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[tls] 06:05:40 ECONNRESET   deus-school.com
+[tls] 06:05:42 ECONNRESET   deus-school.com
+[file] 06:05:44 200 /app/icons/start/750x1334.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 06:06:18 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+200 login_wait
+200 login_wait
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[file] 06:10:34 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.18 opened /app/, focus: true
+200 login_wait
+[page] 0.68 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.69 visible height 667 of 667
+[page] 0.77 visible height 647 of 647
+[page] 0.79 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 0.94 heights: window 647, html 647, body 647, #app 647, #view 647
+200 login_wait
+[page] 3.71 focusin input#otpInput
+[page] 4.10 visible height 344 of 647
+[page] 4.20 heights: window 647, html 647, body 647, #app 647, #view 376
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 43.11 window blur
+[page] 43.35 visible height 647 of 647
+[file] 06:11:27 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.14 opened /app/, focus: true
+200 login_wait
+[page] 0.53 visible height 667 of 667
+[page] 0.69 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 0.70 visible height 647 of 647
+[page] 0.83 focusin input#otpInput
+[page] 0.85 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 0.30 heights: window 667, html 667, body 667, #app 667, #view 615
+[page] 0.53 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 1.15 visible height 344 of 647
+[page] 1.16 heights: window 647, html 647, body 647, #app 647, #view 376
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 44.14 window blur
+[page] 44.17 visible height 647 of 647
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[file] 06:12:20 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.22 opened /app/, focus: true
+[page] 0.37 heights: window 667, html 8, body 0, #app 0, #view 0
+200 login_wait
+[page] 0.63 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.64 visible height 667 of 667
+[page] 0.71 visible height 647 of 647
+[page] 0.79 heights: window 647, html 647, body 647, #app 647, #view 647
+200 login_wait
+[page] 3.76 focusin input#otpInput
+[page] 4.27 visible height 344 of 647
+[page] 4.38 heights: window 647, html 647, body 647, #app 647, #view 376
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","remind":"ask"}
+[page] 47.17 window blur
+[page] 48.06 visible height 647 of 647
+200 login_wait
+[page] 0.25 opened /app/, focus: true
+[file] 06:13:18 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.76 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.76 visible height 667 of 667
+[page] 0.82 visible height 647 of 647
+[page] 0.89 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 1.76 focusin input#otpInput
+[page] 0.43 heights: window 667, html 667, body 667, #app 667, #view 615
+[page] 2.07 visible height 344 of 647
+[page] 2.23 heights: window 647, html 647, body 647, #app 647, #view 376

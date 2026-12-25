@@ -1,0 +1,56 @@
+04:28:28 /look?dark simctl took too long 17838 ms
+04:28:37 /look?dark simctl took too long 13253 ms
+04:30:48 /paste?123456 done 2239 ms
+04:32:20 /look?dark done 2063 ms
+04:32:37 /look?light done 1921 ms
+04:32:39 /text?extra-extra-extra-large done 687 ms
+04:32:50 /text?large done 747 ms
+start-1-day-01 taken between 0 and 2949 ms
+start-1-day-02 taken between 2950 and 4471 ms
+start-1-day-03 taken between 4472 and 5109 ms
+start-1-day-04 taken between 5110 and 6791 ms
+start-1-day-05 taken between 6791 and 9597 ms
+start-1-day-06 taken between 9598 and 10058 ms
+start-1-day-07 taken between 10058 and 10472 ms
+start-1-day-08 taken between 10472 and 10779 ms
+start-1-day-09 taken between 10779 and 11553 ms
+start-1-day-10 taken between 11553 and 13639 ms
+04:34:24 /look?dark done 367 ms
+start-2-night-01 taken between 0 and 975 ms
+start-2-night-02 taken between 979 and 1302 ms
+start-2-night-03 taken between 1302 and 1693 ms
+start-2-night-04 taken between 1693 and 2083 ms
+start-2-night-05 taken between 2083 and 2517 ms
+start-2-night-06 taken between 2518 and 2874 ms
+start-2-night-07 taken between 2874 and 4094 ms
+start-2-night-08 taken between 4094 and 4701 ms
+start-2-night-09 taken between 4701 and 6835 ms
+start-2-night-10 taken between 6838 and 8014 ms
+start-2-night-11 taken between 8014 and 8678 ms
+start-2-night-12 taken between 8678 and 9192 ms
+start-2-night-13 taken between 9193 and 9582 ms
+start-2-night-14 taken between 9582 and 9918 ms
+start-2-night-15 taken between 9918 and 10335 ms
+start-2-night-16 taken between 10335 and 12177 ms
+start-3-night-again-01 taken between 0 and 1777 ms
+start-3-night-again-02 taken between 1778 and 2334 ms
+start-3-night-again-03 taken between 2334 and 2817 ms
+start-3-night-again-04 taken between 2820 and 4948 ms
+start-3-night-again-05 taken between 4949 and 5430 ms
+start-3-night-again-06 taken between 5430 and 6099 ms
+start-3-night-again-07 taken between 6099 and 7613 ms
+start-3-night-again-08 taken between 7613 and 8627 ms
+start-3-night-again-09 taken between 8627 and 9094 ms
+start-3-night-again-10 taken between 9094 and 9641 ms
+start-3-night-again-11 taken between 9641 and 11586 ms
+start-3-night-again-12 taken between 11588 and 12624 ms
+04:35:18 /look?light done 529 ms
+start-4-day-again-01 taken between 0 and 1696 ms
+start-4-day-again-02 taken between 1699 and 2404 ms
+start-4-day-again-03 taken between 2404 and 5421 ms
+start-4-day-again-04 taken between 5503 and 12052 ms
+04:37:18 /look?dark done 4246 ms
+04:37:25 /look?light done 4248 ms
+04:38:05 /paste?hallo done 3194 ms
+04:39:57 /paste?hallo done 4538 ms
+04:55:06 /paste?hallo done 2353 ms

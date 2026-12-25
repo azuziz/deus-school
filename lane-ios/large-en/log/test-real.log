@@ -1,0 +1,183 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.5-arm64.xctestrun -destination id=17A8ADA4-FCD8-4010-AE0A-4F2AC9134AAD -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.gxyKWKb0ct/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/Icon/test1_TheRealPreview"
+
+2026-12-24 05:41:22.759 xcodebuild[6845:26325] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:22.953 xcodebuild[6845:26325] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:23.020 xcodebuild[6845:26325] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:17A8ADA4-FCD8-4010-AE0A-4F2AC9134AAD, OS:26.5, name:DEUS large }
+{ platform:iOS Simulator, arch:x86_64, id:17A8ADA4-FCD8-4010-AE0A-4F2AC9134AAD, OS:26.5, name:DEUS large }
+2026-12-24 05:41:35.139 xcodebuild[6845:26325] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:35.388 xcodebuild[6845:26325] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:42:07.688497+0000 Shots-Runner[7922:29158] [Default] Running tests...
+objc[7922]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107ac8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106e54398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 05:42:15.764.
+Test Suite 'Shots.xctest' started at 2026-12-24 05:42:15.767.
+Test Suite 'Icon' started at 2026-12-24 05:42:15.767.
+Test Case '-[Shots.Icon test1_TheRealPreview]' started.
+    t =     0.00s Start Test at 2026-12-24 05:42:15.769
+    t =     1.38s Set Up
+    t =     1.38s Open com.apple.mobilesafari
+    t =     1.39s     Launch com.apple.mobilesafari
+    t =    13.39s         Setting up automation session
+    t =    13.44s         Wait for com.apple.mobilesafari to idle
+    t =    14.45s Opening default application for URL https://deus-school.com/app-next/
+    t =    14.61s     Wait for com.apple.mobilesafari to idle
+    t =    14.95s Checking existence of `Any (First Match)`
+    t =    15.35s Checking existence of `Any (First Match)`
+    t =    15.49s Checking existence of `Any (First Match)`
+    t =    15.62s Checking existence of `Any (First Match)`
+    t =    15.80s Checking existence of `Any (First Match)`
+    t =    16.44s Checking existence of `Any (First Match)`
+    t =    16.59s Checking existence of `Any (First Match)`
+    t =    16.69s Checking existence of `Any (First Match)`
+    t =    16.76s Checking existence of `Any (First Match)`
+    t =    16.89s Checking existence of `Any (First Match)`
+    t =    17.49s Checking existence of `Any (First Match)`
+    t =    17.61s Checking existence of `Any (First Match)`
+    t =    17.72s Checking existence of `Any (First Match)`
+    t =    17.81s Checking existence of `Any (First Match)`
+    t =    17.92s Checking existence of `Any (First Match)`
+    t =    18.49s Checking existence of `Any (First Match)`
+    t =    18.59s Checking existence of `Any (First Match)`
+    t =    18.87s Checking existence of `Any (First Match)`
+    t =    19.60s Checking existence of `Any (First Match)`
+    t =    20.23s Checking existence of `Any (First Match)`
+    t =    21.17s Checking existence of `Any (First Match)`
+    t =    25.36s Checking existence of `Alert (First Match)`
+    t =    26.93s Checking existence of `Alert (First Match)`
+    t =    27.21s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    28.35s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    28.46s         Checking existence of `"xmark.circle.fill" Button`
+    t =    31.61s Find the "xmark.circle.fill" Button
+    t =    31.78s Tap "xmark.circle.fill" Button
+    t =    31.79s     Wait for com.apple.mobilesafari to idle
+    t =    31.84s     Find the "xmark.circle.fill" Button
+    t =    31.91s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =    32.12s     Synthesize event
+    t =    32.92s     Wait for com.apple.mobilesafari to idle
+    t =    35.68s Checking existence of `Button (First Match)`
+    t =    35.79s Waiting 5.0s for Button (First Match) to exist
+    t =    36.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.85s         Checking existence of `Button (First Match)`
+    t =    36.93s Find the Button (First Match)
+    t =    37.06s Tap "MoreMenuButton" Button
+    t =    37.06s     Wait for com.apple.mobilesafari to idle
+    t =    37.07s     Find the "MoreMenuButton" Button
+    t =    37.16s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    37.54s     Synthesize event
+    t =    38.07s     Wait for com.apple.mobilesafari to idle
+    t =    41.28s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    45.43s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    47.83s Waiting 6.0s for Button (First Match) to exist
+    t =    48.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    48.99s         Checking existence of `Button (First Match)`
+    t =    49.15s Find the Button (First Match)
+NOTE Safari's own name for it: «Share»
+    t =    49.21s Find the "ShareButton" Button
+    t =    49.31s Tap "ShareButton" Button
+    t =    49.31s     Wait for com.apple.mobilesafari to idle
+    t =    49.32s     Find the "ShareButton" Button
+    t =    49.38s     Check for interrupting elements affecting "ShareButton" Button
+    t =    49.48s     Synthesize event
+    t =    49.94s     Wait for com.apple.mobilesafari to idle
+    t =    52.46s Waiting 90.0s for "actionGroupCell" Cell to exist
+    t =    53.48s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    53.48s         Checking existence of `"actionGroupCell" Cell`
+    t =    53.80s         Capturing element debug description
+    t =    54.92s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    54.95s         Checking existence of `"actionGroupCell" Cell`
+    t =    58.32s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    63.54s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    63.83s Checking existence of `Cell (First Match)`
+    t =    64.07s Checking existence of `StaticText (First Match)`
+    t =    64.33s Checking existence of `Button (First Match)`
+    t =    64.52s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    65.70s Checking existence of `Cell (First Match)`
+    t =    66.33s Checking existence of `StaticText (First Match)`
+    t =    66.58s Checking existence of `Button (First Match)`
+    t =    66.82s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    67.04s Find the StaticText (First Match)
+NOTE «Add to Home Screen» is behind the round button «View More»
+    t =    67.29s Find the "actionGroupCell" Cell
+    t =    67.58s Tap "actionGroupCell" Cell
+    t =    67.58s     Wait for com.apple.mobilesafari to idle
+    t =    67.60s     Find the "actionGroupCell" Cell
+    t =    67.80s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    68.08s     Synthesize event
+    t =    68.78s     Wait for com.apple.mobilesafari to idle
+    t =    70.80s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    74.52s Requesting snapshot of accessibility hierarchy for app with pid 8265
+    t =    75.83s Checking existence of `Cell (First Match)`
+    t =    76.17s Find the Cell (First Match)
+    t =    76.82s Find the "actionGroupCell" Cell
+    t =    77.12s Tap "actionGroupCell" Cell
+    t =    77.12s     Wait for com.apple.mobilesafari to idle
+    t =    77.13s     Find the "actionGroupCell" Cell
+    t =    77.52s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    77.75s     Synthesize event
+    t =    78.15s     Wait for com.apple.mobilesafari to idle
+    t =    78.17s Waiting 60.0s for TextField (First Match) to exist
+    t =    79.24s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    79.36s         Checking existence of `TextField (First Match)`
+    t =    80.32s         Capturing element debug description
+    t =    81.19s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    81.22s         Checking existence of `TextField (First Match)`
+    t =    82.17s         Capturing element debug description
+    t =    83.19s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    83.19s         Checking existence of `TextField (First Match)`
+    t =    83.48s         Capturing element debug description
+    t =    84.25s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    84.25s         Checking existence of `TextField (First Match)`
+    t =    84.55s         Capturing element debug description
+    t =    85.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    85.26s         Checking existence of `TextField (First Match)`
+    t =   138.65s         Capturing element debug description
+    t =   138.66s     Checking existence of `TextField (First Match)`
+    t =   210.13s     Checking existence of `TextField (First Match)` (retry 1)
+    t =   221.69s Find the TextField (First Match)
+NOTE icon-1-real: the dialog is filled in after 145 s, name: «DEUS Preview»
+    t =   228.91s Checking existence of `Cell (First Match)`
+    t =   229.96s Checking existence of `Cell (First Match)`
+    t =   230.96s Find the Cell (First Match)
+    t =   259.43s Checking existence of `Cell (First Match)`
+    t =   261.59s Checking existence of `Cell (First Match)`
+    t =   262.25s Find the Cell (First Match)
+NOTE icon-1-real: our icon in the dialog: after 5 s false, after 30 s false
+    t =   263.14s Waiting 6.0s for Button (First Match) to exist
+    t =   264.17s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   264.47s         Checking existence of `Button (First Match)`
+    t =   265.88s Find the Button (First Match)
+    t =   267.80s Tap "Add" Button
+    t =   267.80s     Wait for com.apple.mobilesafari to idle
+    t =   267.90s     Find the "Add" Button
+    t =   268.92s     Check for interrupting elements affecting "Add" Button
+    t =   270.09s     Synthesize event
+    t =   271.19s     Wait for com.apple.mobilesafari to idle
+    t =   275.53s Pressing Home button
+    t =   286.01s Checking existence of `Icon (First Match)`
+    t =   286.52s Checking existence of `Icon (First Match)`
+    t =   286.68s Find the Icon (First Match)
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Look.swift:216: error: -[Shots.Icon test1_TheRealPreview] : Element "DEUS Preview" Icon cannot request screenshot data because it has an empty frame
+    t =   287.98s Tear Down
+Test Case '-[Shots.Icon test1_TheRealPreview]' failed (300.029 seconds).
+Test Suite 'Icon' failed at 2026-12-24 05:47:15.800.
+	 Executed 1 test, with 1 failure (0 unexpected) in 300.029 (300.033) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-24 05:47:15.802.
+	 Executed 1 test, with 1 failure (0 unexpected) in 300.029 (300.035) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 05:47:15.803.
+	 Executed 1 test, with 1 failure (0 unexpected) in 300.029 (300.039) seconds
+2026-12-24 05:47:20.271 xcodebuild[6845:26325] [MT] IDETestOperationsObserverDebug: 344.871 elapsed -- Testing started completed.
+2026-12-24 05:47:20.271 xcodebuild[6845:26325] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 05:47:20.271 xcodebuild[6845:26325] [MT] IDETestOperationsObserverDebug: 344.871 sec, +344.871 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.gxyKWKb0ct/runs/Logs/Test/Test-Shots-2026.12.24_05-41-23-+0000.xcresult
+
+Failing tests:
+	Icon.test1_TheRealPreview()
+
+** TEST EXECUTE FAILED **
+
+Testing started

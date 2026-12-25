@@ -1,0 +1,57 @@
+Attributes: Application, 0x113f5b0c0, pid: 11311, label: 'Web'
+Element subtree:
+ →Application, 0x113f5b0c0, pid: 11311, label: 'Web'
+    Window (Main), 0x11632f840, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x11632f980, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x11632fac0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x11632fc00, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x11632fd40, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x11632fe80, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x11632e580, {{0.0, 0.0}, {880.0, 1912.0}}
+                  Other, 0x11632f5c0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x11632df40, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x11632e080, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x11632e1c0, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x11632e300, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x11632e440, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x11632e6c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x11632e800, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=11341'
+                                  Other, 0x11632e940, {{0.0, 0.0}, {440.0, 20.0}}
+                                  Other, 0x11632ea80, {{0.0, 0.0}, {440.0, 62.0}}
+                                  Other, 0x11632ee40, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x11632ef80, {{0.0, 0.0}, {440.0, 956.0}}
+                                      WebView, 0x11632f0c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        WebView, 0x11632f200, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x11632f480, {{0.0, 0.0}, {440.0, 956.0}}
+                                          WebView, 0x11632f340, {{0.0, 0.0}, {440.0, 956.0}}
+                                            Other, 0x11632ed00, {{0.0, 0.0}, {440.0, 956.0}}
+                                              Other, 0x11632ebc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                                Other, 0x11632de00, {{0.0, 62.0}, {440.0, 956.0}}
+                                                  Other, 0x11632c3c0, {{0.0, 62.0}, {440.0, 894.0}}, label: 'DEUS Lernen', Focused
+                                                    Other, 0x116350000, {{0.0, 62.0}, {440.0, 894.0}}, label: 'main', Focused
+                                                      Other, 0x116350140, {{43.0, 427.0}, {354.0, 42.0}}, label: 'Welcome to DEUS Lernen', value: 1, Focused
+                                                        StaticText, 0x116350280, {{43.0, 427.0}, {354.0, 42.0}}, label: 'Welcome to DEUS Lernen', value: Welcome to DEUS Le..., Focused
+                                                      Other, 0x1163503c0, {{64.0, 475.0}, {312.0, 74.0}}, Focused
+                                                        StaticText, 0x116350500, {{92.0, 475.0}, {256.0, 74.0}}, label: 'Your streak, lessons and courses are waiting for you – the same as in Telegram.', value: Your streak, lesso..., Focused
+                                                      Button, 0x116350640, {{16.0, 820.0}, {408.0, 52.0}}, label: 'Log in with Telegram', Focused
+                                                      Other, 0x116350780, {{85.0, 884.0}, {270.0, 38.0}}, Focused
+                                                        StaticText, 0x1163508c0, {{86.0, 884.0}, {268.0, 37.0}}, label: 'In the chat with Sophie, tap the button at the bottom – and she sends you the code.', value: In the chat with S..., Focused
+                                          Other, 0x116350a00, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x116350b40, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x116350c80, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x116350dc0, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x116350f00, {{3.0, 950.0}, {434.0, 3.0}}
+                                          Other, 0x116351040, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x116351180, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x1163512c0, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x116351400, {{3.0, 950.0}, {434.0, 3.0}}
+                  Other, 0x116351540, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x116351680, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x1163517c0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x113f5b0c0, pid: 11311, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x116351900, pid: 11311, label: 'Web'
+  }

@@ -1,0 +1,76 @@
+Attributes: Application, 0x1172ed680, pid: 27889, label: 'Web'
+Element subtree:
+ →Application, 0x1172ed680, pid: 27889, label: 'Web'
+    Window (Main), 0x1172edb80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1172ed900, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1172efd40, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1172edcc0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1172ed7c0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1172eda40, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1172efe80, {{0.0, 0.0}, {880.0, 1912.0}}
+                  Other, 0x1172efc00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x1172ef200, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x11868fac0, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x11868dcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x11868c140, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x118690f00, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x118690dc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x118690c80, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=27952'
+                                  Other, 0x118691180, {{0.0, 0.0}, {440.0, 20.0}}
+                                  Other, 0x118691040, {{0.0, 0.0}, {440.0, 62.0}}
+                                  Other, 0x117271680, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x117273d40, {{0.0, 0.0}, {440.0, 956.0}}
+                                      WebView, 0x117270000, {{0.0, 0.0}, {440.0, 956.0}}
+                                        WebView, 0x117271b80, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x117273c00, {{0.0, 0.0}, {440.0, 62.0}}
+                                          Other, 0x117273200, {{0.0, 0.0}, {440.0, 956.0}}
+                                          WebView, 0x117272080, {{0.0, 0.0}, {440.0, 956.0}}
+                                            Other, 0x117270280, {{0.0, 0.0}, {440.0, 956.0}}
+                                              Other, 0x1172703c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                                Other, 0x117270640, {{0.0, 62.0}, {440.0, 956.0}}
+                                                  Other, 0x117270dc0, {{0.0, 62.0}, {440.0, 894.0}}, label: 'DEUS Lernen', Focused
+                                                    Other, 0x117270f00, {{0.0, 62.0}, {440.0, 52.0}}, label: 'banner', Focused
+                                                      Button, 0x117271900, {{8.0, 70.0}, {36.0, 36.0}}, label: 'Back', Focused
+                                                      Other, 0x117272f80, {{52.0, 79.0}, {302.0, 18.0}}, Focused
+                                                        StaticText, 0x117270a00, {{52.0, 78.0}, {122.0, 19.0}}, label: 'My mistakes', value: My mistakes, Focused
+                                                      Button, 0x117270780, {{361.0, 72.0}, {64.0, 32.0}}, label: 'Streak and sparks', Focused
+                                                    Other, 0x117271540, {{0.0, 114.0}, {440.0, 842.0}}, label: 'main', Focused
+                                                      Other, 0x117272d00, {{191.0, 121.0}, {58.0, 76.0}}, Focused
+                                                        StaticText, 0x117271a40, {{191.0, 121.0}, {58.0, 76.0}}, label: '🎉', value: 🎉, Focused
+                                                      Other, 0x117273980, {{92.0, 197.0}, {256.0, 28.0}}, label: 'My mistakes: done!', value: 2, Focused
+                                                        StaticText, 0x1172735c0, {{92.0, 197.0}, {256.0, 28.0}}, label: 'My mistakes: done!', value: My mistakes: done!, Focused
+                                                      Other, 0x117273340, {{142.0, 231.0}, {157.0, 25.0}}, Focused
+                                                        StaticText, 0x1172721c0, {{142.0, 231.0}, {156.0, 24.0}}, label: 'Cards: 2 · repeated: 0', value: Cards: 2 · repeate..., Focused
+                                                      StaticText, 0x1172717c0, {{176.0, 282.0}, {88.0, 29.0}}, label: '+10 XP', value: +10 XP, Focused
+                                                      StaticText, 0x117270c80, {{30.0, 325.0}, {39.0, 21.0}}, label: 'Verbs', value: Verbs, Focused
+                                                      Other, 0x117271f40, {{386.0, 325.0}, {24.0, 22.0}}, Focused
+                                                        StaticText, 0x117273ac0, {{386.0, 325.0}, {24.0, 21.0}}, label: '1/3', value: 1/3, Focused
+                                                      StaticText, 0x1172708c0, {{30.0, 366.0}, {38.0, 18.0}}, label: '2 to go', value: 2 to go, Focused
+                                                      Other, 0x117271e00, {{73.0, 392.0}, {294.0, 25.0}}, Focused
+                                                        StaticText, 0x117273e80, {{73.0, 392.0}, {294.0, 24.0}}, label: '🔥 Daily goal reached! Streak: 10 days', value: 🔥 Daily goal reac..., Focused
+                                                      Other, 0x117270b40, {{63.0, 422.0}, {314.0, 49.0}}, Focused
+                                                        StaticText, 0x1172712c0, {{76.0, 422.0}, {288.0, 48.0}}, label: 'This week you're ahead of 50% of DEUS learners.', value: This week you're a..., Focused
+                                                      StaticText, 0x1172730c0, {{138.0, 521.0}, {164.0, 27.0}}, label: 'Shall I remind you?', value: Shall I remind you?, Focused
+                                                      Other, 0x117272e40, {{54.0, 554.0}, {332.0, 47.0}}, Focused
+                                                        StaticText, 0x117270500, {{87.0, 554.0}, {266.0, 47.0}}, label: 'Once a day, around 14:00, and only if there was no exercise yet that day.', value: Once a day, around..., Focused
+                                                      Button, 0x117273840, {{33.0, 618.0}, {374.0, 53.0}}, label: 'Yes, on this phone', Focused
+                                                      Button, 0x117272bc0, {{33.0, 680.0}, {374.0, 53.0}}, label: 'Rather Sophie on Telegram', Focused
+                                                      Button, 0x117271040, {{16.0, 767.0}, {408.0, 53.0}}, label: 'Once more', Focused
+                                                      Button, 0x117271400, {{16.0, 829.0}, {408.0, 53.0}}, label: 'Back', Focused
+                                          Other, 0x117273700, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x118694000, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x118694140, {{434.0, 65.0}, {3.0, 589.7}}
+                                          Other, 0x118694280, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x1186943c0, {{3.0, 950.0}, {431.0, 3.0}}
+                                          Other, 0x118694500, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x118694640, {{434.0, 65.0}, {3.0, 589.7}}
+                                          Other, 0x118694780, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x1186948c0, {{3.0, 950.0}, {431.0, 3.0}}
+                  Other, 0x118694a00, {{0.0, 0.0}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1172ed680, pid: 27889, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x118694b40, pid: 27889, label: 'Web'
+  }

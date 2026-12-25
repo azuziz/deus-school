@@ -1,0 +1,121 @@
+Attributes: Application, 0x1136e26c0, pid: 4537, label: 'Safari'
+Element subtree:
+ →Application, 0x1136e26c0, pid: 4537, label: 'Safari'
+    Window (Main), 0x1136e1e00, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1136e17c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1136e2d00, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1136e2300, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1136e1540, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1136e0dc0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1136e2080, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x11347bc00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x11347b340, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x113478280, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=C871BB01-B896-4DD6-9F19-E0D43D83E23F&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=true'
+                        Other, 0x11347b480, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x11347b700, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x113479cc0, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x113478a00, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x1134792c0, {{0.0, 0.0}, {440.0, 49.0}}
+                            Other, 0x113479e00, {{0.0, 0.0}, {440.0, 62.0}}
+                            ScrollView, 0x11347a6c0, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x11347a080, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=FB9A95D1-D179-4217-9D35-A8D2F1C2F867&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4543'
+                                WebView, 0x113478c80, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'WebView'
+                                  WebView, 0x1134788c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x11347ad00, {{0.0, 0.0}, {440.0, 62.0}}
+                                    Other, 0x113479f40, {{0.0, 0.0}, {440.0, 956.0}}
+                                    WebView, 0x11347a800, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x11347a300, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x11347b840, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x11347aa80, {{0.0, 62.0}, {440.0, 956.0}}
+                                            Other, 0x11347b0c0, {{0.0, 62.0}, {440.0, 1344.0}}, label: 'DEUS Lernen', Focused
+                                              Other, 0x113479180, {{0.0, 62.0}, {440.0, 52.0}}, label: 'banner', Focused
+                                                Other, 0x11347a440, {{16.0, 79.0}, {347.0, 18.0}}, Focused
+                                                  StaticText, 0x113478140, {{16.0, 78.0}, {121.0, 19.0}}, label: 'DEUS Lernen', value: DEUS Lernen, Focused
+                                                Button, 0x11347ae40, {{370.0, 72.0}, {54.0, 32.0}}, label: 'Streak and sparks', Focused
+                                              Other, 0x11347af80, {{0.0, 114.0}, {440.0, 1292.0}}, label: 'main', Focused
+                                                Other, 0x1137d0000, {{16.0, 123.0}, {408.0, 33.0}}, label: 'Hello, Dilnoza! 🥈', value: 1, Focused
+                                                  StaticText, 0x1137d0140, {{16.0, 123.0}, {251.0, 33.0}}, label: 'Hello, Dilnoza! 🥈', value: Hello, Dilnoza! 🥈, Focused
+                                                StaticText, 0x1137d0280, {{33.0, 196.0}, {31.0, 37.0}}, label: '🧊', value: 🧊, Focused
+                                                StaticText, 0x1137d03c0, {{40.0, 230.0}, {17.0, 24.0}}, label: '9', value: 9, Focused
+                                                StaticText, 0x1137d0500, {{77.0, 184.0}, {301.0, 44.0}}, label: 'Your streak: 9 days. One exercise today keeps it alive.', value: Your streak: 9 day..., Focused
+                                                StaticText, 0x1137d0640, {{77.0, 229.0}, {321.0, 38.0}}, label: 'This week: 60 XP · Ahead of 50% of DEUS learners · ✨ 2', value: This week: 60 XP ·..., Focused
+                                                Button, 0x1137d0780, {{16.0, 298.0}, {408.0, 46.0}}, label: '✨ Meet DEUS Lernen – everything it can do', Focused
+                                                Button, 0x1137d08c0, {{16.0, 359.0}, {408.0, 135.0}}, label: 'YOUR LEVEL AT DEUS 3/6
+A2.1 A2.2 in ≈ 9 d at your pace', Focused
+                                                StaticText, 0x1137d0a00, {{42.0, 538.0}, {26.0, 32.0}}, label: '📅', value: 📅, Focused
+                                                StaticText, 0x1137d0b40, {{91.0, 524.0}, {77.0, 17.0}}, label: 'MY CLASSES', value: MY CLASSES, Focused
+                                                StaticText, 0x1137d0c80, {{91.0, 540.0}, {103.0, 24.0}}, label: 'Coming soon', value: Coming soon, Focused
+                                                StaticText, 0x1137d0dc0, {{91.0, 564.0}, {215.0, 19.0}}, label: 'Your class schedule will appear here', value: Your class schedul..., Focused
+                                                Button, 0x1137d0f00, {{16.0, 614.0}, {198.0, 155.0}}, label: '📦 Wortkiste Course words, lesson by lesson
+
+15/30', Focused
+                                                Button, 0x1137d1040, {{226.0, 614.0}, {198.0, 155.0}}, label: '📖 DEUS Wörterbuch Any word – with example and word family', Focused
+                                                Button, 0x1137d1180, {{16.0, 780.0}, {198.0, 149.0}}, label: '🔤 Verbs Präteritum and Perfekt
+
+1/3', Focused
+                                                Button, 0x1137d12c0, {{226.0, 780.0}, {198.0, 149.0}}, label: '🧠 Vocabulary Booster B2–C1 words for every topic
+
+0/5', Focused
+                                                Button, 0x1137d1400, {{16.0, 940.0}, {198.0, 149.0}}, label: '📝 PrüfungsPhrasen Sprechen & Schreiben · A1–C2', Focused
+                                                Button, 0x1137d1540, {{226.0, 940.0}, {198.0, 149.0}}, label: '🎓 Digital Courses Leben in Deutschland · Familie', Focused
+                                                Button, 0x1137d1680, {{16.0, 1100.0}, {198.0, 149.0}}, label: '🎙 DEUS Sprechen Speaking Boost: graded like the exam', Focused
+                                                Button, 0x1137d17c0, {{226.0, 1100.0}, {198.0, 149.0}}, label: '🎁 DEUS Bonus Grammar and games for a free minute', Focused
+                                                Button, 0x1137d1900, {{80.0, 1268.0}, {280.0, 42.0}}, label: '💬 Found a bug or have an idea? Tell us', Focused
+                                              Other, 0x1137d1a40, {{0.0, 790.0}, {440.0, 68.0}}, label: 'navigation', Focused
+                                                Button, 0x1137d1b80, {{10.0, 797.0}, {140.0, 55.0}}, label: 'Learn', Focused
+                                                Button, 0x1137d1cc0, {{150.0, 797.0}, {140.0, 55.0}}, label: 'Progress', Focused
+                                                Button, 0x1137d1e00, {{290.0, 797.0}, {140.0, 55.0}}, label: 'School', Focused
+                                    Other, 0x1137d1f40, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x1137d2080, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x1137d21c0, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                      Other, 0x1137d2300, {{434.0, 65.0}, {3.0, 525.0}}
+                                    Other, 0x1137d2440, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x1137d2580, {{65.0, 950.0}, {310.0, 3.0}}
+                                    Other, 0x1137d26c0, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                      Other, 0x1137d2800, {{434.0, 65.0}, {3.0, 525.0}}
+                                    Other, 0x1137d2940, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x1137d2a80, {{65.0, 950.0}, {310.0, 3.0}}
+                              Other, 0x1137d2bc0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1137d2d00, {{65.0, 950.0}, {310.0, 3.0}}
+                              Other, 0x1137d2e40, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1137d2f80, {{65.0, 950.0}, {310.0, 3.0}}
+                        Other, 0x1137d30c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x1137d3200, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x1137d3340, {{0.0, 858.0}, {440.0, 98.0}}
+                              Other, 0x1137d3480, {{0.0, 858.0}, {440.0, 98.0}}
+                                Other, 0x1137d35c0, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x1137d3700, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x1137d3840, {{0.0, 858.0}, {440.0, 98.0}}
+                                      Other, 0x1137d3980, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x1137d3ac0, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x1137d3c00, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x1137d3d40, {{34.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x1137d3e80, {{34.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x11388c000, {{34.0, 874.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x11388c140, {{90.0, 874.0}, {260.0, 48.0}}
+                              Other, 0x11388c280, {{90.0, 874.0}, {260.0, 48.0}}
+                                Other, 0x11388c3c0, {{90.0, 874.0}, {260.0, 48.0}}
+                                  Other, 0x11388c500, {{90.0, 874.0}, {260.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x11388c640, {{94.0, 878.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x11388c780, {{94.0, 878.0}, {0.0, 0.0}}
+                                    TextField, 0x11388c8c0, {{152.0, 888.0}, {136.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎deus-school.com
+                                    Button, 0x11388ca00, {{319.3, 887.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x11388cb40, {{358.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x11388cc80, {{358.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x11388cdc0, {{358.0, 874.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x11388cf00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x11388d040, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x11388d180, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x11388d2c0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x11388d400, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x11388d540, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x11388d680, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x11388d7c0, {{0.0, 0.0}, {146.7, 318.7}}
+      Other, 0x11388d900, {{0.0, 0.0}, {146.7, 318.7}}
+Path to element:
+ →Application, 0x1136e26c0, pid: 4537, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x11388da40, pid: 4537, label: 'Safari'
+  }

@@ -1,0 +1,99 @@
+Attributes: Application, 0x102593980, pid: 8833, label: 'Safari'
+Element subtree:
+ →Application, 0x102593980, pid: 8833, label: 'Safari'
+    Window (Main), 0x102593840, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x102593700, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x102593340, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x102593ac0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x102593c00, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x102593d40, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x102593e80, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1025935c0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x102592e40, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x102593200, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=FBBFD295-F909-4351-AF7C-4B3F09042950&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=true'
+                        Other, 0x102592f80, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x1025930c0, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x113074dc0, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x113074f00, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x113075040, {{0.0, 0.0}, {440.0, 49.0}}
+                            Other, 0x113075180, {{0.0, 0.0}, {440.0, 62.0}}
+                            ScrollView, 0x1130752c0, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x113075400, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=6847CF8A-3A73-4B20-9B3C-48E243CFB8D3&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=8890'
+                                WebView, 0x113075540, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'WebView'
+                                  WebView, 0x113075680, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x1130757c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                    WebView, 0x113075900, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x113075a40, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x113074a00, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x113074000, {{0.0, 62.0}, {440.0, 956.0}}
+                                            Other, 0x113074140, {{0.0, 62.0}, {440.0, 796.0}}, label: 'DEUS Lernen', Focused
+                                              Other, 0x113074280, {{0.0, 62.0}, {440.0, 796.0}}, label: 'main', Focused
+                                                Button, 0x1130743c0, {{379.0, 72.0}, {52.0, 36.0}}, label: 'Language', Focused
+                                                Other, 0x113074500, {{20.0, 174.0}, {399.0, 36.0}}, label: 'Three steps, and the app is yours', value: 1, Focused
+                                                  StaticText, 0x113074640, {{20.0, 174.0}, {400.0, 36.0}}, label: 'Three steps, and the app is yours', value: Three steps, and t..., Focused
+                                                Other, 0x113074780, {{16.0, 225.0}, {408.0, 224.0}}, Focused
+                                                  Other, 0x1130748c0, {{16.0, 225.0}, {408.0, 69.0}}, Focused
+                                                    StaticText, 0x113075b80, {{88.0, 236.0}, {33.0, 24.0}}, label: 'Tap', value: Tap , Focused
+                                                    StaticText, 0x113075cc0, {{140.0, 236.0}, {156.0, 24.0}}, label: 'at the bottom right', value:  at the bottom right, Focused
+                                                    StaticText, 0x113075e00, {{88.0, 261.0}, {34.0, 21.0}}, label: 'then', value: then , Focused
+                                                    StaticText, 0x113075f40, {{141.0, 261.0}, {41.0, 21.0}}, label: 'Share', value: Share, Focused
+                                                  Other, 0x113076080, {{16.0, 301.0}, {408.0, 71.0}}, Focused
+                                                    StaticText, 0x1130761c0, {{88.0, 311.0}, {162.0, 24.0}}, label: 'Add to Home Screen', value: Add to Home Screen, Focused
+                                                    StaticText, 0x113076300, {{88.0, 337.0}, {149.0, 21.0}}, label: 'First tap the last round', value: First tap the last..., Focused
+                                                    StaticText, 0x113076440, {{236.0, 337.0}, {47.0, 21.0}}, label: 'button', value: button , Focused
+                                                  Other, 0x113076580, {{16.0, 379.0}, {408.0, 70.0}}, Focused
+                                                    StaticText, 0x113076800, {{88.0, 391.0}, {32.0, 24.0}}, label: 'Add', value: Add, Focused
+                                                    StaticText, 0x113076940, {{88.0, 415.0}, {97.0, 21.0}}, label: 'at the top right', value: at the top right, Focused
+                                                Button, 0x113076a80, {{46.0, 458.0}, {186.0, 45.0}}, label: 'My buttons look different', Focused
+                                                Button, 0x113076bc0, {{249.0, 458.0}, {145.0, 45.0}}, label: 'Stay in the browser', Focused
+                                    Other, 0x113076d00, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x113077200, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x113077e80, {{434.0, 65.0}, {3.0, 826.0}}
+                                    Other, 0x113077980, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x113077d40, {{65.0, 950.0}, {310.0, 3.0}}
+                                    Other, 0x113077c00, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x113077ac0, {{434.0, 65.0}, {3.0, 826.0}}
+                                    Other, 0x113077340, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x113077840, {{65.0, 950.0}, {310.0, 3.0}}
+                              Other, 0x113077700, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1130775c0, {{59.0, 950.0}, {322.0, 3.0}}
+                              Other, 0x113077480, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x113076f80, {{59.0, 950.0}, {322.0, 3.0}}
+                        Other, 0x1130770c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x113076e40, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x1130766c0, {{0.0, 858.0}, {440.0, 98.0}}
+                              Other, 0x11327c000, {{0.0, 858.0}, {440.0, 98.0}}
+                                Other, 0x11327c140, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x11327c280, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x11327c3c0, {{0.0, 858.0}, {440.0, 98.0}}
+                                      Other, 0x11327c500, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x11327c640, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x11327c780, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x11327c8c0, {{34.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x11327ca00, {{34.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x11327cb40, {{34.0, 874.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x11327cc80, {{90.0, 874.0}, {260.0, 48.0}}
+                              Other, 0x11327cdc0, {{90.0, 874.0}, {260.0, 48.0}}
+                                Other, 0x11327cf00, {{90.0, 874.0}, {260.0, 48.0}}
+                                  Other, 0x11327d040, {{90.0, 874.0}, {260.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x11327d180, {{94.0, 878.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x11327d2c0, {{94.0, 878.0}, {0.0, 0.0}}
+                                    TextField, 0x11327d400, {{152.0, 888.0}, {136.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎deus-school.com
+                                    Button, 0x11327d540, {{319.3, 887.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x11327d680, {{358.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x11327d7c0, {{358.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x11327d900, {{358.0, 874.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x11327da40, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x11327db80, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x11327dcc0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x11327de00, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x11327df40, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x11327e080, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x11327e1c0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x102593980, pid: 8833, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x11327e300, pid: 8833, label: 'Safari'
+  }

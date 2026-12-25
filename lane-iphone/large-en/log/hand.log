@@ -1,0 +1,5 @@
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+The operation couldn’t be completed. Operation timed out
+Operation timed out
+18:38:29 /paste?hallo simctl 60 5003 ms
+18:38:30 /paste?hallo done 1325 ms

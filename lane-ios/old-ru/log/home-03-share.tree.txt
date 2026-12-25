@@ -1,0 +1,235 @@
+Attributes: Application, 0x1060accb0, pid: 10218, label: 'Safari'
+Element subtree:
+ →Application, 0x1060accb0, pid: 10218, label: 'Safari'
+    Window (Main), 0x10605f0a0, {{0.0, 0.0}, {414.0, 896.0}}
+      Other, 0x106038220, {{0.0, 0.0}, {414.0, 896.0}}
+        Other, 0x106062410, {{0.0, 0.0}, {414.0, 896.0}}
+          Other, 0x106060510, {{-414.0, -896.0}, {1242.0, 2688.0}}, identifier: 'PopoverDismissRegion', label: 'закрыть всплывающее меню'
+          Other, 0x106060bb0, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=91B6C740-6A5A-443F-B902-E5DE4AEBC316&UsingLoweredBar=true&IsSecure=true'
+            Other, 0x104e99030, {{0.0, 0.0}, {414.0, 896.0}}
+              Other, 0x104ea0070, {{0.0, 0.0}, {414.0, 896.0}}
+                Other, 0x104fa8e00, {{0.0, 0.0}, {414.0, 48.0}}
+                  Other, 0x1060620b0, {{0.0, 0.0}, {414.0, 48.0}}
+                    Other, 0x1060619b0, {{0.0, 0.0}, {414.0, 48.0}}
+                Other, 0x104fa65d0, {{0.0, 0.0}, {414.0, 48.0}}
+                ScrollView, 0x104ea0410, {{0.0, 0.0}, {414.0, 896.0}}
+                  Other, 0x104e9fa90, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=D46E57F6-90F3-4425-A291-27C9EB1BD118&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=10234'
+                    WebView, 0x104e9bcf0, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'WebView'
+                      WebView, 0x104e9d480, {{0.0, 0.0}, {414.0, 896.0}}
+                        WebView, 0x104e9ade0, {{0.0, 0.0}, {414.0, 896.0}}
+                          Other, 0x104fa6b30, {{0.0, 0.0}, {414.0, 896.0}}
+                            Other, 0x104f3a220, {{0.0, 0.0}, {414.0, 896.0}}
+                              Other, 0x104fa79a0, {{0.0, 48.0}, {414.0, 896.0}}
+                                Other, 0x104fa6fb0, {{0.0, 48.0}, {414.0, 714.0}}, label: 'DEUS Lernen', Focused
+                                  Other, 0x104f30440, {{0.0, 48.0}, {414.0, 714.0}}, label: 'основная часть', Focused
+                                    Button, 0x104fad470, {{352.0, 58.0}, {53.0, 36.0}}, label: 'Язык', Focused
+                                    Other, 0x104f9f050, {{24.0, 160.0}, {366.0, 36.0}}, label: 'Три шага, и приложение твоё', value: 1, Focused
+                                      StaticText, 0x104fa25d0, {{24.0, 160.0}, {366.0, 36.0}}, label: 'Три шага, и приложение твоё', value: Три шага, и прилож..., Focused
+                                    Other, 0x104f2c440, {{16.0, 211.0}, {382.0, 223.0}}, Focused
+                                      Other, 0x104f3d200, {{16.0, 211.0}, {382.0, 69.0}}, Focused
+                                        StaticText, 0x104f3ff40, {{88.0, 223.0}, {60.0, 24.0}}, label: 'Нажми', value: Нажми , Focused
+                                        StaticText, 0x104e9a300, {{168.0, 223.0}, {155.0, 24.0}}, label: 'внизу посередине', value:  внизу посередине, Focused
+                                        StaticText, 0x104fa7d20, {{88.0, 247.0}, {180.0, 21.0}}, label: 'квадрат со стрелкой вверх', value: квадрат со стрелко..., Focused
+                                      Other, 0x104fa3fd0, {{16.0, 288.0}, {382.0, 69.0}}, Focused
+                                        StaticText, 0x104f2b600, {{88.0, 300.0}, {151.0, 23.0}}, label: 'На экран «Домой»', value: На экран «Домой», Focused
+                                        StaticText, 0x104e99ee0, {{88.0, 324.0}, {203.0, 20.0}}, label: 'Не видно? Листай список вниз', value: Не видно? Листай с..., Focused
+                                      Other, 0x104e9d880, {{16.0, 365.0}, {382.0, 69.0}}, Focused
+                                        StaticText, 0x104e95b60, {{88.0, 377.0}, {80.0, 23.0}}, label: 'Добавить', value: Добавить, Focused
+                                        StaticText, 0x104e94ae0, {{88.0, 401.0}, {97.0, 20.0}}, label: 'справа вверху', value: справа вверху, Focused
+                                    Button, 0x104e9b200, {{35.0, 444.0}, {167.0, 44.0}}, label: 'У меня другие кнопки', Focused
+                                    Button, 0x104e9e920, {{219.0, 444.0}, {160.0, 44.0}}, label: 'Остаться в браузере', Focused
+                        Other, 0x104e963a0, {{381.0, 48.0}, {30.0, 714.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+                          Other, 0x104e9c0e0, {{408.0, 51.0}, {3.0, 708.0}}
+                        Other, 0x104e97cf0, {{0.0, 729.0}, {414.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                          Other, 0x104e46440, {{3.0, 756.0}, {408.0, 3.0}}
+                        Other, 0x104e99ac0, {{381.0, 48.0}, {30.0, 714.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+                          Other, 0x104e98b40, {{408.0, 51.0}, {3.0, 708.0}}
+                        Other, 0x104e94f00, {{0.0, 729.0}, {414.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                          Other, 0x104e4ec60, {{3.0, 756.0}, {408.0, 3.0}}
+                  Other, 0x104ea1460, {{35.0, 863.0}, {344.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                    Other, 0x104ea1580, {{369.0, 890.0}, {7.0, 3.0}}
+                  Other, 0x104ea16a0, {{35.0, 863.0}, {344.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                    Other, 0x104ea17c0, {{369.0, 890.0}, {7.0, 3.0}}
+            Other, 0x104f41520, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'CapsuleViewController'
+              Other, 0x104f40780, {{0.0, 0.0}, {414.0, 896.0}}
+                Other, 0x104f2f990, {{0.0, 0.0}, {414.0, 896.0}}
+                  Image, 0x104e6d020, {{-10.0, 731.0}, {434.0, 123.0}}, identifier: 'capsule_with_toolbar_shadow'
+                  Other, 0x104e6d140, {{0.0, 762.0}, {414.0, 134.0}}
+                    Other, 0x104e6d260, {{0.0, 762.0}, {414.0, 134.0}}
+                    Other, 0x104e6d380, {{0.0, 762.0}, {414.0, 134.0}}
+                      Other, 0x104e6d4a0, {{0.0, 762.0}, {414.0, 0.5}}
+                  Other, 0x104f3cde0, {{28.0, 770.0}, {358.0, 45.0}}
+                    Other, 0x104f3eac0, {{28.0, 770.0}, {358.0, 45.0}}
+                      Other, 0x104f06950, {{28.0, 770.0}, {358.0, 45.0}}
+                      Other, 0x104f3fb20, {{28.0, 770.0}, {358.0, 45.0}}
+                      Other, 0x104f2be20, {{28.0, 770.0}, {358.0, 45.0}}
+                    Other, 0x104f33380, {{28.0, 770.0}, {358.0, 45.0}}
+                      Other, 0x104f334a0, {{28.0, 770.0}, {358.0, 45.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                        Button, 0x104e6d5c0, {{28.0, 770.0}, {50.5, 45.0}}, identifier: 'PageFormatMenuButton', label: 'Меню страницы'
+                          StaticText, 0x104e6d6e0, {{28.0, 770.0}, {0.0, 0.0}}
+                        TextField, 0x106036da0, {{141.0, 782.5}, {132.5, 20.5}}, identifier: 'TabBarItemTitle', label: 'Адрес', value: ‎deus-school.com
+                        Button, 0x106036a50, {{355.0, 782.5}, {18.0, 20.0}}, identifier: 'ReloadButton', label: 'обновить'
+                  Toolbar, 0x106036380, {{0.0, 818.0}, {414.0, 44.0}}, identifier: 'BottomBrowserToolbar', label: 'Панель инструментов'
+                    Other, 0x1060377d0, {{0.0, 818.0}, {414.0, 44.0}}
+                      Other, 0x104e6d800, {{0.0, 818.0}, {414.0, 44.0}}
+                        Button, 0x106037ed0, {{0.0, 818.0}, {60.0, 44.0}}, identifier: 'BackButton', label: 'Назад', Disabled
+                        Button, 0x106037100, {{87.5, 818.0}, {60.0, 44.0}}, identifier: 'ForwardButton', label: 'Вперед', Disabled
+                        Button, 0x106036000, {{173.0, 818.0}, {64.0, 44.0}}, identifier: 'ShareButton', label: 'Поделиться'
+                        Button, 0x1060366d0, {{258.0, 818.0}, {69.0, 44.0}}, identifier: 'SidebarButton', label: 'Показать закладки'
+                        Button, 0x10605e990, {{346.5, 818.0}, {67.5, 44.0}}, identifier: 'TabOverviewButton', label: 'Вкладки'
+                Other, 0x10605df60, {{0.0, 770.0}, {414.0, 126.0}}
+      Other, 0x10605c0b0, {{0.0, 0.0}, {414.0, 896.0}}
+        Other, 0x104f335c0, {{-414.0, -896.0}, {1242.0, 2688.0}}, identifier: 'PopoverDismissRegion', label: 'закрыть всплывающее меню'
+        Other, 0x104f336e0, {{0.0, 0.0}, {414.0, 896.0}}
+          Other, 0x104f33800, {{0.0, 0.0}, {414.0, 896.0}}
+            Other, 0x106061650, {{0.0, 0.0}, {414.0, 896.0}}
+              Other, 0x106060170, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'ActivityListView'
+                Other, 0x106060f20, {{0.0, 0.0}, {414.0, 896.0}}, identifier: 'ShareSheet.RemoteContainerView'
+                  Other, 0x106060860, {{0.0, 0.0}, {414.0, 896.0}}
+                    Other, 0x10605b320, {{0.0, 0.0}, {414.0, 896.0}}
+                      Other, 0x10605c790, {{0.0, 0.0}, {414.0, 896.0}}
+                        Other, 0x1060612b0, {{0.0, 0.0}, {414.0, 896.0}}
+                          Other, 0x106061d30, {{0.0, 412.0}, {414.0, 484.0}}
+                            Image, 0x106037b60, {{-150.0, 262.0}, {714.0, 784.0}}
+                            Other, 0x106062e50, {{0.0, 412.0}, {414.0, 484.0}}
+                              Other, 0x106066c80, {{0.0, 412.0}, {414.0, 484.0}}
+                                Other, 0x1060665b0, {{0.0, 412.0}, {414.0, 484.0}}
+                                  NavigationBar, 0x106062ae0, {{0.0, 412.0}, {414.0, 115.0}}, identifier: 'DEUS Lernen'
+                                    StaticText, 0x106063550, {{96.0, 428.0}, {239.0, 18.0}}, label: 'DEUS Lernen'
+                                    Button, 0x1060631f0, {{359.0, 418.0}, {43.0, 44.0}}, identifier: 'header.closeButton', label: 'закрыть'
+                                      Image, 0x104e6d920, {{367.0, 425.5}, {30.0, 30.0}}, identifier: 'UICloseButtonBackground'
+                                    StaticText, 0x106062780, {{96.0, 448.0}, {239.0, 16.0}}, label: 'deus-school.com'
+                                    StaticText, 0x104f33920, {{96.0, 448.0}, {239.0, 16.0}}, label: 'deus-school.com'
+                                    Button, 0x106064030, {{96.0, 475.0}, {120.0, 36.0}}, label: 'Параметры '
+                                      StaticText, 0x1060643b0, {{108.0, 482.5}, {96.0, 20.5}}, label: 'Параметры '
+                                  Other, 0x104e6da40, {{0.0, 412.0}, {414.0, 484.0}}
+                                    Other, 0x104e6db60, {{0.0, 412.0}, {414.0, 484.0}}
+                                      Other, 0x106064700, {{0.0, 412.0}, {414.0, 484.0}}, identifier: 'shareSheet.activity.contentView'
+                                        Other, 0x104f33a40, {{0.0, 412.0}, {414.0, 484.0}}
+                                          Other, 0x104f33b60, {{0.0, 412.0}, {414.0, 484.0}}
+                                        CollectionView, 0x104f33c80, {{0.0, 412.0}, {414.0, 484.0}}, identifier: 'activityCollectionView'
+                                          ScrollView, 0x104f33da0, {{12.0, 527.0}, {390.0, 132.0}}
+                                            Cell, 0x104f33ec0, {{12.0, 527.0}, {78.0, 132.0}}, identifier: 'shareCell'
+                                              Other, 0x104f4fbb0, {{12.0, 527.0}, {78.0, 132.0}}
+                                                Other, 0x104f4fcd0, {{12.0, 618.0}, {78.0, 13.5}}
+                                                  Other, 0x104f4fdf0, {{12.0, 618.0}, {78.0, 13.5}}
+                                                StaticText, 0x104fa91b0, {{12.0, 618.0}, {78.0, 13.5}}, identifier: 'cellTitleLabel', label: 'News'
+                                                Image, 0x104fa92d0, {{19.0, 549.0}, {64.0, 64.0}}, identifier: 'activityImageView'
+                                            Cell, 0x104fa93f0, {{105.5, 527.0}, {78.0, 132.0}}, identifier: 'shareCell'
+                                              Other, 0x104fa9510, {{105.5, 527.0}, {78.0, 132.0}}
+                                                Other, 0x104e6dc80, {{105.5, 618.0}, {78.0, 13.5}}
+                                                  Other, 0x104e6dda0, {{105.5, 618.0}, {78.0, 13.5}}
+                                                StaticText, 0x104e6dec0, {{105.5, 618.0}, {78.0, 13.5}}, identifier: 'cellTitleLabel', label: 'Напоминания'
+                                                Image, 0x104e6dfe0, {{112.5, 549.0}, {64.0, 64.0}}, identifier: 'activityImageView'
+                                            Cell, 0x106064a80, {{199.0, 527.0}, {78.0, 132.0}}, identifier: 'shareCell'
+                                              Other, 0x104e6e100, {{199.0, 527.0}, {78.0, 132.0}}
+                                                Other, 0x104e6e220, {{199.0, 618.0}, {78.0, 13.5}}
+                                                  Other, 0x104fa9630, {{199.0, 618.0}, {78.0, 13.5}}
+                                                StaticText, 0x104fa9750, {{199.0, 618.0}, {78.0, 13.5}}, identifier: 'cellTitleLabel', label: 'Еще'
+                                                Image, 0x104fa9870, {{206.0, 549.0}, {64.0, 64.0}}, identifier: 'activityImageView'
+                                          Cell, 0x104fa9990, {{20.0, 659.0}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104fa9ab0, {{20.0, 659.0}, {374.0, 50.5}}
+                                              Other, 0x104fa9bd0, {{20.0, 659.0}, {374.0, 50.5}}
+                                            Other, 0x104fa9cf0, {{20.0, 659.0}, {374.0, 50.5}}
+                                              Other, 0x104fa9e10, {{20.0, 659.0}, {374.0, 50.5}}
+                                                Other, 0x104fa9f30, {{20.0, 659.0}, {374.0, 50.5}}
+                                              Other, 0x104faa050, {{40.0, 674.0}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104faa170, {{40.0, 674.0}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Скопировать'
+                                              Other, 0x104faa290, {{40.0, 674.0}, {295.5, 20.5}}
+                                              Other, 0x104faa3b0, {{351.5, 668.5}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104faa4d0, {{351.5, 663.0}, {32.0, 43.0}}, identifier: 'activityImageView', label: 'копия'
+                                          Cell, 0x104faa5f0, {{20.0, 719.5}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104faa710, {{20.0, 719.5}, {374.0, 50.5}}
+                                              Other, 0x104faa830, {{20.0, 719.5}, {374.0, 50.5}}
+                                            Other, 0x104e6e340, {{20.0, 719.5}, {374.0, 50.5}}
+                                              Other, 0x104e6e460, {{20.0, 719.5}, {374.0, 50.5}}
+                                                Other, 0x104e6e580, {{20.0, 719.5}, {374.0, 50.5}}
+                                              Other, 0x104e6e6a0, {{40.0, 734.5}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104e6e7c0, {{40.0, 734.5}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Добавить в список для чтения'
+                                              Other, 0x104e6e8e0, {{40.0, 734.5}, {295.5, 20.5}}
+                                              Other, 0x104e6ea00, {{351.5, 729.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104e6eb20, {{351.5, 730.0}, {32.0, 29.5}}, identifier: 'activityImageView', label: 'список для чтения'
+                                          Other, 0x106064dd0, {{20.0, 769.5}, {374.0, 0.5}}
+                                          Cell, 0x104faa950, {{20.0, 770.0}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104faaa70, {{20.0, 770.0}, {374.0, 50.5}}
+                                              Other, 0x104faab90, {{20.0, 770.0}, {374.0, 50.5}}
+                                            Other, 0x104faacb0, {{20.0, 770.0}, {374.0, 50.5}}
+                                              Other, 0x104faadd0, {{20.0, 770.0}, {374.0, 50.5}}
+                                                Other, 0x104faaef0, {{20.0, 770.0}, {374.0, 50.5}}
+                                              Other, 0x104fab010, {{40.0, 785.0}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104fab130, {{40.0, 785.0}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Добавить закладку'
+                                              Other, 0x104fab250, {{40.0, 785.0}, {295.5, 20.5}}
+                                              Other, 0x104fab370, {{351.5, 779.5}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104fab490, {{351.5, 777.5}, {32.0, 36.0}}, identifier: 'activityImageView', label: 'закладка'
+                                          Other, 0x104fab5b0, {{20.0, 820.0}, {374.0, 0.5}}
+                                          Cell, 0x104fab6d0, {{20.0, 820.5}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104fab7f0, {{20.0, 820.5}, {374.0, 50.5}}
+                                              Other, 0x104e6ec40, {{20.0, 820.5}, {374.0, 50.5}}
+                                            Other, 0x104e6ed60, {{20.0, 820.5}, {374.0, 50.5}}
+                                              Other, 0x104e6ee80, {{20.0, 820.5}, {374.0, 50.5}}
+                                                Other, 0x104e6efa0, {{20.0, 820.5}, {374.0, 50.5}}
+                                              Other, 0x104e6f0c0, {{40.0, 835.5}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104e6f1e0, {{40.0, 835.5}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Добавить в Избранное'
+                                              Other, 0x104e6f300, {{40.0, 835.5}, {295.5, 20.5}}
+                                              Other, 0x104e6f420, {{351.5, 830.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104e6f540, {{351.5, 825.5}, {32.0, 39.0}}, identifier: 'activityImageView', label: 'избранное'
+                                          Other, 0x104e6f660, {{20.0, 870.5}, {374.0, 0.5}}
+                                          Cell, 0x104e6f780, {{20.0, 871.0}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104e11ac0, {{20.0, 871.0}, {374.0, 50.5}}
+                                              Other, 0x104e11be0, {{20.0, 871.0}, {374.0, 50.5}}
+                                            Other, 0x104e11d00, {{20.0, 871.0}, {374.0, 50.5}}
+                                              Other, 0x104ea1d50, {{20.0, 871.0}, {374.0, 50.5}}
+                                                Other, 0x104ea1e70, {{20.0, 871.0}, {374.0, 50.5}}
+                                              Other, 0x104ea1f90, {{40.0, 886.0}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104e67e80, {{40.0, 886.0}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Найти на странице'
+                                              Other, 0x104e67fa0, {{40.0, 886.0}, {295.5, 20.5}}
+                                              Other, 0x104e680c0, {{351.5, 880.5}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104e681e0, {{351.5, 876.0}, {32.5, 42.5}}, identifier: 'activityImageView', label: 'поиск в документе'
+                                          Other, 0x104e68300, {{20.0, 921.0}, {374.0, 0.5}}
+                                          Cell, 0x104e68420, {{20.0, 921.5}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104e68540, {{20.0, 921.5}, {374.0, 50.5}}
+                                              Other, 0x104e68660, {{20.0, 921.5}, {374.0, 50.5}}
+                                            Other, 0x104e68780, {{20.0, 921.5}, {374.0, 50.5}}
+                                              Other, 0x104e688a0, {{20.0, 921.5}, {374.0, 50.5}}
+                                                Other, 0x106065130, {{20.0, 921.5}, {374.0, 50.5}}
+                                              Other, 0x106065810, {{40.0, 936.5}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104e689c0, {{40.0, 936.5}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'На экран «Домой»'
+                                              Other, 0x104e68ae0, {{40.0, 936.5}, {295.5, 20.5}}
+                                              Other, 0x104e68c00, {{351.5, 931.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104e68d20, {{351.5, 929.0}, {32.0, 35.5}}, identifier: 'activityImageView', label: 'Добавить на экран «Домой»'
+                                          Cell, 0x104e68e40, {{20.0, 982.0}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104fab910, {{20.0, 982.0}, {374.0, 50.5}}
+                                              Other, 0x104faba30, {{20.0, 982.0}, {374.0, 50.5}}
+                                            Other, 0x104fabb50, {{20.0, 982.0}, {374.0, 50.5}}
+                                              Other, 0x104fabc70, {{20.0, 982.0}, {374.0, 50.5}}
+                                                Other, 0x104fabd90, {{20.0, 982.0}, {374.0, 50.5}}
+                                              Other, 0x104fabeb0, {{40.0, 997.0}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104fad950, {{40.0, 997.0}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Добавить разметку'
+                                              Other, 0x104fada70, {{40.0, 997.0}, {295.5, 20.5}}
+                                              Other, 0x104fadb90, {{351.5, 991.5}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104fadcb0, {{351.5, 988.5}, {32.0, 38.0}}, identifier: 'activityImageView', label: 'Разметка'
+                                          Other, 0x104e68f60, {{20.0, 1032.0}, {374.0, 0.5}}
+                                          Cell, 0x104e700c0, {{20.0, 1032.5}, {374.0, 50.5}}, identifier: 'actionGroupCell'
+                                            Other, 0x104e701e0, {{20.0, 1032.5}, {374.0, 50.5}}
+                                              Other, 0x104e70300, {{20.0, 1032.5}, {374.0, 50.5}}
+                                            Other, 0x104faddd0, {{20.0, 1032.5}, {374.0, 50.5}}
+                                              Other, 0x104fadef0, {{20.0, 1032.5}, {374.0, 50.5}}
+                                                Other, 0x104fae010, {{20.0, 1032.5}, {374.0, 50.5}}
+                                              Other, 0x104fae130, {{40.0, 1047.5}, {295.5, 20.5}}, identifier: 'titleStackView'
+                                                StaticText, 0x104fae250, {{40.0, 1047.5}, {295.5, 20.5}}, identifier: 'titleLabel', label: 'Напечатать'
+                                              Other, 0x104fae370, {{40.0, 1047.5}, {295.5, 20.5}}
+                                              Other, 0x104fae490, {{351.5, 1042.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x104fae5b0, {{351.5, 1038.5}, {32.0, 39.0}}, identifier: 'activityImageView', label: 'напечатать'
+                                          Other, 0x104fae6d0, {{20.0, 1083.0}, {374.0, 59.0}}, identifier: 'collectionView.footerEditView'
+                                            Button, 0x104fae7f0, {{40.0, 1093.0}, {334.0, 33.0}}, identifier: 'editButton', label: 'Редактировать действия…'
+                                              StaticText, 0x104fae910, {{40.0, 1099.0}, {211.0, 21.0}}, label: 'Редактировать действия…'
+    Window, 0x104e70420, {{0.0, 0.0}, {414.0, 896.0}}
+      Other, 0x104e70540, {{0.0, 0.0}, {414.0, 896.0}}
+        Other, 0x104e70660, {{0.0, 0.0}, {414.0, 896.0}}
+Path to element:
+ →Application, 0x1060accb0, pid: 10218, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x104f2c860, pid: 10218, label: 'Safari'
+  }

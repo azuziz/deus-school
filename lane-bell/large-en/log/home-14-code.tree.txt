@@ -1,0 +1,66 @@
+Attributes: Application, 0x119aa5a40, pid: 13982, label: 'Web'
+Element subtree:
+ →Application, 0x119aa5a40, pid: 13982, label: 'Web'
+    Window (Main), 0x119aa5cc0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x119aa5b80, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x119aa5e00, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x119aa5f40, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x119aa6300, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x119aa66c0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x119aa6800, {{0.0, 0.0}, {880.0, 1912.0}}
+                  Other, 0x119aa7840, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x119aa7200, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x119aa7ac0, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x119aa7340, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x119aa6440, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x119aa7e80, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x119aa7d40, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x119aa6580, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=14272'
+                                  Other, 0x119aa6bc0, {{0.0, 0.0}, {440.0, 20.0}}
+                                  Other, 0x119aa6080, {{0.0, 0.0}, {440.0, 62.0}}
+                                  Other, 0x119aa6f80, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x119aa7480, {{0.0, 0.0}, {440.0, 956.0}}
+                                      WebView, 0x119aa6940, {{0.0, 0.0}, {440.0, 956.0}}
+                                        WebView, 0x119aa61c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x119aa6a80, {{0.0, 0.0}, {440.0, 956.0}}
+                                          WebView, 0x119aa7980, {{0.0, 0.0}, {440.0, 956.0}}
+                                            Other, 0x119aa7700, {{0.0, 0.0}, {440.0, 956.0}}
+                                              Other, 0x119aa6e40, {{0.0, 0.0}, {440.0, 956.0}}
+                                                Other, 0x119aa6d00, {{0.0, 62.0}, {440.0, 956.0}}
+                                                  Other, 0x119aa70c0, {{0.0, 62.0}, {440.0, 894.0}}, label: 'DEUS Lernen', Focused
+                                                    Other, 0x119aa7c00, {{0.0, 62.0}, {440.0, 894.0}}, label: 'main', Focused
+                                                      Button, 0x119aa75c0, {{10.0, 86.0}, {71.0, 40.0}}, label: 'Back', Focused
+                                                      Other, 0x119a40000, {{16.0, 315.0}, {408.0, 74.0}}, label: 'Enter the code from Telegram', value: 1, Focused
+                                                        StaticText, 0x119a40140, {{116.0, 315.0}, {208.0, 74.0}}, label: 'Enter the code from Telegram', value: Enter the code fro..., Focused
+                                                      Other, 0x119a40280, {{64.0, 396.0}, {312.0, 49.0}}, Focused
+                                                        StaticText, 0x119a403c0, {{106.0, 396.0}, {228.0, 49.0}}, label: 'Sophie has sent you a 6-digit code. It works for 5 minutes.', value: Sophie has sent yo..., Focused
+                                                      Other, 0x119a40500, {{52.0, 475.0}, {336.0, 58.0}}, Focused
+                                                        TextField, 0x119a40640, {{52.0, 475.0}, {336.0, 58.0}}, label: 'Enter the code from Telegram', Focused
+                                                      Button, 0x119a40780, {{136.0, 549.0}, {168.0, 44.0}}, label: 'Paste the code', Focused
+                                                      Other, 0x119a408c0, {{128.0, 599.0}, {184.0, 44.0}}, label: 'application status', Focused
+                                                        StaticText, 0x119a40a00, {{128.0, 610.0}, {184.0, 21.0}}, label: '✓ The code is in Telegram', value: ✓ The code is in T..., Focused
+                                                      Link, 0x119a40b40, {{107.0, 827.0}, {226.0, 21.0}}, label: 'Telegram didn't open? Tap here', Focused
+                                                        StaticText, 0x119a40c80, {{107.0, 827.0}, {226.0, 21.0}}, label: 'Telegram didn't open? Tap here', value: Telegram didn't op..., Focused
+                                                      Button, 0x119a40dc0, {{16.0, 870.0}, {408.0, 52.0}}, label: 'Get a new code', Focused
+                                          Other, 0x119a40f00, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x119a41040, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x119a41180, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x119a412c0, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x119a41400, {{3.0, 950.0}, {434.0, 3.0}}
+                                          Other, 0x119a41540, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x119a41680, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x119a417c0, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x119a41900, {{3.0, 950.0}, {434.0, 3.0}}
+                  Other, 0x119a41a40, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x119a41b80, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x119a41cc0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x119a41e00, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x119a41f40, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x119a42080, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x119aa5a40, pid: 13982, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x119a421c0, pid: 13982, label: 'Web'
+  }

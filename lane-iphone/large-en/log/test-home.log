@@ -1,0 +1,201 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.5-arm64.xctestrun -destination id=C096ACFA-1585-41E5-B124-408F23AC271B -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.qNDFfrx5g5/runs -collect-test-diagnostics never "-only-testing:Shots/HomeScreen"
+
+2026-12-23 18:32:01.147 xcodebuild[6947:25463] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 18:32:01.378 xcodebuild[6947:25463] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 18:32:08.357 xcodebuild[6947:25463] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C096ACFA-1585-41E5-B124-408F23AC271B, OS:26.5, name:DEUS large }
+{ platform:iOS Simulator, arch:x86_64, id:C096ACFA-1585-41E5-B124-408F23AC271B, OS:26.5, name:DEUS large }
+2026-12-23 18:32:12.975 xcodebuild[6947:25463] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 18:32:13.576 xcodebuild[6947:25463] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-23 18:33:08.353250+0000 Shots-Runner[9388:32364] [Default] Running tests...
+objc[9388]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107b34310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107bdc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 18:33:13.546.
+Test Suite 'Shots.xctest' started at 2026-12-23 18:33:13.547.
+Test Suite 'HomeScreen' started at 2026-12-23 18:33:13.547.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-23 18:33:13.549
+    t =     0.75s Set Up
+    t =     1.36s Open com.apple.mobilesafari
+    t =     1.36s     Launch com.apple.mobilesafari
+    t =     4.06s         Setting up automation session
+    t =     4.19s         Wait for com.apple.mobilesafari to idle
+    t =     8.60s Opening default application for URL https://deus-school.com/app/
+    t =     8.96s     Wait for com.apple.mobilesafari to idle
+    t =    13.09s Checking existence of `Any (First Match)`
+    t =    13.32s Ignoring failure to get hierarchy for remote element in process 10108 (Error getting main window kAXErrorServerNotFound)
+    t =    13.46s Checking existence of `Any (First Match)`
+    t =    13.59s Ignoring failure to get hierarchy for remote element in process 10108 (Error getting main window kAXErrorServerNotFound)
+    t =    13.60s Checking existence of `Any (First Match)`
+    t =    13.99s Ignoring failure to get hierarchy for remote element in process 10108 (Error getting main window kAXErrorServerNotFound)
+    t =    14.00s Checking existence of `Any (First Match)`
+    t =    14.35s Ignoring failure to get hierarchy for remote element in process 10108 ((null))
+    t =    14.35s Checking existence of `Any (First Match)`
+    t =    15.07s Checking existence of `Any (First Match)`
+    t =    15.23s Checking existence of `Any (First Match)`
+    t =    15.35s Checking existence of `Any (First Match)`
+    t =    15.44s Checking existence of `Any (First Match)`
+    t =    15.57s Checking existence of `Any (First Match)`
+    t =    16.16s Checking existence of `Any (First Match)`
+    t =    16.26s Checking existence of `Any (First Match)`
+    t =    16.32s Checking existence of `Any (First Match)`
+    t =    16.46s Checking existence of `Any (First Match)`
+    t =    16.52s Checking existence of `Any (First Match)`
+    t =    17.07s Checking existence of `Any (First Match)`
+    t =    17.12s Checking existence of `Any (First Match)`
+    t =    17.20s Checking existence of `Any (First Match)`
+    t =    17.35s Checking existence of `Any (First Match)`
+    t =    17.42s Checking existence of `Any (First Match)`
+    t =    18.14s Checking existence of `Any (First Match)`
+    t =    18.19s Checking existence of `Any (First Match)`
+    t =    18.26s Checking existence of `Any (First Match)`
+    t =    18.31s Checking existence of `Any (First Match)`
+    t =    18.36s Checking existence of `Any (First Match)`
+    t =    18.91s Checking existence of `Any (First Match)`
+    t =    18.95s Checking existence of `Any (First Match)`
+    t =    19.02s Checking existence of `Any (First Match)`
+    t =    19.07s Checking existence of `Any (First Match)`
+    t =    19.11s Checking existence of `Any (First Match)`
+    t =    19.67s Checking existence of `Any (First Match)`
+    t =    19.72s Checking existence of `Any (First Match)`
+    t =    19.77s Checking existence of `Any (First Match)`
+    t =    19.83s Checking existence of `Any (First Match)`
+    t =    19.89s Checking existence of `Any (First Match)`
+    t =    20.44s Checking existence of `Any (First Match)`
+    t =    20.49s Checking existence of `Any (First Match)`
+    t =    20.52s Checking existence of `Any (First Match)`
+    t =    20.56s Checking existence of `Any (First Match)`
+    t =    20.60s Checking existence of `Any (First Match)`
+    t =    21.14s Checking existence of `Any (First Match)`
+    t =    21.18s Checking existence of `Any (First Match)`
+    t =    21.21s Checking existence of `Any (First Match)`
+    t =    21.25s Checking existence of `Any (First Match)`
+    t =    21.29s Checking existence of `Any (First Match)`
+    t =    21.84s Checking existence of `Any (First Match)`
+    t =    21.88s Checking existence of `Any (First Match)`
+    t =    21.96s Checking existence of `Any (First Match)`
+    t =    22.08s Checking existence of `Any (First Match)`
+    t =    22.21s Checking existence of `Any (First Match)`
+    t =    22.81s Checking existence of `Any (First Match)`
+    t =    22.85s Checking existence of `Any (First Match)`
+    t =    22.89s Checking existence of `Any (First Match)`
+    t =    22.93s Checking existence of `Any (First Match)`
+    t =    23.01s Checking existence of `Any (First Match)`
+    t =    23.55s Checking existence of `Any (First Match)`
+    t =    23.60s Checking existence of `Any (First Match)`
+    t =    23.64s Checking existence of `Any (First Match)`
+    t =    23.69s Checking existence of `Any (First Match)`
+    t =    23.72s Checking existence of `Any (First Match)`
+    t =    24.27s Checking existence of `Any (First Match)`
+    t =    24.35s Checking existence of `Any (First Match)`
+    t =    24.41s Checking existence of `Any (First Match)`
+    t =    24.45s Checking existence of `Any (First Match)`
+    t =    24.49s Checking existence of `Any (First Match)`
+    t =    25.04s Checking existence of `Any (First Match)`
+    t =    25.08s Checking existence of `Any (First Match)`
+    t =    25.12s Checking existence of `Any (First Match)`
+    t =    25.16s Checking existence of `Any (First Match)`
+    t =    25.19s Checking existence of `Any (First Match)`
+    t =    25.74s Checking existence of `Any (First Match)`
+    t =    25.80s Checking existence of `Any (First Match)`
+    t =    25.85s Checking existence of `Any (First Match)`
+    t =    25.90s Checking existence of `Any (First Match)`
+    t =    25.95s Checking existence of `Any (First Match)`
+    t =    26.51s Checking existence of `Any (First Match)`
+    t =    26.59s Checking existence of `Any (First Match)`
+    t =    26.65s Checking existence of `Any (First Match)`
+    t =    26.70s Checking existence of `Any (First Match)`
+    t =    26.75s Checking existence of `Any (First Match)`
+    t =    27.31s Checking existence of `Any (First Match)`
+    t =    27.39s Checking existence of `Any (First Match)`
+    t =    27.46s Checking existence of `Any (First Match)`
+    t =    27.55s Checking existence of `Any (First Match)`
+    t =    27.59s Checking existence of `Any (First Match)`
+    t =    28.14s Checking existence of `Any (First Match)`
+    t =    28.23s Checking existence of `Any (First Match)`
+    t =    28.29s Checking existence of `Any (First Match)`
+    t =    28.40s Checking existence of `Any (First Match)`
+    t =    28.48s Checking existence of `Any (First Match)`
+    t =    29.06s Checking existence of `Any (First Match)`
+    t =    29.11s Checking existence of `Any (First Match)`
+    t =    29.17s Checking existence of `Any (First Match)`
+    t =    29.21s Checking existence of `Any (First Match)`
+    t =    29.25s Checking existence of `Any (First Match)`
+    t =    29.81s Checking existence of `Any (First Match)`
+    t =    29.87s Checking existence of `Any (First Match)`
+    t =    29.91s Checking existence of `Any (First Match)`
+    t =    29.94s Checking existence of `Any (First Match)`
+    t =    29.99s Checking existence of `Any (First Match)`
+    t =    30.54s Checking existence of `Any (First Match)`
+    t =    30.58s Checking existence of `Any (First Match)`
+    t =    30.63s Checking existence of `Any (First Match)`
+    t =    30.67s Checking existence of `Any (First Match)`
+    t =    30.70s Checking existence of `Any (First Match)`
+    t =    31.25s Checking existence of `Any (First Match)`
+    t =    37.49s Checking existence of `Any (First Match)`
+    t =    38.74s Checking existence of `Any (First Match)`
+    t =    69.76s Checking existence of `Any (First Match)` (retry 1)
+    t =   100.80s Checking existence of `Any (First Match)` (retry 2)
+    t =   104.08s Checking existence of `Any (First Match)`
+    t =   107.00s Checking existence of `Any (First Match)`
+    t =   109.30s Requesting snapshot of accessibility hierarchy for app with pid 10068
+    t =   117.76s Requesting snapshot of accessibility hierarchy for app with pid 10068
+LOST page
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Look.swift:150: error: -[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain] : failed - the page did not open
+    t =   122.23s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' failed (125.723 seconds).
+Test Case '-[Shots.HomeScreen test2_WhatTheIconAppCanDo]' started.
+    t =     0.00s Start Test at 2026-12-23 18:35:19.276
+    t =     0.16s Set Up
+    t =    11.32s Terminate com.apple.webapp:0
+    t =    11.33s Pressing Home button
+    t =    14.22s Checking existence of `Icon (First Match)`
+    t =    15.87s Swipe left Application 'com.apple.springboard'
+    t =    15.87s     Wait for com.apple.springboard to idle
+    t =    15.87s     Find the Application 'com.apple.springboard'
+    t =    15.94s     Check for interrupting elements affecting " " Application
+    t =    16.01s     Synthesize event
+    t =    16.48s     Wait for com.apple.springboard to idle
+    t =    17.82s Checking existence of `Icon (First Match)`
+    t =    17.98s Swipe left Application 'com.apple.springboard'
+    t =    17.98s     Wait for com.apple.springboard to idle
+    t =    18.01s     Find the Application 'com.apple.springboard'
+    t =    18.06s     Check for interrupting elements affecting " " Application
+    t =    18.11s     Synthesize event
+    t =    18.54s     Wait for com.apple.springboard to idle
+    t =    19.51s Checking existence of `Icon (First Match)`
+    t =    19.61s Swipe left Application 'com.apple.springboard'
+    t =    19.61s     Wait for com.apple.springboard to idle
+    t =    19.62s     Find the Application 'com.apple.springboard'
+    t =    19.67s     Check for interrupting elements affecting " " Application
+    t =    19.74s     Synthesize event
+    t =    20.17s     Wait for com.apple.springboard to idle
+    t =    21.17s Checking existence of `Icon (First Match)`
+    t =    22.52s Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    23.24s Requesting snapshot of accessibility hierarchy for app with pid 1395
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/HomeScreen.swift:27: error: -[Shots.HomeScreen test2_WhatTheIconAppCanDo] : failed - no DEUS icon on the Home Screen
+    t =    23.36s Tear Down
+Test Case '-[Shots.HomeScreen test2_WhatTheIconAppCanDo]' failed (23.467 seconds).
+Test Suite 'HomeScreen' failed at 2026-12-23 18:35:42.743.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 149.190 (149.195) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-23 18:35:42.745.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 149.190 (149.198) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 18:35:42.745.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 149.190 (149.199) seconds
+2026-12-23 18:35:45.259 xcodebuild[6947:25463] [MT] IDETestOperationsObserverDebug: 212.248 elapsed -- Testing started completed.
+2026-12-23 18:35:45.259 xcodebuild[6947:25463] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:35:45.259 xcodebuild[6947:25463] [MT] IDETestOperationsObserverDebug: 212.248 sec, +212.248 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.qNDFfrx5g5/runs/Logs/Test/Test-Shots-2026.12.23_18-32-08-+0000.xcresult
+
+Failing tests:
+	HomeScreen.test1_FromSafariToTheIconAndBackAgain()
+	HomeScreen.test2_WhatTheIconAppCanDo()
+
+** TEST EXECUTE FAILED **
+
+Testing started

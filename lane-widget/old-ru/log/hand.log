@@ -1,0 +1,34 @@
+04:28:07 /look?dark done 5395 ms
+04:28:11 /look?light done 1526 ms
+04:29:37 /paste?123456 done 4170 ms
+04:31:40 /look?dark done 3287 ms
+04:31:58 /look?light done 2459 ms
+04:31:59 /text?extra-extra-extra-large done 1074 ms
+04:32:16 /text?large done 5699 ms
+start-1-day-01 taken between 0 and 5047 ms
+start-1-day-02 taken between 5053 and 8362 ms
+start-1-day-03 taken between 8364 and 11393 ms
+start-1-day-04 taken between 11396 and 13056 ms
+04:33:54 /look?dark done 1917 ms
+start-2-night-01 taken between 0 and 2490 ms
+start-2-night-02 taken between 2491 and 6836 ms
+start-2-night-03 taken between 6837 and 8607 ms
+start-2-night-04 taken between 8608 and 9638 ms
+start-2-night-05 taken between 9638 and 10442 ms
+start-2-night-06 taken between 10442 and 12388 ms
+start-3-night-again-01 taken between 0 and 1858 ms
+start-3-night-again-02 taken between 1860 and 2753 ms
+start-3-night-again-03 taken between 2753 and 7819 ms
+start-3-night-again-04 taken between 7820 and 8806 ms
+start-3-night-again-05 taken between 8806 and 9702 ms
+start-3-night-again-06 taken between 9702 and 12359 ms
+04:34:41 /look?light done 1123 ms
+start-4-day-again-01 taken between 0 and 2313 ms
+start-4-day-again-02 taken between 2315 and 8205 ms
+start-4-day-again-03 taken between 8254 and 10548 ms
+start-4-day-again-04 taken between 10548 and 13191 ms
+04:36:08 /look?dark done 3384 ms
+04:36:11 /look?light done 1742 ms
+04:36:50 /paste?hallo done 5542 ms
+04:38:40 /paste?hallo done 4196 ms
+04:53:28 /paste?hallo done 3845 ms

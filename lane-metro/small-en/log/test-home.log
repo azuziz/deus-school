@@ -1,0 +1,268 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.2-arm64.xctestrun -destination id=698E32EB-47BF-43D2-9AC0-1F7500F9E63D -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.v0jw4wwNvD/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/HomeScreen/test1_FromSafariToTheIconAndBackAgain"
+
+2026-12-25 19:54:12.792 xcodebuild[3799:16353] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 19:54:12.859 xcodebuild[3799:16353] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:698E32EB-47BF-43D2-9AC0-1F7500F9E63D, OS:26.2, name:DEUS small }
+{ platform:iOS Simulator, arch:x86_64, id:698E32EB-47BF-43D2-9AC0-1F7500F9E63D, OS:26.2, name:DEUS small }
+2026-12-25 19:54:24.711 xcodebuild[3799:16353] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 19:54:48.481479+0000 Shots-Runner[5306:20421] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 19:54:53.697.
+Test Suite 'Shots.xctest' started at 2026-12-25 19:54:53.698.
+Test Suite 'HomeScreen' started at 2026-12-25 19:54:53.698.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-25 19:54:53.700
+    t =     0.45s Set Up
+2026-12-25 19:54:54.407252+0000 Shots-Runner[5306:20870] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:54:54.408818+0000 Shots-Runner[5306:20870] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.71s Open com.apple.mobilesafari
+    t =     0.71s     Launch com.apple.mobilesafari
+    t =     3.15s         Setting up automation session
+    t =     3.71s         Wait for com.apple.mobilesafari to idle
+    t =     5.52s Opening default application for URL https://deus-school.com/app/
+    t =     5.63s     Wait for com.apple.mobilesafari to idle
+    t =     5.79s Checking existence of `Any (First Match)`
+    t =     5.93s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     5.94s Checking existence of `Any (First Match)`
+    t =     6.03s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.04s Checking existence of `Any (First Match)`
+    t =     6.14s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.14s Checking existence of `Any (First Match)`
+    t =     6.23s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.23s Checking existence of `Any (First Match)`
+    t =     6.31s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.83s Checking existence of `Any (First Match)`
+    t =     6.90s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.91s Checking existence of `Any (First Match)`
+    t =     6.98s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     6.99s Checking existence of `Any (First Match)`
+    t =     7.04s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.05s Checking existence of `Any (First Match)`
+    t =     7.10s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.11s Checking existence of `Any (First Match)`
+    t =     7.17s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.68s Checking existence of `Any (First Match)`
+    t =     7.76s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.77s Checking existence of `Any (First Match)`
+    t =     7.85s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.86s Checking existence of `Any (First Match)`
+    t =     7.92s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.92s Checking existence of `Any (First Match)`
+    t =     7.98s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     7.99s Checking existence of `Any (First Match)`
+    t =     8.05s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     8.56s Checking existence of `Any (First Match)`
+    t =     8.63s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     8.63s Checking existence of `Any (First Match)`
+    t =     8.68s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     8.68s Checking existence of `Any (First Match)`
+    t =     8.74s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     8.74s Checking existence of `Any (First Match)`
+    t =     8.81s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     8.81s Checking existence of `Any (First Match)`
+    t =     8.86s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =     9.37s Checking existence of `Any (First Match)`
+    t =    11.44s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =    11.45s Checking existence of `Any (First Match)`
+    t =    11.54s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =    11.55s Checking existence of `Any (First Match)`
+    t =    11.64s Ignoring failure to get hierarchy for remote element in process 5665 (Error getting main window kAXErrorServerNotFound)
+    t =    11.64s Checking existence of `Any (First Match)`
+    t =    11.82s Checking existence of `Any (First Match)`
+    t =    12.55s Checking existence of `Any (First Match)`
+    t =    12.64s Checking existence of `Any (First Match)`
+    t =    12.72s Checking existence of `Any (First Match)`
+    t =    12.81s Checking existence of `Any (First Match)`
+    t =    12.89s Checking existence of `Any (First Match)`
+    t =    13.47s Checking existence of `Any (First Match)`
+    t =    13.57s Checking existence of `Any (First Match)`
+    t =    13.63s Checking existence of `Any (First Match)`
+    t =    13.70s Checking existence of `Any (First Match)`
+    t =    13.80s Checking existence of `Any (First Match)`
+    t =    14.40s Checking existence of `Any (First Match)`
+    t =    14.46s Checking existence of `Any (First Match)`
+    t =    14.52s Checking existence of `Any (First Match)`
+    t =    14.59s Checking existence of `Any (First Match)`
+    t =    14.66s Checking existence of `Any (First Match)`
+    t =    15.22s Checking existence of `Any (First Match)`
+    t =    15.28s Checking existence of `Any (First Match)`
+    t =    15.35s Checking existence of `Any (First Match)`
+    t =    15.40s Checking existence of `Any (First Match)`
+    t =    15.45s Checking existence of `Any (First Match)`
+    t =    16.02s Checking existence of `Any (First Match)`
+    t =    16.14s Checking existence of `Any (First Match)`
+    t =    16.20s Checking existence of `Any (First Match)`
+    t =    16.26s Checking existence of `Any (First Match)`
+    t =    16.31s Checking existence of `Any (First Match)`
+    t =    16.88s Checking existence of `Any (First Match)`
+    t =    16.93s Checking existence of `Any (First Match)`
+    t =    17.01s Checking existence of `Any (First Match)`
+    t =    17.09s Checking existence of `Any (First Match)`
+    t =    17.16s Checking existence of `Any (First Match)`
+    t =    17.72s Checking existence of `Any (First Match)`
+    t =    17.79s Checking existence of `Any (First Match)`
+    t =    17.84s Checking existence of `Any (First Match)`
+    t =    17.90s Checking existence of `Any (First Match)`
+    t =    17.96s Checking existence of `Any (First Match)`
+    t =    18.52s Checking existence of `Any (First Match)`
+    t =    18.58s Checking existence of `Any (First Match)`
+    t =    18.65s Checking existence of `Any (First Match)`
+    t =    18.71s Checking existence of `Any (First Match)`
+    t =    18.76s Checking existence of `Any (First Match)`
+    t =    19.33s Checking existence of `Any (First Match)`
+    t =    19.38s Checking existence of `Any (First Match)`
+    t =    19.44s Checking existence of `Any (First Match)`
+    t =    19.50s Checking existence of `Any (First Match)`
+    t =    19.59s Checking existence of `Any (First Match)`
+    t =    20.16s Checking existence of `Any (First Match)`
+    t =    20.21s Checking existence of `Any (First Match)`
+    t =    20.27s Checking existence of `Any (First Match)`
+    t =    20.33s Checking existence of `Any (First Match)`
+    t =    20.39s Checking existence of `Any (First Match)`
+    t =    20.96s Checking existence of `Any (First Match)`
+    t =    21.10s Checking existence of `Any (First Match)`
+    t =    21.24s Checking existence of `Any (First Match)`
+    t =    21.37s Checking existence of `Any (First Match)`
+    t =    21.46s Checking existence of `Any (First Match)`
+    t =    22.03s Checking existence of `Any (First Match)`
+    t =    22.09s Checking existence of `Any (First Match)`
+    t =    22.17s Checking existence of `Any (First Match)`
+    t =    22.26s Checking existence of `Any (First Match)`
+    t =    22.35s Checking existence of `Any (First Match)`
+    t =    22.95s Checking existence of `Any (First Match)`
+    t =    23.00s Checking existence of `Any (First Match)`
+    t =    23.06s Checking existence of `Any (First Match)`
+    t =    23.13s Checking existence of `Any (First Match)`
+    t =    23.19s Checking existence of `Any (First Match)`
+    t =    23.79s Checking existence of `Any (First Match)`
+    t =    23.91s Checking existence of `Any (First Match)`
+    t =    24.02s Checking existence of `Any (First Match)`
+    t =    24.11s Checking existence of `Any (First Match)`
+    t =    24.24s Checking existence of `Any (First Match)`
+    t =    25.11s Checking existence of `Any (First Match)`
+    t =    25.94s Checking existence of `Any (First Match)`
+    t =    26.66s Checking existence of `Any (First Match)`
+    t =    26.96s Checking existence of `Any (First Match)`
+    t =    27.07s Checking existence of `Any (First Match)`
+    t =    27.66s Checking existence of `Any (First Match)`
+    t =    27.76s Checking existence of `Any (First Match)`
+    t =    27.90s Checking existence of `Any (First Match)`
+    t =    27.95s Checking existence of `Any (First Match)`
+    t =    27.99s Checking existence of `Any (First Match)`
+    t =    28.54s Checking existence of `Any (First Match)`
+    t =    28.59s Checking existence of `Any (First Match)`
+    t =    28.67s Checking existence of `Any (First Match)`
+    t =    28.74s Checking existence of `Any (First Match)`
+    t =    28.79s Checking existence of `Any (First Match)`
+    t =    29.34s Checking existence of `Any (First Match)`
+    t =    29.39s Checking existence of `Any (First Match)`
+    t =    29.44s Checking existence of `Any (First Match)`
+    t =    29.48s Checking existence of `Any (First Match)`
+    t =    29.53s Checking existence of `Any (First Match)`
+    t =    30.07s Checking existence of `Any (First Match)`
+    t =    30.13s Checking existence of `Any (First Match)`
+    t =    30.20s Checking existence of `Any (First Match)`
+    t =    30.28s Checking existence of `Any (First Match)`
+    t =    30.34s Checking existence of `Any (First Match)`
+    t =    30.88s Checking existence of `Any (First Match)`
+    t =    30.95s Checking existence of `Any (First Match)`
+    t =    31.00s Checking existence of `Any (First Match)`
+    t =    31.04s Checking existence of `Any (First Match)`
+    t =    31.09s Checking existence of `Any (First Match)`
+    t =    31.63s Checking existence of `Any (First Match)`
+    t =    31.71s Checking existence of `Any (First Match)`
+    t =    31.78s Checking existence of `Any (First Match)`
+    t =    31.84s Checking existence of `Any (First Match)`
+    t =    31.88s Checking existence of `Any (First Match)`
+    t =    32.43s Checking existence of `Any (First Match)`
+    t =    32.49s Checking existence of `Any (First Match)`
+    t =    32.53s Checking existence of `Any (First Match)`
+    t =    32.57s Checking existence of `Any (First Match)`
+    t =    32.61s Checking existence of `Any (First Match)`
+    t =    33.15s Checking existence of `Any (First Match)`
+    t =    33.20s Checking existence of `Any (First Match)`
+    t =    33.24s Checking existence of `Any (First Match)`
+    t =    33.27s Checking existence of `Any (First Match)`
+    t =    33.31s Checking existence of `Any (First Match)`
+    t =    33.87s Checking existence of `Any (First Match)`
+    t =    38.14s Checking existence of `Alert (First Match)`
+    t =    38.75s Checking existence of `Alert (First Match)`
+    t =    39.02s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    40.06s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    40.06s         Checking existence of `"xmark.circle.fill" Button`
+    t =    40.37s Find the "xmark.circle.fill" Button
+    t =    40.47s Tap "xmark.circle.fill" Button
+    t =    40.47s     Wait for com.apple.mobilesafari to idle
+    t =    40.47s     Find the "xmark.circle.fill" Button
+    t =    40.53s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =    40.65s     Synthesize event
+    t =    41.10s     Wait for com.apple.mobilesafari to idle
+NOTE first screen in Safari: ip_h
+    t =    42.92s Requesting snapshot of accessibility hierarchy for app with pid 5661
+    t =    43.36s Requesting snapshot of accessibility hierarchy for app with pid 5661
+NOTE no answer from https://deus-school.com:8444/look?dark: 0 too slow
+2026-12-25 19:55:54.839232+0000 Shots-Runner[5306:20871] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:55:54.839714+0000 Shots-Runner[5306:20871] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:55:56.440033+0000 Shots-Runner[5306:20873] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:55:56.440655+0000 Shots-Runner[5306:20873] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:55:57.767326+0000 Shots-Runner[5306:20876] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-25 19:55:57.774619+0000 Shots-Runner[5306:20876] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    64.59s Checking existence of `Button (First Match)`
+    t =    64.69s Waiting 5.0s for Button (First Match) to exist
+    t =    65.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    65.75s         Checking existence of `Button (First Match)`
+    t =    65.87s Find the Button (First Match)
+    t =    65.93s Tap "More" Button
+    t =    65.93s     Wait for com.apple.mobilesafari to idle
+    t =    65.93s     Find the "More" Button
+    t =    65.96s     Check for interrupting elements affecting "More" Button
+    t =    66.02s     Synthesize event
+    t =    66.37s     Wait for com.apple.mobilesafari to idle
+    t =    68.84s Requesting snapshot of accessibility hierarchy for app with pid 5661
+    t =    69.12s Requesting snapshot of accessibility hierarchy for app with pid 5661
+    t =    69.17s Waiting 6.0s for Button (First Match) to exist
+    t =    70.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    70.21s         Checking existence of `Button (First Match)`
+    t =    70.27s         Capturing element debug description
+    t =    71.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.20s         Checking existence of `Button (First Match)`
+    t =    71.25s         Capturing element debug description
+    t =    72.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    72.18s         Checking existence of `Button (First Match)`
+    t =    72.24s         Capturing element debug description
+    t =    73.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    73.18s         Checking existence of `Button (First Match)`
+    t =    73.23s         Capturing element debug description
+    t =    74.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.25s         Checking existence of `Button (First Match)`
+    t =    74.31s         Capturing element debug description
+    t =    75.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    75.18s         Checking existence of `Button (First Match)`
+    t =    75.24s         Capturing element debug description
+    t =    75.24s     Checking existence of `Button (First Match)`
+    t =    75.28s Collecting debug information to assist test failure triage
+    t =    75.28s     Requesting snapshot of accessibility hierarchy for app with pid 5661
+    t =    76.20s Requesting snapshot of accessibility hierarchy for app with pid 5661
+    t =    76.46s Requesting snapshot of accessibility hierarchy for app with pid 5661
+LOST share
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Look.swift:273: error: -[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain] : failed - no «Share»
+    t =    77.18s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' failed (77.502 seconds).
+Test Suite 'HomeScreen' failed at 2026-12-25 19:56:11.204.
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.502 (77.505) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 19:56:11.204.
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.502 (77.506) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 19:56:11.205.
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.502 (77.508) seconds
+2026-12-25 19:56:12.082 xcodebuild[3799:16353] [MT] IDETestOperationsObserverDebug: 107.282 elapsed -- Testing started completed.
+2026-12-25 19:56:12.082 xcodebuild[3799:16353] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 19:56:12.082 xcodebuild[3799:16353] [MT] IDETestOperationsObserverDebug: 107.282 sec, +107.282 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.v0jw4wwNvD/runs/Logs/Test/Test-Shots-2026.12.25_19-54-12-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

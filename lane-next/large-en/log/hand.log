@@ -1,0 +1,57 @@
+19:24:09 /look?dark simctl took too long 13758 ms
+19:24:25 /look?dark done 14797 ms
+19:28:45 /paste?123456 done 3681 ms
+19:29:55 /look?dark done 1662 ms
+19:30:13 /look?light done 1741 ms
+19:30:16 /text?extra-extra-extra-large done 2837 ms
+19:30:29 /text?large done 1312 ms
+start-1-day-01 taken between 0 and 4941 ms
+start-1-day-02 taken between 4945 and 5685 ms
+start-1-day-03 taken between 5685 and 10760 ms
+start-1-day-04 taken between 10760 and 11594 ms
+start-1-day-05 taken between 11594 and 12123 ms
+19:32:11 /look?dark done 395 ms
+start-2-night-01 taken between 0 and 916 ms
+start-2-night-02 taken between 917 and 1530 ms
+start-2-night-03 taken between 1530 and 2178 ms
+start-2-night-04 taken between 2178 and 2987 ms
+start-2-night-05 taken between 2987 and 7243 ms
+start-2-night-06 taken between 7254 and 10145 ms
+start-2-night-07 taken between 10145 and 10671 ms
+start-2-night-08 taken between 10671 and 11112 ms
+start-2-night-09 taken between 11112 and 11604 ms
+start-2-night-10 taken between 11604 and 12258 ms
+start-3-night-again-01 taken between 0 and 1718 ms
+start-3-night-again-02 taken between 1719 and 2496 ms
+start-3-night-again-03 taken between 2496 and 3346 ms
+start-3-night-again-04 taken between 3346 and 5088 ms
+start-3-night-again-05 taken between 5089 and 9465 ms
+start-3-night-again-06 taken between 9471 and 9932 ms
+start-3-night-again-07 taken between 9932 and 10413 ms
+start-3-night-again-08 taken between 10413 and 10834 ms
+start-3-night-again-09 taken between 10834 and 11339 ms
+start-3-night-again-10 taken between 11339 and 11816 ms
+start-3-night-again-11 taken between 11817 and 12386 ms
+19:32:53 /look?light done 371 ms
+start-4-day-again-01 taken between 0 and 818 ms
+start-4-day-again-02 taken between 831 and 1490 ms
+start-4-day-again-03 taken between 1490 and 2119 ms
+start-4-day-again-04 taken between 2119 and 2727 ms
+start-4-day-again-05 taken between 2727 and 4295 ms
+start-4-day-again-06 taken between 4295 and 7126 ms
+start-4-day-again-07 taken between 7127 and 9664 ms
+start-4-day-again-08 taken between 9665 and 10243 ms
+start-4-day-again-09 taken between 10243 and 10713 ms
+start-4-day-again-10 taken between 10713 and 11157 ms
+start-4-day-again-11 taken between 11158 and 11703 ms
+start-4-day-again-12 taken between 11703 and 12188 ms
+19:35:01 /look?dark simctl took too long 12946 ms
+19:35:08 /look?dark done 6228 ms
+19:35:18 /look?light done 4660 ms
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=60):
+The operation couldn’t be completed. Operation timed out
+Operation timed out
+19:36:05 /paste?hallo simctl 60 8678 ms
+19:36:08 /paste?hallo done 2624 ms
+19:38:00 /paste?hallo done 2142 ms
+19:52:47 /paste?hallo done 2919 ms

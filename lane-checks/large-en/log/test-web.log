@@ -1,0 +1,378 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.5-arm64.xctestrun -destination id=2669CF4E-39ED-427F-A2BF-19E92A734193 -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.qJzkgRaxm9/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/Guide" "-only-testing:Shots/Paste" "-only-testing:Shots/SafariWalk"
+
+2026-12-24 05:40:44.407 xcodebuild[26625:77281] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:40:44.643 xcodebuild[26625:77281] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:07.367 xcodebuild[26625:77281] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2669CF4E-39ED-427F-A2BF-19E92A734193, OS:26.5, name:DEUS large }
+{ platform:iOS Simulator, arch:x86_64, id:2669CF4E-39ED-427F-A2BF-19E92A734193, OS:26.5, name:DEUS large }
+2026-12-24 05:41:11.480 xcodebuild[26625:77281] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:12.487 xcodebuild[26625:77281] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 05:41:20.580222+0000 Shots-Runner[28758:82727] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 05:41:23.187.
+Test Suite 'Shots.xctest' started at 2026-12-24 05:41:23.188.
+Test Suite 'Guide' started at 2026-12-24 05:41:23.188.
+Test Case '-[Shots.Guide test1_ThreeStepsAndWhatIsBehindThem]' started.
+    t =     0.01s Start Test at 2026-12-24 05:41:23.200
+    t =     0.24s Set Up
+objc[28758]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108d24310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1085a8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.70s Open com.apple.mobilesafari
+    t =     0.70s     Launch com.apple.mobilesafari
+    t =     0.70s         Terminate com.apple.mobilesafari:9017
+    t =     2.35s         Setting up automation session
+    t =     3.46s         Wait for com.apple.mobilesafari to idle
+    t =     9.43s Opening default application for URL https://deus-school.com/app/
+    t =     9.90s     Wait for com.apple.mobilesafari to idle
+    t =     9.94s Checking existence of `Any (First Match)`
+    t =    10.02s Checking existence of `Any (First Match)`
+    t =    10.58s Checking existence of `Any (First Match)`
+    t =    10.84s Checking existence of `Any (First Match)`
+    t =    11.45s Checking existence of `Any (First Match)`
+    t =    11.53s Checking existence of `Any (First Match)`
+    t =    12.13s Checking existence of `Any (First Match)`
+    t =    12.18s Checking existence of `Any (First Match)`
+    t =    12.72s Checking existence of `Any (First Match)`
+    t =    12.81s Checking existence of `Any (First Match)`
+    t =    13.51s Checking existence of `Any (First Match)`
+    t =    13.61s Checking existence of `Any (First Match)`
+    t =    14.19s Checking existence of `Any (First Match)`
+    t =    14.33s Checking existence of `Any (First Match)`
+    t =    14.98s Checking existence of `Any (First Match)`
+    t =    15.10s Checking existence of `Any (First Match)`
+    t =    15.76s Checking existence of `Any (First Match)`
+    t =    15.88s Checking existence of `Any (First Match)`
+    t =    16.50s Checking existence of `Any (First Match)`
+    t =    16.89s Checking existence of `Any (First Match)`
+    t =    17.19s Waiting 20.0s for Any (First Match) to exist
+    t =    18.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.28s         Checking existence of `Any (First Match)`
+    t =    18.38s Find the Any (First Match)
+    t =    18.55s Tap "Show the steps again" Button
+    t =    18.56s     Wait for com.apple.mobilesafari to idle
+    t =    18.57s     Find the "Show the steps again" Button
+    t =    18.63s     Check for interrupting elements affecting "Show the steps again" Button
+    t =    18.83s     Synthesize event
+    t =    19.15s     Wait for com.apple.mobilesafari to idle
+    t =    19.15s Waiting 20.0s for Any (First Match) to exist
+    t =    20.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.23s         Checking existence of `Any (First Match)`
+    t =    23.84s Checking existence of `Alert (First Match)`
+    t =    24.65s Checking existence of `Alert (First Match)`
+    t =    24.79s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    25.80s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    25.80s         Checking existence of `"xmark.circle.fill" Button`
+    t =    26.13s         Capturing element debug description
+    t =    26.88s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    26.88s         Checking existence of `"xmark.circle.fill" Button`
+    t =    27.01s         Capturing element debug description
+    t =    27.89s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    27.89s         Checking existence of `"xmark.circle.fill" Button`
+    t =    28.00s         Capturing element debug description
+    t =    28.79s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    28.79s         Checking existence of `"xmark.circle.fill" Button`
+    t =    28.87s         Capturing element debug description
+    t =    28.87s     Checking existence of `"xmark.circle.fill" Button`
+    t =    28.95s Collecting debug information to assist test failure triage
+    t =    28.95s     Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =    30.39s Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =    31.37s Requesting snapshot of accessibility hierarchy for app with pid 29175
+NOTE no answer from https://deus-school.com:8444/look?dark: 500 
+NOTE no answer from https://deus-school.com:8444/look?dark: 500 
+    t =    60.73s Find the Button (First Match)
+    t =    60.95s Tap "My buttons look different" Button
+    t =    60.95s     Wait for com.apple.mobilesafari to idle
+    t =    60.98s     Find the "My buttons look different" Button
+    t =    61.06s     Check for interrupting elements affecting "My buttons look different" Button
+    t =    62.74s     Synthesize event
+    t =    63.11s     Wait for com.apple.mobilesafari to idle
+    t =    63.11s Waiting 20.0s for Any (First Match) to exist
+    t =    64.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.17s         Checking existence of `Any (First Match)`
+    t =    65.40s Find the Button (First Match)
+    t =    65.49s Tap "None of these" Button
+    t =    65.49s     Wait for com.apple.mobilesafari to idle
+    t =    65.50s     Find the "None of these" Button
+    t =    65.55s     Check for interrupting elements affecting "None of these" Button
+    t =    65.62s     Synthesize event
+    t =    65.95s     Wait for com.apple.mobilesafari to idle
+    t =    65.96s Waiting 20.0s for Any (First Match) to exist
+    t =    67.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.05s         Checking existence of `Any (First Match)`
+    t =    68.85s Tear Down
+Test Case '-[Shots.Guide test1_ThreeStepsAndWhatIsBehindThem]' passed (69.335 seconds).
+Test Case '-[Shots.Guide test2_BackAgain]' started.
+    t =     0.00s Start Test at 2026-12-24 05:42:32.535
+    t =     0.09s Set Up
+    t =     0.24s Opening default application for URL https://deus-school.com/app/get/
+    t =     1.06s     Wait for com.apple.mobilesafari to idle
+    t =     1.82s Waiting 40.0s for Any (First Match) to exist
+    t =     2.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.93s         Checking existence of `Any (First Match)`
+    t =     3.09s         Capturing element debug description
+    t =     3.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.93s         Checking existence of `Any (First Match)`
+    t =     4.07s Pressing Home button
+NOTE on the Home Screen, Safari is 3 (2, 3 = behind)
+    t =     8.82s Open com.apple.mobilesafari
+    t =     8.82s     Activate com.apple.mobilesafari
+    t =     9.03s         Wait for com.apple.mobilesafari to idle
+    t =     9.75s Waiting 20.0s for Any (First Match) to exist
+    t =    10.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.87s         Checking existence of `Any (First Match)`
+    t =    12.66s Find the Button (First Match)
+    t =    12.92s Tap "Show the steps again" Button
+    t =    12.92s     Wait for com.apple.mobilesafari to idle
+    t =    12.92s     Find the "Show the steps again" Button
+    t =    12.96s     Check for interrupting elements affecting "Show the steps again" Button
+    t =    13.01s     Synthesize event
+    t =    13.31s     Wait for com.apple.mobilesafari to idle
+    t =    13.32s Waiting 20.0s for Any (First Match) to exist
+    t =    14.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.37s         Checking existence of `Any (First Match)`
+    t =    14.45s Tear Down
+Test Case '-[Shots.Guide test2_BackAgain]' passed (14.513 seconds).
+Test Case '-[Shots.Guide test3_StayInTheBrowser]' started.
+    t =     0.00s Start Test at 2026-12-24 05:42:47.051
+    t =     0.04s Set Up
+    t =     0.16s Opening default application for URL https://deus-school.com/app/get/
+    t =     0.22s     Wait for com.apple.mobilesafari to idle
+    t =     1.17s Waiting 40.0s for Any (First Match) to exist
+    t =     2.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.21s         Checking existence of `Any (First Match)`
+    t =     2.27s         Capturing element debug description
+    t =     3.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.26s         Checking existence of `Any (First Match)`
+    t =     3.35s Find the Button (First Match)
+    t =     3.50s Tap "Stay in the browser" Button
+    t =     3.50s     Wait for com.apple.mobilesafari to idle
+    t =     3.81s     Find the "Stay in the browser" Button
+    t =     3.93s     Check for interrupting elements affecting "Stay in the browser" Button
+    t =     4.02s     Synthesize event
+    t =     4.36s     Wait for com.apple.mobilesafari to idle
+    t =     4.37s Waiting 20.0s for Any (First Match) to exist
+    t =     5.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.45s         Checking existence of `Any (First Match)`
+    t =     7.21s Find the Button (First Match)
+    t =     7.27s Tap "Log in with Telegram" Button
+    t =     7.27s     Wait for com.apple.mobilesafari to idle
+    t =     7.27s     Find the "Log in with Telegram" Button
+    t =     7.31s     Check for interrupting elements affecting "Log in with Telegram" Button
+    t =     7.36s     Synthesize event
+    t =     7.65s     Wait for com.apple.mobilesafari to idle
+    t =    14.13s Opening default application for URL https://deus-school.com/app/
+    t =    14.40s     Wait for com.apple.mobilesafari to idle
+    t =    14.97s Waiting 30.0s for Any (First Match) to exist
+    t =    15.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.99s         Checking existence of `Any (First Match)`
+    t =    20.97s Find the Button (First Match)
+    t =    21.12s Tap "Paste the code" Button
+    t =    21.12s     Wait for com.apple.mobilesafari to idle
+    t =    21.13s     Find the "Paste the code" Button
+    t =    21.18s     Check for interrupting elements affecting "Paste the code" Button
+    t =    21.25s     Synthesize event
+    t =    21.56s     Wait for com.apple.mobilesafari to idle
+    t =    23.74s Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =    29.12s Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =    34.22s Waiting 2.0s for Any (First Match) to exist
+    t =    35.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.27s         Checking existence of `Any (First Match)`
+    t =    35.31s Find the Any (First Match)
+NOTE Safari asks before pasting: «Paste»
+    t =    35.36s Find the "Paste" MenuItem
+    t =    35.49s Tap "Paste" MenuItem
+    t =    35.49s     Wait for com.apple.mobilesafari to idle
+    t =    35.50s     Find the "Paste" MenuItem
+    t =    35.57s     Check for interrupting elements affecting "Paste" MenuItem
+    t =    95.73s     Synthesize event
+    t =    96.20s     Wait for com.apple.mobilesafari to idle
+    t =    96.98s Checking existence of `Any (First Match)`
+NOTE after «Paste the code»: ip_paste_none
+    t =    98.21s Find the TextField (First Match)
+    t =    98.32s Tap "Enter the code from Telegram" TextField
+    t =    98.32s     Wait for com.apple.mobilesafari to idle
+    t =    98.33s     Find the "Enter the code from Telegram" TextField
+    t =    98.41s     Check for interrupting elements affecting "Enter the code from Telegram" TextField
+    t =    98.47s     Synthesize event
+    t =    98.78s     Wait for com.apple.mobilesafari to idle
+    t =   101.85s Find the Button (First Match)
+    t =   101.97s Tap "Back" Button
+    t =   101.97s     Wait for com.apple.mobilesafari to idle
+    t =   101.97s     Find the "Back" Button
+    t =   102.06s     Check for interrupting elements affecting "Back" Button
+    t =   102.13s     Synthesize event
+    t =   102.47s     Wait for com.apple.mobilesafari to idle
+    t =   102.57s Waiting 2.0s for Button (First Match) to exist
+    t =   103.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   103.60s         Checking existence of `Button (First Match)`
+    t =   103.68s         Capturing element debug description
+    t =   104.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   104.58s         Checking existence of `Button (First Match)`
+    t =   104.65s         Capturing element debug description
+    t =   104.66s     Checking existence of `Button (First Match)`
+    t =   104.72s Collecting debug information to assist test failure triage
+    t =   104.73s     Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =   104.82s Find the Button (First Match)
+    t =   104.92s Tap "Back" Button
+    t =   104.92s     Wait for com.apple.mobilesafari to idle
+    t =   104.92s     Find the "Back" Button
+    t =   104.99s     Check for interrupting elements affecting "Back" Button
+    t =   105.04s     Synthesize event
+    t =   105.36s     Wait for com.apple.mobilesafari to idle
+    t =   105.37s Waiting 20.0s for Any (First Match) to exist
+    t =   106.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.45s         Checking existence of `Any (First Match)`
+    t =   106.59s Tear Down
+Test Case '-[Shots.Guide test3_StayInTheBrowser]' passed (106.868 seconds).
+Test Suite 'Guide' passed at 2026-12-24 05:44:33.921.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 190.716 (190.733) seconds
+Test Suite 'Paste' started at 2026-12-24 05:44:33.934.
+Test Case '-[Shots.Paste test1_CodeIsThere]' started.
+    t =     0.02s Start Test at 2026-12-24 05:44:33.951
+    t =     0.13s Set Up
+    t =     0.21s Opening default application for URL https://deus-school.com/app/
+    t =     1.03s     Wait for com.apple.mobilesafari to idle
+    t =     1.08s Checking existence of `Any (First Match)`
+    t =     1.24s Checking existence of `Any (First Match)`
+    t =     1.33s Waiting 20.0s for Any (First Match) to exist
+    t =     2.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.35s         Checking existence of `Any (First Match)`
+    t =     2.51s Find the Any (First Match)
+    t =     2.66s Tap "Stay in the browser" Button
+    t =     2.66s     Wait for com.apple.mobilesafari to idle
+    t =     2.67s     Find the "Stay in the browser" Button
+    t =     2.79s     Check for interrupting elements affecting "Stay in the browser" Button
+    t =     2.96s     Synthesize event
+    t =     3.28s     Wait for com.apple.mobilesafari to idle
+    t =     4.79s Checking existence of `Any (First Match)`
+    t =     4.87s Checking existence of `Any (First Match)`
+    t =     4.91s Checking existence of `Any (First Match)`
+    t =     4.95s Waiting 20.0s for Any (First Match) to exist
+    t =     6.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.02s         Checking existence of `Any (First Match)`
+    t =     6.09s Find the Any (First Match)
+    t =     6.17s Tap "Log in with Telegram" Button
+    t =     6.17s     Wait for com.apple.mobilesafari to idle
+    t =     6.17s     Find the "Log in with Telegram" Button
+    t =     6.24s     Check for interrupting elements affecting "Log in with Telegram" Button
+    t =     6.33s     Synthesize event
+    t =     6.65s     Wait for com.apple.mobilesafari to idle
+    t =    12.50s Checking existence of `"SFDialogView" Other`
+    t =    12.72s Checking existence of `Alert (First Match)`
+    t =    12.83s Checking existence of `Alert (First Match)`
+    t =    13.71s Checking existence of `"SFDialogView" Other`
+    t =    13.91s Checking existence of `Alert (First Match)`
+    t =    14.03s Checking existence of `Alert (First Match)`
+    t =    14.71s Opening default application for URL https://deus-school.com/app/
+    t =    14.85s     Wait for com.apple.mobilesafari to idle
+    t =    15.65s Waiting 30.0s for Any (First Match) to exist
+    t =    16.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.69s         Checking existence of `Any (First Match)`
+    t =    22.31s Find the Button (First Match)
+    t =    22.42s Tap "Paste the code" Button[0.50, 0.50]
+    t =    22.42s     Wait for com.apple.mobilesafari to idle
+    t =    22.43s     Find the "Paste the code" Button
+    t =    22.49s     Check for interrupting elements affecting "Paste the code" Button
+    t =    22.55s     Synthesize event
+    t =    22.55s         Find the "Paste the code" Button
+    t =    22.61s         Find the "Paste the code" Button
+    t =    22.68s         Find the "Paste the code" Button
+    t =    23.05s     Wait for com.apple.mobilesafari to idle
+    t =    24.88s Checking existence of `Any (First Match)`
+    t =    24.93s Find the Any (First Match)
+    t =    24.98s Find the "Paste" MenuItem
+    t =    25.06s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (235.0, 289.0)
+    t =    25.06s     Wait for com.apple.mobilesafari to idle
+    t =    25.06s     Find the Application 'com.apple.mobilesafari'
+    t =    86.18s         Find the Application 'com.apple.mobilesafari' (retry 1)
+    t =   147.45s         Find the Application 'com.apple.mobilesafari' (retry 2)
+    t =   207.57s         Collecting debug information to assist test failure triage
+    t =   207.58s             Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =   212.80s         Requesting snapshot of accessibility hierarchy for app with pid 29175
+    t =   218.25s         Requesting snapshot of accessibility hierarchy for app with pid 29175
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Paste.swift:53: error: -[Shots.Paste test1_CodeIsThere] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 29206, elementOrHash.elementID: 15957429608886616745.9999. (Underlying Error: XCTPerformOnMainRunLoop work timed out after 60.0s)
+    t =   224.48s Tear Down
+Test Case '-[Shots.Paste test1_CodeIsThere]' failed (224.878 seconds).
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' started.
+    t =     0.00s Start Test at 2026-12-24 05:48:18.815
+    t =     0.10s Set Up
+    t =     1.14s         Opening default application for URL https://deus-school.com/app/
+    t =     1.65s             Wait for com.apple.mobilesafari to idle
+    t =     1.79s         Checking existence of `Any (First Match)`
+    t =    63.13s         Checking existence of `Any (First Match)` (retry 1)
+    t =   123.33s Ignoring failure to get hierarchy for remote element in process 29206 (Error getting main window kAXErrorIPCTimeout)
+    t =   183.36s         Checking existence of `Any (First Match)`
+    t =   244.61s         Checking existence of `Any (First Match)` (retry 1)
+    t =   305.80s         Checking existence of `Any (First Match)` (retry 2)
+    t =   366.04s         Checking existence of `Any (First Match)`
+    t =   427.32s         Checking existence of `Any (First Match)` (retry 1)
+    t =   487.55s Ignoring failure to get hierarchy for remote element in process 29206 (Error getting main window kAXErrorIPCTimeout)
+    t =   547.59s         Checking existence of `Any (First Match)`
+Test Case '-[Shots.Paste test2_CodeIsNotThereYet]' exceeded execution time allowance of 10 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+    t =   608.81s         Checking existence of `Any (First Match)` (retry 1)
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.qJzkgRaxm9/runs/Logs/Test/Test-Shots-2026.12.24_05-41-07-+0000.xcresult
+
+2026-12-24 05:59:06.730693+0000 Shots-Runner[78689:202335] [Default] Running tests...
+objc[78689]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1096b8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10961c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-24 05:59:28.878.
+Test Suite 'Shots.xctest' started at 2026-12-24 05:59:28.879.
+Test Suite 'Paste' started at 2026-12-24 05:59:28.879.
+Test Case '-[Shots.Paste test3_AfterAnotherTap]' started.
+    t =     0.00s Start Test at 2026-12-24 05:59:28.882
+    t =     0.08s Set Up
+    t =     0.31s Opening default application for URL https://deus-school.com/app/
+    t =     0.70s     Wait for com.apple.mobilesafari to idle
+    t =     0.72s Checking existence of `Any (First Match)`
+    t =     0.86s Ignoring failure to get hierarchy for remote element in process 29206 (Error getting main window kAXErrorCannotComplete)
+    t =     0.91s Checking existence of `Any (First Match)`
+    t =     1.59s Ignoring failure to get hierarchy for remote element in process 31026 ((null))
+    t =     1.62s Checking existence of `Any (First Match)`
+    t =     1.77s Checking existence of `Any (First Match)`
+    t =     1.87s Checking existence of `Any (First Match)`
+    t =     2.46s Checking existence of `Any (First Match)`
+    t =     2.87s Checking existence of `Any (First Match)`
+    t =     2.92s Checking existence of `Any (First Match)`
+    t =     2.95s Checking existence of `Any (First Match)`
+    t =     2.98s Checking existence of `Any (First Match)`
+    t =     3.53s Checking existence of `Any (First Match)`
+    t =     3.78s Checking existence of `Any (First Match)`
+    t =     4.37s Checking existence of `Any (First Match)`
+    t =     4.72s Checking existence of `Any (First Match)`
+    t =     4.99s Waiting 30.0s for Any (First Match) to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.07s         Checking existence of `Any (First Match)`
+    t =    11.03s Find the Any (First Match)
+    t =    11.14s Tap "Enter the code from Telegram" Other
+    t =    11.14s     Wait for com.apple.mobilesafari to idle
+    t =    11.14s     Find the "Enter the code from Telegram" Other
+    t =    11.21s     Check for interrupting elements affecting "Enter the code from Telegram" Other
+    t =    11.28s     Synthesize event
+    t =    11.66s     Wait for com.apple.mobilesafari to idle
+    t =    14.14s Find the Button (First Match)
+    t =    14.19s Tap "Paste the code" Button
+    t =    14.19s     Wait for com.apple.mobilesafari to idle
+    t =    14.19s     Find the "Paste the code" Button
+    t =    14.22s     Check for interrupting elements affecting "Paste the code" Button
+    t =    14.26s     Synthesize event
+    t =    14.55s     Wait for com.apple.mobilesafari to idle
+    t =    16.19s Checking existence of `Any (First Match)`
+    t =    16.21s Find the Any (First Match)
+    t =    16.24s Find the "Paste" MenuItem
+    t =    16.27s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (235.0, 505.0)
+    t =    16.27s     Wait for com.apple.mobilesafari to idle
+    t =    16.28s     Find the Application 'com.apple.mobilesafari'
+    t =    77.73s         Find the Application 'com.apple.mobilesafari' (retry 1)
+    t =   137.92s Ignoring failure to get hierarchy for remote element in process 31026 (Error getting main window kAXErrorIPCTimeout)
+    t =   137.93s     Check for interrupting elements affecting "Safari" Application
+    t =   197.99s Ignoring failure to get hierarchy for remote element in process 31026 (Error getting main window kAXErrorIPCTimeout)
+    t =   258.01s     Synthesize event
+    t =   258.01s         Find the Application 'com.apple.mobilesafari'
+    t =   318.07s             Ignoring failure to get hierarchy for remote element in process 31026 (Error getting main window kAXErrorIPCTimeout)
+    t =   318.07s         Find the Application 'com.apple.mobilesafari'

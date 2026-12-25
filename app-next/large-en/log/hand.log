@@ -1,0 +1,15 @@
+11:01:10 /look?dark simctl took too long 14111 ms
+11:01:18 /look?dark simctl took too long 12428 ms
+11:03:33 /paste?123456 done 3692 ms
+11:04:45 /look?dark done 2117 ms
+11:05:03 /look?light done 1653 ms
+11:05:05 /text?extra-extra-extra-large done 1459 ms
+11:05:18 /text?large done 1301 ms
+11:08:03 /look?dark simctl took too long 13096 ms
+11:08:07 /look?dark done 3917 ms
+11:08:12 /look?light done 2622 ms
+11:08:52 /paste?hallo done 3463 ms
+11:09:49 /look?dark done 1790 ms
+11:09:51 /look?light done 452 ms
+11:10:23 /look?dark done 4925 ms
+11:10:25 /look?light done 475 ms

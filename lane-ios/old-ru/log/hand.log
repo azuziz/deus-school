@@ -1,0 +1,36 @@
+23:59:51 /look?dark done 8290 ms
+23:59:58 /look?light done 5038 ms
+00:01:49 /paste?123456 done 4256 ms
+00:03:03 /look?dark done 4023 ms
+00:03:20 /look?light done 2271 ms
+00:03:22 /text?extra-extra-extra-large done 1167 ms
+00:03:37 /text?large done 2276 ms
+start-1-day-01 taken between 0 and 6741 ms
+start-1-day-02 taken between 6779 and 12077 ms
+00:05:02 /look?dark done 4419 ms
+start-2-night-01 taken between 0 and 2761 ms
+start-2-night-02 taken between 2765 and 7146 ms
+start-2-night-03 taken between 7148 and 8279 ms
+start-2-night-04 taken between 8279 and 9265 ms
+start-2-night-05 taken between 9265 and 10541 ms
+start-2-night-06 taken between 10543 and 12057 ms
+start-3-night-again-01 taken between 0 and 2183 ms
+start-3-night-again-02 taken between 2184 and 3303 ms
+start-3-night-again-03 taken between 3304 and 4798 ms
+start-3-night-again-04 taken between 4798 and 6487 ms
+start-3-night-again-05 taken between 6492 and 7941 ms
+start-3-night-again-06 taken between 7942 and 8689 ms
+start-3-night-again-07 taken between 8690 and 9319 ms
+start-3-night-again-08 taken between 9319 and 10070 ms
+start-3-night-again-09 taken between 10070 and 12958 ms
+00:05:55 /look?light done 737 ms
+start-4-day-again-01 taken between 0 and 1136 ms
+start-4-day-again-02 taken between 1137 and 1861 ms
+start-4-day-again-03 taken between 1861 and 2503 ms
+start-4-day-again-04 taken between 2504 and 3348 ms
+start-4-day-again-05 taken between 3349 and 8157 ms
+start-4-day-again-06 taken between 8158 and 9139 ms
+start-4-day-again-07 taken between 9139 and 9835 ms
+start-4-day-again-08 taken between 9835 and 10824 ms
+start-4-day-again-09 taken between 10824 and 13641 ms
+00:07:34 /paste?hallo done 4188 ms

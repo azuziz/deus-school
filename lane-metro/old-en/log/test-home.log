@@ -1,0 +1,433 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=20C2D01B-C1D2-407D-9158-949D2110B033 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ORQIvl3EeB/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/HomeScreen/test1_FromSafariToTheIconAndBackAgain"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:20C2D01B-C1D2-407D-9158-949D2110B033, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:20C2D01B-C1D2-407D-9158-949D2110B033, OS:18.5, name:DEUS old }
+2026-12-25 19:50:21.522797+0000 Shots-Runner[9749:32230] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 19:50:26.813.
+Test Suite 'Shots.xctest' started at 2026-12-25 19:50:26.813.
+Test Suite 'HomeScreen' started at 2026-12-25 19:50:26.814.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-25 19:50:26.814
+    t =     0.58s Set Up
+    t =     0.87s Open com.apple.mobilesafari
+    t =     0.87s     Launch com.apple.mobilesafari
+    t =     6.03s         Setting up automation session
+    t =     6.11s         Wait for com.apple.mobilesafari to idle
+2026-12-25 19:50:33.725277+0000 Shots-Runner[9749:32462] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:50:33.725468+0000 Shots-Runner[9749:32462] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:50:33.727345+0000 Shots-Runner[9749:32462] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:50:33.727412+0000 Shots-Runner[9749:32462] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =     7.13s Opening default application for URL https://deus-school.com/app/
+    t =     7.23s     Wait for com.apple.mobilesafari to idle
+    t =     7.30s Checking existence of `Any (First Match)`
+    t =     8.24s Checking existence of `Any (First Match)`
+    t =     8.32s Checking existence of `Any (First Match)`
+    t =     8.44s Checking existence of `Any (First Match)`
+    t =     8.52s Checking existence of `Any (First Match)`
+    t =     9.13s Checking existence of `Any (First Match)`
+    t =     9.23s Checking existence of `Any (First Match)`
+    t =     9.30s Checking existence of `Any (First Match)`
+    t =     9.38s Checking existence of `Any (First Match)`
+    t =     9.49s Checking existence of `Any (First Match)`
+    t =    10.07s Checking existence of `Any (First Match)`
+    t =    10.22s Checking existence of `Any (First Match)`
+    t =    10.33s Checking existence of `Any (First Match)`
+    t =    10.44s Checking existence of `Any (First Match)`
+    t =    10.57s Checking existence of `Any (First Match)`
+    t =    11.17s Checking existence of `Any (First Match)`
+    t =    11.30s Checking existence of `Any (First Match)`
+    t =    11.41s Checking existence of `Any (First Match)`
+    t =    11.53s Checking existence of `Any (First Match)`
+    t =    11.64s Checking existence of `Any (First Match)`
+    t =    12.27s Checking existence of `Any (First Match)`
+    t =    12.42s Checking existence of `Any (First Match)`
+    t =    12.61s Checking existence of `Any (First Match)`
+    t =    13.75s Checking existence of `Any (First Match)`
+    t =    14.01s Checking existence of `Any (First Match)`
+    t =    14.67s Checking existence of `Any (First Match)`
+    t =    14.76s Checking existence of `Any (First Match)`
+    t =    14.82s Checking existence of `Any (First Match)`
+    t =    14.96s Checking existence of `Any (First Match)`
+    t =    15.09s Checking existence of `Any (First Match)`
+    t =    15.71s Checking existence of `Any (First Match)`
+    t =    15.81s Checking existence of `Any (First Match)`
+    t =    15.88s Checking existence of `Any (First Match)`
+    t =    15.92s Checking existence of `Any (First Match)`
+    t =    15.97s Checking existence of `Any (First Match)`
+    t =    16.55s Checking existence of `Any (First Match)`
+    t =    16.59s Checking existence of `Any (First Match)`
+    t =    16.65s Checking existence of `Any (First Match)`
+    t =    16.72s Checking existence of `Any (First Match)`
+    t =    16.76s Checking existence of `Any (First Match)`
+    t =    17.32s Checking existence of `Any (First Match)`
+    t =    21.45s Checking existence of `Alert (First Match)`
+    t =    21.65s Checking existence of `Alert (First Match)`
+    t =    21.70s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    22.78s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    22.78s         Checking existence of `"xmark.circle.fill" Button`
+    t =    22.89s         Capturing element debug description
+    t =    23.76s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    23.76s         Checking existence of `"xmark.circle.fill" Button`
+    t =    23.83s         Capturing element debug description
+    t =    24.79s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    24.79s         Checking existence of `"xmark.circle.fill" Button`
+    t =    24.89s         Capturing element debug description
+    t =    25.71s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    25.71s         Checking existence of `"xmark.circle.fill" Button`
+    t =    25.83s         Capturing element debug description
+    t =    25.83s     Checking existence of `"xmark.circle.fill" Button`
+    t =    25.89s Collecting debug information to assist test failure triage
+    t =    25.89s     Requesting snapshot of accessibility hierarchy for app with pid 10145
+NOTE first screen in Safari: ip_h
+    t =    27.08s Requesting snapshot of accessibility hierarchy for app with pid 10145
+    t =    27.59s Requesting snapshot of accessibility hierarchy for app with pid 10145
+    t =    42.35s Checking existence of `Button (First Match)`
+    t =    42.40s Find the Button (First Match)
+    t =    42.48s Waiting 6.0s for "ShareButton" Button to exist
+    t =    43.52s     Checking `Expect predicate `existsNoRetry == 1` for object "ShareButton" Button`
+    t =    43.52s         Checking existence of `"ShareButton" Button`
+    t =    43.58s Find the "ShareButton" Button
+NOTE Safari's own name for it: «Share»
+    t =    43.65s Find the "ShareButton" Button
+    t =    43.71s Tap "ShareButton" Button
+    t =    43.71s     Wait for com.apple.mobilesafari to idle
+    t =    43.71s     Find the "ShareButton" Button
+    t =    43.76s     Check for interrupting elements affecting "ShareButton" Button
+    t =    43.81s     Synthesize event
+    t =    44.23s     Wait for com.apple.mobilesafari to idle
+    t =    44.57s Waiting 90.0s for "actionGroupCell" Cell to exist
+    t =    45.58s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    45.58s         Checking existence of `"actionGroupCell" Cell`
+    t =    47.84s Requesting snapshot of accessibility hierarchy for app with pid 10145
+2026-12-25 19:51:15.074043+0000 Shots-Runner[9749:36025] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:51:15.076701+0000 Shots-Runner[9749:36025] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:51:15.090508+0000 Shots-Runner[9749:36025] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:51:15.092285+0000 Shots-Runner[9749:36025] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    50.27s Requesting snapshot of accessibility hierarchy for app with pid 10145
+    t =    50.71s Checking existence of `Cell (First Match)`
+    t =    50.86s Find the Cell (First Match)
+    t =    51.10s Checking existence of `StaticText (First Match)`
+    t =    51.25s Find the StaticText (First Match)
+    t =    51.47s Checking existence of `Button (First Match)`
+    t =    51.69s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    52.86s Checking existence of `Cell (First Match)`
+    t =    53.02s Find the Cell (First Match)
+    t =    53.20s Checking existence of `StaticText (First Match)`
+    t =    53.40s Find the StaticText (First Match)
+    t =    53.62s Checking existence of `Button (First Match)`
+    t =    53.87s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    53.99s Checking existence of `"activityCollectionView" CollectionView`
+    t =    54.20s Swipe up "activityCollectionView" CollectionView
+    t =    54.20s     Wait for com.apple.mobilesafari to idle
+    t =    54.21s     Find the "activityCollectionView" CollectionView
+    t =    54.37s     Check for interrupting elements affecting "activityCollectionView" CollectionView
+    t =    54.49s     Synthesize event
+    t =    55.04s     Wait for com.apple.mobilesafari to idle
+    t =    57.59s Checking existence of `Cell (First Match)`
+    t =    57.82s Find the Cell (First Match)
+    t =    58.05s Find the "actionGroupCell" Cell
+NOTE Safari's own name for it: «Add to Home Screen»
+    t =    58.66s Find the "actionGroupCell" Cell
+    t =    58.94s Tap "actionGroupCell" Cell
+    t =    58.94s     Wait for com.apple.mobilesafari to idle
+    t =    58.95s     Find the "actionGroupCell" Cell
+    t =    59.21s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    59.34s     Synthesize event
+    t =    59.79s     Wait for com.apple.mobilesafari to idle
+    t =    61.61s Waiting 60.0s for TextField (First Match) to exist
+    t =    62.75s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    62.75s         Checking existence of `TextField (First Match)`
+    t =    65.22s Find the TextField (First Match)
+NOTE the dialog is filled in after 4 s, name: «DEUS Lernen»
+    t =    66.97s Checking existence of `Cell (Element at index 1)`
+    t =    67.55s Find the Cell (Element at index 0)
+    t =    68.40s Find the Cell (Element at index 1)
+    t =    69.27s Find the Application 'com.apple.springboard'
+NOTE our icon is in the dialog after 9 s
+    t =    71.16s Requesting snapshot of accessibility hierarchy for app with pid 10145
+    t =    77.33s Requesting snapshot of accessibility hierarchy for app with pid 10145
+    t =    77.90s Waiting 6.0s for Button (First Match) to exist
+    t =    78.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    78.97s         Checking existence of `Button (First Match)`
+    t =    79.38s Find the Button (First Match)
+    t =    79.79s Tap "Add" Button
+    t =    79.79s     Wait for com.apple.mobilesafari to idle
+    t =    79.80s     Find the "Add" Button
+    t =    80.24s     Check for interrupting elements affecting "Add" Button
+    t =    80.57s     Synthesize event
+    t =    81.37s     Wait for com.apple.mobilesafari to idle
+    t =    84.84s Open com.apple.mobilesafari
+    t =    84.84s     Activate com.apple.mobilesafari
+    t =    86.02s         Wait for com.apple.mobilesafari to idle
+    t =    88.12s Pressing Home button
+    t =    90.09s Waiting 10.0s for Icon (First Match) to exist
+    t =    91.14s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =    91.14s         Checking existence of `Icon (First Match)`
+    t =    91.21s Find the Icon (First Match)
+NOTE icon on the Home Screen: «DEUS Lernen»
+    t =    91.28s Find the Icon (First Match)
+    t =    91.37s Find the Icon (First Match)
+    t =    91.44s Find the Icon (First Match)
+    t =    92.58s Checking existence of `Icon (First Match)`
+    t =    92.66s Find the Icon (First Match)
+    t =    92.93s Find the Application 'com.apple.springboard'
+NOTE the icon on the Home Screen is our own: true
+    t =    93.44s Pressing Home button
+    t =    95.48s Checking existence of `Icon (First Match)`
+    t =    95.56s Find the Icon (First Match)
+    t =    95.64s Swipe left Application 'com.apple.springboard'
+    t =    95.64s     Wait for com.apple.springboard to idle
+    t =    95.65s     Find the Application 'com.apple.springboard'
+    t =    95.83s     Check for interrupting elements affecting " " Application
+    t =    95.92s     Synthesize event
+    t =    96.38s     Wait for com.apple.springboard to idle
+    t =    97.35s Checking existence of `Icon (First Match)`
+    t =    97.45s Find the Icon (First Match)
+    t =    97.57s Checking existence of `Icon (First Match)`
+    t =    97.64s Find the Icon (First Match)
+    t =    97.77s Checking existence of `Icon (First Match)`
+    t =    97.82s Find the Icon (First Match)
+    t =    97.89s Tap "DEUS Lernen" Icon
+    t =    97.89s     Wait for com.apple.springboard to idle
+    t =    97.89s     Find the "DEUS Lernen" Icon
+    t =    97.96s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    98.00s     Synthesize event
+    t =    98.47s     Wait for com.apple.springboard to idle
+2026-12-25 19:52:06.418218+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:06.419029+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:06.431041+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:06.432193+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    99.65s Waiting 40.0s for Any (First Match) to exist
+    t =   100.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.67s         Checking existence of `Any (First Match)`
+    t =   101.23s         Capturing element debug description
+    t =   101.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   101.69s         Checking existence of `Any (First Match)`
+    t =   101.75s         Capturing element debug description
+    t =   102.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   102.71s         Checking existence of `Any (First Match)`
+    t =   102.89s         Capturing element debug description
+    t =   103.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.71s         Checking existence of `Any (First Match)`
+    t =   103.82s         Capturing element debug description
+    t =   104.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   104.69s         Checking existence of `Any (First Match)`
+    t =   106.34s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   106.52s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   106.56s Waiting 20.0s for Any (First Match) to exist
+    t =   107.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.57s         Checking existence of `Any (First Match)`
+    t =   107.61s Find the Any (First Match)
+    t =   107.66s Tap "Log in with Telegram" Button
+    t =   107.66s     Wait for com.apple.webapp to idle
+    t =   107.66s     Find the "Log in with Telegram" Button
+    t =   107.71s     Check for interrupting elements affecting "Log in with Telegram" Button
+    t =   107.79s     Synthesize event
+    t =   108.12s     Wait for com.apple.webapp to idle
+NOTE after «log in with Telegram»: icon app 4, Safari 3 (4 = in front)
+    t =   112.24s Checking existence of `"SFDialogView" Other`
+    t =   112.76s Get all elements bound by index for: Descendants matching type Button
+    t =   112.83s Get all elements bound by index for: Descendants matching type StaticText
+    t =   112.90s Get all elements bound by index for: Descendants matching type TextView
+    t =   112.96s Find the StaticText (Element at index 0)
+    t =   113.04s Find the StaticText (Element at index 1)
+    t =   113.09s Find the TextView (Element at index 0)
+    t =   113.14s Find the TextView (Element at index 1)
+    t =   113.20s Find the Button (Element at index 0)
+NOTE home-12-no-telegram: OK | Safari cannot open the page because the address is invalid. [OK]
+    t =   113.27s Find the "OK" Button
+    t =   113.36s Tap "OK" Button
+    t =   113.36s     Wait for com.apple.webapp to idle
+    t =   113.37s     Find the "OK" Button
+    t =   113.42s     Check for interrupting elements affecting "OK" Button
+    t =   113.46s     Synthesize event
+    t =   113.75s     Wait for com.apple.webapp to idle
+    t =   114.77s Checking existence of `Button (First Match)`
+    t =   114.88s Find the Button (First Match)
+    t =   114.98s Tap "Done" Button
+    t =   114.98s     Wait for com.apple.webapp to idle
+    t =   114.98s     Find the "Done" Button
+    t =   115.04s     Check for interrupting elements affecting "Done" Button
+    t =   115.10s     Synthesize event
+    t =   115.44s     Wait for com.apple.webapp to idle
+    t =   116.45s Waiting 30.0s for Any (First Match) to exist
+    t =   117.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   117.50s         Checking existence of `Any (First Match)`
+    t =   119.62s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   119.85s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   119.90s Checking existence of `"SFDialogView" Other`
+    t =   119.97s Checking existence of `Alert (First Match)`
+    t =   120.00s Checking existence of `Alert (First Match)`
+    t =   120.56s Checking existence of `"SFDialogView" Other`
+    t =   120.64s Checking existence of `Alert (First Match)`
+    t =   120.68s Checking existence of `Alert (First Match)`
+    t =   124.71s Waiting 3.0s for Button (First Match) to exist
+    t =   125.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   125.77s         Checking existence of `Button (First Match)`
+    t =   125.83s Find the Button (First Match)
+    t =   125.94s Find the Application 'com.apple.springboard'
+    t =   125.97s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (207.0, 534.0)
+    t =   125.97s     Wait for com.apple.springboard to idle
+    t =   125.98s     Find the Application 'com.apple.springboard'
+    t =   126.00s     Check for interrupting elements affecting " " Application
+    t =   126.01s         Wait for com.apple.webapp to idle
+    t =   126.04s     Synthesize event
+    t =   126.05s         Find the Application 'com.apple.springboard'
+    t =   126.07s         Find the Application 'com.apple.springboard'
+    t =   126.09s         Find the Application 'com.apple.springboard'
+    t =   126.40s     Wait for com.apple.springboard to idle
+    t =   126.68s Find the Application 'com.apple.springboard'
+    t =   128.22s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (221.0, 489.0)
+    t =   128.22s     Wait for com.apple.springboard to idle
+    t =   128.22s     Find the Application 'com.apple.springboard'
+    t =   128.25s     Check for interrupting elements affecting " " Application
+    t =   128.26s         Wait for com.apple.webapp to idle
+2026-12-25 19:52:37.528208+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:37.528327+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:37.529046+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C4.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:37.529199+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =   133.32s     Synthesize event
+    t =   133.33s         Find the Application 'com.apple.springboard'
+    t =   133.36s         Find the Application 'com.apple.springboard'
+    t =   133.39s         Find the Application 'com.apple.springboard'
+    t =   133.73s     Wait for com.apple.springboard to idle
+    t =   134.47s Find the Application 'com.apple.springboard'
+NOTE home-15-paste: iOS asked after 0.7 s, the finger on «Paste» came 1.5 s later
+    t =   136.08s Checking existence of `Any (First Match)`
+NOTE the code was pasted
+NOTE home-15-paste, the page: 24.61 clipboard asked, a tap: true
+NOTE home-15-paste, the page: 32.05 clipboard: 6 characters
+NOTE home-15-paste, the page: 32.07 stood still for 7.5 s
+NOTE home-15-paste, the page: 32.07 log-in says: Checking…
+NOTE home-15-paste, the page: 32.43 log-in says: You're in!
+NOTE home-15-paste, the page: 33.11 log-in says: none
+    t =   136.20s Checking existence of `Any (First Match)`
+    t =   136.27s Waiting 30.0s for Any (First Match) to exist
+    t =   137.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   137.31s         Checking existence of `Any (First Match)`
+    t =   139.46s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   139.98s Requesting snapshot of accessibility hierarchy for app with pid 11564
+    t =   140.07s Pressing Home button
+    t =   142.03s Terminate com.apple.webapp:11564
+2026-12-25 19:52:49.007391+0000 Shots-Runner[9749:42065] [connection] nw_protocol_socket_set_no_wake_from_sleep [C5.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:49.007657+0000 Shots-Runner[9749:42065] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:49.007903+0000 Shots-Runner[9749:42065] [connection] nw_protocol_socket_set_no_wake_from_sleep [C5.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:52:49.008585+0000 Shots-Runner[9749:42065] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =   144.11s Pressing Home button
+    t =   146.16s Checking existence of `Icon (First Match)`
+    t =   146.22s Find the Icon (First Match)
+    t =   146.30s Swipe left Application 'com.apple.springboard'
+    t =   146.30s     Wait for com.apple.springboard to idle
+    t =   146.31s     Find the Application 'com.apple.springboard'
+    t =   146.38s     Check for interrupting elements affecting " " Application
+    t =   146.45s     Synthesize event
+    t =   146.88s     Wait for com.apple.springboard to idle
+    t =   147.82s Checking existence of `Icon (First Match)`
+    t =   147.87s Find the Icon (First Match)
+    t =   147.94s Checking existence of `Icon (First Match)`
+    t =   148.00s Find the Icon (First Match)
+    t =   148.07s Checking existence of `Icon (First Match)`
+    t =   148.14s Find the Icon (First Match)
+    t =   148.21s Tap "DEUS Lernen" Icon
+    t =   148.21s     Wait for com.apple.springboard to idle
+    t =   148.22s     Find the "DEUS Lernen" Icon
+    t =   148.28s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   148.32s     Synthesize event
+    t =   148.75s     Wait for com.apple.springboard to idle
+    t =   149.39s Waiting 40.0s for Any (First Match) to exist
+    t =   150.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.46s         Checking existence of `Any (First Match)`
+    t =   150.69s         Capturing element debug description
+    t =   151.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   151.42s         Checking existence of `Any (First Match)`
+    t =   151.50s         Capturing element debug description
+    t =   152.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   152.47s         Checking existence of `Any (First Match)`
+    t =   152.73s Checking existence of `Any (First Match)`
+NOTE Home Screen app closed and opened again: still logged in
+    t =   161.68s Pressing Home button
+    t =   163.67s Terminate com.apple.webapp:13939
+2026-12-25 19:53:12.405127+0000 Shots-Runner[9749:32466] [connection] nw_protocol_socket_set_no_wake_from_sleep [C6.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:12.405284+0000 Shots-Runner[9749:32466] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:12.405430+0000 Shots-Runner[9749:32466] [connection] nw_protocol_socket_set_no_wake_from_sleep [C6.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:12.405537+0000 Shots-Runner[9749:32466] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =   165.77s Pressing Home button
+    t =   167.74s Checking existence of `Icon (First Match)`
+    t =   167.81s Find the Icon (First Match)
+    t =   167.86s Swipe left Application 'com.apple.springboard'
+    t =   167.86s     Wait for com.apple.springboard to idle
+    t =   167.87s     Find the Application 'com.apple.springboard'
+    t =   167.93s     Check for interrupting elements affecting " " Application
+    t =   168.00s     Synthesize event
+    t =   168.44s     Wait for com.apple.springboard to idle
+    t =   169.40s Checking existence of `Icon (First Match)`
+    t =   169.47s Find the Icon (First Match)
+    t =   169.53s Checking existence of `Icon (First Match)`
+    t =   169.59s Find the Icon (First Match)
+    t =   169.69s Checking existence of `Icon (First Match)`
+    t =   169.74s Find the Icon (First Match)
+    t =   169.81s Tap "DEUS Lernen" Icon
+    t =   169.82s     Wait for com.apple.springboard to idle
+    t =   169.82s     Find the "DEUS Lernen" Icon
+    t =   169.88s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   169.92s     Synthesize event
+    t =   170.31s     Wait for com.apple.springboard to idle
+    t =   178.13s Pressing Home button
+    t =   180.12s Pressing Home button
+    t =   182.10s Checking existence of `Icon (First Match)`
+    t =   182.20s Find the Icon (First Match)
+    t =   182.27s Swipe left Application 'com.apple.springboard'
+    t =   182.27s     Wait for com.apple.springboard to idle
+    t =   182.28s     Find the Application 'com.apple.springboard'
+    t =   182.41s     Check for interrupting elements affecting " " Application
+    t =   182.49s     Synthesize event
+    t =   182.93s     Wait for com.apple.springboard to idle
+    t =   183.91s Checking existence of `Icon (First Match)`
+    t =   183.96s Find the Icon (First Match)
+    t =   184.07s Checking existence of `Icon (First Match)`
+    t =   184.14s Find the Icon (First Match)
+    t =   184.23s Checking existence of `Icon (First Match)`
+2026-12-25 19:53:31.060626+0000 Shots-Runner[9749:42614] [connection] nw_protocol_socket_set_no_wake_from_sleep [C7.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:31.061240+0000 Shots-Runner[9749:42614] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:31.062646+0000 Shots-Runner[9749:42614] [connection] nw_protocol_socket_set_no_wake_from_sleep [C7.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:31.063286+0000 Shots-Runner[9749:42614] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =   184.28s Find the Icon (First Match)
+    t =   184.38s Tap "DEUS Lernen" Icon
+    t =   184.38s     Wait for com.apple.springboard to idle
+    t =   184.39s     Find the "DEUS Lernen" Icon
+    t =   184.43s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   184.48s     Synthesize event
+    t =   185.10s     Wait for com.apple.springboard to idle
+    t =   191.62s Pressing Home button
+    t =   193.67s Terminate com.apple.webapp:14298
+    t =   195.69s Find the Icon (First Match)
+    t =   195.76s Find the Icon (First Match)
+    t =   195.94s Find the Icon (First Match)
+    t =   196.95s Checking existence of `Icon (First Match)`
+    t =   197.00s Find the Icon (First Match)
+    t =   197.16s Find the Application 'com.apple.springboard'
+    t =   197.24s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' passed (197.615 seconds).
+Test Suite 'HomeScreen' passed at 2026-12-25 19:53:44.429.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.615 (197.615) seconds
+Test Suite 'Shots.xctest' passed at 2026-12-25 19:53:44.430.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.615 (197.616) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 19:53:44.431.
+	 Executed 1 test, with 0 failures (0 unexpected) in 197.615 (197.618) seconds
+2026-12-25 19:53:44.436148+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C8.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:44.436410+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:44.436677+0000 Shots-Runner[9749:32463] [connection] nw_protocol_socket_set_no_wake_from_sleep [C8.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:44.436755+0000 Shots-Runner[9749:32463] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 19:53:45.431 xcodebuild[7785:26965] [MT] IDETestOperationsObserverDebug: 255.879 elapsed -- Testing started completed.
+2026-12-25 19:53:45.431 xcodebuild[7785:26965] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 19:53:45.431 xcodebuild[7785:26965] [MT] IDETestOperationsObserverDebug: 255.879 sec, +255.879 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ORQIvl3EeB/runs/Logs/Test/Test-Shots-2026.12.25_19-49-27-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

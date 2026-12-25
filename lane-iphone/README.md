@@ -1,0 +1,101 @@
+# DEUS Lernen on iPhones: lane/iphone
+
+Simulators with Apple's own Safari and Home Screen, made-up data. Not real iPhones: no Telegram app, no real network, no real speed.
+
+## large-en: iPhone 17 Pro Max, iOS 26.5 (23F77), en
+
+2026-12-23 18:45 UTC, [run](https://github.com/azuziz/deus-school/actions/runs/51406057679) of lane/iphone d969eb7, the app of lane/iphone d969eb7, Merge remote-tracking branch 'origin/lane/android' into lane/iphone
+
+| Walk | Result | Seconds |
+|---|---|---|
+| HomeScreen test1_FromSafariToTheIconAndBackAgain | ❌ failed | 126 |
+| HomeScreen test2_WhatTheIconAppCanDo | ❌ failed | 23 |
+| Guide test1_ThreeStepsAndWhatIsBehindThem | ❌ failed | 72 |
+| Guide test2_BackAgain | ✅ passed | 19 |
+| Guide test3_StayInTheBrowser | ❌ failed | 38 |
+| SafariWalk test1_LoginToHome | ❌ failed | 75 |
+| SafariWalk test2_TheLinkForEverybody | ✅ passed | 14 |
+| SafariWalk test3_OpenInSafariFromAnotherApp | ✅ passed | 12 |
+| Shell test1_OfflineLoginHome | ❌ failed | 109 |
+| Shell test2_WhatThePhoneCanDo | ❌ failed | 58 |
+| Shell test3_CoverWhileRecorded | ❌ failed | 58 |
+
+- ❌ Look.swift:150 failed - the page did not open
+- ❌ HomeScreen.swift:27 failed - no DEUS icon on the Home Screen
+- ❌ Look.swift:92 failed - «Three steps, and the app is yours» (ip_h) did not appear
+- ❌ Look.swift:92 failed - «No code copied yet. Copy it in Telegram, or type it here.» (ip_paste_none) did not appear
+- ❌ Look.swift:92 failed - «Log in with Telegram» (login_btn) did not appear
+- ❌ Look.swift:92 failed - «Log in with Telegram» (login_btn) did not appear
+- ❌ Shell.swift:82 failed - the page for the phone's functions did not open
+- ❌ Shell.swift:142 failed - the page for the phone's functions did not open
+- on the Home Screen, Safari is 3 (2, 3 = behind)
+- no answer from https://deus-school.com:8444/paste?hallo: 500 
+- app/get/ on an iPhone shows: ip_h
+- x-safari-https opens Safari with: ip_h
+- the offline page did not come
+
+![large-en](large-en/overview.jpg)
+
+[guide-06-back-again](large-en/guide-06-back-again.jpg) · [guide-07-stay](large-en/guide-07-stay.jpg) · [guide-08-telegram-page](large-en/guide-08-telegram-page.jpg) · [guide-09-paste](large-en/guide-09-paste.jpg) · [lost-icon](large-en/lost-icon.jpg) · [lost-ip_h](large-en/lost-ip_h.jpg) · [lost-ip_paste_none](large-en/lost-ip_paste_none.jpg) · [lost-login_btn](large-en/lost-login_btn.jpg) · [lost-page](large-en/lost-page.jpg) · [lost-shell-cover](large-en/lost-shell-cover.jpg) · [lost-shell-offline](large-en/lost-shell-offline.jpg) · [lost-shell-phone-page](large-en/lost-shell-phone-page.jpg) · [safari-10-get](large-en/safari-10-get.jpg) · [safari-11-get-later](large-en/safari-11-get-later.jpg) · [safari-20-from-another-app](large-en/safari-20-from-another-app.jpg) · [shell-01-launch](large-en/shell-01-launch.jpg)
+## old-ru: iPhone 11, iOS 18.5 (22F77), ru
+
+2026-12-23 19:09 UTC, [run](https://github.com/azuziz/deus-school/actions/runs/51412598613) of lane/iphone 4ecef84, the app of lane/iphone 4ecef84, The guide says the round button in Apple's sheet as a step and where it is: the last one
+
+| Walk | Result | Seconds |
+|---|---|---|
+| HomeScreen test1_FromSafariToTheIconAndBackAgain | ✅ passed | 255 |
+| HomeScreen test2_WhatTheIconAppCanDo | ✅ passed | 36 |
+| Guide test1_ThreeStepsAndWhatIsBehindThem | ✅ passed | 46 |
+| Guide test2_BackAgain | ✅ passed | 14 |
+| Guide test3_StayInTheBrowser | ❌ failed | 42 |
+| SafariWalk test1_LoginToHome | ✅ passed | 63 |
+| SafariWalk test2_TheLinkForEverybody | ✅ passed | 14 |
+| SafariWalk test3_OpenInSafariFromAnotherApp | ✅ passed | 10 |
+
+- ❌ Guide.swift:64 failed - «Paste the code» says nothing
+- asked at Safari's first start: Выбор поисковой системы
+- first screen in Safari: ip_h
+- no answer from https://deus-school.com:8444/look?dark: 500 
+- Safari's own name for it: «Поделиться»
+- Safari's own name for it: «На экран «Домой»»
+- icon on the Home Screen: «DEUS Lernen»
+- after «log in with Telegram»: icon app 4, Safari 3 (4 = in front)
+- home-12-no-telegram: ОК | Safari не удается открыть страницу, так как адрес недействителен. [ОК]
+- iOS asks before pasting: «Вставить»
+- the code was pasted
+- Home Screen app closed and opened again: still logged in
+- Home Screen app: inTelegram = false
+- Home Screen app: nativeApp = false
+- Home Screen app: iphone = true
+- Home Screen app: ipad = false
+- Home Screen app: standalone = true
+- Home Screen app: inApp = true
+- Home Screen app: browser = Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1
+- Home Screen app: safariVersion = 18
+- Home Screen app: covered = false
+- Home Screen app: cloud = null
+- Home Screen app: language = ru
+- Home Screen app: languages = ru
+- Home Screen app: display-mode standalone = true
+- Home Screen app: screen = 414 x 896, window 414 x 848
+- Home Screen app: insets = top 0, bottom 0
+- Home Screen app: text size = auto
+- Home Screen app: service worker = true
+- Home Screen app: microphone = true
+- Home Screen app: capacitor = no
+- Home Screen app: address = https://deus-school.com/app/
+- home-32-question: Отменить | ОК | Finish the test now? [Отменить, ОК]
+- home-33-microphone: Приложение «‎deus-school.com» запрашивает доступ к микрофону. [Отменить, Разрешить]
+- Home Screen app answers: worker: a service worker answered
+- Home Screen app answers: ask: yes
+- Home Screen app answers: mic: 1 track, Mock audio device 1
+- on the Home Screen, Safari is 3 (2, 3 = behind)
+- safari-03-no-telegram: ОК | Safari не удается открыть страницу, так как адрес недействителен. [ОК]
+- app/get/ on an iPhone shows: ip_h
+- x-safari-https opens Safari with: ip_h
+- ❌ called dark, but light (brightness of 255): home-22-dark-again (240)
+- really dark (brightness of 255): guide-03-steps-dark (31), home-01-safari-dark (31), home-20-dark (37), safari-02-login-dark (41), safari-07-home-dark (40)
+
+![old-ru](old-ru/overview.jpg)
+
+[guide-01-first-visit](old-ru/guide-01-first-visit.jpg) · [guide-02-steps](old-ru/guide-02-steps.jpg) · [guide-03-steps-dark](old-ru/guide-03-steps-dark.jpg) · [guide-04-which](old-ru/guide-04-which.jpg) · [guide-05-over-to-safari](old-ru/guide-05-over-to-safari.jpg) · [guide-06-back-again](old-ru/guide-06-back-again.jpg) · [guide-07-stay](old-ru/guide-07-stay.jpg) · [guide-08-telegram-page](old-ru/guide-08-telegram-page.jpg) · [guide-09-paste](old-ru/guide-09-paste.jpg) · [home-01-safari-dark](old-ru/home-01-safari-dark.jpg) · [home-01-safari](old-ru/home-01-safari.jpg) · [home-03-share](old-ru/home-03-share.jpg) · [home-04-share-down](old-ru/home-04-share-down.jpg) · [home-05-entry](old-ru/home-05-entry.jpg) · [home-06-dialog](old-ru/home-06-dialog.jpg) · [home-07-added](old-ru/home-07-added.jpg) · [home-08-back-in-safari](old-ru/home-08-back-in-safari.jpg) · [home-09-icon](old-ru/home-09-icon.jpg) · [home-10-opening](old-ru/home-10-opening.jpg) · [home-11-login](old-ru/home-11-login.jpg) · [home-12-no-telegram](old-ru/home-12-no-telegram.jpg) · [home-12-to-telegram](old-ru/home-12-to-telegram.jpg) · [home-14-code](old-ru/home-14-code.jpg) · [home-15-paste](old-ru/home-15-paste.jpg) · [home-17-home](old-ru/home-17-home.jpg) · [home-18-opening](old-ru/home-18-opening.jpg) · [home-19-again](old-ru/home-19-again.jpg) · [home-20-dark](old-ru/home-20-dark.jpg) · [home-21-opening](old-ru/home-21-opening.jpg) · [home-22-dark-again](old-ru/home-22-dark-again.jpg) · [home-23-opening](old-ru/home-23-opening.jpg) · [home-24-large-text](old-ru/home-24-large-text.jpg) · [home-30-opening](old-ru/home-30-opening.jpg) · [home-31-functions](old-ru/home-31-functions.jpg) · [home-32-question](old-ru/home-32-question.jpg) · [home-33-microphone](old-ru/home-33-microphone.jpg) · [home-34-save-picture](old-ru/home-34-save-picture.jpg) · [home-35-answers](old-ru/home-35-answers.jpg) · [lost-ip_paste_none](old-ru/lost-ip_paste_none.jpg) · [safari-00-first-screen](old-ru/safari-00-first-screen.jpg) · [safari-01-login](old-ru/safari-01-login.jpg) · [safari-02-login-dark](old-ru/safari-02-login-dark.jpg) · [safari-03-no-telegram](old-ru/safari-03-no-telegram.jpg) · [safari-03-to-telegram](old-ru/safari-03-to-telegram.jpg) · [safari-04-code](old-ru/safari-04-code.jpg) · [safari-05-wrong-code](old-ru/safari-05-wrong-code.jpg) · [safari-06-home](old-ru/safari-06-home.jpg) · [safari-07-home-dark](old-ru/safari-07-home-dark.jpg) · [safari-10-get](old-ru/safari-10-get.jpg) · [safari-11-get-later](old-ru/safari-11-get-later.jpg) · [safari-20-from-another-app](old-ru/safari-20-from-another-app.jpg) · [safaris-question](old-ru/safaris-question.jpg)

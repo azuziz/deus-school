@@ -1,0 +1,68 @@
+05:32:19 /look?dark simctl took too long 17068 ms
+05:32:36 /look?dark simctl took too long 12791 ms
+05:36:33 /paste?123456 done 3662 ms
+start-1-day-01 taken between 0 and 2074 ms
+start-1-day-02 taken between 2075 and 2378 ms
+start-1-day-03 taken between 2378 and 2704 ms
+start-1-day-04 taken between 2704 and 3008 ms
+start-1-day-05 taken between 3008 and 4069 ms
+start-1-day-06 taken between 4069 and 4561 ms
+start-1-day-07 taken between 4561 and 5016 ms
+start-1-day-08 taken between 5016 and 6793 ms
+start-1-day-09 taken between 6802 and 7141 ms
+start-1-day-10 taken between 7142 and 7422 ms
+start-1-day-11 taken between 7422 and 7761 ms
+start-1-day-12 taken between 7761 and 8049 ms
+start-1-day-13 taken between 8049 and 8345 ms
+start-1-day-14 taken between 8345 and 8657 ms
+start-1-day-15 taken between 8657 and 8987 ms
+start-1-day-16 taken between 8987 and 9340 ms
+start-1-day-17 taken between 9341 and 9623 ms
+start-1-day-18 taken between 9624 and 10458 ms
+start-1-day-19 taken between 10458 and 11085 ms
+start-1-day-20 taken between 11085 and 11488 ms
+start-1-day-21 taken between 11488 and 11930 ms
+start-1-day-22 taken between 11930 and 12342 ms
+05:39:15 /look?dark done 664 ms
+start-2-night-01 taken between 0 and 1024 ms
+start-2-night-02 taken between 1026 and 1721 ms
+start-2-night-03 taken between 1721 and 2629 ms
+start-2-night-04 taken between 2629 and 4668 ms
+start-2-night-05 taken between 4669 and 5957 ms
+start-2-night-06 taken between 5957 and 11035 ms
+start-2-night-07 taken between 11079 and 13445 ms
+start-3-night-again-01 taken between 0 and 1043 ms
+start-3-night-again-02 taken between 1045 and 1737 ms
+start-3-night-again-03 taken between 1737 and 2369 ms
+start-3-night-again-04 taken between 2369 and 2964 ms
+start-3-night-again-05 taken between 2964 and 4278 ms
+start-3-night-again-06 taken between 4279 and 4873 ms
+start-3-night-again-07 taken between 4873 and 5488 ms
+start-3-night-again-08 taken between 5488 and 6082 ms
+start-3-night-again-09 taken between 6082 and 7614 ms
+start-3-night-again-10 taken between 7620 and 10374 ms
+start-3-night-again-11 taken between 10374 and 10904 ms
+start-3-night-again-12 taken between 10904 and 11511 ms
+start-3-night-again-13 taken between 11511 and 12130 ms
+05:40:00 /look?light done 342 ms
+start-4-day-again-01 taken between 0 and 649 ms
+start-4-day-again-02 taken between 649 and 1065 ms
+start-4-day-again-03 taken between 1065 and 1596 ms
+start-4-day-again-04 taken between 1596 and 2160 ms
+start-4-day-again-05 taken between 2160 and 2934 ms
+start-4-day-again-06 taken between 2934 and 4421 ms
+start-4-day-again-07 taken between 4422 and 4981 ms
+start-4-day-again-08 taken between 4981 and 7709 ms
+start-4-day-again-09 taken between 8211 and 9280 ms
+start-4-day-again-10 taken between 9281 and 9772 ms
+start-4-day-again-11 taken between 9772 and 10165 ms
+start-4-day-again-12 taken between 10165 and 10501 ms
+start-4-day-again-13 taken between 10502 and 10835 ms
+start-4-day-again-14 taken between 10836 and 11132 ms
+start-4-day-again-15 taken between 11132 and 11639 ms
+start-4-day-again-16 taken between 11639 and 12104 ms
+05:42:08 /look?dark simctl took too long 13249 ms
+05:42:21 /look?dark simctl took too long 12169 ms
+05:43:07 /paste?hallo done 3591 ms
+05:44:56 /paste?hallo done 1958 ms
+05:59:39 /paste?hallo done 1870 ms

@@ -1,0 +1,71 @@
+Attributes: Application, 0x119aa4140, pid: 13982, label: 'Web'
+Element subtree:
+ →Application, 0x119aa4140, pid: 13982, label: 'Web'
+    Window (Main), 0x119aa4640, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x119aa4b40, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x119aa4c80, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x119aa4dc0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x119aa4000, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x119aa4780, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x119aa48c0, {{0.0, 0.0}, {880.0, 1912.0}}
+                  Other, 0x119aa4a00, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x119aa43c0, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x119aa4500, {{196.5, 501.0}, {70.3, 44.0}}
+                        Other, 0x119aac000, {{196.5, 501.0}, {78.3, 44.0}}
+                          Other, 0x119aac140, {{196.5, 501.0}, {70.3, 44.0}}
+                            Other, 0x119aac280, {{200.5, 501.0}, {70.3, 44.0}}
+                              CollectionView, 0x119aac3c0, {{196.5, 501.0}, {78.3, 44.0}}
+                                MenuItem, 0x119aac500, {{200.5, 501.0}, {70.3, 44.0}}, label: 'Paste'
+                                  Other, 0x119aac640, {{216.5, 514.0}, {38.3, 18.0}}
+                                    Image, 0x119aac780, {{216.5, 512.7}, {0.0, 20.7}}, identifier: 'doc.on.clipboard', label: 'paste'
+                                    StaticText, 0x119aac8c0, {{216.5, 514.0}, {38.3, 18.0}}, label: 'Paste'
+                            Button, 0x119aaca00, {{165.5, 505.0}, {36.0, 36.0}}, label: 'Back'
+                            Button, 0x119aacb40, {{270.8, 505.0}, {36.0, 36.0}}, label: 'Forward'
+                            Other, 0x119aacc80, {{196.5, 501.0}, {0.0, 0.0}}
+                              Other, 0x119aacdc0, {{196.5, 501.0}, {0.0, 0.0}}
+                          Other, 0x119aacf00, {{196.5, 501.0}, {78.3, 44.0}}
+                            Other, 0x119aad040, {{196.5, 501.0}, {78.3, 44.0}}
+                              Other, 0x119aad180, {{196.5, 501.0}, {78.3, 44.0}}
+                                Other, 0x119aad2c0, {{196.5, 501.0}, {78.3, 44.0}}
+                                  Other, 0x119aad400, {{196.5, 501.0}, {78.3, 44.0}}
+                                    Other, 0x119aad540, {{196.5, 501.0}, {78.3, 44.0}}
+                                Other, 0x119aad680, {{196.5, 501.0}, {78.3, 44.0}}
+                                  Other, 0x119aad7c0, {{196.5, 501.0}, {78.3, 44.0}}
+                    Other, 0x119aad900, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x119aada40, {{0.0, 0.0}, {440.0, 956.0}}
+                        Other, 0x119aadb80, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x119aadcc0, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x119aade00, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x119aadf40, {{0.0, 0.0}, {440.0, 956.0}}
+                                Other, 0x119aae080, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=14272'
+                                  Other, 0x119aae1c0, {{0.0, 0.0}, {440.0, 20.0}}
+                                  Other, 0x119aae300, {{0.0, 0.0}, {440.0, 62.0}}
+                                  Other, 0x119aae440, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x119aae580, {{0.0, 0.0}, {440.0, 956.0}}
+                                      WebView, 0x119aae6c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                        WebView, 0x119aae800, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x119aae940, {{0.0, 0.0}, {440.0, 956.0}}
+                                          WebView, 0x119aaea80, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x119aaebc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x119aaed00, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x119aaee40, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x119aaef80, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x119aaf0c0, {{3.0, 950.0}, {434.0, 3.0}}
+                                          Other, 0x119aaf200, {{407.0, 62.0}, {30.0, 894.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x119aaf340, {{434.0, 65.0}, {3.0, 888.0}}
+                                          Other, 0x119aaf480, {{0.0, 923.0}, {440.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x119aaf5c0, {{3.0, 950.0}, {434.0, 3.0}}
+                    Other, 0x119aaf700, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x119aaf840, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x119aaf980, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x119aafac0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x119aafc00, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x119aafd40, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x119aafe80, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x119aa4140, pid: 13982, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x119aa5a40, pid: 13982, label: 'Web'
+  }

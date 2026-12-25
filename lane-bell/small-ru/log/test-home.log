@@ -1,0 +1,392 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.5-arm64.xctestrun -destination id=2E95315B-2FE0-4BFC-AB83-56F1A0D0FD5F -derivedDataPath /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.9Jmi3szZ75/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/HomeScreen/test1_FromSafariToTheIconAndBackAgain"
+
+2026-12-25 06:03:16.423 xcodebuild[4939:19898] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 06:03:16.668 xcodebuild[4939:19898] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2E95315B-2FE0-4BFC-AB83-56F1A0D0FD5F, OS:26.5, name:DEUS small }
+{ platform:iOS Simulator, arch:x86_64, id:2E95315B-2FE0-4BFC-AB83-56F1A0D0FD5F, OS:26.5, name:DEUS small }
+2026-12-25 06:03:20.648 xcodebuild[4939:19898] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 06:03:21.434 xcodebuild[4939:19898] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-25 06:03:43.151457+0000 Shots-Runner[5903:22685] [Default] Running tests...
+2026-12-25 06:03:43.240437+0000 Shots-Runner[5903:23117] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 06:03:43.284797+0000 Shots-Runner[5903:23117] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[5903]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106e04310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105a6c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 06:03:48.407.
+Test Suite 'Shots.xctest' started at 2026-12-25 06:03:48.408.
+Test Suite 'HomeScreen' started at 2026-12-25 06:03:48.408.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-25 06:03:48.410
+    t =     0.98s Set Up
+    t =     1.59s Open com.apple.mobilesafari
+    t =     1.59s     Launch com.apple.mobilesafari
+    t =     2.27s         Setting up automation session
+    t =     3.40s         Wait for com.apple.mobilesafari to idle
+    t =     8.07s Opening default application for URL https://deus-school.com/app/
+    t =     8.53s     Wait for com.apple.springboard to idle
+    t =     9.12s Checking existence of `Any (First Match)`
+    t =     9.24s Checking existence of `Any (First Match)`
+    t =     9.28s Checking existence of `Any (First Match)`
+    t =     9.32s Checking existence of `Any (First Match)`
+    t =     9.39s Checking existence of `Any (First Match)`
+    t =     9.99s Checking existence of `Any (First Match)`
+    t =    10.10s Checking existence of `Any (First Match)`
+    t =    10.17s Checking existence of `Any (First Match)`
+    t =    10.26s Checking existence of `Any (First Match)`
+    t =    10.31s Checking existence of `Any (First Match)`
+    t =    10.88s Checking existence of `Any (First Match)`
+    t =    10.98s Checking existence of `Any (First Match)`
+    t =    11.06s Checking existence of `Any (First Match)`
+    t =    11.18s Checking existence of `Any (First Match)`
+    t =    11.25s Checking existence of `Any (First Match)`
+    t =    11.83s Checking existence of `Any (First Match)`
+    t =    11.92s Checking existence of `Any (First Match)`
+    t =    11.97s Checking existence of `Any (First Match)`
+    t =    12.02s Checking existence of `Any (First Match)`
+    t =    12.06s Checking existence of `Any (First Match)`
+    t =    12.61s Checking existence of `Any (First Match)`
+    t =    12.66s Checking existence of `Any (First Match)`
+    t =    12.70s Checking existence of `Any (First Match)`
+    t =    12.77s Checking existence of `Any (First Match)`
+    t =    12.82s Checking existence of `Any (First Match)`
+    t =    13.38s Checking existence of `Any (First Match)`
+    t =    13.44s Checking existence of `Any (First Match)`
+    t =    13.50s Checking existence of `Any (First Match)`
+    t =    13.55s Checking existence of `Any (First Match)`
+    t =    13.63s Checking existence of `Any (First Match)`
+    t =    14.21s Checking existence of `Any (First Match)`
+    t =    14.30s Checking existence of `Any (First Match)`
+    t =    14.37s Checking existence of `Any (First Match)`
+    t =    14.43s Checking existence of `Any (First Match)`
+    t =    14.49s Checking existence of `Any (First Match)`
+    t =    15.04s Checking existence of `Any (First Match)`
+    t =    15.10s Checking existence of `Any (First Match)`
+    t =    15.16s Checking existence of `Any (First Match)`
+    t =    15.21s Checking existence of `Any (First Match)`
+    t =    15.28s Checking existence of `Any (First Match)`
+    t =    15.84s Checking existence of `Any (First Match)`
+    t =    15.90s Checking existence of `Any (First Match)`
+    t =    15.94s Checking existence of `Any (First Match)`
+    t =    15.99s Checking existence of `Any (First Match)`
+    t =    16.04s Checking existence of `Any (First Match)`
+    t =    16.59s Checking existence of `Any (First Match)`
+    t =    16.78s Checking existence of `Any (First Match)`
+    t =    16.84s Checking existence of `Any (First Match)`
+    t =    16.91s Checking existence of `Any (First Match)`
+    t =    17.01s Checking existence of `Any (First Match)`
+    t =    17.67s Checking existence of `Any (First Match)`
+    t =    17.71s Checking existence of `Any (First Match)`
+    t =    17.75s Checking existence of `Any (First Match)`
+    t =    17.80s Checking existence of `Any (First Match)`
+    t =    17.86s Checking existence of `Any (First Match)`
+    t =    18.52s Checking existence of `Any (First Match)`
+    t =    18.64s Checking existence of `Any (First Match)`
+    t =    18.68s Checking existence of `Any (First Match)`
+    t =    18.71s Checking existence of `Any (First Match)`
+    t =    18.76s Checking existence of `Any (First Match)`
+    t =    19.35s Checking existence of `Any (First Match)`
+    t =    23.47s Checking existence of `Alert (First Match)`
+    t =    23.58s Find the Alert (First Match)
+NOTE asked at Safari's first start: Выбор поисковой системы
+    t =    23.92s Get number of matches for: Descendants matching type Button
+    t =    24.05s Find the Button (Element at index 1)
+    t =    24.62s Tap "Продолжить" Button
+    t =    24.62s     Wait for com.apple.springboard to idle
+    t =    24.64s     Find the "Продолжить" Button
+    t =    24.72s     Check for interrupting elements affecting "Продолжить" Button
+    t =    25.18s     Synthesize event
+    t =    25.81s     Wait for com.apple.springboard to idle
+    t =    27.13s Checking existence of `Alert (First Match)`
+    t =    27.58s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    28.58s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    28.59s         Checking existence of `"xmark.circle.fill" Button`
+    t =    28.88s Find the "xmark.circle.fill" Button
+    t =    29.30s Tap "xmark.circle.fill" Button
+    t =    29.30s     Wait for com.apple.mobilesafari to idle
+    t =    29.32s     Find the "xmark.circle.fill" Button
+    t =    29.41s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =    29.60s     Synthesize event
+    t =    30.02s     Wait for com.apple.mobilesafari to idle
+NOTE first screen in Safari: ip_h
+    t =    32.33s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    32.87s Requesting snapshot of accessibility hierarchy for app with pid 6432
+NOTE no answer from https://deus-school.com:8444/look?dark: 0 too slow
+    t =    64.62s Checking existence of `Button (First Match)`
+    t =    64.68s Waiting 5.0s for Button (First Match) to exist
+    t =    65.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    65.72s         Checking existence of `Button (First Match)`
+    t =    65.75s Find the Button (First Match)
+    t =    65.81s Tap "MoreMenuButton" Button
+    t =    65.81s     Wait for com.apple.mobilesafari to idle
+    t =    65.82s     Find the "MoreMenuButton" Button
+    t =    65.85s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    65.91s     Synthesize event
+    t =    66.25s     Wait for com.apple.mobilesafari to idle
+    t =    69.13s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    70.39s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    70.50s Waiting 6.0s for Button (First Match) to exist
+    t =    71.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.58s         Checking existence of `Button (First Match)`
+    t =    71.64s Find the Button (First Match)
+NOTE Safari's own name for it: «Поделиться»
+    t =    71.68s Find the "ShareButton" Button
+    t =    71.91s Tap "ShareButton" Button
+    t =    71.91s     Wait for com.apple.mobilesafari to idle
+    t =    71.93s     Find the "ShareButton" Button
+    t =    71.98s     Check for interrupting elements affecting "ShareButton" Button
+    t =    72.06s     Synthesize event
+    t =    72.38s     Wait for com.apple.mobilesafari to idle
+    t =    75.45s Waiting 90.0s for "actionGroupCell" Cell to exist
+    t =    76.49s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    76.49s         Checking existence of `"actionGroupCell" Cell`
+    t =    78.56s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    81.68s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    81.96s Checking existence of `Cell (First Match)`
+    t =    82.21s Checking existence of `StaticText (First Match)`
+    t =    82.44s Checking existence of `Button (First Match)`
+    t =    82.75s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    84.00s Checking existence of `Cell (First Match)`
+    t =    84.22s Checking existence of `StaticText (First Match)`
+    t =    84.45s Checking existence of `Button (First Match)`
+    t =    84.63s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    84.81s Find the StaticText (First Match)
+NOTE «Add to Home Screen» is behind the round button «Показать больше»
+    t =    85.34s Find the "actionGroupCell" Cell
+    t =    85.93s Tap "actionGroupCell" Cell
+    t =    85.94s     Wait for com.apple.mobilesafari to idle
+    t =    85.98s     Find the "actionGroupCell" Cell
+    t =    86.34s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    86.59s     Synthesize event
+    t =    87.27s     Wait for com.apple.mobilesafari to idle
+    t =    89.00s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    92.67s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =    93.97s Checking existence of `Cell (First Match)`
+    t =    94.28s Find the Cell (First Match)
+    t =    94.73s Find the "actionGroupCell" Cell
+NOTE Safari's own name for it: «Добавить на экран «Домой»»
+    t =    95.63s Find the "actionGroupCell" Cell
+    t =    95.83s Tap "actionGroupCell" Cell
+    t =    95.83s     Wait for com.apple.mobilesafari to idle
+    t =    95.84s     Find the "actionGroupCell" Cell
+    t =    96.23s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    96.62s     Synthesize event
+    t =    97.49s     Wait for com.apple.mobilesafari to idle
+    t =    99.34s Waiting 60.0s for TextField (First Match) to exist
+    t =   100.38s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   100.39s         Checking existence of `TextField (First Match)`
+    t =   101.28s         Capturing element debug description
+    t =   101.51s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   101.51s         Checking existence of `TextField (First Match)`
+    t =   102.15s         Capturing element debug description
+    t =   102.36s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   102.36s         Checking existence of `TextField (First Match)`
+    t =   103.60s         Capturing element debug description
+    t =   104.36s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   104.37s         Checking existence of `TextField (First Match)`
+    t =   105.16s Find the TextField (First Match)
+NOTE the dialog is filled in after 7 s, name: «DEUS Lernen»
+    t =   107.02s Checking existence of `Cell (Element at index 1)`
+    t =   107.38s Find the Cell (Element at index 0)
+    t =   107.93s Find the Cell (Element at index 1)
+    t =   109.06s Find the Application 'com.apple.springboard'
+NOTE our icon is in the dialog after 12 s
+    t =   110.82s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =   121.23s Requesting snapshot of accessibility hierarchy for app with pid 6432
+    t =   122.36s Waiting 6.0s for Button (First Match) to exist
+    t =   123.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   123.40s         Checking existence of `Button (First Match)`
+    t =   124.06s Find the Button (First Match)
+    t =   124.91s Tap "Добавить" Button
+    t =   124.91s     Wait for com.apple.mobilesafari to idle
+    t =   124.94s     Find the "Добавить" Button
+    t =   125.69s     Check for interrupting elements affecting "Добавить" Button
+    t =   126.04s     Synthesize event
+    t =   126.69s     Wait for com.apple.mobilesafari to idle
+    t =   129.53s Open com.apple.mobilesafari
+    t =   129.53s     Activate com.apple.mobilesafari
+    t =   131.03s         Wait for com.apple.mobilesafari to idle
+    t =   133.09s Pressing Home button
+    t =   135.06s Waiting 10.0s for Icon (First Match) to exist
+    t =   136.08s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   136.08s         Checking existence of `Icon (First Match)`
+    t =   136.14s Find the Icon (First Match)
+NOTE icon on the Home Screen: «DEUS Lernen»
+    t =   136.16s Find the Icon (First Match)
+    t =   136.23s Find the Icon (First Match)
+    t =   136.27s Find the Icon (First Match)
+    t =   137.20s Checking existence of `Icon (First Match)`
+    t =   137.24s Find the Icon (First Match)
+    t =   137.35s Find the Application 'com.apple.springboard'
+NOTE the icon on the Home Screen is our own: true
+    t =   137.42s Pressing Home button
+    t =   139.48s Checking existence of `Icon (First Match)`
+    t =   139.50s Find the Icon (First Match)
+    t =   139.53s Swipe left Application 'com.apple.springboard'
+    t =   139.53s     Wait for com.apple.springboard to idle
+    t =   139.54s     Find the Application 'com.apple.springboard'
+    t =   139.63s     Check for interrupting elements affecting " " Application
+    t =   139.68s     Synthesize event
+    t =   140.11s     Wait for com.apple.springboard to idle
+    t =   141.14s Checking existence of `Icon (First Match)`
+    t =   141.19s Find the Icon (First Match)
+    t =   141.24s Checking existence of `Icon (First Match)`
+    t =   141.27s Find the Icon (First Match)
+    t =   141.31s Checking existence of `Icon (First Match)`
+    t =   141.34s Find the Icon (First Match)
+    t =   141.40s Tap "DEUS Lernen" Icon
+    t =   141.40s     Wait for com.apple.springboard to idle
+    t =   141.41s     Find the "DEUS Lernen" Icon
+    t =   141.43s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   141.48s     Synthesize event
+    t =   142.14s     Wait for com.apple.springboard to idle
+    t =   143.58s Waiting 40.0s for Any (First Match) to exist
+    t =   144.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   144.59s         Checking existence of `Any (First Match)`
+    t =   144.91s         Capturing element debug description
+    t =   145.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   145.59s         Checking existence of `Any (First Match)`
+    t =   145.77s         Capturing element debug description
+    t =   146.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   146.59s         Checking existence of `Any (First Match)`
+    t =   146.66s         Capturing element debug description
+    t =   147.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   147.67s         Checking existence of `Any (First Match)`
+    t =   147.69s         Capturing element debug description
+    t =   148.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   148.60s         Checking existence of `Any (First Match)`
+    t =   148.63s         Capturing element debug description
+    t =   149.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   149.64s         Checking existence of `Any (First Match)`
+    t =   149.69s         Capturing element debug description
+    t =   150.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.64s         Checking existence of `Any (First Match)`
+    t =   158.65s         Capturing element debug description
+    t =   159.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   159.62s         Checking existence of `Any (First Match)`
+    t =   164.66s         Capturing element debug description
+    t =   165.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   165.62s         Checking existence of `Any (First Match)`
+    t =   170.65s         Capturing element debug description
+    t =   171.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   171.59s         Checking existence of `Any (First Match)`
+    t =   183.79s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   185.15s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   185.19s Waiting 20.0s for Any (First Match) to exist
+    t =   186.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   186.24s         Checking existence of `Any (First Match)`
+    t =   191.30s         Capturing element debug description
+    t =   192.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   192.26s         Checking existence of `Any (First Match)`
+    t =   192.99s Find the Any (First Match)
+    t =   193.13s Tap "Войти через Telegram" Button
+    t =   193.13s     Wait for com.apple.webapp to idle
+    t =   193.13s     Find the "Войти через Telegram" Button
+    t =   193.18s     Check for interrupting elements affecting "Войти через Telegram" Button
+    t =   193.29s     Synthesize event
+    t =   193.67s     Wait for com.apple.webapp to idle
+NOTE after «log in with Telegram»: icon app 4, Safari 2 (4 = in front)
+    t =   197.78s Checking existence of `"SFDialogView" Other`
+    t =   198.35s Get all elements bound by index for: Descendants matching type Button
+    t =   198.43s Get all elements bound by index for: Descendants matching type StaticText
+    t =   198.48s Get all elements bound by index for: Descendants matching type TextView
+    t =   198.52s Find the StaticText (Element at index 0)
+    t =   198.56s Find the StaticText (Element at index 1)
+    t =   198.60s Find the TextView (Element at index 0)
+    t =   198.63s Find the TextView (Element at index 1)
+    t =   198.67s Find the Button (Element at index 0)
+NOTE home-12-no-telegram: ОК | Safari не удается открыть страницу, так как адрес недействителен. [ОК]
+    t =   198.71s Find the "ОК" Button
+    t =   199.11s Tap "ОК" Button
+    t =   199.11s     Wait for com.apple.webapp to idle
+    t =   199.12s     Find the "ОК" Button
+    t =   199.17s     Check for interrupting elements affecting "ОК" Button
+    t =   199.21s     Synthesize event
+    t =   199.51s     Wait for com.apple.webapp to idle
+    t =   200.52s Checking existence of `Button (First Match)`
+    t =   200.59s Find the Button (First Match)
+    t =   200.68s Tap "Готово" Button
+    t =   200.68s     Wait for com.apple.webapp to idle
+    t =   200.69s     Find the "Готово" Button
+    t =   200.74s     Check for interrupting elements affecting "Готово" Button
+    t =   200.79s     Synthesize event
+    t =   201.20s     Wait for com.apple.webapp to idle
+    t =   202.30s Waiting 30.0s for Any (First Match) to exist
+    t =   203.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   203.33s         Checking existence of `Any (First Match)`
+    t =   205.41s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   205.57s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   205.60s Checking existence of `"SFDialogView" Other`
+    t =   205.63s Checking existence of `Alert (First Match)`
+    t =   205.65s Checking existence of `Alert (First Match)`
+    t =   219.47s Waiting 3.0s for Button (First Match) to exist
+    t =   220.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   220.50s         Checking existence of `Button (First Match)`
+    t =   220.57s Find the Button (First Match)
+    t =   220.64s Tap "Вставить код" Button
+    t =   220.64s     Wait for com.apple.webapp to idle
+    t =   220.65s     Find the "Вставить код" Button
+    t =   220.68s     Check for interrupting elements affecting "Вставить код" Button
+    t =   220.78s     Synthesize event
+    t =   221.19s     Wait for com.apple.webapp to idle
+    t =   222.51s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   227.76s Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   232.81s Waiting 2.0s for Any (First Match) to exist
+    t =   233.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   233.86s         Checking existence of `Any (First Match)`
+    t =   235.15s         Capturing element debug description
+    t =   235.15s     Checking existence of `Any (First Match)`
+    t =   243.95s Find the Any (First Match)
+NOTE iOS asks before pasting: «Вставить»
+    t =   248.99s Find the "Вставить" MenuItem
+    t =   254.07s Find the "Вставить" MenuItem
+    t =   259.13s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (202.5, 346.0)
+    t =   259.13s     Wait for com.apple.webapp to idle
+    t =   259.14s     Find the Application 'com.apple.webapp'
+    t =   264.19s     Check for interrupting elements affecting "Web" Application
+    t =   269.28s     Synthesize event
+    t =   269.29s         Find the Application 'com.apple.webapp'
+    t =   274.34s         Find the Application 'com.apple.webapp'
+    t =   279.41s         Find the Application 'com.apple.webapp'
+    t =   284.89s     Wait for com.apple.webapp to idle
+    t =   284.89s Checking existence of `Any (First Match)`
+    t =   289.95s Checking existence of `Any (First Match)`
+    t =   295.52s Checking existence of `Any (First Match)`
+    t =   300.58s Checking existence of `Any (First Match)`
+    t =   306.14s Checking existence of `Any (First Match)`
+    t =   311.18s Checking existence of `Any (First Match)`
+NOTE the code was typed
+    t =   316.23s Find the TextField (First Match)
+    t =   322.28s     Find the TextField (First Match) (retry 1)
+    t =   328.34s     Find the TextField (First Match) (retry 2)
+    t =   333.40s Tap TextField (First Match)[0.50, 0.50]
+    t =   333.40s     Wait for com.apple.webapp to idle
+    t =   333.40s     Find the TextField (First Match)
+    t =   339.46s         Find the TextField (First Match) (retry 1)
+    t =   345.52s         Find the TextField (First Match) (retry 2)
+    t =   350.56s         Collecting debug information to assist test failure triage
+    t =   350.56s             Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   355.65s         Requesting snapshot of accessibility hierarchy for app with pid 8446
+    t =   360.71s         Requesting snapshot of accessibility hierarchy for app with pid 8446
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/Look.swift:101: error: -[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type TextField`, given input App element pid: 8446
+    t =   367.52s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' failed (368.345 seconds).
+Test Suite 'HomeScreen' failed at 2026-12-25 06:09:56.756.
+	 Executed 1 test, with 1 failure (0 unexpected) in 368.345 (368.348) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 06:09:56.758.
+	 Executed 1 test, with 1 failure (0 unexpected) in 368.345 (368.350) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 06:09:56.758.
+	 Executed 1 test, with 1 failure (0 unexpected) in 368.345 (368.351) seconds
+2026-12-25 06:09:58.324 xcodebuild[4939:19898] [MT] IDETestOperationsObserverDebug: 397.659 elapsed -- Testing started completed.
+2026-12-25 06:09:58.325 xcodebuild[4939:19898] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 06:09:58.325 xcodebuild[4939:19898] [MT] IDETestOperationsObserverDebug: 397.659 sec, +397.659 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.9Jmi3szZ75/runs/Logs/Test/Test-Shots-2026.12.25_06-03-16-+0000.xcresult
+
+Failing tests:
+	HomeScreen.test1_FromSafariToTheIconAndBackAgain()
+
+** TEST EXECUTE FAILED **
+
+Testing started

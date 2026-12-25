@@ -1,0 +1,116 @@
+Attributes: Application, 0x103b48a50, pid: 25027, label: 'Safari'
+Element subtree:
+ →Application, 0x103b48a50, pid: 25027, label: 'Safari'
+    Window (Main), 0x103b918c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x103b58090, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x103b4d760, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x103b5a300, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x103b59ee0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x103b90b30, {{0.0, 0.0}, {375.0, 667.0}}
+                Other, 0x103b5ca90, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x103b4f3e0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x103b934d0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x103b51530, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=E738AF7B-B050-48AE-8722-0501185A2AF3&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=false'
+                        Other, 0x103b46ef0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x103b99c10, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x103b99d30, {{0.0, 0.0}, {375.0, 7.0}}
+                              Other, 0x103b99e50, {{0.0, 0.0}, {375.0, 7.0}}
+                              Other, 0x103b99f70, {{0.0, 0.0}, {375.0, 7.0}}
+                            Other, 0x103b9a090, {{0.0, 0.0}, {375.0, 20.0}}
+                            ScrollView, 0x103b9a1b0, {{0.0, 0.0}, {375.0, 667.0}}
+                              Other, 0x103b9a2d0, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=94A91897-D509-4BCB-8C49-1FF16D017D17&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=25031'
+                                WebView, 0x103b9a3f0, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'WebView'
+                                  WebView, 0x103b9a510, {{0.0, 0.0}, {375.0, 667.0}}
+                                    Other, 0x103b9a630, {{0.0, 0.0}, {375.0, 20.0}}
+                                    Other, 0x103b9a750, {{0.0, 0.0}, {375.0, 667.0}}
+                                    WebView, 0x103b9a870, {{0.0, 0.0}, {375.0, 667.0}}
+                                      Other, 0x103b9a990, {{0.0, 0.0}, {375.0, 667.0}}
+                                        Other, 0x103b9aab0, {{0.0, 0.0}, {375.0, 667.0}}
+                                          Other, 0x103b9abd0, {{0.0, 20.0}, {375.0, 667.0}}
+                                            Other, 0x103b9acf0, {{0.0, 20.0}, {375.0, 1417.0}}, label: 'DEUS Lernen', Focused
+                                              Other, 0x103b9ae10, {{0.0, 20.0}, {375.0, 52.0}}, label: 'баннер', Focused
+                                                Other, 0x103b9af30, {{16.0, 37.0}, {282.0, 18.0}}, Focused
+                                                  StaticText, 0x103b9b050, {{16.0, 36.0}, {121.0, 19.0}}, label: 'DEUS Lernen', value: DEUS Lernen, Focused
+                                                Button, 0x103b9b170, {{305.0, 30.0}, {55.0, 32.0}}, label: 'Огоньки и искры', Focused
+                                              Other, 0x103b9b290, {{0.0, 72.0}, {375.0, 1365.0}}, label: 'основная часть', Focused
+                                                Other, 0x103b9b3b0, {{16.0, 81.0}, {343.0, 33.0}}, label: 'Привет, Dilnoza! 🥈', value: 1, Focused
+                                                  StaticText, 0x103c7cd20, {{16.0, 81.0}, {293.0, 33.0}}, label: 'Привет, Dilnoza! 🥈', value: Привет, Dilnoza! 🥈, Focused
+                                                StaticText, 0x103c7c900, {{33.0, 154.0}, {31.0, 37.0}}, label: '🧊', value: 🧊, Focused
+                                                StaticText, 0x103c80c60, {{40.0, 188.0}, {17.0, 24.0}}, label: '9', value: 9, Focused
+                                                StaticText, 0x103c7ef80, {{77.0, 142.0}, {221.0, 44.0}}, label: 'Огоньки: 9. Подкинь дров — сделай одно упражнение!', value: Огоньки: 9. Подкин..., Focused
+                                                StaticText, 0x103c81ce0, {{77.0, 187.0}, {229.0, 38.0}}, label: 'На этой неделе: 60 XP · Впереди 50% учеников DEUS · ✨ 2', value: На этой неделе: 60..., Focused
+                                                Button, 0x103c67d60, {{16.0, 257.0}, {343.0, 45.0}}, label: '✨ Знакомься: всё, что умеет DEUS Lernen', Focused
+                                                Button, 0x103c64b20, {{16.0, 318.0}, {343.0, 134.0}}, label: 'ТВОЙ УРОВЕНЬ В DEUS 3/6A2.1 До A2.2: ≈ 9 дн. в твоём темпе', Focused
+                                                StaticText, 0x103c62f30, {{42.0, 506.0}, {26.0, 32.0}}, label: '📅', value: 📅, Focused
+                                                StaticText, 0x103b9b4d0, {{91.0, 483.0}, {73.0, 16.0}}, label: 'МОИ УРОКИ', value: МОИ УРОКИ, Focused
+                                                StaticText, 0x103b9b5f0, {{91.0, 499.0}, {50.0, 23.0}}, label: 'Скоро', value: Скоро, Focused
+                                                StaticText, 0x103c83970, {{91.0, 523.0}, {212.0, 37.0}}, label: 'Здесь появится расписание твоих уроков', value: Здесь появится рас..., Focused
+                                                Button, 0x103b9b710, {{16.0, 592.0}, {166.0, 161.0}}, label: '📦 Wortkiste Слова курса, урок за уроком 15/30', Focused
+                                                Button, 0x103b9b830, {{193.0, 592.0}, {166.0, 161.0}}, label: '📖 DEUS Wörterbuch Любое слово — с примером и семьёй слов', Focused
+                                                Button, 0x103b9b950, {{16.0, 765.0}, {166.0, 174.0}}, label: '🔤 Глаголы Präteritum и Perfekt 1/3', Focused
+                                                Button, 0x103b9ba70, {{193.0, 765.0}, {166.0, 174.0}}, label: '🧠 Прокачка лексики Слова B2–C1 на любую тему 0/5', Focused
+                                                Button, 0x103b9bb90, {{16.0, 951.0}, {166.0, 148.0}}, label: '📝 PrüfungsPhrasen Sprechen и Schreiben · A1–C2', Focused
+                                                Button, 0x103b9bcb0, {{193.0, 951.0}, {166.0, 148.0}}, label: '🎓 Цифровые курсы Leben in Deutschland · Familie', Focused
+                                                Button, 0x103b9bdd0, {{16.0, 1111.0}, {166.0, 148.0}}, label: '🎙 DEUS Sprechen Speaking Boost: оценка как на экзамене', Focused
+                                                Button, 0x103b9bef0, {{193.0, 1111.0}, {166.0, 148.0}}, label: '🎁 DEUS Bonus Грамматика и игры на свободную минутку', Focused
+                                                Button, 0x103c50d00, {{16.0, 1279.0}, {343.0, 62.0}}, label: '💬 Нашлась ошибка или есть идея? Напиши нам', Focused
+                                              Other, 0x103c7d2a0, {{0.0, 501.0}, {375.0, 68.0}}, label: 'навигация', Focused
+                                                Button, 0x103c82f00, {{10.0, 508.0}, {119.0, 55.0}}, label: 'Учёба', Focused
+                                                Button, 0x103c7df00, {{128.0, 508.0}, {119.0, 55.0}}, label: 'Прогресс', Focused
+                                                Button, 0x103c67720, {{246.0, 508.0}, {120.0, 55.0}}, label: 'Школа', Focused
+                                    Other, 0x103c80000, {{0.0, 0.0}, {375.0, 667.0}}
+                                    Other, 0x103b9c010, {{0.0, 569.0}, {375.0, 98.0}}
+                                    Other, 0x103c6d3e0, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Вертикальная полоса прокрутки, 3 страницы', value: 0 %
+                                      Other, 0x103c7c4e0, {{369.0, 23.0}, {3.0, 278.5}}
+                                    Other, 0x103b9c130, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                      Other, 0x103b9c250, {{3.0, 661.0}, {366.0, 3.0}}
+                                    Other, 0x103b9c370, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Вертикальная полоса прокрутки, 3 страницы', value: 0 %
+                                      Other, 0x103b9c490, {{369.0, 23.0}, {3.0, 278.5}}
+                                    Other, 0x103b9c5b0, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                      Other, 0x103b9c6d0, {{3.0, 661.0}, {366.0, 3.0}}
+                              Other, 0x103b9c7f0, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                Other, 0x103b9c910, {{3.0, 661.0}, {369.0, 3.0}}
+                              Other, 0x103b9ca30, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                Other, 0x103b9cb50, {{3.0, 661.0}, {369.0, 3.0}}
+                        Other, 0x103b9cc70, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x103b9cd90, {{0.0, 0.0}, {375.0, 20.0}}
+                            Other, 0x103b9ceb0, {{0.0, 0.0}, {375.0, 20.0}}
+                          Other, 0x103b9cfd0, {{0.0, 569.0}, {375.0, 98.0}}
+                            Other, 0x103b9d0f0, {{0.0, 569.0}, {375.0, 98.0}}
+                              Other, 0x103b9d210, {{0.0, 569.0}, {375.0, 98.0}}
+                                Other, 0x103b9d330, {{0.0, 569.0}, {375.0, 98.0}}
+                                  Other, 0x103b9d450, {{0.0, 569.0}, {375.0, 98.0}}
+                                    Other, 0x103b9d570, {{0.0, 569.0}, {375.0, 98.0}}
+                                      Other, 0x103b9d690, {{0.0, 569.0}, {375.0, 98.0}}
+                                  Other, 0x103b9d7b0, {{0.0, 569.0}, {375.0, 98.0}}
+                                    Other, 0x103b9d8d0, {{0.0, 569.0}, {375.0, 98.0}}
+                            Other, 0x103b9d9f0, {{34.0, 585.0}, {48.0, 48.0}}
+                              Other, 0x103b9db10, {{34.0, 585.0}, {48.0, 48.0}}
+                                Button, 0x103b9dc30, {{34.0, 585.0}, {48.0, 48.0}}, label: 'Назад'
+                            Other, 0x103b9dd50, {{90.0, 585.0}, {195.0, 48.0}}
+                              Other, 0x103b9de70, {{90.0, 585.0}, {195.0, 48.0}}
+                                Other, 0x103b9df90, {{90.0, 585.0}, {195.0, 48.0}}
+                                  Other, 0x103b9e0b0, {{90.0, 585.0}, {195.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x103b9e1d0, {{94.0, 589.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Меню страницы'
+                                      StaticText, 0x103b9e2f0, {{94.0, 589.0}, {0.0, 0.0}}
+                                    TextField, 0x103b9e410, {{136.0, 599.0}, {105.0, 20.5}}, identifier: 'TabBarItemTitle', label: 'Адрес', value: ‎deus-school.com
+                                    Button, 0x103b9e530, {{254.0, 598.5}, {18.0, 21.5}}, identifier: 'ReloadButton', label: 'обновить'
+                            Other, 0x103b9e650, {{293.0, 585.0}, {48.0, 48.0}}
+                              Other, 0x103b9e770, {{293.0, 585.0}, {48.0, 48.0}}
+                                Button, 0x103b9e890, {{293.0, 585.0}, {48.0, 48.0}}, label: 'Еще'
+                  Other, 0x103b9e9b0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x103b9ead0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x103b9ebf0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x103b9ed10, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x103b9ee30, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x103b9ef50, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x103b9f070, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x103b9f190, {{0.0, 0.0}, {187.5, 333.5}}
+      Other, 0x103b9f2b0, {{0.0, 0.0}, {187.5, 333.5}}
+Path to element:
+ →Application, 0x103b48a50, pid: 25027, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x103b436d0, pid: 25027, label: 'Safari'
+  }

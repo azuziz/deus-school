@@ -1,0 +1,107 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=5E346540-DFD0-405C-9F85-3CBA7D50DEEF -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.i5AIRaxmjE/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/ComeBackPlain"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:5E346540-DFD0-405C-9F85-3CBA7D50DEEF, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:5E346540-DFD0-405C-9F85-3CBA7D50DEEF, OS:18.5, name:DEUS old }
+2026-12-25 04:30:47.214262+0000 Shots-Runner[17082:52774] [Default] Running tests...
+2026-12-25 04:30:47.247086+0000 Shots-Runner[17082:52964] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 04:30:48.016.
+Test Suite 'Shots.xctest' started at 2026-12-25 04:30:48.017.
+Test Suite 'ComeBackPlain' started at 2026-12-25 04:30:48.017.
+Test Case '-[Shots.ComeBackPlain test1_FiveTimesWithoutTheWorker]' started.
+    t =     0.00s Start Test at 2026-12-25 04:30:48.017
+2026-12-25 04:30:48.029678+0000 Shots-Runner[17082:52967] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     0.03s Set Up
+    t =     0.22s Terminate com.apple.webapp:0
+    t =     0.23s Pressing Home button
+    t =     2.22s Checking existence of `Icon (First Match)`
+    t =     2.39s Swipe left Application 'com.apple.springboard'
+    t =     2.39s     Wait for com.apple.springboard to idle
+    t =     2.39s     Find the Application 'com.apple.springboard'
+    t =     2.45s     Check for interrupting elements affecting " " Application
+    t =     2.51s     Synthesize event
+    t =     2.93s     Wait for com.apple.springboard to idle
+    t =     3.87s Checking existence of `Icon (First Match)`
+    t =     3.95s Swipe left Application 'com.apple.springboard'
+    t =     3.95s     Wait for com.apple.springboard to idle
+    t =     3.95s     Find the Application 'com.apple.springboard'
+    t =     3.97s     Check for interrupting elements affecting " " Application
+    t =     4.00s     Synthesize event
+    t =     4.42s     Wait for com.apple.springboard to idle
+    t =     5.39s Checking existence of `Icon (First Match)`
+    t =     5.47s Swipe left Application 'com.apple.springboard'
+    t =     5.47s     Wait for com.apple.springboard to idle
+    t =     5.48s     Find the Application 'com.apple.springboard'
+    t =     5.50s     Check for interrupting elements affecting " " Application
+    t =     5.54s     Synthesize event
+    t =     5.97s     Wait for com.apple.springboard to idle
+    t =     6.96s Checking existence of `Icon (First Match)`
+    t =     7.98s Requesting snapshot of accessibility hierarchy for app with pid 2036
+2026-12-25 04:30:56.242587+0000 Shots-Runner[17082:52971] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:30:56.242688+0000 Shots-Runner[17082:52971] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:30:56.243089+0000 Shots-Runner[17082:52971] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:30:56.243241+0000 Shots-Runner[17082:52971] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =     8.34s Requesting snapshot of accessibility hierarchy for app with pid 2036
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/ComeBack.swift:24: error: -[Shots.ComeBackPlain test1_FiveTimesWithoutTheWorker] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     8.83s Tear Down
+Test Case '-[Shots.ComeBackPlain test1_FiveTimesWithoutTheWorker]' failed (10.370 seconds).
+Test Case '-[Shots.ComeBackPlain test2_FiveTimesMore]' started.
+    t =     0.00s Start Test at 2026-12-25 04:30:58.390
+    t =     0.05s Set Up
+    t =     0.09s Terminate com.apple.webapp:0
+    t =     0.09s Pressing Home button
+    t =     2.08s Checking existence of `Icon (First Match)`
+    t =     2.18s Swipe left Application 'com.apple.springboard'
+    t =     2.18s     Wait for com.apple.springboard to idle
+    t =     2.18s     Find the Application 'com.apple.springboard'
+    t =     2.21s     Check for interrupting elements affecting " " Application
+    t =     2.25s     Synthesize event
+    t =     2.68s     Wait for com.apple.springboard to idle
+    t =     3.61s Checking existence of `Icon (First Match)`
+    t =     3.70s Swipe left Application 'com.apple.springboard'
+    t =     3.70s     Wait for com.apple.springboard to idle
+    t =     3.70s     Find the Application 'com.apple.springboard'
+    t =     3.73s     Check for interrupting elements affecting " " Application
+    t =     3.77s     Synthesize event
+    t =     4.19s     Wait for com.apple.springboard to idle
+    t =     5.17s Checking existence of `Icon (First Match)`
+    t =     5.28s Swipe left Application 'com.apple.springboard'
+    t =     5.28s     Wait for com.apple.springboard to idle
+    t =     5.28s     Find the Application 'com.apple.springboard'
+    t =     5.31s     Check for interrupting elements affecting " " Application
+    t =     5.35s     Synthesize event
+    t =     5.78s     Wait for com.apple.springboard to idle
+    t =     6.77s Checking existence of `Icon (First Match)`
+    t =     7.83s Requesting snapshot of accessibility hierarchy for app with pid 2036
+    t =     8.09s Requesting snapshot of accessibility hierarchy for app with pid 2036
+2026-12-25 04:31:06.486835+0000 Shots-Runner[17082:52965] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:31:06.487293+0000 Shots-Runner[17082:52965] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:31:06.487617+0000 Shots-Runner[17082:52965] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:31:06.487786+0000 Shots-Runner[17082:52965] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/ComeBack.swift:24: error: -[Shots.ComeBackPlain test2_FiveTimesMore] : failed - no DEUS icon on the Home Screen: HomeScreen1 has to run first
+    t =     8.23s Tear Down
+Test Case '-[Shots.ComeBackPlain test2_FiveTimesMore]' failed (8.295 seconds).
+Test Suite 'ComeBackPlain' failed at 2026-12-25 04:31:06.683.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 18.664 (18.666) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 04:31:06.683.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 18.664 (18.667) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 04:31:06.684.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 18.664 (18.668) seconds
+2026-12-25 04:31:07.245 xcodebuild[17064:52555] [MT] IDETestOperationsObserverDebug: 24.782 elapsed -- Testing started completed.
+2026-12-25 04:31:07.245 xcodebuild[17064:52555] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 04:31:07.245 xcodebuild[17064:52555] [MT] IDETestOperationsObserverDebug: 24.782 sec, +24.782 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.i5AIRaxmjE/runs/Logs/Test/Test-Shots-2026.12.25_04-30-42-+0000.xcresult
+
+Failing tests:
+	ComeBackPlain.test1_FiveTimesWithoutTheWorker()
+	ComeBackPlain.test2_FiveTimesMore()
+
+** TEST EXECUTE FAILED **
+
+Testing started

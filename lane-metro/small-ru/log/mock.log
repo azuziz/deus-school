@@ -1,0 +1,777 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[file] 19:59:24 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 19:59:51 200 /assets/favicon.svg   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 20:00:23 404 /apple-touch-icon-precomposed.png   NetworkingExtension/8623.1.14.10.9 Network/5569.60.39.0.3 iOS/26.2
+[file] 20:00:27 404 /favicon.ico   NetworkingExtension/8623.1.14.10.9 Network/5569.60.39.0.3 iOS/26.2
+[file] 20:00:27 404 /apple-touch-icon.png   NetworkingExtension/8623.1.14.10.9 Network/5569.60.39.0.3 iOS/26.2
+[file] 20:00:27 200 /assets/favicon.svg   NetworkingExtension/8623.1.14.10.9 Network/5569.60.39.0.3 iOS/26.2
+[file] 20:00:27 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8623.1.14.10.9 Network/5569.60.39.0.3 iOS/26.2
+[tls] 20:00:59 ECONNRESET   deus-school.com
+[file] 20:01:06 200 /app/icons/apple-touch-icon.png   SafariViewService/8623.1.14.10.9 CFNetwork/3860.300.31 Darwin/24.6.0
+[file] 20:01:06 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[tls] 20:01:06 ECONNRESET   deus-school.com
+[tls] 20:01:06 ECONNRESET   deus-school.com
+[file] 20:01:06 200 /app/icons/start/750x1334.png   SafariViewService/8623.1.14.10.9 CFNetwork/3860.300.31 Darwin/24.6.0
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[tls] 20:01:47 ECONNRESET   deus-school.com
+[tls] 20:01:47 ECONNRESET   deus-school.com
+[page] 1.20 opened /app/, focus: true, the phone says internet: true, began at 1798228919734
+[page] 1.33 heights: window 667, html 0, body -1, #app -1, #view -1
+[page] 1.45 on the phone: 0 files, answers: none
+[page] 1.62 heights: window 647, html 0, body -1, #app -1, #view -1
+[page] 1.71 screen: nothing yet
+[file] 20:02:01 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 1.71 offline mark: none
+[page] 1.71 line under the goal: none
+[page] 1.71 result: none
+[page] 1.71 days in a row: none
+[page] 1.71 log-in says: none
+[page] 1.71 waits here: nothing
+[page] 1.71 worker: no
+[page] 1.71 runs: not yet
+[page] 1.92 heights: window 647, html 647, body 647, #app 647, #view 595
+[page] 2.12 screen: the log-in
+[page] 2.12 runs: app.js?v=82
+[page] 2.15 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 2.44 visible height 647 of 647
+[page] 6.66 pointerdown button[ask] at 188,547
+[page] 6.66 touchstart button[ask] at 188,547
+[page] 6.69 pointerup button[ask] at 188,547
+[page] 6.69 touchend button[ask] at 188,547
+[page] 6.69 mousedown button[ask] at 188,547
+[page] 6.69 mouseup button[ask] at 188,547
+[page] 6.69 click button[ask] at 188,547
+200 login_wait
+[page] 6.77 screen: the code
+[page] 6.78 log-in says: Ждём код…
+[page] 6.92 window blur
+200 login_wait
+[page] 9.89 focusin input#otpInput
+[page] 9.90 log-in says: ✓ Код уже в Telegram
+[page] 12.18 window focus
+[page] 12.90 visible height 346 of 647
+[page] 13.71 focusout input#otpInput
+[page] 13.91 visible height 647 of 647
+[page] 33.02 pointerdown button[paste] at 187,374
+[page] 33.08 click button[paste] at 187,374
+[page] 33.10 clipboard asked, a tap: true
+[page] 33.03 touchstart button[paste] at 187,374
+[page] 33.07 pointerup button[paste] at 187,374
+[page] 33.08 mousedown button[paste] at 187,374
+[page] 33.07 touchend button[paste] at 187,374
+[page] 33.08 mouseup button[paste] at 187,374
+[page] 41.01 clipboard: 6 characters
+[tls] 20:02:43 ECONNRESET   deus-school.com
+200 login_code
+[page] 41.09 log-in says: Проверяем…
+[page] 41.11 stood still for 7.6 s
+[page] 44.16 log-in says: Готово!
+[page] 44.83 screen: the mark
+[page] 44.83 log-in says: none
+200 start
+[page] 45.35 screen: home
+[page] 45.35 days in a row: 🧊 9
+200 content
+[page] 45.44 on the phone: 0 files, answers: start
+[page] 46.15 on the phone: 0 files, answers: content start
+[page] 48.55 worker: yes
+[page] 49.03 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 50.46 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+200 wk_lesson
+[page] 51.20 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru
+200 wk_lesson
+[page] 51.77 window blur
+[page] 51.91 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru
+[page] 52.12 page hidden
+[page] 0.24 opened /app/, focus: true, the phone says internet: true, began at 1798228983748
+[file] 20:03:04 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.30 screen: nothing yet
+[page] 0.30 offline mark: none
+[page] 0.30 line under the goal: none
+[page] 0.30 result: none
+[page] 0.30 days in a row: none
+[page] 0.30 log-in says: none
+200 start
+[page] 0.40 screen: the mark
+[page] 0.40 runs: app.js?v=82
+[page] 0.41 heights: window 667, html 667, body 667, #app 667, #view 615, the logo's middle at 308
+[page] 0.30 waits here: nothing
+[page] 0.30 worker: yes
+[page] 0.30 runs: not yet
+[page] 0.41 visible height 667 of 667
+[page] 0.53 visible height 647 of 647
+[page] 0.54 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru
+[page] 0.55 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 90
+[page] 0.75 heights: window 647, html 647, body 647, #app 1417, #view 1365
+[page] 0.75 screen: home
+[page] 0.75 days in a row: 🧊 9
+200 wk_mix
+200 redemittel
+[page] 6.29 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 9.31 window blur
+[page] 9.31 page hidden
+[page] 10.06 page hidden
+[page] 0.55 opened /app/, focus: true, the phone says internet: true, began at 1798229005081
+200 start
+[tls] 20:03:28 ECONNRESET   deus-school.com
+[page] 0.65 screen: nothing yet
+[page] 0.65 offline mark: none
+[page] 0.65 line under the goal: none
+[page] 0.65 result: none
+[page] 0.66 days in a row: none
+[page] 0.66 log-in says: none
+[page] 0.66 waits here: nothing
+[page] 0.66 worker: yes
+[page] 0.66 runs: not yet
+[page] 0.77 screen: the mark
+[page] 0.77 runs: app.js?v=82
+[page] 0.77 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 300
+[page] 0.77 visible height 647 of 647
+[page] 0.92 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 298
+[page] 0.99 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 1.22 heights: window 647, html 647, body 647, #app 1417, #view 1365
+[page] 1.23 screen: home
+[page] 1.23 days in a row: 🧊 9
+[tls] 20:03:31 ECONNRESET   deus-school.com
+[file] 20:03:33 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 25.69 window blur
+[page] 25.74 page hidden
+[page] 26.81 window focus
+[page] 26.81 window focus
+[page] 26.96 page visible
+[page] 36.33 window blur
+[page] 36.36 page hidden
+[page] 41.58 window focus
+[page] 41.58 window focus
+[page] 41.59 page visible
+[page] 48.84 window blur
+[page] 48.85 page hidden
+[page] 51.02 page hidden
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 0.44 opened /app/, focus: true, the phone says internet: true, began at 1798229112117
+[file] 20:05:12 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.70 screen: the mark
+[page] 0.70 offline mark: none
+[page] 0.70 line under the goal: none
+[page] 0.70 result: none
+[page] 0.70 days in a row: none
+[page] 0.70 log-in says: none
+[page] 0.70 waits here: nothing
+[page] 0.70 worker: yes
+[page] 0.70 runs: app.js?v=82
+[page] 0.71 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 300
+[page] 0.72 visible height 647 of 647
+[page] 0.85 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 298
+401 start {"error":"log in"}
+[page] 1.16 heights: window 647, html 647, body 647, #app 1417, #view 1365
+[page] 1.17 screen: home
+[page] 1.17 days in a row: 🧊 9
+[page] 1.30 on the phone: 20 files, answers: content redemittel start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 2.17 kept address asked, a tap: false
+[page] 3.23 kept address: none after 1.1 s
+[page] 3.27 screen: the log-in
+[page] 3.27 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 3.44 on the phone: 20 files, answers: none
+[page] 4.10 pointerdown button[ask] at 188,476
+[page] 4.10 touchstart button[ask] at 188,476
+[page] 4.16 pointerup button[ask] at 188,476
+[page] 4.16 touchend button[ask] at 188,476
+[page] 4.17 mousedown button[ask] at 188,476
+[page] 4.17 mouseup button[ask] at 188,476
+[page] 4.17 click button[ask] at 188,476
+200 login_wait
+[page] 4.19 screen: the code
+[page] 4.20 log-in says: Ждём код…
+[page] 4.29 window blur
+200 wk_lesson
+[page] 6.99 on the phone: 20 files, answers: wk_lesson|a2_1|4|ru
+200 login_wait
+[page] 7.28 focusin input#otpInput
+[page] 7.29 log-in says: ✓ Код уже в Telegram
+[page] 8.61 window focus
+[page] 9.04 visible height 346 of 647
+[page] 9.11 heights: window 647, html 647, body 647, #app 647, #view 376
+[walk] 20:05:27.615 paste-1-1
+[page] 15.93 pointerdown button[paste] at 187,180
+[page] 16.02 mouseup button[paste] at 187,180
+[page] 16.00 touchend button[paste] at 187,180
+[page] 16.02 click button[paste] at 187,180
+[page] 15.94 touchstart button[paste] at 187,180
+[page] 16.00 pointerup button[paste] at 187,180
+[page] 16.02 clipboard asked, a tap: true
+[page] 16.00 mousedown button[paste] at 187,180
+[page] 16.01 focusout input#otpInput
+[page] 42.67 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 42.83 stood still for 26.4 s
+[page] 42.84 mousedown p#loginLead at 54,180
+[page] 42.80 pointerdown div at 54,180
+[page] 42.84 mouseup p#loginLead at 54,180
+[page] 42.84 click p#loginLead at 54,180
+[page] 42.80 touchstart div at 54,180
+[page] 43.07 visible height 647 of 647
+[page] 42.80 pointerup div at 54,180
+[page] 42.80 touchend div at 54,180
+[page] 42.82 log-in says: Вставить не вышло. Просто набери шесть цифр.
+[walk] 20:05:56.446 paste-1-2
+[page] 44.55 pointerdown button[paste] at 187,338
+[page] 44.55 touchstart button[paste] at 187,338
+[page] 44.62 pointerup button[paste] at 187,338
+[page] 44.62 touchend button[paste] at 187,338
+[page] 44.62 mousedown button[paste] at 187,338
+[page] 44.62 mouseup button[paste] at 187,338
+[page] 44.62 click button[paste] at 187,338
+[page] 44.62 clipboard asked, a tap: true
+[page] 52.49 clipboard: 5 characters
+[page] 52.51 log-in says: Код ещё не скопирован. Скопируй его в Telegram или набери здесь.
+[page] 52.52 stood still for 7.7 s
+200 wk_lesson
+200 wk_lesson
+[page] 53.30 on the phone: 20 files, answers: wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru
+200 wk_mix
+[page] 54.01 pointerdown div at 54,338
+[page] 54.01 touchstart div at 54,338
+[page] 54.05 on the phone: 20 files, answers: wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 54.09 pointerup div at 54,338
+[page] 54.09 touchend div at 54,338
+[page] 54.13 mousedown div at 54,338
+[page] 54.13 mouseup div at 54,338
+[page] 54.13 click div at 54,338
+[walk] 20:06:07.121 paste-1-3
+[page] 55.24 pointerdown button[paste] at 187,338
+[page] 55.24 touchstart button[paste] at 187,338
+[page] 55.30 pointerup button[paste] at 187,338
+[page] 55.30 touchend button[paste] at 187,338
+[page] 55.31 mousedown button[paste] at 187,338
+[page] 55.31 mouseup button[paste] at 187,338
+[page] 55.31 click button[paste] at 187,338
+[page] 55.31 clipboard asked, a tap: true
+[page] 63.09 clipboard: 5 characters
+[page] 63.10 stood still for 7.6 s
+200 redemittel
+[page] 63.89 on the phone: 20 files, answers: redemittel wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru wk_lesson|a2_1|6|ru wk_mix|a2_1|m1|ru
+[page] 64.52 pointerdown div at 54,338
+[page] 64.52 touchstart div at 54,338
+[page] 64.60 pointerup div at 54,338
+[page] 64.60 touchend div at 54,338
+[page] 64.64 mousedown div at 54,338
+[page] 64.64 mouseup div at 54,338
+[page] 64.64 click div at 54,338
+[walk] 20:06:17.543 paste-1-4
+[page] 65.66 pointerdown button[paste] at 187,338
+[page] 65.66 touchstart button[paste] at 187,338
+[page] 65.72 pointerup button[paste] at 187,338
+[page] 65.72 touchend button[paste] at 187,338
+[page] 65.72 mousedown button[paste] at 187,338
+[page] 65.72 mouseup button[paste] at 187,338
+[page] 65.72 click button[paste] at 187,338
+[page] 65.72 clipboard asked, a tap: true
+[page] 73.56 clipboard: 5 characters
+[page] 73.58 stood still for 7.5 s
+[page] 75.04 pointerdown div at 54,338
+[page] 75.04 touchstart div at 54,338
+[page] 75.10 pointerup div at 54,338
+[page] 75.10 touchend div at 54,338
+[page] 75.14 mousedown div at 54,338
+[page] 75.14 mouseup div at 54,338
+[page] 75.14 click div at 54,338
+[walk] 20:06:28.108 paste-1-5
+[page] 76.21 pointerdown button[paste] at 187,338
+[page] 76.21 touchstart button[paste] at 187,338
+[page] 76.27 pointerup button[paste] at 187,338
+[page] 76.27 touchend button[paste] at 187,338
+[page] 76.27 mousedown button[paste] at 187,338
+[page] 76.27 mouseup button[paste] at 187,338
+[page] 76.28 click button[paste] at 187,338
+[page] 76.28 clipboard asked, a tap: true
+[page] 84.23 clipboard: 5 characters
+[page] 84.27 stood still for 7.7 s
+[page] 85.70 pointerdown div at 54,338
+[page] 85.70 touchstart div at 54,338
+[page] 85.75 pointerup div at 54,338
+[page] 85.76 touchend div at 54,338
+[page] 85.79 mousedown div at 54,338
+[page] 85.80 mouseup div at 54,338
+[page] 85.80 click div at 54,338
+[walk] 20:06:38.720 paste-1-6
+[page] 86.78 pointerdown button[paste] at 187,338
+[page] 86.78 touchstart button[paste] at 187,338
+[page] 86.86 pointerup button[paste] at 187,338
+[page] 86.86 touchend button[paste] at 187,338
+[page] 86.86 mousedown button[paste] at 187,338
+[page] 86.86 mouseup button[paste] at 187,338
+[page] 86.86 click button[paste] at 187,338
+[page] 86.86 clipboard asked, a tap: true
+[page] 94.58 clipboard: 5 characters
+[page] 94.58 stood still for 7.3 s
+[page] 96.06 pointerdown div at 54,338
+[page] 96.06 touchstart div at 54,338
+[page] 96.12 pointerup div at 54,338
+[page] 96.12 touchend div at 54,338
+[page] 96.17 mousedown div at 54,338
+[page] 96.17 mouseup div at 54,338
+[page] 96.17 click div at 54,338
+[walk] 20:06:49.075 paste-1-7
+[page] 97.13 pointerdown button[paste] at 187,338
+[page] 97.13 touchstart button[paste] at 187,338
+[page] 97.20 pointerup button[paste] at 187,338
+[page] 97.20 touchend button[paste] at 187,338
+[page] 97.21 mousedown button[paste] at 187,338
+[page] 97.21 mouseup button[paste] at 187,338
+[page] 97.21 click button[paste] at 187,338
+[page] 97.21 clipboard asked, a tap: true
+[page] 104.89 clipboard: 5 characters
+[page] 104.90 stood still for 7.3 s
+[page] 106.41 pointerdown div at 54,338
+[page] 106.41 touchstart div at 54,338
+[page] 106.49 pointerup div at 54,338
+[page] 106.49 touchend div at 54,338
+[page] 106.53 mousedown div at 54,338
+[page] 106.53 mouseup div at 54,338
+[page] 106.53 click div at 54,338
+[walk] 20:06:59.457 paste-1-8
+[page] 107.50 pointerdown button[paste] at 187,338
+[page] 107.50 touchstart button[paste] at 187,338
+[page] 107.57 pointerup button[paste] at 187,338
+[page] 107.57 touchend button[paste] at 187,338
+[page] 107.57 mousedown button[paste] at 187,338
+[page] 107.57 mouseup button[paste] at 187,338
+[page] 107.57 clipboard asked, a tap: true
+[page] 107.57 click button[paste] at 187,338
+[page] 115.73 clipboard: 5 characters
+[page] 115.76 stood still for 7.8 s
+[page] 117.43 pointerdown div at 54,338
+[page] 117.43 touchstart div at 54,338
+[page] 117.49 pointerup div at 54,338
+[page] 117.49 touchend div at 54,338
+[page] 117.53 mousedown div at 54,338
+[page] 117.53 mouseup div at 54,338
+[page] 117.53 click div at 54,338
+[walk] 20:07:10.621 paste-1-9
+[page] 118.86 pointerdown button[paste] at 187,338
+[page] 118.86 touchstart button[paste] at 187,338
+[page] 118.94 pointerup button[paste] at 187,338
+[page] 118.94 touchend button[paste] at 187,338
+[page] 118.94 mousedown button[paste] at 187,338
+[page] 118.94 mouseup button[paste] at 187,338
+[page] 118.94 clipboard asked, a tap: true
+[page] 118.94 click button[paste] at 187,338
+[page] 126.79 clipboard: 5 characters
+[page] 126.80 stood still for 7.5 s
+[page] 128.33 pointerdown div at 54,338
+[page] 128.33 touchstart div at 54,338
+[page] 128.40 pointerup div at 54,338
+[page] 128.40 touchend div at 54,338
+[page] 128.44 mousedown div at 54,338
+[page] 128.44 mouseup div at 54,338
+[page] 128.44 click div at 54,338
+[walk] 20:07:21.439 paste-1-10
+[page] 129.60 pointerdown button[paste] at 187,338
+[page] 129.60 touchstart button[paste] at 187,338
+[page] 129.69 pointerup button[paste] at 187,338
+[page] 129.69 touchend button[paste] at 187,338
+[page] 129.69 mousedown button[paste] at 187,338
+[page] 129.69 mouseup button[paste] at 187,338
+[page] 129.69 click button[paste] at 187,338
+[page] 129.69 clipboard asked, a tap: true
+[page] 137.50 clipboard: 5 characters
+[page] 137.51 stood still for 7.7 s
+[page] 139.10 pointerdown div at 54,338
+[page] 139.10 touchstart div at 54,338
+[page] 139.15 pointerup div at 54,338
+[page] 139.16 touchend div at 54,338
+[page] 139.19 mousedown div at 54,338
+[page] 139.19 mouseup div at 54,338
+[page] 139.19 click div at 54,338
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 143.28 window blur
+[page] 144.23 page hidden
+[page] 0.40 opened /app/, focus: true, the phone says internet: true, began at 1798229265616
+[file] 20:07:46 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+[page] 0.63 screen: the code
+[page] 0.65 waits here: nothing
+[page] 0.63 offline mark: none
+[page] 0.63 line under the goal: none
+[page] 0.63 result: none
+[page] 0.63 days in a row: none
+[page] 0.65 log-in says: Ждём код…
+[page] 0.65 worker: yes
+[page] 0.65 runs: app.js?v=82
+[page] 0.67 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.67 visible height 667 of 667
+[page] 0.88 focusin input#otpInput
+[page] 0.90 visible height 647 of 647
+[page] 0.91 log-in says: ✓ Код уже в Telegram
+[page] 0.91 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 1.11 on the phone: 20 files, answers: none
+[page] 1.43 visible height 346 of 647
+[page] 1.51 heights: window 647, html 647, body 647, #app 647, #view 376
+[walk] 20:07:55.427 paste-2-1
+[page] 10.26 pointerdown button[paste] at 187,180
+[page] 10.33 mouseup button[paste] at 187,180
+[page] 10.33 click button[paste] at 187,180
+[page] 10.33 clipboard asked, a tap: true
+[page] 10.27 touchstart button[paste] at 187,180
+[page] 10.33 touchend button[paste] at 187,180
+[page] 10.32 pointerup button[paste] at 187,180
+[page] 10.33 mousedown button[paste] at 187,180
+[page] 10.33 focusout input#otpInput
+[page] 36.43 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 36.53 touchend div at 54,180
+[page] 36.61 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 36.46 touchstart div at 54,180
+[page] 36.46 pointerdown div at 54,180
+[page] 36.61 mousedown h1 at 54,180
+[page] 36.63 mouseup h1 at 54,180
+[page] 36.63 click h1 at 54,180
+[page] 36.94 visible height 647 of 647
+[page] 36.50 stood still for 26.1 s
+[page] 36.50 log-in says: Вставить не вышло. Просто набери шесть цифр.
+[page] 36.53 pointerup div at 54,180
+[walk] 20:08:24.067 paste-2-2
+[page] 38.73 pointerdown button[paste] at 187,374
+[page] 38.73 touchstart button[paste] at 187,374
+[page] 38.77 pointerup button[paste] at 187,374
+[page] 38.77 touchend button[paste] at 187,374
+[page] 38.77 mousedown button[paste] at 187,374
+[page] 38.77 mouseup button[paste] at 187,374
+[page] 38.77 click button[paste] at 187,374
+[page] 38.77 clipboard asked, a tap: true
+[page] 89.77 clipboard: 5 characters
+[page] 89.80 log-in says: Код ещё не скопирован. Скопируй его в Telegram или набери здесь.
+[page] 89.80 stood still for 50.8 s
+[page] 91.38 pointerdown div at 54,374
+[page] 91.38 touchstart div at 54,374
+[page] 91.44 pointerup div at 54,374
+[page] 91.44 touchend div at 54,374
+[page] 91.48 mousedown div at 54,374
+[page] 91.48 mouseup div at 54,374
+[page] 91.48 click div at 54,374
+[walk] 20:09:18.016 paste-2-3
+[page] 92.66 pointerdown button[paste] at 187,374
+[page] 92.66 touchstart button[paste] at 187,374
+[page] 92.73 pointerup button[paste] at 187,374
+[page] 92.73 touchend button[paste] at 187,374
+[page] 92.73 mousedown button[paste] at 187,374
+[page] 92.73 mouseup button[paste] at 187,374
+[page] 92.73 click button[paste] at 187,374
+[page] 92.73 clipboard asked, a tap: true
+[page] 143.55 clipboard: 5 characters
+[page] 143.56 stood still for 50.8 s
+[page] 145.14 pointerdown div at 54,374
+[page] 145.14 touchstart div at 54,374
+[page] 145.21 pointerup div at 54,374
+[page] 145.21 touchend div at 54,374
+[page] 145.24 mousedown div at 54,374
+[page] 145.24 mouseup div at 54,374
+[page] 145.24 click div at 54,374
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 148.21 window blur
+[page] 148.33 page hidden
+[page] 0.22 opened /app/, focus: true, the phone says internet: true, began at 1798229422330
+[file] 20:10:22 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.28 screen: nothing yet
+[page] 0.28 offline mark: none
+200 login_wait
+[page] 0.28 line under the goal: none
+[page] 0.28 result: none
+[page] 0.28 days in a row: none
+[page] 0.28 log-in says: none
+[page] 0.28 waits here: nothing
+[page] 0.28 worker: yes
+[page] 0.28 runs: not yet
+[page] 0.36 screen: the code
+[page] 0.38 log-in says: Ждём код…
+[page] 0.38 runs: app.js?v=82
+[page] 0.38 visible height 667 of 667
+[page] 0.41 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.54 focusin input#otpInput
+[page] 0.55 visible height 647 of 647
+[page] 0.55 log-in says: ✓ Код уже в Telegram
+[page] 0.56 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 0.79 visible height 346 of 647
+[page] 0.86 heights: window 647, html 647, body 647, #app 647, #view 376
+[page] 1.07 on the phone: 20 files, answers: none
+[walk] 20:10:30.951 paste-3-1
+[page] 8.84 pointerdown button[paste] at 187,180
+[page] 8.85 touchstart button[paste] at 187,180
+[page] 8.93 pointerup button[paste] at 187,180
+[page] 8.93 touchend button[paste] at 187,180
+[page] 8.93 clipboard asked, a tap: true
+[page] 8.93 focusout input#otpInput
+[page] 8.93 mousedown button[paste] at 187,180
+[page] 8.93 mouseup button[paste] at 187,180
+[page] 8.93 click button[paste] at 187,180
+[page] 16.41 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 16.58 pointerup h1 at 188,68
+[page] 16.58 touchend h1 at 188,68
+[page] 16.42 pointerdown h1 at 188,68
+[page] 16.61 mousedown div at 188,68
+[page] 16.61 mouseup div at 188,68
+[page] 16.42 touchstart h1 at 188,68
+[page] 16.62 click div at 188,68
+[page] 16.62 visible height 647 of 647
+[page] 16.42 log-in says: Вставить не вышло. Просто набери шесть цифр.
+[page] 16.42 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 16.42 stood still for 7.2 s
+[page] 17.52 pointerdown h1 at 54,180
+[page] 17.53 touchstart h1 at 54,180
+[page] 17.59 pointerup h1 at 54,180
+[page] 17.59 touchend h1 at 54,180
+[page] 17.62 mousedown h1 at 54,180
+[page] 17.62 mouseup h1 at 54,180
+[page] 17.63 click h1 at 54,180
+[walk] 20:10:40.859 paste-3-2
+[page] 18.77 pointerdown button[paste] at 187,374
+[page] 18.77 touchstart button[paste] at 187,374
+[page] 18.84 pointerup button[paste] at 187,374
+[page] 18.84 touchend button[paste] at 187,374
+[page] 18.85 mousedown button[paste] at 187,374
+[page] 18.85 mouseup button[paste] at 187,374
+[page] 18.85 click button[paste] at 187,374
+[page] 18.85 clipboard asked, a tap: true
+[page] 26.36 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 26.36 pointerdown h1 at 188,172
+[page] 26.36 touchstart h1 at 188,172
+[page] 26.43 pointerup h1 at 188,172
+[page] 26.46 mouseup h1 at 188,172
+[page] 26.36 stood still for 7.4 s
+[page] 26.46 mousedown h1 at 188,172
+[page] 26.43 touchend h1 at 188,172
+[page] 26.46 click h1 at 188,172
+[page] 27.33 pointerdown div at 54,374
+[page] 27.33 touchstart div at 54,374
+[page] 27.39 pointerup div at 54,374
+[page] 27.39 touchend div at 54,374
+[page] 27.43 mousedown div at 54,374
+[page] 27.43 mouseup div at 54,374
+[page] 27.44 click div at 54,374
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 29.36 window blur
+[page] 29.43 page hidden
+[page] 0.26 opened /app/, focus: true, the phone says internet: true, began at 1798229459447
+200 login_wait
+[file] 20:11:00 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.39 result: none
+[page] 0.39 screen: the code
+[page] 0.39 offline mark: none
+[page] 0.39 line under the goal: none
+[page] 0.40 waits here: nothing
+[page] 0.40 worker: yes
+[page] 0.40 runs: app.js?v=82
+[page] 0.39 days in a row: none
+[page] 0.40 log-in says: Ждём код…
+[page] 0.43 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.51 visible height 647 of 647
+[page] 0.52 on the phone: 20 files, answers: none
+[page] 0.58 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 0.73 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 0.40 visible height 667 of 667
+[page] 1.17 focusin input#otpInput
+[page] 1.19 log-in says: ✓ Код уже в Telegram
+[page] 1.59 visible height 346 of 647
+[page] 1.75 heights: window 647, html 647, body 647, #app 647, #view 376
+[walk] 20:11:09.366 paste-4-1
+[page] 10.23 pointerdown button[paste] at 187,180
+[page] 10.31 pointerup button[paste] at 187,180
+[page] 10.23 touchstart button[paste] at 187,180
+[page] 10.31 click button[paste] at 187,180
+[page] 10.31 clipboard asked, a tap: true
+[page] 10.31 touchend button[paste] at 187,180
+[page] 10.31 mousedown button[paste] at 187,180
+[page] 10.31 mouseup button[paste] at 187,180
+[page] 10.31 focusout input#otpInput
+[page] 13.02 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 13.03 log-in says: Вставить не вышло. Просто набери шесть цифр.
+[page] 13.03 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 13.03 stood still for 2.4 s
+[page] 13.33 visible height 647 of 647
+[page] 14.20 window blur
+[page] 14.20 page hidden
+[page] 17.47 window focus
+[page] 17.47 window focus
+[page] 17.50 page visible
+[page] 20.77 pointerdown div at 201,135
+[page] 20.77 touchstart div at 201,135
+[page] 20.84 pointerup div at 201,135
+[page] 20.84 touchend div at 201,135
+[page] 20.88 mousedown div at 201,135
+[page] 20.88 mouseup div at 201,135
+[page] 20.88 click div at 201,135
+[page] 21.70 pointerdown h1 at 54,180
+[page] 21.70 touchstart h1 at 54,180
+[page] 21.78 pointerup h1 at 54,180
+[page] 21.78 touchend h1 at 54,180
+[page] 21.81 mousedown h1 at 54,180
+[page] 21.81 mouseup h1 at 54,180
+[page] 21.81 click h1 at 54,180
+[walk] 20:11:22.193 paste-4-2
+[page] 23.03 pointerdown button[paste] at 187,374
+[page] 23.03 touchstart button[paste] at 187,374
+[page] 23.09 pointerup button[paste] at 187,374
+[page] 23.09 touchend button[paste] at 187,374
+[page] 23.10 mousedown button[paste] at 187,374
+[page] 23.10 mouseup button[paste] at 187,374
+[page] 23.10 click button[paste] at 187,374
+[page] 23.10 clipboard asked, a tap: true
+[page] 25.75 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 25.76 stood still for 2.7 s
+[page] 26.79 window blur
+[page] 26.79 page hidden
+[page] 47.30 window focus
+[page] 47.31 window focus
+[page] 47.36 page visible
+[page] 51.02 pointerdown div at 54,374
+[page] 51.02 touchstart div at 54,374
+[page] 51.08 pointerup div at 54,374
+[page] 51.08 touchend div at 54,374
+[page] 51.12 mousedown div at 54,374
+[page] 51.12 mouseup div at 54,374
+[page] 51.12 click div at 54,374
+[page] 52.07 pointerdown input#otpInput at 188,307
+[page] 52.07 touchstart input#otpInput at 188,307
+[page] 52.13 pointerup input#otpInput at 188,307
+[page] 52.13 touchend input#otpInput at 188,307
+[page] 52.13 mousedown input#otpInput at 188,307
+[page] 52.38 visible height 346 of 647
+[page] 52.15 focusin input#otpInput
+[page] 52.15 mouseup input#otpInput at 188,307
+[page] 52.15 click input#otpInput at 188,307
+200 login_code
+[page] 53.77 log-in says: Проверяем…
+[page] 53.93 focusout input#otpInput
+[page] 54.00 log-in says: Готово!
+[page] 54.05 visible height 647 of 647
+200 start
+[page] 54.61 screen: the mark
+[page] 54.61 log-in says: none
+[page] 54.98 screen: home
+[page] 54.98 days in a row: 🧊 9
+200 content
+[page] 55.15 on the phone: 20 files, answers: start
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0,"work":"off","offline":"on","release":"1","remind":"none"}
+[page] 55.86 on the phone: 20 files, answers: content start
+[page] 57.71 window blur
+[page] 57.82 page hidden
+[page] 0.46 opened /app/, focus: true, the phone says internet: true, began at 1798229526238
+[file] 20:12:07 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.65 result: none
+[page] 0.65 screen: the mark
+401 start {"error":"log in"}
+[page] 0.65 offline mark: none
+[page] 0.65 line under the goal: none
+[page] 0.65 log-in says: none
+[page] 0.65 waits here: nothing
+[page] 0.65 worker: yes
+[page] 0.65 runs: app.js?v=82
+[page] 0.65 heights: window 667, html 667, body 667, #app 667, #view 615, the logo's middle at 308
+[page] 0.65 days in a row: none
+[page] 0.65 visible height 667 of 667
+[page] 0.80 heights: window 667, html 667, body 667, #app 667, #view 615, the logo's middle at 90
+[page] 0.90 visible height 647 of 647
+[page] 0.95 on the phone: 20 files, answers: content start
+[page] 0.99 heights: window 647, html 647, body 647, #app 1417, #view 1365
+[page] 0.99 screen: home
+[page] 0.99 days in a row: 🧊 9
+[page] 1.83 kept address asked, a tap: false
+[page] 1.89 kept address: none after 0.1 s
+[page] 1.91 screen: the log-in
+[page] 1.96 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 2.52 on the phone: 20 files, answers: none
+[page] 3.95 pointerdown button[ask] at 188,475
+[page] 3.95 touchstart button[ask] at 188,475
+[page] 4.00 pointerup button[ask] at 188,475
+[page] 4.00 touchend button[ask] at 188,475
+[page] 4.01 mousedown button[ask] at 188,475
+[page] 4.01 mouseup button[ask] at 188,475
+[page] 4.01 click button[ask] at 188,475
+200 login_wait
+[page] 4.05 screen: the code
+[page] 4.05 log-in says: Ждём код…
+[page] 4.15 window blur
+200 wk_lesson
+[page] 6.84 on the phone: 20 files, answers: wk_lesson|a2_1|4|ru
+200 login_wait
+[page] 7.12 focusin input#otpInput
+[page] 7.13 log-in says: ✓ Код уже в Telegram
+[page] 8.67 window focus
+[page] 8.96 visible height 346 of 647
+[page] 9.11 heights: window 647, html 647, body 647, #app 647, #view 376
+[walk] 20:12:21.603 paste-5
+[page] 15.77 pointerdown button[paste] at 187,180
+[page] 15.86 mouseup button[paste] at 187,180
+[page] 15.86 click button[paste] at 187,180
+[page] 15.86 clipboard asked, a tap: true
+[page] 15.77 touchstart button[paste] at 187,180
+[page] 15.84 touchend button[paste] at 187,180
+[page] 15.84 pointerup button[paste] at 187,180
+[page] 15.85 mousedown button[paste] at 187,180
+[page] 15.85 focusout input#otpInput
+[page] 40.16 clipboard refused: NotAllowedError: The request is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
+[page] 40.19 log-in says: Вставить не вышло. Просто набери шесть цифр.
+[page] 40.17 window blur
+[page] 40.20 stood still for 24.2 s
+[page] 40.30 page hidden
+[page] 0.31 opened /app/, focus: true, the phone says internet: true, began at 1798229576059
+[file] 20:12:56 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.50 result: none
+[page] 0.50 days in a row: none
+200 login_wait
+[page] 0.50 screen: the code
+[page] 0.50 offline mark: none
+[page] 0.50 line under the goal: none
+[page] 0.51 log-in says: Ждём код…
+[page] 0.51 waits here: nothing
+[page] 0.51 worker: yes
+[page] 0.52 runs: app.js?v=82
+[page] 0.52 heights: window 667, html 667, body 667, #app 667, #view 667
+[page] 0.52 visible height 667 of 667
+[page] 0.64 on the phone: 20 files, answers: none
+[page] 0.64 visible height 647 of 647
+[page] 0.66 heights: window 647, html 647, body 647, #app 667, #view 667
+[page] 0.81 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 1.06 focusin input#otpInput
+[page] 1.06 log-in says: ✓ Код уже в Telegram
+[page] 1.36 visible height 346 of 647
+[page] 1.44 heights: window 647, html 647, body 647, #app 647, #view 376
+[page] 5.30 pointerdown input#otpInput at 188,121
+[page] 5.30 touchstart input#otpInput at 188,121
+[page] 5.36 pointerup input#otpInput at 188,121
+[page] 5.36 touchend input#otpInput at 188,121
+[page] 5.37 mousedown input#otpInput at 188,121
+[page] 5.37 mouseup input#otpInput at 188,121
+[page] 5.37 click input#otpInput at 188,121
+200 login_code
+[page] 6.86 log-in says: Проверяем…
+[page] 6.89 focusout input#otpInput
+[page] 6.93 log-in says: Готово!
+[page] 6.95 heights: window 647, html 647, body 647, #app 647, #view 647
+[page] 7.01 visible height 647 of 647
+[page] 7.55 screen: the mark
+[page] 7.55 log-in says: none
+200 start
+[page] 7.56 heights: window 647, html 647, body 647, #app 647, #view 595, the logo's middle at 298
+200 content
+[page] 7.67 screen: home
+[page] 7.67 days in a row: 🧊 9
+[page] 7.71 heights: window 647, html 647, body 647, #app 1417, #view 1365
+[page] 8.40 on the phone: 20 files, answers: content start
+200 wk_lesson
+[page] 12.68 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru
+200 wk_lesson
+[page] 13.39 on the phone: 20 files, answers: content start wk_lesson|a2_1|4|ru wk_lesson|a2_1|5|ru

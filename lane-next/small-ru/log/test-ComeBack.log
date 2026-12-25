@@ -1,0 +1,1272 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator26.2-arm64.xctestrun -destination id=B67D7017-BC32-4BD3-98C4-B635C91A36A6 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.9Ocx2mlCsX/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/ComeBack"
+
+2026-12-24 20:32:09.499 xcodebuild[21799:64401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 20:32:09.764 xcodebuild[21799:64401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:B67D7017-BC32-4BD3-98C4-B635C91A36A6, OS:26.2, name:DEUS small }
+{ platform:iOS Simulator, arch:x86_64, id:B67D7017-BC32-4BD3-98C4-B635C91A36A6, OS:26.2, name:DEUS small }
+2026-12-24 20:32:21.092 xcodebuild[21799:64401] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 20:32:33.881718+0000 Shots-Runner[23174:67841] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 20:32:36.237.
+Test Suite 'Shots.xctest' started at 2026-12-24 20:32:36.239.
+Test Suite 'ComeBack' started at 2026-12-24 20:32:36.240.
+Test Case '-[Shots.ComeBack test1_FiveTimesWithTheWorker]' started.
+    t =     0.00s Start Test at 2026-12-24 20:32:36.245
+    t =     0.24s Set Up
+2026-12-24 20:32:37.494858+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:37.495578+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:37.499796+0000 Shots-Runner[23174:69065] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:37.500431+0000 Shots-Runner[23174:69065] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:37.502417+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:37.503056+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     1.26s Terminate com.apple.webapp:14538
+    t =     2.31s Pressing Home button
+2026-12-24 20:32:40.539624+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:40.540308+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:40.596453+0000 Shots-Runner[23174:68584] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:40.597796+0000 Shots-Runner[23174:68584] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     4.36s Checking existence of `Icon (First Match)`
+    t =     4.46s Find the Icon (First Match)
+    t =     4.50s Swipe left Application 'com.apple.springboard'
+    t =     4.50s     Wait for com.apple.springboard to idle
+    t =     4.50s     Find the Application 'com.apple.springboard'
+    t =     4.57s     Check for interrupting elements affecting " " Application
+    t =     4.66s     Synthesize event
+    t =     5.08s     Wait for com.apple.springboard to idle
+    t =     6.17s Checking existence of `Icon (First Match)`
+    t =     6.29s Find the Icon (First Match)
+    t =     6.39s Checking existence of `Icon (First Match)`
+    t =     6.44s Find the Icon (First Match)
+    t =     6.54s Checking existence of `Icon (First Match)`
+    t =     6.58s Find the Icon (First Match)
+    t =     6.66s Tap "DEUS Lernen" Icon
+    t =     6.66s     Wait for com.apple.springboard to idle
+    t =     6.66s     Find the "DEUS Lernen" Icon
+    t =     6.70s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     6.76s     Synthesize event
+    t =     7.12s     Wait for com.apple.springboard to idle
+2026-12-24 20:32:44.893151+0000 Shots-Runner[23174:68592] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:44.897907+0000 Shots-Runner[23174:68592] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:44.940607+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:44.941314+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:45.943084+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:45.943815+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:45.950377+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:45.951510+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:46.955818+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:46.956820+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:46.964740+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:46.965413+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:48.014201+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:48.016640+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:48.079557+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:48.080074+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:49.095361+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:49.096611+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:49.126972+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:49.127673+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:50.133504+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:50.133665+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:50.183682+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:50.184441+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:51.187223+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:51.188383+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:51.193604+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:51.194535+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:52.197742+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:52.198645+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:52.218657+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:52.222505+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:53.220818+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:53.221119+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:53.226132+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:53.226726+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:54.230624+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:54.230992+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:54.234652+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:54.236058+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:55.242084+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:55.242824+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:55.246714+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:55.247606+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:56.259367+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:56.260841+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:56.291426+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:56.293428+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:57.298104+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:57.298268+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:57.299988+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:57.300545+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:58.305520+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:58.305731+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:58.308167+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:58.308592+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:59.319266+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:59.319677+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:59.332888+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:32:59.333211+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:00.337855+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:00.338746+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:00.344454+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:00.345352+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:01.356967+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:01.357756+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:01.362959+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:01.364655+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:02.370395+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:02.370890+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:02.379520+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:02.380490+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:03.396394+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:03.397592+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:03.406863+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:03.407792+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:04.414701+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:04.416111+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:04.479837+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 1: no exercise yet
+2026-12-24 20:33:04.481449+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    36.25s Terminate com.apple.webapp:23909
+    t =    37.29s Pressing Home button
+2026-12-24 20:33:15.801042+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:15.802455+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    39.57s Checking existence of `Icon (First Match)`
+    t =    39.71s Find the Icon (First Match)
+    t =    39.80s Swipe left Application 'com.apple.springboard'
+    t =    39.80s     Wait for com.apple.springboard to idle
+    t =    39.81s     Find the Application 'com.apple.springboard'
+    t =    39.93s     Check for interrupting elements affecting " " Application
+    t =    40.04s     Synthesize event
+    t =    40.49s     Wait for com.apple.springboard to idle
+    t =    41.62s Checking existence of `Icon (First Match)`
+    t =    41.67s Find the Icon (First Match)
+    t =    41.74s Checking existence of `Icon (First Match)`
+    t =    41.80s Find the Icon (First Match)
+    t =    41.86s Checking existence of `Icon (First Match)`
+    t =    41.93s Find the Icon (First Match)
+    t =    42.04s Tap "DEUS Lernen" Icon
+    t =    42.05s     Wait for com.apple.springboard to idle
+    t =    42.05s     Find the "DEUS Lernen" Icon
+    t =    42.14s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    42.21s     Synthesize event
+    t =    42.57s     Wait for com.apple.springboard to idle
+2026-12-24 20:33:20.446245+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:20.446981+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:20.676610+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:20.687003+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:21.710379+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:21.717431+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:22.166233+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:22.167434+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:23.172397+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:23.172689+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:23.207884+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:23.209865+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:24.285012+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:24.292797+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:24.396594+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:24.399075+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:25.408479+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:25.408943+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:25.413663+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:25.416309+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:26.420976+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:26.421487+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:26.428003+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:26.428606+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:27.442226+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:27.442818+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:27.444977+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:27.445470+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:28.452025+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:28.452572+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:28.455330+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:28.456006+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:29.458110+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:29.458321+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:29.459506+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:29.459867+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:30.465273+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:30.465763+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:30.470542+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:30.471868+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:31.474630+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:31.476156+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:31.489637+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:31.490364+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:32.497872+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:32.500879+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:32.553269+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:32.554599+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:33.558773+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:33.559230+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:33.561791+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:33.562995+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:34.566470+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:34.567513+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:34.569262+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:34.570246+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:35.572799+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:35.572988+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:35.574236+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:35.574567+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:36.579390+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:36.580431+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:36.592507+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:36.593107+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:37.596080+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:37.596674+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:37.599385+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:37.600540+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:38.602893+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:38.603326+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:38.605202+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:38.605971+0000 Shots-Runner[23174:68589] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:39.608245+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:39.608824+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:39.624855+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:39.625399+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C2.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 2: no exercise yet
+    t =    71.40s Terminate com.apple.webapp:25211
+    t =    72.43s Pressing Home button
+2026-12-24 20:33:50.690783+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:50.691661+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    74.46s Checking existence of `Icon (First Match)`
+    t =    74.57s Find the Icon (First Match)
+    t =    74.64s Swipe left Application 'com.apple.springboard'
+    t =    74.64s     Wait for com.apple.springboard to idle
+    t =    74.64s     Find the Application 'com.apple.springboard'
+    t =    74.72s     Check for interrupting elements affecting " " Application
+    t =    74.79s     Synthesize event
+    t =    75.23s     Wait for com.apple.springboard to idle
+    t =    76.33s Checking existence of `Icon (First Match)`
+    t =    76.37s Find the Icon (First Match)
+    t =    76.44s Checking existence of `Icon (First Match)`
+    t =    76.51s Find the Icon (First Match)
+    t =    76.59s Checking existence of `Icon (First Match)`
+    t =    76.66s Find the Icon (First Match)
+    t =    76.75s Tap "DEUS Lernen" Icon
+    t =    76.75s     Wait for com.apple.springboard to idle
+    t =    76.75s     Find the "DEUS Lernen" Icon
+    t =    76.80s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    76.85s     Synthesize event
+    t =    77.16s     Wait for com.apple.springboard to idle
+2026-12-24 20:33:54.996107+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:54.996641+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:55.001818+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:55.005997+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:56.056262+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:56.066580+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:56.181481+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:56.182172+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:57.196454+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:57.197302+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:57.212478+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:57.213815+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:58.236133+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:58.242859+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:58.360028+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:58.362759+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:59.372512+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:59.373575+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:59.376998+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:33:59.378619+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:00.388646+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:00.388854+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:00.390106+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:00.390553+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:01.394504+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:01.394783+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:01.416106+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:01.416900+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:02.425366+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:02.428098+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:02.518074+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:02.519142+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:03.523016+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:03.524134+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:03.528408+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:03.529190+0000 Shots-Runner[23174:69029] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:04.532722+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:04.533692+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:04.538512+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:04.539271+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:05.541725+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:05.542450+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:05.564199+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:05.565474+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:06.571450+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:06.571848+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:06.573711+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:06.574696+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:07.577744+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:07.578114+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:07.580793+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:07.581695+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:08.586105+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:08.586655+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:08.591817+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:08.596400+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:09.597699+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:09.597833+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:09.598904+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:09.599136+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:10.601624+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:10.601937+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:10.604582+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:10.605592+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:11.607525+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:11.607785+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:11.612130+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:11.612966+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:12.619816+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:12.620307+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:12.625420+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:12.625835+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:13.628875+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:13.629552+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:13.631374+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:13.631873+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:14.635547+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:14.636090+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 3: no exercise yet
+2026-12-24 20:34:14.638451+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:14.638619+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   106.40s Terminate com.apple.webapp:26244
+    t =   107.57s Pressing Home button
+2026-12-24 20:34:25.840805+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:25.841848+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   109.61s Checking existence of `Icon (First Match)`
+    t =   109.73s Find the Icon (First Match)
+    t =   109.80s Swipe left Application 'com.apple.springboard'
+    t =   109.80s     Wait for com.apple.springboard to idle
+    t =   109.80s     Find the Application 'com.apple.springboard'
+    t =   109.90s     Check for interrupting elements affecting " " Application
+    t =   110.00s     Synthesize event
+    t =   110.44s     Wait for com.apple.springboard to idle
+    t =   111.46s Checking existence of `Icon (First Match)`
+    t =   111.55s Find the Icon (First Match)
+    t =   111.61s Checking existence of `Icon (First Match)`
+    t =   111.66s Find the Icon (First Match)
+    t =   111.72s Checking existence of `Icon (First Match)`
+    t =   111.80s Find the Icon (First Match)
+    t =   111.90s Tap "DEUS Lernen" Icon
+    t =   111.90s     Wait for com.apple.springboard to idle
+    t =   111.91s     Find the "DEUS Lernen" Icon
+    t =   111.97s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   112.03s     Synthesize event
+    t =   112.39s     Wait for com.apple.springboard to idle
+2026-12-24 20:34:30.274291+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:30.274534+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:30.283358+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:30.283877+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:31.373801+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:31.394462+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:31.544064+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:31.545705+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:32.587536+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:32.594006+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:32.655553+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:32.659869+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:33.677744+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:33.678543+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:33.769994+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:33.770519+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:34.969180+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:35.007329+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:35.886171+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:35.886660+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:36.902144+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:36.902966+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:36.911630+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:36.911950+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:37.922660+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:37.923141+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:37.925951+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:37.927119+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:38.929496+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:38.930001+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:38.932633+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:38.933747+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:39.945416+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:39.945593+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:39.946759+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:39.947104+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:40.954012+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:40.954466+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:40.956033+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:40.956365+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:41.962784+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:41.963786+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:41.968349+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:41.969313+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:42.976724+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:42.977545+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:42.980659+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:42.981291+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:43.992962+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:43.994335+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:44.006819+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:44.007549+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:45.015434+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:45.015847+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:45.021903+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:45.023576+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:46.028154+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:46.028838+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:46.032962+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:46.033594+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:47.037504+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:47.037719+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:47.039143+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:47.039529+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:48.042225+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:48.042683+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:48.096147+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:48.097781+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:49.108929+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:49.109647+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:49.123081+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:49.125199+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:50.128077+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:50.128792+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:50.132569+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:34:50.133333+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 4: no exercise yet
+    t =   141.90s Terminate com.apple.webapp:28218
+    t =   143.92s Pressing Home button
+2026-12-24 20:35:02.295645+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:02.298181+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   146.07s Checking existence of `Icon (First Match)`
+    t =   146.21s Find the Icon (First Match)
+    t =   146.29s Swipe left Application 'com.apple.springboard'
+    t =   146.29s     Wait for com.apple.springboard to idle
+    t =   146.29s     Find the Application 'com.apple.springboard'
+    t =   146.40s     Check for interrupting elements affecting " " Application
+    t =   146.49s     Synthesize event
+    t =   146.94s     Wait for com.apple.springboard to idle
+    t =   148.01s Checking existence of `Icon (First Match)`
+    t =   148.10s Find the Icon (First Match)
+    t =   148.17s Checking existence of `Icon (First Match)`
+    t =   148.24s Find the Icon (First Match)
+    t =   148.32s Checking existence of `Icon (First Match)`
+    t =   148.41s Find the Icon (First Match)
+    t =   148.50s Tap "DEUS Lernen" Icon
+    t =   148.50s     Wait for com.apple.springboard to idle
+    t =   148.50s     Find the "DEUS Lernen" Icon
+    t =   148.59s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   148.65s     Synthesize event
+    t =   149.06s     Wait for com.apple.springboard to idle
+2026-12-24 20:35:06.859906+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:06.881064+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:07.019255+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:07.020722+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:08.093939+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:08.219196+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:08.356060+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:08.357168+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:09.361952+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:09.369016+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:09.742766+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:09.747556+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:10.762484+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:10.764528+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:12.436517+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:12.438158+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:13.448024+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:13.448404+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:13.456764+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:13.457819+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:14.465537+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:14.465971+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:14.484926+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:14.485994+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:15.490375+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:15.491295+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:15.511383+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:15.511856+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:16.522249+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:16.522638+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:16.529749+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:16.530208+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:17.537241+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:17.537912+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:17.547268+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:17.548080+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:18.554621+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:18.554985+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:18.582765+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:18.583584+0000 Shots-Runner[23174:68585] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:19.590534+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:19.590682+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:19.594429+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:19.594872+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:20.603552+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:20.604264+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:20.608060+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:20.608464+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:21.617042+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:21.617247+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:21.618445+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:21.618805+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:22.620957+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:22.621619+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:22.623429+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:22.623816+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:23.639173+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:23.639722+0000 Shots-Runner[23174:75777] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:23.640990+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:23.641575+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:24.646114+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:24.646821+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:24.655467+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:24.656397+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:25.657327+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:25.657611+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:25.658957+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:25.659238+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:26.665334+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:26.665730+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:26.670994+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:26.671949+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 5: no exercise yet
+    t =   178.43s Terminate com.apple.webapp:29644
+    t =   179.47s Pressing Home button
+2026-12-24 20:35:37.716750+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   181.48s Checking existence of `Icon (First Match)`
+2026-12-24 20:35:37.717557+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   181.55s Find the Icon (First Match)
+    t =   181.61s Swipe left Application 'com.apple.springboard'
+    t =   181.61s     Wait for com.apple.springboard to idle
+    t =   181.61s     Find the Application 'com.apple.springboard'
+    t =   181.66s     Check for interrupting elements affecting " " Application
+    t =   181.73s     Synthesize event
+    t =   182.15s     Wait for com.apple.springboard to idle
+    t =   183.13s Checking existence of `Icon (First Match)`
+    t =   183.18s Find the Icon (First Match)
+    t =   183.27s Checking existence of `Icon (First Match)`
+    t =   183.32s Find the Icon (First Match)
+    t =   183.41s Checking existence of `Icon (First Match)`
+    t =   183.48s Find the Icon (First Match)
+    t =   183.58s Tap "DEUS Lernen" Icon
+    t =   183.58s     Wait for com.apple.springboard to idle
+    t =   183.58s     Find the "DEUS Lernen" Icon
+    t =   183.64s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   183.70s     Synthesize event
+    t =   184.03s     Wait for com.apple.springboard to idle
+2026-12-24 20:35:41.877842+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:41.934354+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:42.610270+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:42.611124+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:43.617634+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:43.619888+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:43.834882+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:43.835871+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:44.842316+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:44.843149+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:44.851885+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:44.852548+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:45.863623+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:45.867763+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:46.513853+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:46.515359+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:47.524936+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:47.525497+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:47.527764+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:47.528554+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:48.537937+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:48.538458+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:48.542052+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:48.542812+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:49.553686+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:49.554073+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:49.556198+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:49.557023+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:50.569857+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:50.570359+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:50.576592+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:50.577460+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:51.581097+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:51.581573+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:51.591207+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:51.592493+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:52.594994+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:52.595418+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:52.601332+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:52.603057+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:53.605098+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:53.605541+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:53.606838+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:53.607532+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:54.609498+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:54.609914+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:54.614548+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:54.620421+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:55.620467+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:55.621520+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:55.629348+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:55.629746+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:56.635484+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:56.635951+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:56.641733+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:56.642101+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:57.646752+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:57.646918+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:57.648157+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:57.648496+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:58.655108+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:58.655648+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:58.658706+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:58.659735+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:59.664034+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:59.664442+0000 Shots-Runner[23174:75303] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:59.675463+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:35:59.675859+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:00.680899+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:00.681407+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:00.688993+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:00.690589+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:01.695427+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:01.696255+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:01.714451+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 6: no exercise yet
+2026-12-24 20:36:01.714777+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C6.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   214.40s Requesting snapshot of accessibility hierarchy for app with pid 31546
+    t =   214.75s Requesting snapshot of accessibility hierarchy for app with pid 31546
+LOST coming-back
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/ComeBack.swift:64: error: -[Shots.ComeBack test1_FiveTimesWithTheWorker] : failed - the app didn't start with the worker
+    t =   215.40s Tear Down
+Test Case '-[Shots.ComeBack test1_FiveTimesWithTheWorker]' failed (215.641 seconds).
+Test Case '-[Shots.ComeBack test2_FiveTimesMore]' started.
+    t =     0.00s Start Test at 2026-12-24 20:36:11.887
+    t =     0.10s Set Up
+2026-12-24 20:36:12.096625+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:12.115021+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:12.116794+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:12.117214+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:12.119195+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:12.119871+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.23s Terminate com.apple.webapp:31546
+    t =     1.25s Pressing Home button
+2026-12-24 20:36:15.189088+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:15.189481+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:15.190965+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:15.191485+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     3.31s Checking existence of `Icon (First Match)`
+    t =     3.39s Find the Icon (First Match)
+    t =     3.47s Swipe left Application 'com.apple.springboard'
+    t =     3.47s     Wait for com.apple.springboard to idle
+    t =     3.47s     Find the Application 'com.apple.springboard'
+    t =     3.54s     Check for interrupting elements affecting " " Application
+    t =     3.61s     Synthesize event
+    t =     4.04s     Wait for com.apple.springboard to idle
+    t =     5.04s Checking existence of `Icon (First Match)`
+    t =     5.11s Find the Icon (First Match)
+    t =     5.22s Checking existence of `Icon (First Match)`
+    t =     5.26s Find the Icon (First Match)
+    t =     5.36s Checking existence of `Icon (First Match)`
+    t =     5.45s Find the Icon (First Match)
+    t =     5.54s Tap "DEUS Lernen" Icon
+    t =     5.54s     Wait for com.apple.springboard to idle
+    t =     5.54s     Find the "DEUS Lernen" Icon
+    t =     5.61s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     5.65s     Synthesize event
+    t =     6.03s     Wait for com.apple.springboard to idle
+2026-12-24 20:36:19.474944+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:19.519686+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:20.366729+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:20.368442+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:21.372538+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:21.372861+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:21.670366+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:21.671228+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:22.688562+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:22.693531+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:23.170074+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:23.273027+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:24.233076+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:24.233699+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:24.238008+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:24.238999+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:25.242939+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:25.243371+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:25.256467+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:25.257321+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:26.257109+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:26.257260+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:26.261135+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:26.262725+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:27.266847+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:27.267540+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:27.285498+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:27.287634+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:28.291607+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:28.292457+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:28.304543+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:28.305564+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:29.308616+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:29.309264+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:29.321004+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:29.321364+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:30.323737+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:30.323908+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:30.343140+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:30.343689+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:31.353826+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:31.354635+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:31.363616+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:31.364749+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:32.373097+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:32.374022+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:32.381653+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:32.382140+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:33.391035+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:33.391519+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:33.394610+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:33.395372+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:34.401243+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:34.401751+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:34.408658+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:34.409897+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:35.413220+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:35.413680+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:35.420212+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:35.421853+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:36.423724+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:36.423983+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:36.425397+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:36.425700+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:37.430097+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:37.430530+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:37.441994+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:37.443160+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:38.449691+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:38.450719+0000 Shots-Runner[23174:68586] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:38.458071+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 1: no exercise yet
+2026-12-24 20:36:38.459199+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C7.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    34.58s Terminate com.apple.webapp:32660
+    t =    35.62s Pressing Home button
+2026-12-24 20:36:49.625436+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:49.625813+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    37.74s Checking existence of `Icon (First Match)`
+    t =    37.82s Find the Icon (First Match)
+    t =    37.89s Swipe left Application 'com.apple.springboard'
+    t =    37.89s     Wait for com.apple.springboard to idle
+    t =    37.89s     Find the Application 'com.apple.springboard'
+    t =    37.97s     Check for interrupting elements affecting " " Application
+    t =    38.04s     Synthesize event
+    t =    38.49s     Wait for com.apple.springboard to idle
+    t =    39.57s Checking existence of `Icon (First Match)`
+    t =    39.65s Find the Icon (First Match)
+    t =    39.72s Checking existence of `Icon (First Match)`
+    t =    39.78s Find the Icon (First Match)
+    t =    39.84s Checking existence of `Icon (First Match)`
+    t =    39.91s Find the Icon (First Match)
+    t =    40.00s Tap "DEUS Lernen" Icon
+    t =    40.00s     Wait for com.apple.springboard to idle
+    t =    40.00s     Find the "DEUS Lernen" Icon
+    t =    40.07s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    40.14s     Synthesize event
+    t =    40.53s     Wait for com.apple.springboard to idle
+2026-12-24 20:36:53.996555+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:54.030627+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:54.057060+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:54.078332+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:55.089781+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:55.090680+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:55.097966+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:55.098463+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:56.107750+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:56.109884+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:56.157344+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:56.162739+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:57.364839+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:57.409204+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:57.742636+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:57.744673+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:58.746813+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:58.747286+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:58.757068+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:58.757461+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:59.770963+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:59.772197+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:59.777304+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:36:59.777848+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:00.788776+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:00.789019+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:00.800642+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:00.801091+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:01.808181+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:01.808672+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:01.815644+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:01.816695+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:02.823067+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:02.823403+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:02.848117+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:02.848583+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:03.855575+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:03.856257+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:03.867909+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:03.868263+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:04.876864+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:04.877129+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:04.884931+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:04.885334+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:05.896118+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:05.897498+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:05.901389+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:05.902247+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:06.906855+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:06.907406+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:06.910825+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:06.912009+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:07.915068+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:07.915518+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:07.920496+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:07.920881+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:08.924740+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:08.926035+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:08.936322+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:08.937521+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:09.940863+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:09.941170+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:09.943532+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:09.944480+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:10.946582+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:10.946971+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:10.948213+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:10.948689+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:11.950015+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:11.950485+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:11.959164+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:11.959922+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:12.965221+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:12.965399+0000 Shots-Runner[23174:88510] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:12.966400+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 2: no exercise yet
+2026-12-24 20:37:12.966948+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C8.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    69.08s Terminate com.apple.webapp:33962
+    t =    70.16s Pressing Home button
+    t =    72.17s Checking existence of `Icon (First Match)`
+2026-12-24 20:37:24.051748+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:24.055572+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    72.23s Find the Icon (First Match)
+    t =    72.29s Swipe left Application 'com.apple.springboard'
+    t =    72.29s     Wait for com.apple.springboard to idle
+    t =    72.30s     Find the Application 'com.apple.springboard'
+    t =    72.37s     Check for interrupting elements affecting " " Application
+    t =    72.44s     Synthesize event
+    t =    72.87s     Wait for com.apple.springboard to idle
+    t =    73.87s Checking existence of `Icon (First Match)`
+    t =    73.95s Find the Icon (First Match)
+    t =    74.05s Checking existence of `Icon (First Match)`
+    t =    74.11s Find the Icon (First Match)
+    t =    74.19s Checking existence of `Icon (First Match)`
+    t =    74.24s Find the Icon (First Match)
+    t =    74.29s Tap "DEUS Lernen" Icon
+    t =    74.29s     Wait for com.apple.springboard to idle
+    t =    74.29s     Find the "DEUS Lernen" Icon
+    t =    74.36s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    74.42s     Synthesize event
+    t =    74.86s     Wait for com.apple.springboard to idle
+2026-12-24 20:37:28.207804+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:28.212580+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:29.271802+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:29.274019+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:30.291119+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:30.293166+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:30.682139+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:30.683121+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:31.977330+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:31.998459+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:32.563472+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:32.566432+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:33.570641+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:33.571115+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:33.574689+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:33.575080+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:34.579125+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:34.580517+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:34.583352+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:34.584672+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:35.590479+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:35.590939+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:35.599018+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:35.599816+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:36.604833+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:36.605455+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:36.619211+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:36.620964+0000 Shots-Runner[23174:98957] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:37.626692+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:37.627150+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:37.628517+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:37.628773+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:38.632061+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:38.632215+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:38.634221+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:38.634640+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:39.637267+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:39.637785+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:39.642388+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:39.643044+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:40.646513+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:40.646988+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:40.648322+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:40.648610+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:41.650479+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:41.651006+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:41.653210+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:41.654034+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:42.657707+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:42.658000+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:42.659899+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:42.664099+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:43.664875+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:43.665174+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:43.666219+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:43.666550+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:44.670508+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:44.670655+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:44.673392+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:44.673743+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:45.675794+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:45.676562+0000 Shots-Runner[23174:83856] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:45.678315+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:45.679428+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:46.680885+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:46.681382+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:46.696529+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:46.697064+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:47.700658+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:47.701700+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:47.714179+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:47.714496+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C9.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 3: no exercise yet
+    t =   103.84s Terminate com.apple.webapp:35813
+    t =   104.92s Pressing Home button
+2026-12-24 20:37:59.058803+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:37:59.059271+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   107.17s Checking existence of `Icon (First Match)`
+    t =   107.24s Find the Icon (First Match)
+    t =   107.32s Swipe left Application 'com.apple.springboard'
+    t =   107.32s     Wait for com.apple.springboard to idle
+    t =   107.33s     Find the Application 'com.apple.springboard'
+    t =   107.38s     Check for interrupting elements affecting " " Application
+    t =   107.46s     Synthesize event
+    t =   108.03s     Wait for com.apple.springboard to idle
+    t =   109.29s Checking existence of `Icon (First Match)`
+    t =   109.36s Find the Icon (First Match)
+    t =   109.46s Checking existence of `Icon (First Match)`
+    t =   109.53s Find the Icon (First Match)
+    t =   109.61s Checking existence of `Icon (First Match)`
+    t =   109.68s Find the Icon (First Match)
+    t =   109.80s Tap "DEUS Lernen" Icon
+    t =   109.80s     Wait for com.apple.springboard to idle
+    t =   109.80s     Find the "DEUS Lernen" Icon
+    t =   109.85s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   109.91s     Synthesize event
+    t =   110.56s     Wait for com.apple.springboard to idle
+2026-12-24 20:38:03.833442+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:03.833812+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:04.054721+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:04.058689+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:05.072173+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:05.085322+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:05.569551+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:05.572711+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:06.627298+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:06.627750+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:07.330597+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:07.410772+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:08.416761+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:08.417125+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:08.418621+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:08.419242+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:09.424690+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:09.425164+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:09.427021+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:09.427998+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:10.437661+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:10.437836+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:10.442343+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:10.449041+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:11.455569+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:11.455749+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:11.458835+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:11.459391+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:12.467369+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:12.467661+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:12.470201+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:12.470910+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:13.479999+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:13.480660+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:13.483493+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:13.483801+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:14.491738+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:14.492768+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:14.500731+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:14.502341+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:15.512709+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:15.513180+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:15.514424+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:15.514873+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:16.521882+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:16.522056+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:16.522997+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:16.523326+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:17.535761+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:17.536091+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:17.540286+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:17.541195+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:18.552989+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:18.554140+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:18.556767+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:18.557604+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:19.570582+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:19.570969+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:19.573401+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:19.574202+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:20.578020+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:20.578647+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:20.581241+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:20.582145+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:21.587213+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:21.587432+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:21.588498+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:21.588852+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:22.592365+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:22.592940+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:22.594384+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:22.595436+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:23.600372+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:23.600669+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 4: no exercise yet
+2026-12-24 20:38:23.604123+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:23.605312+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C10.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   139.72s Terminate com.apple.webapp:36839
+    t =   140.79s Pressing Home button
+2026-12-24 20:38:34.705120+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:34.705645+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   142.82s Checking existence of `Icon (First Match)`
+    t =   142.86s Find the Icon (First Match)
+    t =   142.90s Swipe left Application 'com.apple.springboard'
+    t =   142.90s     Wait for com.apple.springboard to idle
+    t =   142.90s     Find the Application 'com.apple.springboard'
+    t =   142.97s     Check for interrupting elements affecting " " Application
+    t =   143.05s     Synthesize event
+    t =   143.49s     Wait for com.apple.springboard to idle
+    t =   144.55s Checking existence of `Icon (First Match)`
+    t =   144.60s Find the Icon (First Match)
+    t =   144.65s Checking existence of `Icon (First Match)`
+    t =   144.70s Find the Icon (First Match)
+    t =   144.78s Checking existence of `Icon (First Match)`
+    t =   144.82s Find the Icon (First Match)
+    t =   144.88s Tap "DEUS Lernen" Icon
+    t =   144.88s     Wait for com.apple.springboard to idle
+    t =   144.88s     Find the "DEUS Lernen" Icon
+    t =   144.92s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   144.96s     Synthesize event
+    t =   145.30s     Wait for com.apple.springboard to idle
+2026-12-24 20:38:38.769405+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:38.773828+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:38.982307+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:38.983377+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:39.995195+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:39.995545+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:40.061156+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:40.062047+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:41.247066+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:41.301776+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:41.992573+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:41.994164+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:43.003408+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:43.003667+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:43.005308+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:43.006367+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:44.007895+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:44.008466+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:44.010505+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:44.010964+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:45.019976+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:45.020199+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:45.023620+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:45.024245+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:46.035516+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:46.036312+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:46.038343+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:46.038900+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:47.040661+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:47.041106+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:47.042523+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:47.043196+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:48.055119+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:48.055462+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:48.057640+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:48.058514+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:49.067619+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:49.068684+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:49.071227+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:49.073569+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:50.077163+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:50.077672+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:50.080441+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:50.080611+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:51.087463+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:51.087922+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:51.091365+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:51.091745+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:52.104151+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:52.104875+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:52.124096+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:52.124645+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:53.136371+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:53.136772+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:53.138534+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:53.139104+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:54.142894+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:54.143535+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:54.145989+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:54.147128+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:55.153513+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:55.153823+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:55.155556+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:55.156539+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:56.157478+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:56.157677+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:56.158973+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:56.159293+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:57.164199+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:57.164762+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:57.167230+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:57.169465+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:58.170813+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:58.171311+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:38:58.173792+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 5: no exercise yet
+2026-12-24 20:38:58.174559+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C11.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   174.30s Terminate com.apple.webapp:38337
+    t =   175.32s Pressing Home button
+2026-12-24 20:39:09.294581+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:09.294891+0000 Shots-Runner[23174:94372] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   177.41s Checking existence of `Icon (First Match)`
+    t =   177.48s Find the Icon (First Match)
+    t =   177.54s Swipe left Application 'com.apple.springboard'
+    t =   177.54s     Wait for com.apple.springboard to idle
+    t =   177.55s     Find the Application 'com.apple.springboard'
+    t =   177.63s     Check for interrupting elements affecting " " Application
+    t =   177.71s     Synthesize event
+    t =   178.14s     Wait for com.apple.springboard to idle
+    t =   179.14s Checking existence of `Icon (First Match)`
+    t =   179.19s Find the Icon (First Match)
+    t =   179.26s Checking existence of `Icon (First Match)`
+    t =   179.32s Find the Icon (First Match)
+    t =   179.41s Checking existence of `Icon (First Match)`
+    t =   179.48s Find the Icon (First Match)
+    t =   179.58s Tap "DEUS Lernen" Icon
+    t =   179.58s     Wait for com.apple.springboard to idle
+    t =   179.58s     Find the "DEUS Lernen" Icon
+    t =   179.65s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   179.71s     Synthesize event
+    t =   180.12s     Wait for com.apple.springboard to idle
+2026-12-24 20:39:13.545355+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:13.585676+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:14.088475+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:14.090943+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:15.101836+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:15.102354+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:15.358017+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:15.364779+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:16.380428+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:16.381541+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:16.434025+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:16.435174+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:17.444546+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:17.444777+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:17.459051+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:17.459484+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:18.470102+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:18.470245+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:18.471997+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:18.472469+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:19.481161+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:19.481760+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:19.484644+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:19.485244+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:20.486892+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:20.487638+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:20.491519+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:20.491971+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:21.503643+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:21.504081+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:21.506443+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:21.507696+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:22.519157+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:22.519344+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:22.521455+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:22.522311+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:23.524499+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:23.525043+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:23.528356+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:23.528985+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:24.533475+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:24.533752+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:24.536299+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:24.536854+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:25.540836+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:25.541051+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:25.550709+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:25.551189+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:26.553744+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:26.554092+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:26.557212+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:26.557557+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:27.561955+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:27.562844+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:27.565105+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:27.565383+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:28.569895+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:28.570041+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:28.571153+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:28.571557+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:29.574772+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:29.575193+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:29.583063+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:29.583466+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:30.588857+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:30.589240+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:30.590392+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:30.590901+0000 Shots-Runner[23174:90801] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:31.593274+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:31.593423+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:31.594662+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:31.595552+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:32.598328+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:32.598930+0000 Shots-Runner[23174:83857] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-24 20:39:32.605325+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+NOTE start 6: no exercise yet
+2026-12-24 20:39:32.605721+0000 Shots-Runner[23174:101273] [connection] nw_socket_set_connection_idle [C12.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   209.67s Requesting snapshot of accessibility hierarchy for app with pid 40506
+    t =   210.01s Requesting snapshot of accessibility hierarchy for app with pid 40506
+LOST coming-back
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/ComeBack.swift:64: error: -[Shots.ComeBack test2_FiveTimesMore] : failed - the app didn't start with the worker
+    t =   210.26s Tear Down
+Test Case '-[Shots.ComeBack test2_FiveTimesMore]' failed (210.508 seconds).
+Test Suite 'ComeBack' failed at 2026-12-24 20:39:42.395.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 426.149 (426.156) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-24 20:39:42.396.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 426.149 (426.156) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 20:39:42.396.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 426.149 (426.159) seconds
+2026-12-24 20:39:44.778 xcodebuild[21799:64401] [MT] IDETestOperationsObserverDebug: 443.494 elapsed -- Testing started completed.
+2026-12-24 20:39:44.778 xcodebuild[21799:64401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 20:39:44.778 xcodebuild[21799:64401] [MT] IDETestOperationsObserverDebug: 443.494 sec, +443.494 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.9Ocx2mlCsX/runs/Logs/Test/Test-Shots-2026.12.24_20-32-09-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

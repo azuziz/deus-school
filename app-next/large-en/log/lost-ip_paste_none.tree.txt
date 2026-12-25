@@ -1,0 +1,92 @@
+Attributes: Application, 0x117be0640, pid: 22332, label: 'Safari'
+Element subtree:
+ →Application, 0x117be0640, pid: 22332, label: 'Safari'
+    Window (Main), 0x117be0780, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x117be08c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x117be0a00, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x117be0b40, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x117be0c80, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x117be0dc0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x117be0f00, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x117be1040, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x117be1180, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x117be12c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=25FFCCB7-EFAC-4DB9-A378-B1BBDD780FE7&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=true'
+                        Other, 0x117be1400, {{0.0, 0.0}, {440.0, 956.0}}
+                          Other, 0x117be1540, {{0.0, 0.0}, {440.0, 956.0}}
+                            Other, 0x117be1680, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x117be17c0, {{0.0, 0.0}, {440.0, 49.0}}
+                              Other, 0x117be1900, {{0.0, 0.0}, {440.0, 49.0}}
+                            Other, 0x117be1a40, {{0.0, 0.0}, {440.0, 62.0}}
+                            ScrollView, 0x117be1b80, {{0.0, 0.0}, {440.0, 956.0}}
+                              Other, 0x117be21c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=DA11D29B-CD25-464D-8CC9-5E0019B6EAA2&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=23178'
+                                WebView, 0x117be2300, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'WebView'
+                                  WebView, 0x117be30c0, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x117be1cc0, {{0.0, 0.0}, {440.0, 956.0}}
+                                    WebView, 0x117be1e00, {{0.0, 0.0}, {440.0, 956.0}}
+                                      Other, 0x117be1f40, {{0.0, 0.0}, {440.0, 956.0}}
+                                        Other, 0x117be2580, {{0.0, 0.0}, {440.0, 956.0}}
+                                          Other, 0x117be26c0, {{0.0, 62.0}, {440.0, 956.0}}
+                                            Other, 0x117be2440, {{0.0, 62.0}, {440.0, 796.0}}, label: 'DEUS Lernen', Focused
+                                              Other, 0x117be2800, {{0.0, 62.0}, {440.0, 796.0}}, label: 'main', Focused
+                                                Button, 0x117be2940, {{10.0, 86.0}, {71.0, 40.0}}, label: 'Back', Focused
+                                                Other, 0x117be2a80, {{16.0, 297.0}, {408.0, 74.0}}, label: 'Enter the code from Telegram', value: 1, Focused
+                                                  StaticText, 0x117be2bc0, {{116.0, 297.0}, {208.0, 74.0}}, label: 'Enter the code from Telegram', value: Enter the code fro..., Focused
+                                                Other, 0x117be2e40, {{64.0, 378.0}, {312.0, 49.0}}, Focused
+                                                  StaticText, 0x117be2f80, {{93.0, 378.0}, {254.0, 49.0}}, label: 'Sophie sends you a 6-digit code. It works for 5 minutes.', value: Sophie sends you a..., Focused
+                                                Other, 0x117be2d00, {{52.0, 457.0}, {336.0, 58.0}}, Focused
+                                                  TextField, 0x117be2080, {{52.0, 457.0}, {336.0, 58.0}}, label: 'Enter the code from Telegram', Focused
+                                                Button, 0x117be3200, {{136.0, 531.0}, {168.0, 44.0}}, label: 'Paste the code', Focused
+                                                Other, 0x117be3340, {{128.0, 581.0}, {184.0, 44.0}}, label: 'application status', Focused
+                                                  StaticText, 0x117be3480, {{128.0, 592.0}, {184.0, 21.0}}, label: '✓ The code is in Telegram', value: ✓ The code is in T..., Focused
+                                                Button, 0x117be35c0, {{16.0, 782.0}, {408.0, 52.0}}, label: 'Get a new code', Focused
+                                    Other, 0x117be3700, {{0.0, 0.0}, {440.0, 956.0}}
+                                    Other, 0x117be3840, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x117be3980, {{434.0, 65.0}, {3.0, 826.0}}
+                                    Other, 0x117be3ac0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x117be3c00, {{65.0, 950.0}, {310.0, 3.0}}
+                                    Other, 0x117be3d40, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x117be3e80, {{434.0, 65.0}, {3.0, 826.0}}
+                                    Other, 0x10adc5cc0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x10adc5e00, {{65.0, 950.0}, {310.0, 3.0}}
+                              Other, 0x10adc5b80, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x10adc61c0, {{65.0, 950.0}, {310.0, 3.0}}
+                              Other, 0x10adc66c0, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x10adc5f40, {{65.0, 950.0}, {310.0, 3.0}}
+                        Other, 0x10adc6440, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x10adc6300, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x10adc6580, {{0.0, 858.0}, {440.0, 98.0}}
+                              Other, 0x10adc6800, {{0.0, 858.0}, {440.0, 98.0}}
+                                Other, 0x10adc6940, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x10adc75c0, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x10adc7480, {{0.0, 858.0}, {440.0, 98.0}}
+                                      Other, 0x10adc7200, {{0.0, 858.0}, {440.0, 98.0}}
+                                  Other, 0x10adc7e80, {{0.0, 858.0}, {440.0, 98.0}}
+                                    Other, 0x10adc70c0, {{0.0, 858.0}, {440.0, 98.0}}
+                            Other, 0x10adc7340, {{34.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x10adc6e40, {{34.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x10adc6f80, {{34.0, 874.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x10adc6d00, {{90.0, 874.0}, {260.0, 48.0}}
+                              Other, 0x10adc7700, {{90.0, 874.0}, {260.0, 48.0}}
+                                Other, 0x10adc7980, {{90.0, 874.0}, {260.0, 48.0}}
+                                  Other, 0x10adc7d40, {{90.0, 874.0}, {260.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x10adc7840, {{94.0, 878.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x10adc7c00, {{94.0, 878.0}, {0.0, 0.0}}
+                                    TextField, 0x10adc7ac0, {{152.0, 888.0}, {136.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎deus-school.com
+                                    Button, 0x10adc6a80, {{319.3, 887.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x10adc6080, {{358.0, 874.0}, {48.0, 48.0}}
+                              Other, 0x10adc6bc0, {{358.0, 874.0}, {48.0, 48.0}}
+                                Button, 0x117bcef80, {{358.0, 874.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x117bcf0c0, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x117bcf200, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x117bced00, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x117bcee40, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x117bcea80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x117bcebc0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x117bccc80, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x117be0640, pid: 22332, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117bcf480, pid: 22332, label: 'Safari'
+  }

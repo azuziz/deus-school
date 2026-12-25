@@ -1,0 +1,66 @@
+Attributes: Application, 0x112fb8070, pid: 14538, label: 'Web'
+Element subtree:
+ →Application, 0x112fb8070, pid: 14538, label: 'Web'
+    Window (Main), 0x112fce830, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x112fbba10, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x112fcc490, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x112fbbe30, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x112fcada0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x112fc99f0, {{0.0, 0.0}, {375.0, 667.0}}
+                Other, 0x112fceec0, {{0.0, 0.0}, {750.0, 1334.0}}
+                  Other, 0x112fb9fc0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x112fc8480, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x112fc9e10, {{0.0, 0.0}, {375.0, 667.0}}
+                        Other, 0x112fb9690, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x112fbdc00, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x112fcb4b0, {{0.0, 0.0}, {375.0, 667.0}}
+                              Other, 0x112fbd5c0, {{0.0, 0.0}, {375.0, 667.0}}
+                                Other, 0x112fcffb0, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'BrowserView?IsPageLoaded=true&WebViewProcessID=14638'
+                                  Other, 0x112fbc250, {{0.0, 0.0}, {375.0, 20.0}}
+                                  Other, 0x112fd0bd0, {{0.0, 0.0}, {375.0, 20.0}}
+                                  Other, 0x112fbd1a0, {{0.0, 0.0}, {375.0, 667.0}}
+                                    Other, 0x112fd07b0, {{0.0, 0.0}, {375.0, 667.0}}
+                                      WebView, 0x112fb6430, {{0.0, 0.0}, {375.0, 667.0}}
+                                        WebView, 0x112fb79d0, {{0.0, 0.0}, {375.0, 667.0}}
+                                          Other, 0x112fb7af0, {{0.0, 0.0}, {375.0, 667.0}}
+                                          WebView, 0x112fcf770, {{0.0, 0.0}, {375.0, 667.0}}
+                                            Other, 0x112fcf890, {{0.0, 0.0}, {375.0, 667.0}}
+                                              Other, 0x112fb6bf0, {{0.0, 0.0}, {375.0, 667.0}}
+                                                Other, 0x112fb6d10, {{0.0, 20.0}, {375.0, 667.0}}
+                                                  Other, 0x112fcde70, {{0.0, 20.0}, {375.0, 647.0}}, label: 'DEUS Lernen', Focused
+                                                    Other, 0x112fcdf90, {{0.0, 20.0}, {375.0, 647.0}}, label: 'основная часть', Focused
+                                                      Button, 0x112fceab0, {{10.0, 44.0}, {82.0, 40.0}}, label: 'Назад', Focused
+                                                      Other, 0x112fcebd0, {{26.0, 171.0}, {323.0, 41.0}}, label: 'Введи код из Telegram', value: 1, Focused
+                                                        StaticText, 0x112fc75a0, {{26.0, 171.0}, {323.0, 41.0}}, label: 'Введи код из Telegram', value: Введи код из Teleg..., Focused
+                                                      Other, 0x112fc76c0, {{31.0, 219.0}, {312.0, 49.0}}, Focused
+                                                        StaticText, 0x112fc79c0, {{65.0, 219.0}, {245.0, 49.0}}, label: 'Sophie прислала тебе код из 6 цифр. Он действует 5 минут.', value: Sophie прислала те..., Focused
+                                                      Other, 0x112fc7ae0, {{19.0, 298.0}, {337.0, 58.0}}, Focused
+                                                        TextField, 0x112fb8a60, {{19.0, 298.0}, {337.0, 58.0}}, label: 'Введи код из Telegram', Focused
+                                                      Button, 0x112fb8b80, {{108.0, 372.0}, {158.0, 44.0}}, label: 'Вставить код', Focused
+                                                      Other, 0x112fb8ca0, {{110.0, 422.0}, {155.0, 44.0}}, label: 'статус программы', Focused
+                                                        StaticText, 0x112fca140, {{110.0, 433.0}, {155.0, 21.0}}, label: '✓ Код уже в Telegram', value: ✓ Код уже в Telegram, Focused
+                                                      Link, 0x112fca260, {{53.0, 548.0}, {269.0, 21.0}}, label: 'Telegram не открылся? Нажми сюда', Focused
+                                                        StaticText, 0x112fca380, {{53.0, 548.0}, {269.0, 21.0}}, label: 'Telegram не открылся? Нажми сюда', value: Telegram не открыл..., Focused
+                                                      Button, 0x112fb9070, {{16.0, 591.0}, {343.0, 52.0}}, label: 'Получить новый код', Focused
+                                          Other, 0x112fb9190, {{0.0, 0.0}, {375.0, 667.0}}
+                                          Other, 0x112fb92b0, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+                                            Other, 0x112fca760, {{369.0, 23.0}, {3.0, 641.0}}
+                                          Other, 0x112fca880, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                            Other, 0x112fca9a0, {{3.0, 661.0}, {369.0, 3.0}}
+                                          Other, 0x112fb8440, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+                                            Other, 0x112fb8560, {{369.0, 23.0}, {3.0, 641.0}}
+                                          Other, 0x112fb8680, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Горизонтальная полоса прокрутки, 1 страница', value: 0 %
+                                            Other, 0x112fba600, {{3.0, 661.0}, {369.0, 3.0}}
+                  Other, 0x112fba720, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x112fba840, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x112fba960, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x112fbaa80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x112fbaba0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x112fbacc0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x112fb8070, pid: 14538, label: 'Web'
+Query chain:
+ →Find: Application 'com.apple.webapp'
+  Output: {
+    Application, 0x112e548a0, pid: 14538, label: 'Web'
+  }

@@ -1,0 +1,222 @@
+DEUS Lernen with a stand-in for the bot: http://localhost:8793/app/   (the log-in screen: http://localhost:8793/app/?login, code 123456)
+... and with your certificate on port 443
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[file] 05:31:52 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:33:40 200 /app/icons/apple-touch-icon.png   NetworkingExtension/8624.2.5.10.4 Network/5812.122.1 iOS/26.5
+[file] 05:34:43 200 /app/icons/apple-touch-icon.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 05:34:43 200 /app/icons/icon-192.png   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[file] 05:34:46 200 /app/icons/start/1320x2868.png   SafariViewService/8624.2.5.10.4 CFNetwork/3860.600.12 Darwin/25.6.0
+[file] 05:36:10 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+200 login_wait
+200 login_code
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+200 start
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"phone","watch":"off","hold":0}
+[file] 05:38:27 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[mock] {"answer":"slow","seconds":3,"for":"start","login":"open","wait":1,"page":"app","watch":"on","hold":3}
+[page] 3.06 opened /app/, focus: true
+[file] 05:39:06 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 3.22 heights: window 956, html 956, body 956, #app 956, #view 904
+[page] 3.32 visible height 956 of 956
+[page] 3.38 heights: window 956, html 956, body 956, #app 956, #view 904, the logo's middle at 436
+[mock] start: slow
+[page] 3.44 visible height 894 of 894
+[page] 3.54 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 388
+200 start
+[page] 6.81 heights: window 894, html 894, body 894, #app 1378, #view 1326
+200 content
+200 wk_lesson
+[page] 12.19 window blur
+200 wk_lesson
+[page] 12.46 page hidden
+[page] 0.49 opened /app/, focus: true
+[page] 0.72 heights: window 956, html 956, body 956, #app 956, #view 904, the logo's middle at 436
+[page] 0.72 visible height 956 of 956
+[file] 05:39:34 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.87 visible height 894 of 894
+[page] 0.87 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 388
+[page] 1.18 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 90
+[mock] start: slow
+[page] 2.87 heights: window 894, html 894, body 894, #app 1378, #view 1326
+200 start
+[page] 7.12 window blur
+[page] 7.21 page hidden
+[page] 0.43 opened /app/, focus: true
+[page] 0.95 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 90
+[mock] start: slow
+[page] 0.65 heights: window 956, html 956, body 956, #app 956, #view 904, the logo's middle at 436
+[file] 05:39:55 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 1.10 heights: window 894, html 894, body 894, #app 1378, #view 1326
+[page] 0.65 visible height 956 of 956
+[page] 0.80 heights: window 894, html 894, body 894, #app 894, #view 842, the logo's middle at 388
+[page] 0.76 visible height 894 of 894
+200 start
+200 wk_lesson
+[page] 6.38 window blur
+200 wk_lesson
+[page] 7.63 page hidden
+[page] 0.52 opened /app/, focus: true
+[file] 05:40:15 200 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.71 heights: window 956, html 956, body 956, #app 956, #view 904, the logo's middle at 436
+[page] 0.71 visible height 956 of 956
+[page] 0.78 visible height 894 of 894
+[page] 0.90 heights: window 894, html 894, body 894, #app 1378, #view 1326
+[mock] start: slow
+200 start
+[mock] {"answer":"ok","seconds":3,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+200 wk_lesson
+200 wk_mix
+200 redemittel
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":2,"page":"app","watch":"off","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[file] 05:41:39 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 77.29 window blur
+[page] 77.33 page hidden
+[page] 87.69 stood still for 9.5 s
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[file] 05:42:35 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[file] 05:42:49 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+[file] 05:43:01 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+200 login_wait
+[page] 132.76 stood still for 32.3 s
+[page] 137.73 stood still for 3.3 s
+[page] 144.25 stood still for 3.2 s
+[page] 160.71 stood still for 1.6 s
+[page] 157.40 stood still for 1.7 s
+[page] 170.08 stood still for 7.9 s
+[page] 202.99 stood still for 1.8 s
+[page] 206.81 stood still for 3.3 s
+[page] 216.58 stood still for 1.8 s
+[page] 223.00 stood still for 1.8 s
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"off","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0}
+[page] 0.42 opened /app/, focus: true
+[file] 05:44:35 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 0.58 heights: window 796, html 0, body -1, #app -1, #view -1
+[page] 0.73 heights: window 796, html 8, body 0, #app 0, #view 0
+[page] 0.88 heights: window 796, html 796, body 796, #app 796, #view 744
+[page] 1.03 heights: window 796, html 796, body 796, #app 796, #view 796
+[page] 1.08 visible height 796 of 796
+[page] 1.96 pointerdown button[stay] at 322,419
+[page] 1.96 touchstart button[stay] at 322,419
+[page] 2.02 pointerup button[stay] at 322,419
+[page] 2.02 touchend button[stay] at 322,419
+[page] 2.02 mousedown button[stay] at 322,419
+[page] 2.03 mouseup button[stay] at 322,419
+[page] 2.03 click button[stay] at 322,419
+[page] 5.30 pointerdown button[ask] at 220,696
+[page] 5.30 touchstart button[ask] at 220,696
+[page] 5.38 click button[ask] at 220,696
+[page] 5.37 pointerup button[ask] at 220,696
+[page] 5.37 touchend button[ask] at 220,696
+[page] 5.38 mousedown button[ask] at 220,696
+[page] 5.38 mouseup button[ask] at 220,696
+[page] 5.76 window blur
+[page] 5.90 page hidden
+200 login_wait
+[page] 13.79 page visible
+[page] 14.49 page hidden
+[page] 13.88 window focus
+[page] 0.46 opened /app/, focus: true
+[page] 0.61 heights: window 796, html 0, body -1, #app -1, #view -1
+[file] 05:44:50 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 1.00 visible height 796 of 796
+[page] 1.07 heights: window 796, html 796, body 796, #app 796, #view 796
+[page] 0.92 heights: window 796, html 796, body 796, #app 796, #view 744
+200 login_wait
+[page] 1.24 focusin input#otpInput
+[page] 1.49 visible height 476 of 796
+[page] 1.54 heights: window 796, html 796, body 796, #app 796, #view 476
+[page] 7.67 pointerdown button[paste] at 220,180
+[page] 7.76 mouseup button[paste] at 220,180
+[page] 7.76 click button[paste] at 220,180
+[page] 7.67 touchstart button[paste] at 220,180
+[page] 7.76 clipboard asked, a tap: true
+[page] 7.75 pointerup button[paste] at 220,180
+[page] 7.75 mousedown button[paste] at 220,180
+[page] 7.75 touchend button[paste] at 220,180
+[page] 7.76 focusout input#otpInput
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":600,"page":"app","watch":"on","hold":0}
+[page] 241.84 stood still for 3.1 s
+[page] 249.57 stood still for 1.9 s
+[page] 251.79 stood still for 1.7 s
+[page] 262.54 stood still for 4.1 s
+[page] 256.23 stood still for 2.1 s
+[page] 291.32 stood still for 3.2 s
+[page] 264.96 stood still for 1.9 s
+[page] 276.69 stood still for 11.2 s
+[page] 283.41 stood still for 1.9 s
+[page] 287.58 stood still for 2.4 s
+[page] 316.01 stood still for 2.0 s
+[page] 324.53 stood still for 1.9 s
+[page] 333.71 stood still for 1.5 s
+[page] 357.39 stood still for 2.2 s
+[page] 361.93 stood still for 4.0 s
+[page] 545.89 stood still for 1.6 s
+[page] 378.31 stood still for 1.6 s
+[page] 408.03 stood still for 1.6 s
+[page] 453.97 stood still for 2.8 s
+[page] 462.42 stood still for 6.5 s
+[page] 468.27 stood still for 9.2 s
+[page] 376.26 stood still for 7.4 s
+[page] 508.92 stood still for 2.2 s
+[page] 500.00 stood still for 2.1 s
+[page] 541.11 stood still for 2.1 s
+[page] 501.50 stood still for 1.5 s
+[page] 532.35 stood still for 2.1 s
+[page] 538.25 stood still for 2.0 s
+[page] 551.87 stood still for 4.9 s
+[page] 556.57 stood still for 4.8 s
+[page] 569.46 stood still for 5.1 s
+[page] 572.81 stood still for 2.9 s
+[page] 575.13 stood still for 1.8 s
+[page] 583.35 stood still for 2.5 s
+[page] 585.38 stood still for 3.2 s
+[page] 611.06 stood still for 1.6 s
+[page] 703.32 stood still for 1.6 s
+[page] 775.26 stood still for 1.8 s
+[page] 778.95 stood still for 4.5 s
+[page] 814.86 stood still for 3.9 s
+[page] 815.06 stood still for 1.8 s
+[page] 1111.13 stood still for 1.8 s
+[page] 1118.93 stood still for 8.5 s
+[page] 1128.49 stood still for 2.3 s
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0}
+[mock] {"answer":"ok","seconds":8,"for":"api","login":"open","wait":1,"page":"app","watch":"on","hold":0}
+200 login_wait
+[page] 0.52 opened /app/, focus: true
+[page] 0.68 heights: window 796, html 8, body 0, #app 0, #view 0
+[page] 1.46 heights: window 796, html 796, body 796, #app 796, #view 744
+[page] 1.59 visible height 796 of 796
+[file] 05:59:32 304 /app/manifest.webmanifest   Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605
+[page] 1.61 heights: window 796, html 796, body 796, #app 796, #view 796
+[page] 1.87 focusin input#otpInput
+[page] 2.41 visible height 476 of 796
+[page] 2.50 heights: window 796, html 796, body 796, #app 796, #view 476
+[page] 1159.17 stood still for 2.6 s
+[page] 9.66 pointerdown h1 at 220,68
+[page] 9.68 touchstart h1 at 220,68
+[page] 9.72 pointerup h1 at 220,68
+[page] 9.72 touchend h1 at 220,68
+[page] 9.88 heights: window 796, html 796, body 796, #app 796, #view 796
+[page] 9.76 mousedown h1 at 220,68
+[page] 9.76 focusout input#otpInput
+[page] 9.77 mouseup h1 at 220,68
+[page] 10.31 visible height 796 of 796
+[page] 9.77 click h1 at 220,68
+[page] 12.60 pointerdown button[paste] at 220,491
+[page] 12.60 touchstart button[paste] at 220,491
+[page] 12.68 pointerup button[paste] at 220,491
+[page] 12.69 touchend button[paste] at 220,491
+[page] 12.69 mousedown button[paste] at 220,491
+[page] 12.69 mouseup button[paste] at 220,491
+[page] 12.69 click button[paste] at 220,491
+[page] 12.69 clipboard asked, a tap: true
+[page] 1534.19 stood still for 2.9 s

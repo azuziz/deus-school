@@ -1,0 +1,458 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=5E346540-DFD0-405C-9F85-3CBA7D50DEEF -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.i5AIRaxmjE/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/HomeScreen/test1_FromSafariToTheIconAndBackAgain"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:5E346540-DFD0-405C-9F85-3CBA7D50DEEF, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:5E346540-DFD0-405C-9F85-3CBA7D50DEEF, OS:18.5, name:DEUS old }
+2026-12-25 04:26:28.659429+0000 Shots-Runner[7257:28773] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 04:26:34.745.
+Test Suite 'Shots.xctest' started at 2026-12-25 04:26:34.745.
+Test Suite 'HomeScreen' started at 2026-12-25 04:26:34.745.
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' started.
+    t =     0.00s Start Test at 2026-12-25 04:26:34.746
+    t =     0.65s Set Up
+    t =     1.01s Open com.apple.mobilesafari
+    t =     1.01s     Launch com.apple.mobilesafari
+    t =     2.36s         Setting up automation session
+    t =     2.48s         Wait for com.apple.mobilesafari to idle
+    t =     5.97s Opening default application for URL https://deus-school.com/app/
+    t =     6.26s     Wait for com.apple.mobilesafari to idle
+    t =     6.98s Checking existence of `Any (First Match)`
+2026-12-25 04:26:41.901532+0000 Shots-Runner[7257:28991] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:26:41.902229+0000 Shots-Runner[7257:28991] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:26:41.904173+0000 Shots-Runner[7257:28991] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:26:41.904367+0000 Shots-Runner[7257:28991] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =     7.20s Checking existence of `Any (First Match)`
+    t =     7.31s Checking existence of `Any (First Match)`
+    t =     7.39s Checking existence of `Any (First Match)`
+    t =     7.45s Checking existence of `Any (First Match)`
+    t =     8.21s Checking existence of `Any (First Match)`
+    t =     8.83s Checking existence of `Any (First Match)`
+    t =     8.95s Checking existence of `Any (First Match)`
+    t =     9.14s Checking existence of `Any (First Match)`
+    t =     9.24s Checking existence of `Any (First Match)`
+    t =     9.82s Checking existence of `Any (First Match)`
+    t =     9.91s Checking existence of `Any (First Match)`
+    t =    10.00s Checking existence of `Any (First Match)`
+    t =    10.09s Checking existence of `Any (First Match)`
+    t =    10.16s Checking existence of `Any (First Match)`
+    t =    10.76s Checking existence of `Any (First Match)`
+    t =    10.85s Checking existence of `Any (First Match)`
+    t =    10.95s Checking existence of `Any (First Match)`
+    t =    11.06s Checking existence of `Any (First Match)`
+    t =    11.14s Checking existence of `Any (First Match)`
+    t =    11.77s Checking existence of `Any (First Match)`
+    t =    11.83s Checking existence of `Any (First Match)`
+    t =    11.91s Checking existence of `Any (First Match)`
+    t =    11.98s Checking existence of `Any (First Match)`
+    t =    12.05s Checking existence of `Any (First Match)`
+    t =    12.62s Checking existence of `Any (First Match)`
+    t =    13.15s Checking existence of `Any (First Match)`
+    t =    13.77s Checking existence of `Any (First Match)`
+    t =    13.87s Checking existence of `Any (First Match)`
+    t =    13.96s Checking existence of `Any (First Match)`
+    t =    14.56s Checking existence of `Any (First Match)`
+    t =    14.64s Checking existence of `Any (First Match)`
+    t =    14.72s Checking existence of `Any (First Match)`
+    t =    14.80s Checking existence of `Any (First Match)`
+    t =    14.85s Checking existence of `Any (First Match)`
+    t =    15.43s Checking existence of `Any (First Match)`
+    t =    15.55s Checking existence of `Any (First Match)`
+    t =    15.68s Checking existence of `Any (First Match)`
+    t =    15.79s Checking existence of `Any (First Match)`
+    t =    15.88s Checking existence of `Any (First Match)`
+    t =    16.46s Checking existence of `Any (First Match)`
+    t =    16.65s Checking existence of `Any (First Match)`
+    t =    16.72s Checking existence of `Any (First Match)`
+    t =    16.78s Checking existence of `Any (First Match)`
+    t =    16.87s Checking existence of `Any (First Match)`
+    t =    17.46s Checking existence of `Any (First Match)`
+    t =    17.52s Checking existence of `Any (First Match)`
+    t =    17.58s Checking existence of `Any (First Match)`
+    t =    17.62s Checking existence of `Any (First Match)`
+    t =    17.68s Checking existence of `Any (First Match)`
+    t =    18.26s Checking existence of `Any (First Match)`
+    t =    18.35s Checking existence of `Any (First Match)`
+    t =    18.44s Checking existence of `Any (First Match)`
+    t =    18.50s Checking existence of `Any (First Match)`
+    t =    18.56s Checking existence of `Any (First Match)`
+    t =    19.13s Checking existence of `Any (First Match)`
+    t =    19.18s Checking existence of `Any (First Match)`
+    t =    19.25s Checking existence of `Any (First Match)`
+    t =    19.35s Checking existence of `Any (First Match)`
+    t =    19.40s Checking existence of `Any (First Match)`
+    t =    19.96s Checking existence of `Any (First Match)`
+    t =    20.06s Checking existence of `Any (First Match)`
+    t =    20.13s Checking existence of `Any (First Match)`
+    t =    20.22s Checking existence of `Any (First Match)`
+    t =    20.32s Checking existence of `Any (First Match)`
+    t =    20.94s Checking existence of `Any (First Match)`
+    t =    21.01s Checking existence of `Any (First Match)`
+    t =    21.10s Checking existence of `Any (First Match)`
+    t =    21.16s Checking existence of `Any (First Match)`
+    t =    21.23s Checking existence of `Any (First Match)`
+    t =    21.81s Checking existence of `Any (First Match)`
+    t =    21.91s Checking existence of `Any (First Match)`
+    t =    21.99s Checking existence of `Any (First Match)`
+    t =    22.06s Checking existence of `Any (First Match)`
+    t =    22.13s Checking existence of `Any (First Match)`
+    t =    22.72s Checking existence of `Any (First Match)`
+    t =    26.98s Checking existence of `Alert (First Match)`
+    t =    28.32s Checking existence of `Alert (First Match)`
+    t =    28.44s Waiting 4.0s for "xmark.circle.fill" Button to exist
+    t =    29.46s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    29.46s         Checking existence of `"xmark.circle.fill" Button`
+    t =    29.57s         Capturing element debug description
+    t =    30.48s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    30.48s         Checking existence of `"xmark.circle.fill" Button`
+    t =    30.71s         Capturing element debug description
+    t =    31.45s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    31.45s         Checking existence of `"xmark.circle.fill" Button`
+    t =    31.59s         Capturing element debug description
+    t =    32.45s     Checking `Expect predicate `existsNoRetry == 1` for object "xmark.circle.fill" Button`
+    t =    32.46s         Checking existence of `"xmark.circle.fill" Button`
+    t =    32.61s         Capturing element debug description
+    t =    32.61s     Checking existence of `"xmark.circle.fill" Button`
+    t =    32.73s Collecting debug information to assist test failure triage
+    t =    32.73s     Requesting snapshot of accessibility hierarchy for app with pid 9040
+NOTE first screen in Safari: ip_h
+    t =    33.98s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =    34.34s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =    53.53s Checking existence of `Button (First Match)`
+    t =    53.59s Find the Button (First Match)
+    t =    53.67s Waiting 6.0s for "ShareButton" Button to exist
+    t =    54.72s     Checking `Expect predicate `existsNoRetry == 1` for object "ShareButton" Button`
+    t =    54.72s         Checking existence of `"ShareButton" Button`
+    t =    54.77s Find the "ShareButton" Button
+NOTE Safari's own name for it: «Share»
+    t =    54.83s Find the "ShareButton" Button
+    t =    54.90s Tap "ShareButton" Button
+    t =    54.90s     Wait for com.apple.mobilesafari to idle
+    t =    54.91s     Find the "ShareButton" Button
+    t =    54.95s     Check for interrupting elements affecting "ShareButton" Button
+    t =    55.01s     Synthesize event
+    t =    55.45s     Wait for com.apple.mobilesafari to idle
+    t =    56.01s Waiting 90.0s for "actionGroupCell" Cell to exist
+    t =    57.09s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    57.09s         Checking existence of `"actionGroupCell" Cell`
+    t =    57.30s         Capturing element debug description
+    t =    58.06s     Checking `Expect predicate `existsNoRetry == 1` for object "actionGroupCell" Cell`
+    t =    58.06s         Checking existence of `"actionGroupCell" Cell`
+2026-12-25 04:27:33.887465+0000 Shots-Runner[7257:28992] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:27:33.888737+0000 Shots-Runner[7257:28992] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:27:33.889523+0000 Shots-Runner[7257:28992] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 04:27:33.890066+0000 Shots-Runner[7257:28992] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    60.20s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =    61.35s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =    61.51s Checking existence of `Cell (First Match)`
+    t =    61.66s Find the Cell (First Match)
+    t =    61.83s Checking existence of `StaticText (First Match)`
+    t =    62.01s Find the StaticText (First Match)
+    t =    62.15s Checking existence of `Button (First Match)`
+    t =    62.26s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    63.38s Checking existence of `Cell (First Match)`
+    t =    63.49s Find the Cell (First Match)
+    t =    63.70s Checking existence of `StaticText (First Match)`
+    t =    63.83s Find the StaticText (First Match)
+    t =    63.97s Checking existence of `Button (First Match)`
+    t =    64.10s Get number of matches for: Elements matching predicate '"actionGroupCell" IN identifiers'
+    t =    64.22s Checking existence of `"activityCollectionView" CollectionView`
+    t =    64.36s Swipe up "activityCollectionView" CollectionView
+    t =    64.36s     Wait for com.apple.mobilesafari to idle
+    t =    64.36s     Find the "activityCollectionView" CollectionView
+    t =    64.49s     Check for interrupting elements affecting "activityCollectionView" CollectionView
+    t =    64.57s     Synthesize event
+    t =    65.08s     Wait for com.apple.mobilesafari to idle
+    t =    67.61s Checking existence of `Cell (First Match)`
+    t =    67.80s Find the Cell (First Match)
+    t =    67.98s Find the "actionGroupCell" Cell
+NOTE Safari's own name for it: «Add to Home Screen»
+    t =    68.53s Find the "actionGroupCell" Cell
+    t =    68.83s Tap "actionGroupCell" Cell
+    t =    68.83s     Wait for com.apple.mobilesafari to idle
+    t =    68.83s     Find the "actionGroupCell" Cell
+    t =    68.99s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    69.09s     Synthesize event
+    t =    69.45s     Wait for com.apple.mobilesafari to idle
+    t =    71.00s Waiting 60.0s for TextField (First Match) to exist
+    t =    72.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    72.05s         Checking existence of `TextField (First Match)`
+    t =    72.23s         Capturing element debug description
+    t =    73.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    73.09s         Checking existence of `TextField (First Match)`
+    t =    73.26s         Capturing element debug description
+    t =    74.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    74.01s         Checking existence of `TextField (First Match)`
+    t =    74.19s         Capturing element debug description
+    t =    75.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    75.01s         Checking existence of `TextField (First Match)`
+    t =    75.17s         Capturing element debug description
+    t =    76.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    76.01s         Checking existence of `TextField (First Match)`
+    t =    76.14s         Capturing element debug description
+    t =    77.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    77.07s         Checking existence of `TextField (First Match)`
+    t =    77.23s         Capturing element debug description
+    t =    78.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    78.08s         Checking existence of `TextField (First Match)`
+    t =    78.27s         Capturing element debug description
+    t =    79.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    79.03s         Checking existence of `TextField (First Match)`
+    t =    79.20s         Capturing element debug description
+    t =    80.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    80.04s         Checking existence of `TextField (First Match)`
+    t =    80.17s         Capturing element debug description
+    t =    81.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    81.01s         Checking existence of `TextField (First Match)`
+    t =    81.17s         Capturing element debug description
+    t =    82.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    82.10s         Checking existence of `TextField (First Match)`
+    t =    82.37s         Capturing element debug description
+    t =    83.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    83.09s         Checking existence of `TextField (First Match)`
+    t =    83.23s         Capturing element debug description
+    t =    84.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    84.08s         Checking existence of `TextField (First Match)`
+    t =    84.22s         Capturing element debug description
+    t =    85.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    85.06s         Checking existence of `TextField (First Match)`
+    t =    85.25s         Capturing element debug description
+    t =    86.03s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    86.03s         Checking existence of `TextField (First Match)`
+    t =    86.23s         Capturing element debug description
+    t =    87.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    87.10s         Checking existence of `TextField (First Match)`
+    t =    87.46s         Capturing element debug description
+    t =    88.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    88.01s         Checking existence of `TextField (First Match)`
+    t =    88.22s         Capturing element debug description
+    t =    89.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    89.06s         Checking existence of `TextField (First Match)`
+    t =    89.35s         Capturing element debug description
+    t =    90.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    90.10s         Checking existence of `TextField (First Match)`
+    t =    90.62s         Capturing element debug description
+    t =    91.03s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    91.03s         Checking existence of `TextField (First Match)`
+    t =    91.23s         Capturing element debug description
+    t =    92.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    92.05s         Checking existence of `TextField (First Match)`
+    t =    92.26s         Capturing element debug description
+    t =    93.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    93.01s         Checking existence of `TextField (First Match)`
+    t =    93.20s         Capturing element debug description
+    t =    94.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    94.03s         Checking existence of `TextField (First Match)`
+    t =    94.22s         Capturing element debug description
+    t =    95.03s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    95.03s         Checking existence of `TextField (First Match)`
+    t =    95.26s         Capturing element debug description
+    t =    96.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    96.00s         Checking existence of `TextField (First Match)`
+    t =    96.24s         Capturing element debug description
+    t =    97.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    97.09s         Checking existence of `TextField (First Match)`
+    t =    97.23s         Capturing element debug description
+    t =    98.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    98.08s         Checking existence of `TextField (First Match)`
+    t =    98.25s         Capturing element debug description
+    t =    99.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    99.09s         Checking existence of `TextField (First Match)`
+    t =    99.23s         Capturing element debug description
+    t =   100.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   100.06s         Checking existence of `TextField (First Match)`
+    t =   100.21s         Capturing element debug description
+    t =   101.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   101.08s         Checking existence of `TextField (First Match)`
+    t =   101.37s         Capturing element debug description
+    t =   102.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   102.01s         Checking existence of `TextField (First Match)`
+    t =   102.17s         Capturing element debug description
+    t =   103.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   103.02s         Checking existence of `TextField (First Match)`
+    t =   103.17s         Capturing element debug description
+    t =   104.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   104.03s         Checking existence of `TextField (First Match)`
+    t =   104.21s         Capturing element debug description
+    t =   105.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   105.07s         Checking existence of `TextField (First Match)`
+    t =   105.20s         Capturing element debug description
+    t =   106.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   106.06s         Checking existence of `TextField (First Match)`
+    t =   106.24s         Capturing element debug description
+    t =   107.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   107.08s         Checking existence of `TextField (First Match)`
+    t =   107.23s         Capturing element debug description
+    t =   108.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   108.08s         Checking existence of `TextField (First Match)`
+    t =   108.22s         Capturing element debug description
+    t =   109.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   109.05s         Checking existence of `TextField (First Match)`
+    t =   109.27s         Capturing element debug description
+    t =   110.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   110.05s         Checking existence of `TextField (First Match)`
+    t =   110.27s         Capturing element debug description
+    t =   111.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   111.01s         Checking existence of `TextField (First Match)`
+    t =   111.17s         Capturing element debug description
+    t =   112.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   112.03s         Checking existence of `TextField (First Match)`
+    t =   112.27s         Capturing element debug description
+    t =   113.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   113.01s         Checking existence of `TextField (First Match)`
+    t =   113.19s         Capturing element debug description
+    t =   114.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   114.04s         Checking existence of `TextField (First Match)`
+    t =   114.17s         Capturing element debug description
+    t =   115.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   115.06s         Checking existence of `TextField (First Match)`
+    t =   115.28s         Capturing element debug description
+    t =   116.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   116.02s         Checking existence of `TextField (First Match)`
+    t =   116.40s         Capturing element debug description
+    t =   117.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   117.04s         Checking existence of `TextField (First Match)`
+    t =   117.21s         Capturing element debug description
+    t =   118.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   118.06s         Checking existence of `TextField (First Match)`
+    t =   118.29s         Capturing element debug description
+    t =   119.03s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   119.03s         Checking existence of `TextField (First Match)`
+    t =   119.21s         Capturing element debug description
+    t =   120.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   120.06s         Checking existence of `TextField (First Match)`
+    t =   120.25s         Capturing element debug description
+    t =   121.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   121.09s         Checking existence of `TextField (First Match)`
+    t =   121.28s         Capturing element debug description
+    t =   122.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   122.03s         Checking existence of `TextField (First Match)`
+    t =   122.17s         Capturing element debug description
+    t =   123.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   123.01s         Checking existence of `TextField (First Match)`
+    t =   123.24s         Capturing element debug description
+    t =   124.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   124.07s         Checking existence of `TextField (First Match)`
+    t =   124.23s         Capturing element debug description
+    t =   125.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   125.05s         Checking existence of `TextField (First Match)`
+    t =   125.19s         Capturing element debug description
+    t =   126.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   126.02s         Checking existence of `TextField (First Match)`
+    t =   126.26s         Capturing element debug description
+    t =   127.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   127.08s         Checking existence of `TextField (First Match)`
+    t =   127.20s         Capturing element debug description
+    t =   128.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   128.03s         Checking existence of `TextField (First Match)`
+    t =   128.17s         Capturing element debug description
+    t =   129.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   129.02s         Checking existence of `TextField (First Match)`
+    t =   129.20s         Capturing element debug description
+    t =   130.01s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   130.01s         Checking existence of `TextField (First Match)`
+    t =   130.20s         Capturing element debug description
+    t =   131.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   131.03s         Checking existence of `TextField (First Match)`
+    t =   131.16s         Capturing element debug description
+    t =   131.17s     Checking existence of `TextField (First Match)`
+    t =   131.36s Collecting debug information to assist test failure triage
+    t =   131.36s     Requesting snapshot of accessibility hierarchy for app with pid 9040
+NOTE the dialog is still empty after 61 s, name: «»
+    t =   132.83s Checking existence of `Cell (Element at index 1)`
+    t =   134.48s Checking existence of `Cell (Element at index 1)`
+    t =   136.12s Checking existence of `Cell (Element at index 1)`
+    t =   137.71s Checking existence of `Cell (Element at index 1)`
+    t =   139.31s Checking existence of `Cell (Element at index 1)`
+    t =   140.89s Checking existence of `Cell (Element at index 1)`
+    t =   142.50s Checking existence of `Cell (Element at index 1)`
+    t =   144.32s Checking existence of `Cell (Element at index 1)`
+    t =   145.96s Checking existence of `Cell (Element at index 1)`
+    t =   147.61s Checking existence of `Cell (Element at index 1)`
+    t =   149.20s Checking existence of `Cell (Element at index 1)`
+    t =   150.84s Checking existence of `Cell (Element at index 1)`
+    t =   152.48s Checking existence of `Cell (Element at index 1)`
+    t =   154.21s Checking existence of `Cell (Element at index 1)`
+    t =   155.86s Checking existence of `Cell (Element at index 1)`
+    t =   157.48s Checking existence of `Cell (Element at index 1)`
+    t =   159.12s Checking existence of `Cell (Element at index 1)`
+    t =   160.71s Checking existence of `Cell (Element at index 1)`
+    t =   162.33s Checking existence of `Cell (Element at index 1)`
+    t =   164.00s Checking existence of `Cell (Element at index 1)`
+NOTE our icon never showed up in the dialog after 95 s
+    t =   166.22s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =   167.38s Requesting snapshot of accessibility hierarchy for app with pid 9040
+    t =   167.55s Waiting 6.0s for Button (First Match) to exist
+    t =   168.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   168.60s         Checking existence of `Button (First Match)`
+    t =   168.68s Find the Button (First Match)
+    t =   168.77s Tap "Add" Button
+    t =   168.77s     Wait for com.apple.mobilesafari to idle
+    t =   168.78s     Find the "Add" Button
+    t =   168.83s     Check for interrupting elements affecting "Add" Button
+    t =   168.98s     Synthesize event
+    t =   169.37s     Wait for com.apple.mobilesafari to idle
+    t =   171.94s Open com.apple.mobilesafari
+    t =   171.95s     Activate com.apple.mobilesafari
+    t =   172.08s         Wait for com.apple.mobilesafari to idle
+    t =   174.18s Pressing Home button
+    t =   176.22s Waiting 10.0s for Icon (First Match) to exist
+    t =   177.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   177.24s         Checking existence of `Icon (First Match)`
+    t =   177.44s         Capturing element debug description
+    t =   178.25s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   178.25s         Checking existence of `Icon (First Match)`
+    t =   178.37s         Capturing element debug description
+    t =   179.25s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   179.25s         Checking existence of `Icon (First Match)`
+    t =   179.48s         Capturing element debug description
+    t =   180.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   180.23s         Checking existence of `Icon (First Match)`
+    t =   180.36s         Capturing element debug description
+    t =   181.31s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   181.31s         Checking existence of `Icon (First Match)`
+    t =   181.44s         Capturing element debug description
+    t =   182.25s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   182.26s         Checking existence of `Icon (First Match)`
+    t =   182.37s         Capturing element debug description
+    t =   183.31s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   183.31s         Checking existence of `Icon (First Match)`
+    t =   183.39s         Capturing element debug description
+    t =   184.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   184.23s         Checking existence of `Icon (First Match)`
+    t =   184.31s         Capturing element debug description
+    t =   185.24s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   185.24s         Checking existence of `Icon (First Match)`
+    t =   185.33s         Capturing element debug description
+    t =   186.23s     Checking `Expect predicate `existsNoRetry == 1` for object Icon (First Match)`
+    t =   186.23s         Checking existence of `Icon (First Match)`
+    t =   186.31s         Capturing element debug description
+    t =   186.31s     Checking existence of `Icon (First Match)`
+    t =   186.37s Collecting debug information to assist test failure triage
+    t =   186.37s     Requesting snapshot of accessibility hierarchy for app with pid 2036
+    t =   187.53s Requesting snapshot of accessibility hierarchy for app with pid 2036
+    t =   187.77s Requesting snapshot of accessibility hierarchy for app with pid 2036
+LOST icon
+/Users/runner/work/deus-school/deus-school/tools/ios/Shots/HomeScreen.swift:83: error: -[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain] : failed - no DEUS icon on the Home Screen
+    t =   188.95s Tear Down
+Test Case '-[Shots.HomeScreen test1_FromSafariToTheIconAndBackAgain]' failed (189.240 seconds).
+Test Suite 'HomeScreen' failed at 2026-12-25 04:29:43.986.
+	 Executed 1 test, with 1 failure (0 unexpected) in 189.240 (189.241) seconds
+Test Suite 'Shots.xctest' failed at 2026-12-25 04:29:43.987.
+	 Executed 1 test, with 1 failure (0 unexpected) in 189.240 (189.242) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 04:29:43.987.
+	 Executed 1 test, with 1 failure (0 unexpected) in 189.240 (189.243) seconds
+2026-12-25 04:29:46.325 xcodebuild[6398:22440] [MT] IDETestOperationsObserverDebug: 251.837 elapsed -- Testing started completed.
+2026-12-25 04:29:46.326 xcodebuild[6398:22440] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 04:29:46.326 xcodebuild[6398:22440] [MT] IDETestOperationsObserverDebug: 251.837 sec, +251.837 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.i5AIRaxmjE/runs/Logs/Test/Test-Shots-2026.12.25_04-25-34-+0000.xcresult
+
+Failing tests:
+	HomeScreen.test1_FromSafariToTheIconAndBackAgain()
+
+** TEST EXECUTE FAILED **
+
+Testing started

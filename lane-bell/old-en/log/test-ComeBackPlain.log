@@ -1,0 +1,290 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/deus-school/deus-school/built/tests/Shots_iphonesimulator18.5-arm64.xctestrun -destination id=A10B1414-8CBF-4C9C-B484-97B77EB590C0 -derivedDataPath /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.MSOGfeheg5/runs -collect-test-diagnostics never -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 "-only-testing:Shots/ComeBackPlain"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A10B1414-8CBF-4C9C-B484-97B77EB590C0, OS:18.5, name:DEUS old }
+{ platform:iOS Simulator, arch:x86_64, id:A10B1414-8CBF-4C9C-B484-97B77EB590C0, OS:18.5, name:DEUS old }
+2026-12-25 06:52:59.136996+0000 Shots-Runner[61714:157919] [Default] Running tests...
+2026-12-25 06:52:59.213765+0000 Shots-Runner[61714:158238] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 06:52:59.343717+0000 Shots-Runner[61714:158238] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 06:53:01.873.
+Test Suite 'Shots.xctest' started at 2026-12-25 06:53:01.874.
+Test Suite 'ComeBackPlain' started at 2026-12-25 06:53:01.874.
+Test Case '-[Shots.ComeBackPlain test1_FiveTimesWithoutTheWorker]' started.
+    t =     0.00s Start Test at 2026-12-25 06:53:01.875
+    t =     0.13s Set Up
+    t =     0.85s Terminate com.apple.webapp:35542
+    t =     1.93s Pressing Home button
+    t =     4.04s Checking existence of `Icon (First Match)`
+    t =     4.13s Find the Icon (First Match)
+    t =     4.19s Swipe left Application 'com.apple.springboard'
+    t =     4.19s     Wait for com.apple.springboard to idle
+    t =     4.20s     Find the Application 'com.apple.springboard'
+    t =     4.31s     Check for interrupting elements affecting " " Application
+    t =     4.40s     Synthesize event
+    t =     4.85s     Wait for com.apple.springboard to idle
+    t =     5.81s Checking existence of `Icon (First Match)`
+    t =     5.86s Find the Icon (First Match)
+    t =     5.90s Checking existence of `Icon (First Match)`
+    t =     5.93s Find the Icon (First Match)
+    t =     5.97s Checking existence of `Icon (First Match)`
+    t =     6.00s Find the Icon (First Match)
+    t =     6.05s Tap "DEUS Lernen" Icon
+    t =     6.05s     Wait for com.apple.springboard to idle
+    t =     6.05s     Find the "DEUS Lernen" Icon
+    t =     6.09s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     6.13s     Synthesize event
+    t =     6.50s     Wait for com.apple.springboard to idle
+NOTE start 1: start: 224 ms (worker yes, offline part yes)
+2026-12-25 06:53:17.727325+0000 Shots-Runner[61714:158239] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:17.727993+0000 Shots-Runner[61714:158239] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:17.728219+0000 Shots-Runner[61714:158239] [connection] nw_protocol_socket_set_no_wake_from_sleep [C1.1.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:17.728491+0000 Shots-Runner[61714:158239] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    17.85s Terminate com.apple.webapp:62035
+    t =    18.95s Pressing Home button
+    t =    20.95s Checking existence of `Icon (First Match)`
+    t =    21.00s Find the Icon (First Match)
+    t =    21.06s Swipe left Application 'com.apple.springboard'
+    t =    21.06s     Wait for com.apple.springboard to idle
+    t =    21.06s     Find the Application 'com.apple.springboard'
+    t =    21.12s     Check for interrupting elements affecting " " Application
+    t =    21.18s     Synthesize event
+    t =    21.62s     Wait for com.apple.springboard to idle
+    t =    22.59s Checking existence of `Icon (First Match)`
+    t =    22.66s Find the Icon (First Match)
+    t =    22.74s Checking existence of `Icon (First Match)`
+    t =    22.79s Find the Icon (First Match)
+    t =    22.88s Checking existence of `Icon (First Match)`
+    t =    22.94s Find the Icon (First Match)
+    t =    23.02s Tap "DEUS Lernen" Icon
+    t =    23.02s     Wait for com.apple.springboard to idle
+    t =    23.02s     Find the "DEUS Lernen" Icon
+    t =    23.10s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    23.16s     Synthesize event
+    t =    23.49s     Wait for com.apple.springboard to idle
+NOTE start 2: start: 182 ms (worker no, offline part no)
+    t =    28.96s Pressing Home button
+2026-12-25 06:53:36.934806+0000 Shots-Runner[61714:158236] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:36.935053+0000 Shots-Runner[61714:158236] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:36.935371+0000 Shots-Runner[61714:158236] [connection] nw_protocol_socket_set_no_wake_from_sleep [C2.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:53:36.935672+0000 Shots-Runner[61714:158236] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    89.44s Checking existence of `Icon (First Match)`
+    t =    89.56s Find the Icon (First Match)
+    t =    89.66s Checking existence of `Icon (First Match)`
+    t =    89.71s Find the Icon (First Match)
+    t =    89.77s Checking existence of `Icon (First Match)`
+    t =    89.84s Find the Icon (First Match)
+    t =    89.90s Checking existence of `Icon (First Match)`
+    t =    89.94s Find the Icon (First Match)
+    t =    90.00s Tap "DEUS Lernen" Icon
+    t =    90.00s     Wait for com.apple.springboard to idle
+    t =    90.00s     Find the "DEUS Lernen" Icon
+    t =    90.06s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    90.11s     Synthesize event
+    t =    90.87s     Wait for com.apple.springboard to idle
+    t =    98.98s Pressing Home button
+    t =   159.46s Checking existence of `Icon (First Match)`
+    t =   159.55s Find the Icon (First Match)
+    t =   159.67s Checking existence of `Icon (First Match)`
+    t =   159.73s Find the Icon (First Match)
+    t =   159.79s Checking existence of `Icon (First Match)`
+    t =   159.85s Find the Icon (First Match)
+    t =   159.94s Checking existence of `Icon (First Match)`
+    t =   159.99s Find the Icon (First Match)
+    t =   160.10s Tap "DEUS Lernen" Icon
+    t =   160.10s     Wait for com.apple.springboard to idle
+    t =   160.11s     Find the "DEUS Lernen" Icon
+    t =   160.19s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   160.25s     Synthesize event
+    t =   160.91s     Wait for com.apple.springboard to idle
+    t =   168.93s Pressing Home button
+    t =   229.42s Checking existence of `Icon (First Match)`
+    t =   229.51s Find the Icon (First Match)
+    t =   229.61s Checking existence of `Icon (First Match)`
+    t =   229.65s Find the Icon (First Match)
+    t =   229.71s Checking existence of `Icon (First Match)`
+    t =   229.78s Find the Icon (First Match)
+    t =   229.84s Checking existence of `Icon (First Match)`
+    t =   229.89s Find the Icon (First Match)
+    t =   229.96s Tap "DEUS Lernen" Icon
+    t =   229.96s     Wait for com.apple.springboard to idle
+    t =   229.97s     Find the "DEUS Lernen" Icon
+    t =   230.02s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   230.07s     Synthesize event
+    t =   230.73s     Wait for com.apple.springboard to idle
+    t =   238.76s Pressing Home button
+    t =   299.24s Checking existence of `Icon (First Match)`
+    t =   299.28s Find the Icon (First Match)
+    t =   299.33s Checking existence of `Icon (First Match)`
+    t =   299.37s Find the Icon (First Match)
+    t =   299.42s Checking existence of `Icon (First Match)`
+    t =   299.46s Find the Icon (First Match)
+    t =   299.51s Checking existence of `Icon (First Match)`
+    t =   299.54s Find the Icon (First Match)
+    t =   299.59s Tap "DEUS Lernen" Icon
+    t =   299.59s     Wait for com.apple.springboard to idle
+    t =   299.59s     Find the "DEUS Lernen" Icon
+    t =   299.63s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   299.66s     Synthesize event
+    t =   300.21s     Wait for com.apple.springboard to idle
+    t =   308.26s Pressing Home button
+    t =   368.72s Checking existence of `Icon (First Match)`
+    t =   368.79s Find the Icon (First Match)
+    t =   368.87s Checking existence of `Icon (First Match)`
+    t =   368.93s Find the Icon (First Match)
+    t =   369.00s Checking existence of `Icon (First Match)`
+    t =   369.06s Find the Icon (First Match)
+    t =   369.13s Checking existence of `Icon (First Match)`
+    t =   369.21s Find the Icon (First Match)
+    t =   369.28s Tap "DEUS Lernen" Icon
+    t =   369.28s     Wait for com.apple.springboard to idle
+    t =   369.29s     Find the "DEUS Lernen" Icon
+    t =   369.35s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   369.41s     Synthesize event
+    t =   369.86s     Wait for com.apple.springboard to idle
+NOTE back-plain-a: round 1, at once: 295 ms (worker no, offline part no)
+NOTE back-plain-a: round 1, 5 s later: 6 ms (worker no, offline part no)
+NOTE back-plain-a: round 2, at once: 317 ms (worker no, offline part no)
+NOTE back-plain-a: round 2, 5 s later: 32 ms (worker no, offline part no)
+NOTE back-plain-a: round 3, at once: 340 ms (worker no, offline part no)
+NOTE back-plain-a: round 3, 5 s later: 5 ms (worker no, offline part no)
+NOTE back-plain-a: round 4, at once: 245 ms (worker no, offline part no)
+NOTE back-plain-a: round 4, 5 s later: 5 ms (worker no, offline part no)
+NOTE back-plain-a: round 5, at once: 156 ms (worker no, offline part no)
+NOTE back-plain-a: round 5, 5 s later: 10 ms (worker no, offline part no)
+    t =   394.25s Tear Down
+Test Case '-[Shots.ComeBackPlain test1_FiveTimesWithoutTheWorker]' passed (394.338 seconds).
+Test Case '-[Shots.ComeBackPlain test2_FiveTimesMore]' started.
+    t =     0.00s Start Test at 2026-12-25 06:59:36.215
+    t =     0.10s Set Up
+    t =     0.13s Terminate com.apple.webapp:62695
+    t =     1.14s Pressing Home button
+    t =     3.12s Checking existence of `Icon (First Match)`
+    t =     3.20s Find the Icon (First Match)
+    t =     3.27s Swipe left Application 'com.apple.springboard'
+    t =     3.27s     Wait for com.apple.springboard to idle
+    t =     3.27s     Find the Application 'com.apple.springboard'
+    t =     3.37s     Check for interrupting elements affecting " " Application
+    t =     3.44s     Synthesize event
+    t =     3.86s     Wait for com.apple.springboard to idle
+    t =     4.82s Checking existence of `Icon (First Match)`
+    t =     4.90s Find the Icon (First Match)
+    t =     4.99s Checking existence of `Icon (First Match)`
+    t =     5.05s Find the Icon (First Match)
+    t =     5.12s Checking existence of `Icon (First Match)`
+    t =     5.18s Find the Icon (First Match)
+    t =     5.28s Tap "DEUS Lernen" Icon
+    t =     5.28s     Wait for com.apple.springboard to idle
+    t =     5.28s     Find the "DEUS Lernen" Icon
+    t =     5.36s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =     5.41s     Synthesize event
+    t =     5.84s     Wait for com.apple.springboard to idle
+NOTE start 1: start: 198 ms (worker no, offline part no)
+    t =    10.80s Pressing Home button
+2026-12-25 06:59:53.018811+0000 Shots-Runner[61714:206397] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:59:53.019378+0000 Shots-Runner[61714:206397] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:59:53.019563+0000 Shots-Runner[61714:206397] [connection] nw_protocol_socket_set_no_wake_from_sleep [C3.1.1:3] setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+2026-12-25 06:59:53.019630+0000 Shots-Runner[61714:206397] [] nw_protocol_socket_set_no_wake_from_sleep setsockopt SO_NOWAKEFROMSLEEP failed [22: Invalid argument]
+    t =    71.30s Checking existence of `Icon (First Match)`
+    t =    71.38s Find the Icon (First Match)
+    t =    71.51s Checking existence of `Icon (First Match)`
+    t =    71.57s Find the Icon (First Match)
+    t =    71.65s Checking existence of `Icon (First Match)`
+    t =    71.71s Find the Icon (First Match)
+    t =    71.78s Checking existence of `Icon (First Match)`
+    t =    71.85s Find the Icon (First Match)
+    t =    71.91s Tap "DEUS Lernen" Icon
+    t =    71.91s     Wait for com.apple.springboard to idle
+    t =    71.91s     Find the "DEUS Lernen" Icon
+    t =    71.98s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =    72.04s     Synthesize event
+    t =    72.96s     Wait for com.apple.springboard to idle
+    t =    81.05s Pressing Home button
+    t =   141.53s Checking existence of `Icon (First Match)`
+    t =   141.61s Find the Icon (First Match)
+    t =   141.68s Checking existence of `Icon (First Match)`
+    t =   141.72s Find the Icon (First Match)
+    t =   141.78s Checking existence of `Icon (First Match)`
+    t =   141.83s Find the Icon (First Match)
+    t =   141.88s Checking existence of `Icon (First Match)`
+    t =   141.92s Find the Icon (First Match)
+    t =   142.01s Tap "DEUS Lernen" Icon
+    t =   142.01s     Wait for com.apple.springboard to idle
+    t =   142.01s     Find the "DEUS Lernen" Icon
+    t =   142.07s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   142.11s     Synthesize event
+    t =   142.65s     Wait for com.apple.springboard to idle
+    t =   150.77s Pressing Home button
+    t =   211.25s Checking existence of `Icon (First Match)`
+    t =   211.32s Find the Icon (First Match)
+    t =   211.41s Checking existence of `Icon (First Match)`
+    t =   211.47s Find the Icon (First Match)
+    t =   211.54s Checking existence of `Icon (First Match)`
+    t =   211.59s Find the Icon (First Match)
+    t =   211.69s Checking existence of `Icon (First Match)`
+    t =   211.76s Find the Icon (First Match)
+    t =   211.85s Tap "DEUS Lernen" Icon
+    t =   211.85s     Wait for com.apple.springboard to idle
+    t =   211.86s     Find the "DEUS Lernen" Icon
+    t =   211.91s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   211.96s     Synthesize event
+    t =   212.51s     Wait for com.apple.springboard to idle
+    t =   220.55s Pressing Home button
+    t =   281.02s Checking existence of `Icon (First Match)`
+    t =   281.12s Find the Icon (First Match)
+    t =   281.20s Checking existence of `Icon (First Match)`
+    t =   281.26s Find the Icon (First Match)
+    t =   281.32s Checking existence of `Icon (First Match)`
+    t =   281.38s Find the Icon (First Match)
+    t =   281.45s Checking existence of `Icon (First Match)`
+    t =   281.51s Find the Icon (First Match)
+    t =   281.59s Tap "DEUS Lernen" Icon
+    t =   281.59s     Wait for com.apple.springboard to idle
+    t =   281.60s     Find the "DEUS Lernen" Icon
+    t =   281.66s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   281.71s     Synthesize event
+    t =   282.30s     Wait for com.apple.springboard to idle
+    t =   290.34s Pressing Home button
+    t =   350.84s Checking existence of `Icon (First Match)`
+    t =   350.94s Find the Icon (First Match)
+    t =   351.03s Checking existence of `Icon (First Match)`
+    t =   351.09s Find the Icon (First Match)
+    t =   351.16s Checking existence of `Icon (First Match)`
+    t =   351.19s Find the Icon (First Match)
+    t =   351.23s Checking existence of `Icon (First Match)`
+    t =   351.29s Find the Icon (First Match)
+    t =   351.33s Tap "DEUS Lernen" Icon
+    t =   351.33s     Wait for com.apple.springboard to idle
+    t =   351.34s     Find the "DEUS Lernen" Icon
+    t =   351.39s     Check for interrupting elements affecting "DEUS Lernen" Icon
+    t =   351.45s     Synthesize event
+    t =   352.71s     Wait for com.apple.springboard to idle
+NOTE back-plain-b: round 1, at once: 380 ms (worker no, offline part no)
+NOTE back-plain-b: round 1, 5 s later: 15 ms (worker no, offline part no)
+NOTE back-plain-b: round 2, at once: 340 ms (worker no, offline part no)
+NOTE back-plain-b: round 2, 5 s later: 8 ms (worker no, offline part no)
+NOTE back-plain-b: round 3, at once: 493 ms (worker no, offline part no)
+NOTE back-plain-b: round 3, 5 s later: 14 ms (worker no, offline part no)
+NOTE back-plain-b: round 4, at once: 445 ms (worker no, offline part no)
+NOTE back-plain-b: round 4, 5 s later: 18 ms (worker no, offline part no)
+NOTE back-plain-b: round 5, at once: 752 ms (worker no, offline part no)
+NOTE back-plain-b: round 5, 5 s later: 73 ms (worker no, offline part no)
+    t =   376.99s Tear Down
+Test Case '-[Shots.ComeBackPlain test2_FiveTimesMore]' passed (377.061 seconds).
+Test Suite 'ComeBackPlain' passed at 2026-12-25 07:05:53.280.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 771.398 (771.406) seconds
+Test Suite 'Shots.xctest' passed at 2026-12-25 07:05:53.281.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 771.398 (771.407) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 07:05:53.334.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 771.398 (771.461) seconds
+2026-12-25 07:05:55.591 xcodebuild[60604:155301] [MT] IDETestOperationsObserverDebug: 787.034 elapsed -- Testing started completed.
+2026-12-25 07:05:55.592 xcodebuild[60604:155301] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 07:05:55.592 xcodebuild[60604:155301] [MT] IDETestOperationsObserverDebug: 787.034 sec, +787.034 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.MSOGfeheg5/runs/Logs/Test/Test-Shots-2026.12.25_06-52-48-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
