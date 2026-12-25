@@ -31,7 +31,7 @@ final class Paste: Look {
         shot("\(name)-tapped", after: 1.2)
         let bubble = any(bubbles, in: safari)
         let asks = bubble.exists
-        if asks { touch(bubble) }
+        if asks { touch(bubble, in: safari) }
         let said = first(of: ["ip_paste_none", "ip_paste_no", "login_done", "tab_progress"], in: safari, 11)
         note("paste \(name): iOS asks: \(asks), then: \(said ?? "nothing")")
         shot("\(name)-after", after: 0)
@@ -45,12 +45,6 @@ final class Paste: Look {
         let top: CGFloat = screen.height < 700 ? 20 : screen.height < 900 ? 48 : 62   // SE, 11 and XR, Pro Max: the clock's line
         note("the finger goes to \(Int(screen.width / 2)), \(Int(top + below)); the phone says the button is at \(page("ip_paste").frame)")
         safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.width / 2, dy: top + below)).tap()
-    }
-
-    /// The page stands still until iOS's «Paste» is answered, and Apple's test tool waits a minute for the page before it taps on an
-    /// element. A tap on the place doesn't wait.
-    private func touch(_ element: XCUIElement) {
-        safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: element.frame.midX, dy: element.frame.midY)).tap()
     }
 
     override func setUp() { super.setUp(); continueAfterFailure = true }

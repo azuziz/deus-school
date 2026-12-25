@@ -103,6 +103,12 @@ class Look: XCTestCase {
 
     func press(_ key: String, in app: XCUIApplication) { press(see(key, in: app)) }
 
+    /// iOS's own «Paste»: the page stands still until it is answered, and Apple's test tool waits a minute for the page before it taps
+    /// on an element. A tap on the place doesn't wait.
+    func touch(_ element: XCUIElement, in app: XCUIApplication) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: element.frame.midX, dy: element.frame.midY)).tap()
+    }
+
     // ---- the stand-in for the bot
 
     /// Its switches, see tools/mock/README.md: answer=ok|slow|error|silent|down, seconds, login=open|closed ...

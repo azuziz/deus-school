@@ -109,7 +109,7 @@ final class HomeScreen: Look {
             shot("home-15-paste", after: 1.2)
             tree("home-15-paste", of: icon)
             let bubble = any(paste, in: icon)
-            if bubble.waitForExistence(timeout: 2) { note("iOS asks before pasting: «\(bubble.label)»"); press(bubble) }
+            if bubble.waitForExistence(timeout: 2) { note("iOS asks before pasting: «\(bubble.label)»"); touch(bubble, in: icon) }
         }
         if first(of: ["tab_progress", "retry"], in: icon, 14) == nil {   // («retry»: pasted, but the line was bad)
             note("the code was typed")
@@ -175,6 +175,14 @@ final class HomeScreen: Look {
 
     /// What the app behind the icon can do, and what app/platform.js thinks it is running in (tools/mock/phone.html).
     func test2_WhatTheIconAppCanDo() {
+        // The offline part opens the app from the phone's own storage, so the phone would never ask for this page. Its off switch first:
+        // the app is opened once, sees the switch and sends its worker away.
+        mock("offline=off")
+        defer { mock("page=app&offline=on"); icon.terminate() }
+        icon.terminate()
+        openFromIcon("home-29")
+        if first(of: ["tab_progress", "login_btn"], in: icon, 40) == nil { lost("icon-before-phone-page", in: icon) }
+        pause(8)
         mock("page=phone")
         icon.terminate()
         openFromIcon("home-30")
@@ -191,7 +199,5 @@ final class HomeScreen: Look {
         icon.swipeDown(velocity: .fast); pause(1)
         shot("home-35-answers", after: 1)
         for line in icon.webViews.staticTexts.allElementsBoundByIndex.map(\.label) where line.contains(": ") { note("Home Screen app answers: \(line)") }
-        mock("page=app")
-        icon.terminate()
     }
 }
