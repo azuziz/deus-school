@@ -32,8 +32,9 @@ const within = (promise, ms) => (ms > 0 ? Promise.race([promise, sleep(ms)]) : P
  *  for a new worker only after a page has loaded, so one that hangs could never be repaired from outside. */
 async function guarded(event, answer, ms) {
   let there = false;
-  const late = sleep(ms).then(() => (there ? null : fetch(event.request)));
-  return Promise.race([answer.catch(() => fetch(event.request)).then((found) => { there = true; return found; }), late]);
+  const ours = answer.catch(() => fetch(event.request)).then((found) => { there = true; return found; });
+  const late = sleep(ms).then(() => (there ? null : fetch(event.request))).catch(() => ours);   // no internet either: a slow phone's own copy is better than the browser's error page
+  return Promise.race([ours, late]);
 }
 /** A short name for a text: the same text, the same name. */
 function hash(text) {
