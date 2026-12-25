@@ -7,6 +7,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.json.JSONArray;
+import org.json.JSONException;   // a checked one on Android
 import org.json.JSONObject;
 import org.junit.Test;
 
@@ -21,12 +22,12 @@ public class TodayTest {
 
     // ---- what the bot and the app say
 
-    private static JSONObject day(String date, boolean done, int streak, int sparks) {
+    private static JSONObject day(String date, boolean done, int streak, int sparks) throws JSONException {
         return new JSONObject().put("date", date).put("done", done).put("streak", streak).put("sparks", sparks).put("until", 0);
     }
 
     /** One a day from today on; «ask» from the fourth on, as the bot does it. */
-    private static JSONArray list(int from) {
+    private static JSONArray list(int from) throws JSONException {
         JSONArray plan = new JSONArray();
         for (int i = from; i < 8; i++) {
             JSONObject row = new JSONObject().put("at", EVENING + i * DAY).put("kind", "nudge").put("text", "day " + i).put("open", "wk");
@@ -35,18 +36,18 @@ public class TodayTest {
         return plan;
     }
 
-    private static JSONObject said(JSONObject day, JSONArray plan) {
+    private static JSONObject said(JSONObject day, JSONArray plan) throws JSONException {
         return new JSONObject().put("api", "https://bot.example/app/").put("ticket", "ticket-1").put("lang", "ru").put("day", day).put("plan", plan)
             .put("next", new JSONObject().put("open", "wk").put("text", "Wortkiste · Lektion 6"));
     }
 
-    private static Today notYet() {
+    private static Today notYet() throws JSONException {
         Today today = new Today();
         today.told(said(day("2026-12-25", false, 9, 0), list(0)), NOON);
         return today;
     }
 
-    private static Today done() {
+    private static Today done() throws JSONException {
         Today today = new Today();
         today.told(said(day("2026-12-25", true, 10, 0), list(1)), NOON);
         return today;
@@ -60,7 +61,7 @@ public class TodayTest {
     // ---- the widget's four states
 
     @Test
-    public void nobodyIsLoggedIn() {
+    public void nobodyIsLoggedIn() throws JSONException {
         for (Today today : new Today[] {new Today(), Today.from(null), Today.from(""), Today.from("{}"), Today.from("not json"), Today.from("{\"day\":7}"), notYet().cleared(), again(notYet().cleared())}) {
             assertTrue(today.out());
             assertEquals(Today.Fire.OUT, today.fire(NOON));
@@ -74,7 +75,7 @@ public class TodayTest {
     }
 
     @Test
-    public void notYetThenDone() {
+    public void notYetThenDone() throws JSONException {
         Today today = notYet();
         assertEquals(Today.Fire.YET, today.fire(NOON));
         assertEquals(9, today.streak());
@@ -86,7 +87,7 @@ public class TodayTest {
     }
 
     @Test
-    public void doneTodayIsNotYetFromMidnightOnWithoutAnybodyTellingIt() {
+    public void doneTodayIsNotYetFromMidnightOnWithoutAnybodyTellingIt() throws JSONException {
         Today today = again(done());
         assertEquals(Today.Fire.DONE, today.fire(MIDNIGHT + DAY - 1));
         assertEquals(Today.Fire.YET, today.fire(MIDNIGHT + DAY));
@@ -98,7 +99,7 @@ public class TodayTest {
     }
 
     @Test
-    public void theStreakIsOverAfterAWholeDayMissedUnlessASparkCoversIt() {
+    public void theStreakIsOverAfterAWholeDayMissedUnlessASparkCoversIt() throws JSONException {
         Today today = done();
         assertEquals("the day after", Today.Fire.YET, today.fire(NOON + DAY));
         assertEquals("a day missed", Today.Fire.OVER, today.fire(NOON + 2 * DAY));
@@ -114,7 +115,7 @@ public class TodayTest {
     }
 
     @Test
-    public void acrossTheNewYearAndAShortMonth() {
+    public void acrossTheNewYearAndAShortMonth() throws JSONException {
         Today today = new Today();
         long lastDay = MIDNIGHT + 6 * DAY;   // 31 December
         assertEquals("2026-12-31", Today.date(lastDay));
@@ -127,7 +128,7 @@ public class TodayTest {
     // ---- the reminder
 
     @Test
-    public void itComesAtItsTimeOnceADay() {
+    public void itComesAtItsTimeOnceADay() throws JSONException {
         Today today = again(notYet());
         assertEquals(EVENING, today.remindAt(NOON));
         assertNull("not a second too early", today.due(EVENING - 1, true));
@@ -141,7 +142,7 @@ public class TodayTest {
     }
 
     @Test
-    public void aPhoneThatWasOffShowsItLaterThatDayButNeverAfterMidnight() {
+    public void aPhoneThatWasOffShowsItLaterThatDayButNeverAfterMidnight() throws JSONException {
         Today today = notYet();
         assertEquals("day 0", today.due(MIDNIGHT + DAY - 1, false).text);
         assertNull(today.due(MIDNIGHT + DAY, false));
@@ -149,7 +150,7 @@ public class TodayTest {
     }
 
     @Test
-    public void noneAfterAnExerciseOnThisPhoneWhateverTheBotAnswers() {
+    public void noneAfterAnExerciseOnThisPhoneWhateverTheBotAnswers() throws JSONException {
         Today today = again(done());
         assertNull(today.due(EVENING, true));
         assertEquals(EVENING + DAY, today.remindAt(NOON));
@@ -163,7 +164,7 @@ public class TodayTest {
     }
 
     @Test
-    public void noneAfterAnExerciseInTelegram() {
+    public void noneAfterAnExerciseInTelegram() throws JSONException {
         Today today = notYet();
         assertTrue(today.asks(EVENING, false));
         assertTrue(today.answered(said(day("2026-12-25", true, 10, 0), list(1)), today.turn, EVENING, EVENING));
@@ -172,7 +173,7 @@ public class TodayTest {
     }
 
     @Test
-    public void whatNeedsTheBotsYesStaysSilentWithoutIt() {
+    public void whatNeedsTheBotsYesStaysSilentWithoutIt() throws JSONException {
         Today today = notYet();
         long later = EVENING + 3 * DAY;
         assertEquals("the phone wakes up for it all the same", later, today.remindAt(EVENING + 2 * DAY));
@@ -182,7 +183,7 @@ public class TodayTest {
     }
 
     @Test
-    public void withTheAppOpenATimeThatHasPassedIsOver() {
+    public void withTheAppOpenATimeThatHasPassedIsOver() throws JSONException {
         Today today = notYet();
         today.told(said(day("2026-12-25", false, 9, 0), list(0)), EVENING + HOUR);
         assertNull(today.due(EVENING + 2 * HOUR, true));
@@ -193,7 +194,7 @@ public class TodayTest {
     }
 
     @Test
-    public void switchedOffAnEmptyListAndTheWidgetLivesOn() {
+    public void switchedOffAnEmptyListAndTheWidgetLivesOn() throws JSONException {
         Today today = new Today();
         today.told(said(day("2026-12-25", false, 9, 0), new JSONArray()), NOON);
         assertEquals(0, today.remindAt(NOON));
@@ -207,7 +208,7 @@ public class TodayTest {
     }
 
     @Test
-    public void aListWithHoles() {
+    public void aListWithHoles() throws JSONException {
         JSONArray plan = new JSONArray().put(new JSONObject().put("at", EVENING + 5 * DAY).put("text", "five").put("open", ""))
             .put(JSONObject.NULL).put("nonsense").put(new JSONObject()).put(new JSONObject().put("at", EVENING + DAY))   // no sentence
             .put(new JSONObject().put("text", "no time")).put(new JSONObject().put("at", "soon").put("text", "no time either"))
@@ -227,7 +228,7 @@ public class TodayTest {
     // ---- the question to the bot
 
     @Test
-    public void whereAndWhatItAsks() {
+    public void whereAndWhatItAsks() throws JSONException {
         Today today = notYet();
         assertEquals("https://bot.example/app/today", today.address());
         assertEquals("{\"ticket\":\"ticket-1\"}", today.question(true));
@@ -240,7 +241,7 @@ public class TodayTest {
     }
 
     @Test
-    public void theWidgetAsksEverySixHoursAtMostAndAfterAnHourWhenNobodyAnswered() {
+    public void theWidgetAsksEverySixHoursAtMostAndAfterAnHourWhenNobodyAnswered() throws JSONException {
         Today today = done();
         assertFalse(today.asks(NOON + 6 * HOUR - 1, true));
         assertTrue(today.asks(NOON + 6 * HOUR, true));
@@ -254,7 +255,7 @@ public class TodayTest {
     }
 
     @Test
-    public void anAnswerFromBeforeTheExerciseIsTooOld() {
+    public void anAnswerFromBeforeTheExerciseIsTooOld() throws JSONException {
         Today today = notYet();
         int asked = today.turn;
         today.told(said(day("2026-12-25", true, 10, 0), list(1)), EVENING);
@@ -268,7 +269,7 @@ public class TodayTest {
     }
 
     @Test
-    public void anAnswerWithoutADayChangesNothing() {
+    public void anAnswerWithoutADayChangesNothing() throws JSONException {
         Today today = notYet();
         for (JSONObject answer : new JSONObject[] {new JSONObject(), new JSONObject().put("day", JSONObject.NULL), new JSONObject().put("day", new JSONObject().put("date", "tomorrow"))}) {
             assertFalse(today.answered(answer, today.turn, 0, NOON));
@@ -279,7 +280,7 @@ public class TodayTest {
     }
 
     @Test
-    public void anotherPersonOnThisPhoneStartsAfresh() {
+    public void anotherPersonOnThisPhoneStartsAfresh() throws JSONException {
         Today today = done();
         today.told(said(day("2026-12-25", false, 3, 0), list(0)).put("ticket", "ticket-2"), NOON + HOUR);
         assertEquals("the first one's exercise isn't the second one's", Today.Fire.YET, today.fire(NOON + HOUR));
@@ -289,7 +290,7 @@ public class TodayTest {
     // ---- a wrong clock
 
     @Test
-    public void aClockADayAheadBringsNoWrongReminder() {
+    public void aClockADayAheadBringsNoWrongReminder() throws JSONException {
         long ahead = 26 * HOUR;   // the phone thinks it is tomorrow, 14:00
         Today today = new Today();
         today.told(said(day("2026-12-25", true, 10, 0), list(1)), NOON + ahead);
@@ -306,7 +307,7 @@ public class TodayTest {
     }
 
     @Test
-    public void anExerciseWithoutInternetOnAPhoneWithAWrongClock() {
+    public void anExerciseWithoutInternetOnAPhoneWithAWrongClock() throws JSONException {
         long behind = -30 * HOUR;
         Today today = new Today();
         today.told(said(day("2026-12-25", false, 9, 0), list(0)), NOON + behind);
@@ -324,7 +325,7 @@ public class TodayTest {
     }
 
     @Test
-    public void aClockThatIsAFewMinutesWrongOrWasPutRight() {
+    public void aClockThatIsAFewMinutesWrongOrWasPutRight() throws JSONException {
         Today today = notYet();
         assertTrue(today.answered(said(day("2026-12-25", false, 9, 0), list(0)), today.turn, NOON, NOON + 3 * MINUTE));
         assertEquals("a few minutes don't matter", EVENING, today.remindAt(NOON + 3 * MINUTE));
@@ -336,14 +337,14 @@ public class TodayTest {
     }
 
     @Test
-    public void aClockSetBackDoesntKeepTheWidgetFromAsking() {
+    public void aClockSetBackDoesntKeepTheWidgetFromAsking() throws JSONException {
         Today today = notYet();
         assertTrue(today.asks(NOON - 3 * DAY, true));
         assertTrue(today.lookAt(NOON - 3 * DAY) <= NOON - 2 * DAY);
     }
 
     @Test
-    public void theNotificationIsOverWithTheDay() {
+    public void theNotificationIsOverWithTheDay() throws JSONException {
         assertEquals(MIDNIGHT + DAY, notYet().endOfDay(EVENING));
     }
 }
