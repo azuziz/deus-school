@@ -1,0 +1,242 @@
+{
+ "about": {
+  "name": "10",
+  "android": "10",
+  "sdk": 29,
+  "webview": "com.google.android.webview, 74.0.3729.185",
+  "language": "de-DE",
+  "unknown": [
+   "redemittel"
+  ],
+  "refused": [
+   "www.gstatic.com",
+   "www.googleapis.com",
+   "www.google.com",
+   "firebaseinstallations.googleapis.com",
+   "youtubei.googleapis.com",
+   "www.youtube.com",
+   "semanticlocation-pa.googleapis.com",
+   "www.googleadservices.com",
+   "digitalassetlinks.googleapis.com",
+   "android.googleapis.com",
+   "app-measurement.com",
+   "android.clients.google.com",
+   "phonedeviceverification-pa.googleapis.com",
+   "static.cloudflareinsights.com",
+   "safebrowsing.googleapis.com",
+   "g.tenor.com",
+   "clientservices.googleapis.com",
+   "accounts.google.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "start",
+   "title": "First start: the log-in screen",
+   "ok": true,
+   "detail": "«Willkommen bei DEUS Lernen», start 2751 ms, the page knows the app's version: 1.0.0-test",
+   "errors": [],
+   "seconds": 6
+  },
+  {
+   "id": "login",
+   "title": "«Log in with Telegram» opens Telegram, the code logs in",
+   "ok": true,
+   "detail": "tg://resolve?domain=attemptobot&start=…; the bot sees the device as «DEUS app · Android»",
+   "errors": [],
+   "seconds": 13
+  },
+  {
+   "id": "launch",
+   "title": "The start without a flash, light and dark",
+   "ok": true,
+   "detail": "light: 27 pictures of the start, no flash; dark in the app on a light phone: 15 pictures of the start, no flash (before them 8 of the launch screen in the phone's own light: this Android can't do better)",
+   "errors": [],
+   "seconds": 52
+  },
+  {
+   "id": "dark",
+   "title": "Dark theme",
+   "ok": true,
+   "detail": "follows the phone",
+   "errors": [],
+   "seconds": 5
+  },
+  {
+   "id": "exercise",
+   "title": "An exercise is done and saved once",
+   "ok": true,
+   "detail": "stored once",
+   "errors": [],
+   "seconds": 7
+  },
+  {
+   "id": "back",
+   "title": "Back button: screen by screen, then to the background, then open again",
+   "ok": true,
+   "detail": "Уровень 1 > Глаголы > DEUS Lernen > com.google.android.apps.nexuslauncher, the same page after opening again",
+   "errors": [],
+   "seconds": 11
+  },
+  {
+   "id": "bigtext",
+   "title": "Text at 130 %",
+   "ok": true,
+   "detail": "",
+   "errors": [],
+   "seconds": 8
+  },
+  {
+   "id": "offline-middle",
+   "title": "Internet gone in the middle: the exercise waits and is counted once later",
+   "ok": true,
+   "detail": "«Сохранено на телефоне. Засчитаем, когда появится интернет.», the app closed at once (the WebView's own storage had forgotten it), stored once after the next start",
+   "errors": [],
+   "seconds": 16
+  },
+  {
+   "id": "offline-start",
+   "title": "Start without internet, the page still kept from the last time",
+   "ok": true,
+   "detail": "«DEUS Lernen Офлайн 🔥 4 Привет, Nodira! 🔥 4 Цель дня выполнена ✓ · уп…» (deus-school.com), back leaves the app, 0 s after the internet is back the home screen is there without a tap",
+   "errors": [],
+   "seconds": 15
+  },
+  {
+   "id": "offline-empty",
+   "title": "Start without internet, nothing kept",
+   "ok": true,
+   "detail": "«DEUS Lernen Офлайн 🔥 4 Привет, Nodira! 🔥 4 Цель дня выполнена ✓ · уп…» (deus-school.com), back leaves the app, 0 s after the internet is back the home screen is there without a tap",
+   "errors": [],
+   "seconds": 12
+  },
+  {
+   "id": "offline-learn",
+   "title": "Practising with no internet from the start (the web app's service worker in the WebView)",
+   "ok": true,
+   "detail": "home screen and an exercise without internet, stored once when it was back, without a tap",
+   "errors": [],
+   "seconds": 22
+  },
+  {
+   "id": "protected",
+   "title": "A protected test: the screenshot is black, elsewhere it isn't",
+   "ok": true,
+   "detail": "the page shows «die Straße», the picture is 100 % black; after leaving 0 %",
+   "errors": [],
+   "seconds": 12
+  },
+  {
+   "id": "mic-refused",
+   "title": "Microphone, «don't allow»: the app says what to do, the button leads there",
+   "ok": true,
+   "detail": "«Телефон не пускает DEUS Lernen к микрофону. Открой настройки, нажми «Разрешения», потом «Микрофон» и разреши его. После этого начни запись ещё раз.», then the settings of the app, there «Berechtigungen» > «Mikrofon» > «Zulassen», and it records",
+   "errors": [],
+   "seconds": 24
+  },
+  {
+   "id": "mic",
+   "title": "Microphone: the phone asks at the first recording, after «allow» the talk is recorded and sent",
+   "ok": true,
+   "detail": "«Zulassen, dass DEUS Lernen Audioaufnahmen macht?», clock at 0:09, 10 s of mp3 (41 KB) arrived; goes on while the phone is turned, the screen stays on until the end, the buttons say «OK»",
+   "errors": [],
+   "seconds": 23
+  },
+  {
+   "id": "turned",
+   "title": "Turned sideways and in a small window: the same page, nothing cut",
+   "ok": true,
+   "detail": "",
+   "errors": [],
+   "seconds": 12
+  },
+  {
+   "id": "links",
+   "title": "Links: Telegram opens Telegram (or the browser), the website the browser, and the app stays as it was",
+   "ok": true,
+   "detail": "channel > Telegram; channel > com.android.chrome; site /results/ > com.android.chrome; Telegram got tg://resolve?domain=deutschesbuch",
+   "errors": [],
+   "seconds": 19
+  },
+  {
+   "id": "app-links",
+   "title": "A link to the app opens the app at its section, the download page stays in the browser",
+   "ok": true,
+   "detail": "closed: «Wortkiste · A1.1», open: the progress tab without loading again; /get/ and /kurse/ go to com.android.chrome",
+   "errors": [],
+   "seconds": 7
+  },
+  {
+   "id": "shortcuts",
+   "title": "Long press on the icon: three sections in the phone's language",
+   "ok": true,
+   "detail": "Wortkiste, Verben, Fortschritt",
+   "errors": [],
+   "seconds": 16
+  },
+  {
+   "id": "update",
+   "title": "A new version: a line and one quiet hint, a full page only when the old one no longer works",
+   "ok": true,
+   "detail": "«Готова новая версия приложения» once; «⬆️ Готова новая версия Обычно ничего делать не нужно: новое приходит само. А эту версию надо скачать.»; «Пора обновить приложение»",
+   "errors": [],
+   "seconds": 19
+  },
+  {
+   "id": "over",
+   "title": "The new version is installed over the old one: still logged in, a waiting exercise goes out",
+   "ok": true,
+   "detail": "no new log-in, the exercise from before is stored once",
+   "errors": [],
+   "seconds": 14
+  },
+  {
+   "id": "crash",
+   "title": "The page's own process dies: the app loads it again by itself",
+   "ok": true,
+   "detail": "«Уровень 3» again",
+   "errors": [],
+   "seconds": 9
+  },
+  {
+   "id": "keyboard",
+   "title": "The keyboard: the field and its button stay in sight above it, «back» closes only the keyboard",
+   "ok": true,
+   "detail": "both fields and their buttons above the keyboard (room 776 > 527, 776 > 527), the question was answered",
+   "errors": [],
+   "seconds": 15
+  },
+  {
+   "id": "abilities",
+   "title": "Sound without a tap, copying, a picture into the gallery",
+   "ok": true,
+   "detail": "sound plays, copies, the picture is in the gallery (Pictures/DEUS Lernen/)",
+   "errors": [],
+   "seconds": 6
+  },
+  {
+   "id": "no-webview",
+   "title": "A phone without a WebView: a page that says what to do",
+   "ok": true,
+   "detail": "«Ein Teil von Android fehlt», button «Installieren»",
+   "errors": [],
+   "seconds": 13
+  },
+  {
+   "id": "away",
+   "title": "The phone throws the app out while the student fetches the code in Telegram",
+   "ok": true,
+   "detail": "the screen for the code is there again, the code logs in",
+   "errors": [],
+   "seconds": 20
+  },
+  {
+   "id": "backup",
+   "title": "The backup doesn't take the login to another phone",
+   "ok": true,
+   "detail": "backup: «Backup is not allowed»; a new installation starts at the log-in screen",
+   "errors": [],
+   "seconds": 13
+  }
+ ]
+}

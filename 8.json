@@ -1,0 +1,43 @@
+{
+ "about": {
+  "name": "8",
+  "android": "8.0.0",
+  "sdk": 26,
+  "webview": "com.android.chrome, 69.0.3497.100",
+  "language": "ru-RU",
+  "unknown": [],
+  "refused": [
+   "www.gstatic.com",
+   "www.googleapis.com",
+   "digitalassetlinks.googleapis.com",
+   "android.googleapis.com",
+   "youtubei.googleapis.com",
+   "pagead2.googlesyndication.com",
+   "android.clients.google.com",
+   "www.youtube.com",
+   "www.googleadservices.com",
+   "localhost",
+   "dl.google.com",
+   "semanticlocation-pa.googleapis.com",
+   "safebrowsing.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "no-webview",
+   "title": "A phone without a WebView: a page that says what to do",
+   "ok": true,
+   "detail": "another old WebView steps in here: «Обнови один компонент»",
+   "errors": [],
+   "seconds": 12
+  },
+  {
+   "id": "old",
+   "title": "A WebView that is too old: a page that says what to do",
+   "ok": true,
+   "detail": "«Обнови один компонент DEUS Lernen работает на компоненте «Android System WebView», а на эт…», the button leads to android",
+   "errors": [],
+   "seconds": 7
+  }
+ ]
+}

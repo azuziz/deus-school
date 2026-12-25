@@ -1,0 +1,50 @@
+{
+ "about": {
+  "name": "10-today",
+  "android": "10",
+  "sdk": 29,
+  "webview": "com.google.android.webview, 74.0.3729.185",
+  "language": "de-DE",
+  "unknown": [
+   "redemittel"
+  ],
+  "refused": [
+   "www.googleapis.com",
+   "www.google.com",
+   "digitalassetlinks.googleapis.com",
+   "firebaseinstallations.googleapis.com",
+   "youtubei.googleapis.com",
+   "www.youtube.com",
+   "semanticlocation-pa.googleapis.com",
+   "www.googleadservices.com",
+   "android.googleapis.com",
+   "android.clients.google.com",
+   "app-measurement.com",
+   "static.cloudflareinsights.com",
+   "g.tenor.com",
+   "www.gstatic.com",
+   "ssl.google-analytics.com",
+   "safebrowsing.googleapis.com",
+   "cloudconfig.googleapis.com",
+   "mdh-pa.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "remind",
+   "title": "The evening reminder: Android asks only after the tap; with the app closed it comes at its time, and a tap leads to the exercise",
+   "ok": true,
+   "detail": "«🔥 5 дней подряд. Ещё одно упражнение, и огонь горит дальше!» 3 s after its time, in the channel «Напоминания»; one question to the bot; after the tap the exercise is on the screen (0.6 s to paint it); no second one that day",
+   "errors": [],
+   "seconds": 119
+  },
+  {
+   "id": "remind-done",
+   "title": "No reminder while the app is open or after an exercise, whatever the bot says; set again after a restart; nothing left after the log-out",
+   "ok": true,
+   "detail": "not while the app is open, later yes; gone with the exercise, silent the rest of the day; back after the restart; after the log-out no alarm and no question",
+   "errors": [],
+   "seconds": 95
+  }
+ ]
+}

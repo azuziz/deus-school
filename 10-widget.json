@@ -1,0 +1,51 @@
+{
+ "about": {
+  "name": "10-widget",
+  "android": "10",
+  "sdk": 29,
+  "webview": "com.google.android.webview, 74.0.3729.185",
+  "language": "de-DE",
+  "unknown": [
+   "redemittel"
+  ],
+  "refused": [
+   "www.google.com",
+   "cloudconfig.googleapis.com",
+   "www.gstatic.com",
+   "www.googleapis.com",
+   "digitalassetlinks.googleapis.com",
+   "firebaseinstallations.googleapis.com",
+   "youtubei.googleapis.com",
+   "www.youtube.com",
+   "www.googleadservices.com",
+   "semanticlocation-pa.googleapis.com",
+   "android.googleapis.com",
+   "app-measurement.com",
+   "android.clients.google.com",
+   "phonedeviceverification-pa.googleapis.com",
+   "static.cloudflareinsights.com",
+   "ssl.google-analytics.com",
+   "g.tenor.com",
+   "safebrowsing.googleapis.com",
+   "play.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "widget",
+   "title": "Today's fire on the home screen: from the settings, in every state, also without internet; a tap leads to the exercise",
+   "ok": true,
+   "detail": "234 x 436 pixels, pulled wider 500, with words; after midnight (UTC) «not yet» within 2 s, without internet and with the app closed",
+   "errors": [],
+   "seconds": 228
+  },
+  {
+   "id": "sheets",
+   "title": "The widget in every state and size, light and dark",
+   "ok": true,
+   "detail": "ru",
+   "errors": [],
+   "seconds": 1
+  }
+ ]
+}

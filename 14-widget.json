@@ -1,0 +1,61 @@
+{
+ "about": {
+  "name": "14-widget",
+  "android": "14",
+  "sdk": 34,
+  "webview": "com.google.android.webview, 113.0.5672.136",
+  "language": "ru-RU",
+  "unknown": [
+   "redemittel"
+  ],
+  "refused": [
+   "gstatic.com",
+   "www.gstatic.com",
+   "www.googletagmanager.com",
+   "clientservices.googleapis.com",
+   "www.googleadservices.com",
+   "www.google.com",
+   "ad.doubleclick.net",
+   "adservice.google.com",
+   "dl.google.com",
+   "redirector.gvt1.com",
+   "digitalassetlinks.googleapis.com",
+   "www.googleapis.com",
+   "www.youtube.com",
+   "remoteprovisioning.googleapis.com",
+   "gmscompliance-pa.googleapis.com",
+   "android.googleapis.com",
+   "voilatile-pa.googleapis.com",
+   "android.apis.google.com",
+   "youtubei.googleapis.com",
+   "update.googleapis.com",
+   "edgedl.me.gvt1.com",
+   "firebaseinstallations.googleapis.com",
+   "content-autofill.googleapis.com",
+   "static.cloudflareinsights.com",
+   "instantmessaging-pa.googleapis.com",
+   "optimizationguide-pa.googleapis.com",
+   "geller-pa.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "widget",
+   "title": "Today's fire on the home screen: from the settings, in every state, also without internet; a tap leads to the exercise",
+   "ok": true,
+   "detail": "246 x 404 pixels, pulled wider 510, with words; after midnight (UTC) «not yet» within 12 s, without internet and with the app closed",
+   "errors": [
+    "console: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')\n    at <anonymous>:2:28"
+   ],
+   "seconds": 234
+  },
+  {
+   "id": "sheets",
+   "title": "The widget in every state and size, light and dark",
+   "ok": true,
+   "detail": "ru, uz, de, en, also with the phone's text at 130 %",
+   "errors": [],
+   "seconds": 6
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "about": {
+  "name": "14-asleep",
+  "android": "14",
+  "sdk": 34,
+  "webview": "com.google.android.webview, 113.0.5672.136",
+  "language": "ru-RU",
+  "unknown": [],
+  "refused": [
+   "www.googletagmanager.com",
+   "www.googleapis.com",
+   "firebaseinstallations.googleapis.com",
+   "www.gstatic.com",
+   "www.google.com",
+   "dl.google.com",
+   "clientservices.googleapis.com",
+   "ad.doubleclick.net",
+   "adservice.google.com",
+   "redirector.gvt1.com",
+   "remoteprovisioning.googleapis.com",
+   "digitalassetlinks.googleapis.com",
+   "www.youtube.com",
+   "gmscompliance-pa.googleapis.com",
+   "android.googleapis.com",
+   "voilatile-pa.googleapis.com",
+   "android.apis.google.com",
+   "youtubei.googleapis.com",
+   "update.googleapis.com",
+   "edgedl.me.gvt1.com",
+   "static.cloudflareinsights.com",
+   "content-autofill.googleapis.com",
+   "optimizationguide-pa.googleapis.com",
+   "instantmessaging-pa.googleapis.com",
+   "geller-pa.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "remind-elsewhere",
+   "title": "Practised in Telegram, the app closed, the phone in deep sleep with the battery saver on: it asks the bot and stays silent",
+   "ok": true,
+   "detail": "asked 55 s after the reminder's time, and no reminder",
+   "errors": [
+    "console: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')\n    at <anonymous>:2:28"
+   ],
+   "seconds": 158
+  },
+  {
+   "id": "remind-asleep",
+   "title": "The reminder with the battery saver on and the phone in deep sleep",
+   "ok": true,
+   "detail": "57 s after its time; the bot was asked 1 times",
+   "errors": [],
+   "seconds": 139
+  }
+ ]
+}

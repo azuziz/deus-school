@@ -1,0 +1,60 @@
+{
+ "about": {
+  "name": "17-asleep",
+  "android": "17",
+  "sdk": 37,
+  "webview": "com.google.android.webview, 149.0.7827.5",
+  "language": "uz-UZ",
+  "unknown": [],
+  "refused": [
+   "staging-phosphor-pa.sandbox.googleapis.com",
+   "clients3.google.com",
+   "www.gstatic.com",
+   "digitalassetlinks.googleapis.com",
+   "www.googleapis.com",
+   "remoteprovisioning.googleapis.com",
+   "gmscompliance-pa.googleapis.com",
+   "storage.googleapis.com",
+   "geller-pa.googleapis.com",
+   "android.googleapis.com",
+   "www.google.com",
+   "firebaseinstallations.googleapis.com",
+   "android.apis.google.com",
+   "android.clients.google.com",
+   "pagead2.googlesyndication.com",
+   "accounts.google.com",
+   "clientservices.googleapis.com",
+   "static.cloudflareinsights.com",
+   "content-autofill.googleapis.com",
+   "optimizationguide-pa.googleapis.com",
+   "phonedeviceverification-pa.googleapis.com"
+  ]
+ },
+ "results": [
+  {
+   "id": "remind-elsewhere",
+   "title": "Practised in Telegram, the app closed, the phone in deep sleep with the battery saver on: it asks the bot and stays silent",
+   "ok": false,
+   "detail": "waited 300 s for: the phone to ask the bot",
+   "errors": [],
+   "seconds": 331,
+   "log": [
+    ""
+   ]
+  },
+  {
+   "id": "remind-asleep",
+   "title": "The reminder with the battery saver on and the phone in deep sleep",
+   "ok": false,
+   "detail": "it came without asking the bot",
+   "errors": [],
+   "seconds": 144,
+   "log": [
+    "12-27 12:02:20.025  2160  3350 E AppOps  : attributionTag  not declared in manifest of com.android.systemui",
+    "12-27 12:02:20.026  2160  2395 E AppOps  : attributionTag  not declared in manifest of com.android.systemui",
+    "12-27 12:02:21.668  2160  3406 E AppOps  : attributionTag  not declared in manifest of com.android.systemui",
+    "12-27 12:02:21.669  2160  3406 E AppOps  : attributionTag  not declared in manifest of com.android.systemui"
+   ]
+  }
+ ]
+}
