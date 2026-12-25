@@ -116,7 +116,7 @@ class Look: XCTestCase {
 
     /// A helper that does not answer is noted; it never stops a walk.
     @discardableResult
-    private func fetch(_ address: String) -> Bool {
+    func fetch(_ address: String) -> Bool {
         guard let url = URL(string: address) else { return false }
         let done = XCTestExpectation(description: address)
         var status = 0, problem = "too slow"

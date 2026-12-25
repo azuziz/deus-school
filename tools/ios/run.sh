@@ -152,14 +152,14 @@ one_iphone() {   # size language
   wanted Shell || NATIVE=no
   build_native_app
   local others="" name
-  for name in $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen|Coming|Icon"); do
+  for name in $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen|Coming|Bell|Icon"); do
     [ "$name" = Paste ] && [ -z "${WALKS:-}" ] && continue   # only by name: Apple's tool can't read the page while iOS asks «Paste», so each of its tests hangs for four minutes
     wanted "$name" && others="$others $name"
   done
   [ -n "$others" ] && walk web $others
-  # the iPhone that comes back after a minute, ten times with the service worker and ten times without: a quarter of an hour each,
-  # so only when asked for by name (ComeBack.swift)
-  for name in ComeBack ComeBackPlain; do [ -n "${WALKS:-}" ] && wanted "$name" && walk "$name" "$name"; done
+  # only when asked for by name: the evening reminder (Bell.swift), and the iPhone that comes back after a minute, ten times with the
+  # service worker and ten times without, a quarter of an hour each (ComeBack.swift)
+  for name in Bell ComeBack ComeBackPlain; do [ -n "${WALKS:-}" ] && wanted "$name" && walk "$name" "$name"; done
   native_app
   if [ "$NATIVE" = yes ]; then
     xcrun simctl install "$ID" "$BUILT/native/App.app"
