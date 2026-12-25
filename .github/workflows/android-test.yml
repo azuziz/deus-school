@@ -41,7 +41,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+          cd android && chmod +x gradlew && ./gradlew :app:testDebugUnitTest assembleDebug --stacktrace   # first the rules of the reminder (src/test)
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/deus-test.apk"
       - name: The builds for the teacher and for students, looked into (built as in apk.yml, but without the release key; thrown away)
         working-directory: apk
