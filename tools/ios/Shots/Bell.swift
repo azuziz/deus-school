@@ -73,6 +73,17 @@ final class Bell: Look {
         return true
     }
 
+    /// The app opens where the student has been: back from there to the first screen.
+    private func toTheFirstScreen() -> Bool {
+        let school = button(text("tab_school")), back = any(["Back", text("done_back")], in: icon, .button)
+        for _ in 0..<40 {
+            if school.exists { return true }
+            if back.exists { press(back) }
+            pause(1)
+        }
+        return false
+    }
+
     /// Closed and opened again. The service worker shows the page it has kept and fetches the new one meanwhile, so the page that
     /// tells comes with the second start.
     private func openTheApp() -> Bool {
@@ -87,7 +98,7 @@ final class Bell: Look {
                 pause(1)
                 let opened = told().heard.dropFirst(before.heard.count).contains { $0.contains("opened ") }
                 if opened {
-                    if first(of: ["tab_school"], in: icon, 40) != nil { return true }
+                    if toTheFirstScreen() { return true }
                     lost("home-screen", in: icon)
                     XCTFail("the app opened, but its first screen didn't come")
                     return false

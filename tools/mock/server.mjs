@@ -224,14 +224,16 @@ const EAR = `<script>(() => {
   timed(window.PushManager && PushManager.prototype, "getSubscription", "kept address");
   timed(window.PushManager && PushManager.prototype, "subscribe", "new address");
   // how it looks to the student: the choice in the settings, the question under a result, and the short message at the bottom
-  let reminder = "settings: closed, question: none", message = "";
+  let reminder = "settings: closed, question: none", toast = null;
   setInterval(() => {
     const word = (one) => (one.dataset.rem || one.dataset.code) + (one.classList.contains("on") ? " chosen" : "") + (one.disabled ? " grey" : "");
     const all = (place) => [...document.querySelectorAll(place + " button")].map(word).join(" | "), card = document.querySelector(".rem-ask");
     const looks = "settings: " + (all(".segment.remind") || "closed") + ", question: " + (card ? all(".rem-ask") || "answered with «" + card.innerText.trim() + "»" : "none");
     if (looks !== reminder) { reminder = looks; tell("reminder, " + looks); }
-    const toast = document.getElementById("toast"), says = toast && !toast.hidden ? toast.textContent : "";
-    if (says !== message) { message = says; if (says) tell("message: " + says); }
+    if (toast || !document.getElementById("toast")) return;
+    toast = document.getElementById("toast");   // from now on it tells every time the app shows it, also the same sentence once more
+    const hidden = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "hidden");
+    Object.defineProperty(toast, "hidden", { get() { return hidden.get.call(this); }, set(value) { hidden.set.call(this, value); if (!value) tell("message: " + this.textContent); } });
   }, 150);
   // the first ten seconds: how high is the page, and where is the logo of the app's start screen?
   let shape = "", looks = 0;
