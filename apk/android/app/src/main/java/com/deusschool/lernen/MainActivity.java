@@ -28,6 +28,9 @@ public class MainActivity extends BridgeActivity {
     private static long goneAt = 0;   // when the page's own process ended last (startAgain)
     private boolean drawn = false;
     private boolean created = false;
+    private boolean started = false;   // the web app itself has drawn something: from now on it hears «deusopen»
+    /** Somebody is in the app right now: the evening reminder waits (TodayReminder). */
+    static volatile boolean front = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -36,6 +39,7 @@ public class MainActivity extends BridgeActivity {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && DeusScreenPlugin.savedBackground(this) != ContextCompat.getColor(this, R.color.deus_background)) drawn = true;
         new Handler(Looper.getMainLooper()).postDelayed(() -> drawn = true, LAUNCH_MAX_MS);
         registerPlugin(DeusScreenPlugin.class);   // the app's own native part (no-screenshot tasks, back button, links)
+        registerPlugin(DeusTodayPlugin.class);    // the evening reminder and the widget
         super.onCreate(savedInstanceState);
         if (bridge == null) {   // no WebView on this phone at all: res/layout/no_webview.xml says what to do
             pageDrawn();
@@ -77,14 +81,32 @@ public class MainActivity extends BridgeActivity {
                 });
             }
         });
-        String open = section(getIntent());
-        if (open != null && savedInstanceState == null) bridge.getWebView().loadUrl(bridge.getAppUrl() + "?open=" + open);
+        String wish = wish(getIntent());
+        if (!wish.isEmpty() && savedInstanceState == null) bridge.getWebView().loadUrl(bridge.getAppUrl() + "?" + wish);
         created = true;
     }
 
     void pageDrawn() {
         drawn = true;
         uncover();
+    }
+
+    /** The web app is there (DeusScreen.ready). */
+    void pageStarted() {
+        started = true;
+        pageDrawn();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        front = true;
+    }
+
+    @Override
+    public void onPause() {
+        front = false;
+        super.onPause();
     }
 
     /** The page has its colours (DeusScreen.setBackground): the cover goes as soon as they are on the glass. */
@@ -119,12 +141,28 @@ public class MainActivity extends BridgeActivity {
         return open != null && open.matches("[a-z]{2,16}") ? open : null;
     }
 
-    /** The app is open already: the page goes there itself, without loading again. */
+    /** The same for the address of the page: «open=wk», from the reminder or the widget «open=wk&src=nudge». The page keeps
+     *  `src` for the count of who comes from where. */
+    private static String wish(Intent intent) {
+        String open = section(intent), src = source(intent);
+        return (open == null ? "" : "open=" + open) + (open == null || src == null ? "" : "&") + (src == null ? "" : "src=" + src);
+    }
+
+    /** "nudge": the evening reminder, "widget": the fire on the home screen (TodayReminder.opening), or null. */
+    private static String source(Intent intent) {
+        String src = intent == null ? null : intent.getStringExtra("src");
+        return "nudge".equals(src) || "widget".equals(src) ? src : null;
+    }
+
+    /** The app is open already: the page goes there itself, without loading again. Unless Android had closed it in the background
+     *  and it is only just starting: then nobody would hear the event, and the page is loaded with the wish in its address. */
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        String open = section(intent);
-        if (created && open != null) bridge.triggerWindowJSEvent("deusopen", "{\"open\":\"" + open + "\"}");
+        String open = section(intent), src = source(intent);
+        if (!created || open == null) return;
+        if (started) bridge.triggerWindowJSEvent("deusopen", "{\"open\":\"" + open + "\"" + (src == null ? "" : ",\"src\":\"" + src + "\"") + "}");
+        else bridge.getWebView().loadUrl(bridge.getAppUrl() + "?" + wish(intent));
     }
 
     // ---- the page's own process is gone

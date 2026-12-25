@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The DEUS mark (assets/favicon.svg): nobody is logged in. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path android:fillColor="@color/today_logo_ground" android:pathData="M7,0h18a7,7 0 0 1 7,7v18a7,7 0 0 1 -7,7h-18a7,7 0 0 1 -7,-7v-18a7,7 0 0 1 7,-7z"/>
+    <path android:fillColor="#F6F3EC" android:pathData="M9,8h14a2,2 0 0 1 2,2v0.5a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-0.5a2,2 0 0 1 2,-2z"/>
+    <path android:fillColor="#C8352C" android:pathData="M9,14h14a2,2 0 0 1 2,2v0.5a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-0.5a2,2 0 0 1 2,-2z"/>
+    <path android:fillColor="#E3A414" android:pathData="M9,20h14a2,2 0 0 1 2,2v0.5a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-0.5a2,2 0 0 1 2,-2z"/>
+</vector>

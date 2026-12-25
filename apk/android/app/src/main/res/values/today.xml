@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget and the reminder (TodayWidget, TodayReminder). The colours are the app's own (app/app.css). -->
+<resources>
+    <color name="today_card">#FFFDF8</color>
+    <color name="today_ink">#16181D</color>
+    <color name="today_muted">#5D6068</color>
+    <color name="today_gold">#E3A414</color>
+    <color name="today_on_gold">#16181D</color>
+    <color name="today_flame">#C8352C</color>
+    <color name="today_pale">#E2DCCF</color>
+    <color name="today_logo_ground">#16181D</color>
+    <dimen name="today_corner">20dp</dimen>
+</resources>

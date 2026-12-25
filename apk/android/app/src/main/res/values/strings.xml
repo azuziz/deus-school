@@ -12,4 +12,14 @@
     <string name="webview_head">One part of Android is missing</string>
     <string name="webview_body">DEUS Lernen runs on a part of Android called “Android System WebView”, and this phone doesn\'t have it or has it switched off. It is free. Your progress is saved.</string>
     <string name="webview_get">Get it</string>
+    <!-- the widget on the home screen: its name and what it is in the phone's list of widgets, its words, its button; the reminder's
+         name in the phone's settings -->
+    <string name="today_name">Your streak</string>
+    <string name="today_about">The fire burns when today\'s exercise is done.</string>
+    <string name="today_done">Done for today!</string>
+    <string name="today_yet">One more exercise</string>
+    <string name="today_over">Start a new streak</string>
+    <string name="today_out">Open DEUS Lernen</string>
+    <string name="today_go">Continue</string>
+    <string name="today_channel">Reminders</string>
 </resources>

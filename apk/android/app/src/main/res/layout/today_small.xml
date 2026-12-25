@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget in two by two fields: the fire and the number, nothing else. With the 7 in it, it is also the picture in the phone's
+     list of widgets (Android 12 and newer). TodayWidget.picture fills it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/today_card"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/today_fire"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:src="@drawable/today_fire" />
+
+    <TextView
+        android:id="@+id/today_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="7"
+        android:textColor="@color/today_ink"
+        android:textSize="40dp"
+        android:textStyle="bold" />
+</LinearLayout>

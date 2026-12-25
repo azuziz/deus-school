@@ -7,4 +7,14 @@
     <string name="webview_head">Android\'ning bir qismi yetishmayapti</string>
     <string name="webview_body">DEUS Lernen «Android System WebView» qismi orqali ishlaydi, bu telefonda esa u yo\'q yoki o\'chirilgan. U bepul. Natijalaringiz saqlangan.</string>
     <string name="webview_get">O\'rnatish</string>
+    <!-- the widget on the home screen: its name and what it is in the phone's list of widgets, its words, its button; the reminder's
+         name in the phone's settings -->
+    <string name="today_name">Seriyangiz</string>
+    <string name="today_about">Bugungi mashq bajarilsa, olov yonadi.</string>
+    <string name="today_done">Bugun bajarildi!</string>
+    <string name="today_yet">Yana bitta mashq</string>
+    <string name="today_over">Yangi seriyani boshlang</string>
+    <string name="today_out">DEUS Lernen\'ni oching</string>
+    <string name="today_go">Davom etish</string>
+    <string name="today_channel">Eslatmalar</string>
 </resources>

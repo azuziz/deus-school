@@ -131,7 +131,7 @@ public class DeusScreenPlugin extends Plugin {
     public void ready(PluginCall call) {
         Activity activity = getActivity();
         activity.runOnUiThread(() -> {
-            if (activity instanceof MainActivity) ((MainActivity) activity).pageDrawn();
+            if (activity instanceof MainActivity) ((MainActivity) activity).pageStarted();
             call.resolve();
         });
     }

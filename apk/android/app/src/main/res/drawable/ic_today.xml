@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reminder in the status line: the three bars of the mark. Android takes only the shape and gives it a colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48.6"
+    android:viewportHeight="48.6">
+    <group android:translateX="-29.7" android:translateY="-30.2625">
+        <path android:fillColor="#FFFFFF" android:pathData="M38.25,36h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M38.25,49.5h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M38.25,63h31.5a4.5,4.5 0 0 1 4.5,4.5v1.125a4.5,4.5 0 0 1 -4.5,4.5h-31.5a4.5,4.5 0 0 1 -4.5,-4.5v-1.125a4.5,4.5 0 0 1 4.5,-4.5z"/>
+    </group>
+</vector>

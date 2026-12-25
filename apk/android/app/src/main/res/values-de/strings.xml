@@ -7,4 +7,14 @@
     <string name="webview_head">Ein Teil von Android fehlt</string>
     <string name="webview_body">DEUS Lernen läuft auf dem Android-Baustein «Android System WebView», und der fehlt auf diesem Handy oder ist ausgeschaltet. Er ist kostenlos. Dein Fortschritt ist gespeichert.</string>
     <string name="webview_get">Installieren</string>
+    <!-- the widget on the home screen: its name and what it is in the phone's list of widgets, its words, its button; the reminder's
+         name in the phone's settings -->
+    <string name="today_name">Deine Serie</string>
+    <string name="today_about">Das Feuer brennt, wenn die Übung für heute geschafft ist.</string>
+    <string name="today_done">Heute geschafft!</string>
+    <string name="today_yet">Noch eine Übung</string>
+    <string name="today_over">Starte eine neue Serie</string>
+    <string name="today_out">Öffne DEUS Lernen</string>
+    <string name="today_go">Weiter</string>
+    <string name="today_channel">Erinnerungen</string>
 </resources>

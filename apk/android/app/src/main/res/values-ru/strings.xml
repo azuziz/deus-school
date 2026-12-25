@@ -7,4 +7,14 @@
     <string name="webview_head">Не хватает одной части Android</string>
     <string name="webview_body">DEUS Lernen работает на компоненте «Android System WebView», а на этом телефоне его нет или он выключен. Он бесплатный. Твой прогресс сохранён.</string>
     <string name="webview_get">Установить</string>
+    <!-- the widget on the home screen: its name and what it is in the phone's list of widgets, its words, its button; the reminder's
+         name in the phone's settings -->
+    <string name="today_name">Твоя серия</string>
+    <string name="today_about">Огонь горит, когда упражнение на сегодня сделано.</string>
+    <string name="today_done">Сегодня есть!</string>
+    <string name="today_yet">Ещё одно упражнение</string>
+    <string name="today_over">Начни новую серию</string>
+    <string name="today_out">Открой DEUS Lernen</string>
+    <string name="today_go">Дальше</string>
+    <string name="today_channel">Напоминания</string>
 </resources>
