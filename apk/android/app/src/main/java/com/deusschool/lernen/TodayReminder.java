@@ -10,7 +10,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Build;
+import android.os.SystemClock;
 import android.util.Log;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -34,7 +36,7 @@ public class TodayReminder extends BroadcastReceiver {
     private static final String KEPT = "deus.today";       // what Today knows, on the phone
     private static final String CHANNEL = "today";
     private static final int NOTE = 1;                     // one notification: a new one takes the place of the old one
-    private static final int ANSWER_MS = 5000;
+    private static final int ANSWER_MS = 5000, AGAIN_MS = 700;
     private static final long WINDOW_MS = 10 * 60 * 1000;
     /** The app is open at the reminder's time: it looks again so much later (seconds). Perhaps it isn't needed by then. */
     private static final long LATER = 15 * 60;
@@ -189,10 +191,22 @@ public class TodayReminder extends BroadcastReceiver {
         }
     }
 
-    /** Null: no internet, no answer within five seconds, or one that nobody can read. */
+    /** Null: no internet, no answer within five seconds, or one that nobody can read. A phone that was just woken from its deep
+     *  sleep gives us the internet a moment after this has begun, and one that has just started even later: so it tries again
+     *  until the five seconds are over. */
     private static Answer ask(String address, String question) {
         if (address == null) return null;
-        FutureTask<Answer> answer = new FutureTask<>(() -> post(address, question));
+        long end = SystemClock.elapsedRealtime() + ANSWER_MS;
+        FutureTask<Answer> answer = new FutureTask<>(() -> {
+            while (true) {
+                try {
+                    return post(address, question);
+                } catch (IOException e) {
+                    if (SystemClock.elapsedRealtime() + AGAIN_MS >= end) throw e;
+                    Thread.sleep(AGAIN_MS);
+                }
+            }
+        });
         new Thread(answer).start();   // looking up the address has no time limit of its own
         try {
             return answer.get(ANSWER_MS, TimeUnit.MILLISECONDS);
