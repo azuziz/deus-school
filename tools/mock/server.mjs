@@ -54,7 +54,10 @@ let logins = new Map();       // nonce -> { at, wrong }
 let tickets = new Map();      // a second device waiting for the teacher -> { at, allow, token }
 let calls = [];               // what was asked, for the tests: /mock/log
 let heard = [];               // what a watched page said
+let last = {};                // ... and its last word about each thing: {screen: {what: "home", at: 1766645295123}, ...}
 let worked = [];              // the exercises of a page that finishes them by itself, and how long they were on their way
+let again = null;             // /mock/out: every login has run out, except those given since then (a Set of tokens)
+const hanging = new Set();    // what hangs in a line without an end (answer=silent&for=all); it breaks off when the line is back
 
 const say = (...words) => { if (!QUIET) console.log(...words); };
 const affected = (action) => mode.for === "all" || mode.for === "api" || mode.for.split(",").includes(action);
@@ -100,6 +103,7 @@ const LOGIN = {
     login.over = true;   // a code works once
     const token = tokenFor(row.who, body.device);
     loggedOut.delete(token);
+    if (again) again.add(token);
     if (row.second === undefined) return [200, { token }];
     const ticket = `${newId(8)}.${crypto.randomBytes(32).toString("base64url")}`;
     tickets.set(ticket, { at: Date.now(), allow: row.second, token });
@@ -138,7 +142,7 @@ function studentFor(body, request) {
   let key = "", who = option("who", "student");
   if (body.session) {
     const parts = TOKEN.exec(String(body.session));
-    if (!parts || !WHO.includes(parts[1]) || loggedOut.has(body.session)) return null;
+    if (!parts || !WHO.includes(parts[1]) || loggedOut.has(body.session) || (again && !again.has(body.session))) return null;
     [, who, key] = parts;
   }
   const id = `${who}:${key}`;
@@ -183,8 +187,8 @@ self.addEventListener("fetch", (event) => { if (event.request.url.endsWith("/pho
 `;
 
 /** watch=on: the page tells which taps reach it, where the focus goes, what the clipboard answers, what the phone and its push service
- *  say to the evening reminder and after how long, and how long it stood still. For the moment when a tap does nothing on a phone
- *  and nobody can see why. */
+ *  say to the evening reminder and after how long, and how long it stood still; which screen the student sees, what waits to be sent and what
+ *  is on the phone for a start without internet. For the moment when a tap does nothing on a phone and nobody can see why. */
 const EAR = `<script>(() => {
   const name = (node) => !node || !node.tagName ? String((node && node.nodeName) || "window")
     : node.tagName.toLowerCase() + (node.id ? "#" + node.id : "") + (node.dataset && node.dataset.act ? "[" + node.dataset.act + "]" : "");
@@ -249,7 +253,37 @@ const EAR = `<script>(() => {
   }, 150);
   let last = Date.now();
   setInterval(() => { const late = Date.now() - last - 500; last = Date.now(); if (late > 1500) tell("stood still for " + (late / 1000).toFixed(1) + " s"); }, 500);
-  tell("opened " + location.pathname + location.search + location.hash + ", focus: " + document.hasFocus());
+  // what the student sees, in words, whenever it changes: which screen, the mark «offline», what waits, the answer under an exercise ...
+  const there = (selector) => { const node = document.querySelector(selector); return node && !node.closest("[hidden]") ? node : null; };
+  const words = (selector) => { const node = there(selector); return node ? node.innerText.trim().replace(/\\s+/g, " ").slice(0, 160) || "(empty)" : "none"; };
+  const screen = () => (!there("#view *") ? "nothing yet" : there("#view .goal") ? "home" : there("#view .boot") ? "the mark" : there("#otpInput") ? "the code" : there("#view .login") ? "the log-in" : there("#view .done") ? "a result"
+    : there("#view .skel") ? "waiting" : words("#title") + ": " + words("#view").slice(0, 60));
+  const waits = () => { try { return JSON.parse(localStorage.getItem("deus.outbox") || "[]").map((item) => item.action + " " + item.body.rid).join(", ") || "nothing"; } catch (e) { return "unreadable"; } };
+  const LOOKS = { screen, "offline mark": () => words(".off-pill"), "line under the goal": () => words(".off-wait"), result: () => words("#reward"), "days in a row": () => words("#streak"),
+    "log-in says": () => words("#loginStatus"), "waits here": waits, worker: () => (navigator.serviceWorker && navigator.serviceWorker.controller ? "yes" : "no"),
+    runs: () => { const node = document.querySelector('script[src*="app.js"]'); return node ? node.getAttribute("src") : "not yet"; } };
+  const looked = {};
+  setInterval(() => { for (const name of Object.keys(LOOKS)) { const now = LOOKS[name](); if (now !== looked[name] && document.getElementById("view")) { looked[name] = now; tell(name + ": " + now); } } }, 60);
+  // ... and what lies on the phone for a start without internet: the app's files, and which of the bot's answers (offline.js). It only reads.
+  let kept = "";
+  const shelves = async () => {
+    let files = 0, answers = "";
+    for (const name of window.caches ? await caches.keys() : []) if (name.startsWith("deus-files|") && await caches.has(name)) files += (await (await caches.open(name)).keys()).length;
+    const all = indexedDB.databases ? await indexedDB.databases() : [];
+    if (all.some((one) => one.name === "deus-offline" && one.version)) answers = await new Promise((resolve) => {
+      const ask = indexedDB.open("deus-offline");
+      ask.onerror = () => resolve("unreadable");
+      ask.onsuccess = () => {
+        const store = ask.result, done = (text) => { store.close(); resolve(text); };
+        try { const keys = store.transaction("copies").objectStore("copies").getAllKeys(); keys.onsuccess = () => done(keys.result.join(" ")); keys.onerror = () => done("unreadable"); } catch (e) { done("unreadable"); }
+      };
+    });
+    const now = files + " files, answers: " + (answers || "none");
+    if (now !== kept) { kept = now; tell("on the phone: " + now); }
+  };
+  const shelving = () => shelves().catch((error) => tell("on the phone: " + error)).then(() => setTimeout(shelving, 700));
+  shelving();
+  tell("opened " + location.pathname + location.search + location.hash + ", focus: " + document.hasFocus() + ", the phone says internet: " + navigator.onLine + ", began at " + Math.round(performance.timeOrigin));
 })();</script>`;
 
 /** work=on: whenever the app is looked at again it has finished an exercise, at once and once more five seconds later, saved the
@@ -282,7 +316,10 @@ function hear(request, response) {
   request.on("end", () => {
     line = line.replace(/[^\x20-\uffff]/g, " ").slice(0, 400);
     heard.push({ at: new Date().toISOString(), line });
-    if (heard.length > 2000) heard.shift();
+    const [, about, what] = /^[\d.]+ ([a-z -]+): (.*)$/.exec(line) || [];
+    if (/^[\d.]+ opened /.test(line)) { for (const key of Object.keys(last)) if (Date.now() - last[key].at > 900) delete last[key]; }   // a new page (its lines may overtake each other)
+    else if (about) last[about] = { what, at: Date.now() };
+    if (heard.length > 6000) heard.shift();
     say(`[page] ${line}`);
     response.writeHead(204); response.end();
   });
@@ -371,21 +408,24 @@ function page(request, response, url) {
 function control(response, url) {
   const ask = url.searchParams;
   const send = (value) => { response.writeHead(200, { "Content-Type": TYPES.json, "Cache-Control": "no-store" }); response.end(`${JSON.stringify(value, null, 1)}\n`); };
-  if (url.pathname === "/mock/log") { send({ mode, calls, heard, audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
+  if (url.pathname === "/mock/log") { const since = ask.get("since") || "", news = (list) => (since ? list.filter((one) => one.at >= since) : list), people = [...students.values()].map(({ who, streak, today: done, xpWeek }) => ({ who, streak, today: done, week: xpWeek })); send({ mode, last: Object.fromEntries(Object.entries(last).map(([about, { what }]) => [about, what])), people, calls: news(calls), heard: news(heard), audio: [...students.values()].map((student) => student.audio).filter(Boolean) }); return; }
   if (url.pathname === "/mock/work") {
     response.writeHead(200, { "Content-Type": TYPES.txt, "Cache-Control": "no-store" });
     response.end(worked.map((one) => `${one.line}\n`).join(""));
     if (ask.has("clear")) worked = [];
     return;
   }
-  if (url.pathname === "/mock/reset") {
+  if (url.pathname === "/mock/note") { say(`[walk] ${new Date().toISOString().slice(11, 23)} ${(ask.get("text") || "").slice(0, 200)}`); send({ ok: true }); return; }
+  if (url.pathname === "/mock/out") again = new Set();
+  else if (url.pathname === "/mock/reset") {
     mode = usual();
-    [students, loggedOut, logins, tickets, calls, heard, worked] = [new Map(), new Set(), new Map(), new Map(), [], [], []];
+    [students, loggedOut, logins, tickets, calls, heard, worked, again, last] = [new Map(), new Set(), new Map(), new Map(), [], [], [], null, {}];
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
     for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
     for (const key of ["for", "login", "page", "watch", "work", "offline", "remind"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
+  if (mode.answer !== "silent") for (const one of hanging) one.destroy();
   say(`[mock] ${JSON.stringify(mode)}`);
   const then = ask.get("then");
   if (then && /^\/(?!\/)/.test(then)) { response.writeHead(302, { Location: then, "Cache-Control": "no-store" }); response.end(); return; }
@@ -406,9 +446,15 @@ function handle(request, response) {
   const url = new URL(request.url, "http://localhost");
   if (url.pathname === "/mock/heard" && request.method === "POST") { hear(request, response); return; }
   if (url.pathname.startsWith("/mock/")) { control(response, url); return; }
+  if (mode.for === "all" && ["down", "silent"].includes(mode.answer)) {   // no internet at all, or a line that hangs: whatever they ask
+    say(`[mock] ${mode.answer}: ${request.method} ${url.pathname}${url.search}`);
+    if (mode.answer === "down") { response.destroy(); return; }
+    hanging.add(response);
+    response.on("close", () => hanging.delete(response));
+    return;
+  }
   if (!url.pathname.startsWith("/api/")) {
     if (request.method !== "GET" && request.method !== "HEAD") { response.writeHead(405); response.end(); return; }
-    if (mode.answer === "down" && mode.for === "all") { response.destroy(); return; }
     if (mode.hold && /(\/|\.html)$/.test(url.pathname)) setTimeout(() => page(request, response, url), mode.hold * 1000);
     else page(request, response, url);
     return;
@@ -416,7 +462,7 @@ function handle(request, response) {
   const action = url.pathname.slice(5);
   const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" };
   if (request.method === "OPTIONS") { response.writeHead(204, cors); response.end(); return; }
-  if (request.method !== "POST") { response.writeHead(405, cors); response.end(); return; }
+  if (request.method !== "POST") { weather("", response, () => { response.writeHead(405, cors); response.end(); }); return; }   // «is there internet?» (look in offline.js): not while the bot is away
   const parts = [];
   let size = 0;
   request.on("data", (part) => { size += part.length; if (size > 24e6) request.destroy(); else parts.push(part); });

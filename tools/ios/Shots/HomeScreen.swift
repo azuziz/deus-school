@@ -5,7 +5,6 @@ final class HomeScreen: Look {
 
     /// Apple's own words, in the languages the run uses, or the hidden names of its buttons.
     private let done = ["Done", "Fertig", "Готово"]
-    private let paste = ["Paste", "Einsetzen", "Einfügen", "Вставить", "Allow Paste", "Einsetzen erlauben", "Разрешить вставку"]
 
     /// The app behind the icon: iOS runs Home Screen web apps in a program of their own. Should another iOS do it differently,
     /// `openFromIcon` finds the one that is in front.
@@ -85,6 +84,7 @@ final class HomeScreen: Look {
         for _ in 0..<3 where !iconOnHomeScreen.isHittable { springboard.swipeLeft(); pause(0.8) }
         shot("home-09-icon")
         note("the icon on the Home Screen is our own: \(iconIsOurs)")
+        mock("watch=on")   // from here on the page tells what happens to it
         openFromIcon("home-10")
         see("login_btn", in: icon, 40)
         shot("home-11-login", after: 1.5)
@@ -104,20 +104,23 @@ final class HomeScreen: Look {
 
         // 6. the code: pasted, where the app offers it, else typed
         hand("paste?123456")
+        let pasting = Date()
         if Given.texts["ip_paste"] != nil, thing(text("ip_paste"), in: icon, .button).waitForExistence(timeout: 3) {
-            press(thing(text("ip_paste"), in: icon, .button))
-            shot("home-15-paste", after: 1.2)
-            tree("home-15-paste", of: icon)
-            let bubble = any(paste, in: icon)
-            if bubble.waitForExistence(timeout: 2) { note("iOS asks before pasting: «\(bubble.label)»"); touch(bubble, in: icon) }
+            note("home-15-paste: \(paste(on: thing(text("ip_paste"), in: icon, .button).frame, "home-15-paste"))")
         }
         if first(of: ["tab_progress", "retry"], in: icon, 14) == nil {   // («retry»: pasted, but the line was bad)
-            note("the code was typed")
+            // whatever happened there: a student closes the app, opens it again and types
+            shot("home-15-paste-nothing", after: 0)
+            note("the code was typed, after the app was closed and opened again")
+            home(); icon.terminate(); pause(1)
+            openFromIcon("home-16")
+            see("login_code_h", in: icon, 30)
             let field = icon.textFields.firstMatch
             press(field)
             shot("home-16-keyboard", after: 1.5)
             field.typeText("123456")
         } else { note("the code was pasted") }
+        for line in heard(since: pasting) where line.text.contains("clipboard") || line.text.contains("stood still") || line.text.contains("log-in says") { note("home-15-paste, the page: \(line.text)") }
         getIn(icon)
         shot("home-17-home", after: 2)
         tree("home-17-home", of: icon)

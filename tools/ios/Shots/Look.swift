@@ -103,10 +103,112 @@ class Look: XCTestCase {
 
     func press(_ key: String, in app: XCUIApplication) { press(see(key, in: app)) }
 
-    /// iOS's own «Paste»: the page stands still until it is answered, and Apple's test tool waits a minute for the page before it taps
-    /// on an element. A tap on the place doesn't wait.
-    func touch(_ element: XCUIElement, in app: XCUIApplication) {
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: element.frame.midX, dy: element.frame.midY)).tap()
+    /// A finger on a place of the screen, whatever is in front. It goes through SpringBoard: before a tap on an app Apple's tool asks that
+    /// app how it is, five seconds each time while its page stands still, and the tap would come almost a minute late.
+    func finger(_ x: CGFloat, _ y: CGFloat) {
+        springboard.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap()
+    }
+
+    // ---- «Paste the code» and iOS's own «Paste» over it
+
+    /// Where that bubble comes up over a button of ours (a part of it that is inside on every iPhone we have looked at).
+    func bubble(over button: CGRect) -> CGRect { CGRect(x: button.midX - 22, y: button.minY - 38, width: 72, height: 30) }
+
+    /// A part of the screen as 48 x 20 grey dots: a picture asks nobody, so it also works while the page stands still.
+    func dots(in part: CGRect) -> [UInt8] {
+        let wide = 48, high = 20
+        guard let whole = XCUIScreen.main.screenshot().image.cgImage else { return [] }
+        let scale = CGFloat(whole.width) / max(1, springboard.frame.width)
+        guard let picture = whole.cropping(to: CGRect(x: part.minX * scale, y: part.minY * scale, width: part.width * scale, height: part.height * scale)),
+              let canvas = CGContext(data: nil, width: wide, height: high, bitsPerComponent: 8, bytesPerRow: wide, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        else { return [] }
+        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: wide, height: high))
+        guard let grey = canvas.data?.assumingMemoryBound(to: UInt8.self) else { return [] }
+        return (0..<(wide * high)).map { grey[$0] }
+    }
+
+    /// Does this part look different now? (With the bubble 14 to 23 % of the dots are others, without it none.)
+    func differ(_ before: [UInt8], _ now: [UInt8]) -> Bool {
+        guard !before.isEmpty, before.count == now.count else { return false }
+        let others = zip(before, now).filter { abs(Int($0) - Int($1)) > 24 }.count
+        return Double(others) / Double(before.count) > 0.07
+    }
+
+    /// A tap on «Paste the code», and on iOS's bubble so many seconds after it came up, as a person would. The page stands still until
+    /// then (that is iOS), so nothing in here asks the app. Says in words how it went; what the clipboard answered says the page itself
+    /// (watch=on). `wait`: how long to wait for the bubble.
+    func paste(on button: CGRect, _ name: String, after seconds: Double = 1.5, pictures: Bool = true, wait: Double = 8) -> String {
+        let place = bubble(over: button), before = dots(in: place), from = Date()
+        finger(button.midX, button.midY)
+        var there = false
+        while !there && Date().timeIntervalSince(from) < wait { pause(0.2); there = differ(before, dots(in: place)) }
+        let came = Date().timeIntervalSince(from)
+        if pictures { shot("\(name)-asks", after: 0.3) }
+        guard there else { return "iOS didn't ask within \(Int(wait)) s" }
+        pause(seconds - Date().timeIntervalSince(from) + came)
+        let tapped = Date()
+        finger(place.midX, place.midY)
+        pause(0.6)
+        var said = String(format: "iOS asked after %.1f s, the finger on «Paste» came %.1f s later", came, tapped.timeIntervalSince(from) - came)
+        if pictures { shot("\(name)-tapped", after: 0) }
+        if differ(before, dots(in: place)) {   // (a pasted code stands in the boxes behind the bubble, so this can also be the code)
+            pause(1.5)
+            if heard(since: from).contains(where: { $0.text.contains("clipboard: ") || $0.text.contains("clipboard refused") }) { return said }
+            shot("\(name)-still-there", after: 0)
+            finger(place.midX, place.midY)
+            said += ", the bubble was still there: a second tap"
+        }
+        return said
+    }
+
+    // ---- what the watched page has told the stand-in (watch=on)
+
+    struct Line { let at: Date; let text: String }
+
+    static let clock: ISO8601DateFormatter = {
+        let one = ISO8601DateFormatter()
+        one.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return one
+    }()
+
+    /// What the stand-in has written down since then: "calls", what the app has asked, "heard", what the page has told, and "last", its
+    /// last word about each thing.
+    func mockLog(since: Date = Date(timeIntervalSince1970: 0)) -> [String: Any] {
+        guard let url = URL(string: "\(Given.mock)/mock/log?since=\(Look.clock.string(from: since))") else { return [:] }
+        let done = XCTestExpectation(description: "log")
+        var found = Data()
+        let task = URLSession.shared.dataTask(with: url) { data, _, _ in
+            found = data ?? Data()
+            done.fulfill()
+        }
+        task.resume()
+        _ = XCTWaiter().wait(for: [done], timeout: 15)
+        return (try? JSONSerialization.jsonObject(with: found)) as? [String: Any] ?? [:]
+    }
+
+    /// The page's lines since then, oldest first. Each begins with the page's own clock, in seconds. (The Mac and its simulators share one clock.)
+    func heard(since: Date) -> [Line] {
+        let rows = mockLog(since: since)["heard"] as? [[String: Any]] ?? []
+        return rows.compactMap { (row: [String: Any]) -> Line? in
+            guard let at = Look.clock.date(from: row["at"] as? String ?? ""), at >= since, let text = row["line"] as? String else { return nil }
+            return Line(at: at, text: text)
+        }
+    }
+
+    /// Waits for a line of the page with one of these in it; nil when none comes in time.
+    func hear(_ parts: [String], since: Date, _ seconds: Double = 20) -> Line? {
+        let end = Date().addingTimeInterval(seconds)
+        while true {
+            let last = Date() >= end
+            if let line = heard(since: since).first(where: { (line: Line) -> Bool in parts.contains { line.text.contains($0) } }) { return line }
+            if last { return nil }
+            pause(0.4)
+        }
+    }
+
+    /// A line of the walk itself between the page's, so that log/mock.log can be read.
+    func mark(_ words: String) {
+        fetch("\(Given.mock)/mock/note?text=\(words.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")
     }
 
     // ---- the stand-in for the bot

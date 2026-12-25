@@ -1,86 +1,138 @@
 import XCTest
 
-/// «Paste the code» in Safari itself: whoever taps the button must see something happen. The stand-in listens to the page
-/// (watch=on): which taps reach it and what the clipboard answers is in log/mock.log.
-/// Runs only when asked for by name: small:ru@macos-15/Paste. Apple's tool can't read the page while iOS asks its own «Paste» and
-/// hangs for four minutes. That pasting works is proven elsewhere: HomeScreen1 logs in with it, Guide does it in Safari.
-final class Paste: Look {
+/// «Paste the code» in the app behind the icon. iOS asks with its own little «Paste» first, and the page stands still until somebody answers.
+/// Twice in eight walks the log-in got stuck there for good. What does a student see who is quick, slow, taps next to it or leaves the app
+/// meanwhile, and does the page live afterwards?
+///
+/// Nothing in here asks the page while iOS does (Apple's tool would hang, five seconds each time): the finger goes to a place on the screen
+/// (`paste` in Look.swift), pictures say whether the bubble is there, and the page tells the stand-in what the clipboard answered.
+/// Runs only when asked for by name, after the walk that puts the icon there: small:ru@macos-15/HomeScreen1+Paste
+final class Paste: Behind {
 
-    private let bubbles = ["Paste", "Einsetzen", "Einfügen", "Вставить", "Allow Paste", "Einsetzen erlauben", "Разрешить вставку"]
+    private var place = CGRect.zero   // where «Paste the code» is
+    private var dead = 0
 
-    private func page(_ key: String) -> XCUIElement {
-        safari.webViews.descendants(matching: .button).matching(NSPredicate(format: "label CONTAINS %@", text(key))).firstMatch
-    }
-
-    /// The code screen in a page that was opened just now.
-    private func codeScreen(_ switches: String) {
-        mock("watch=on&\(switches)")
-        open(Given.app)
-        if arrive(in: safari) != "login_code_h" {
-            start(login: true)
-            press("login_btn", in: safari)
-            pause(5)
-            answerAlert("paste-no-telegram", in: safari, 2)
-            open(Given.app)
+    /// The code screen, with a word on the clipboard that is no code. The login runs out for it, so the app asks for the code again.
+    private func codeScreen(_ name: String, _ copied: String = "hallo") -> Bool {
+        fetch("\(Given.mock)/mock/out")
+        hand("paste?\(copied)")
+        guard openWatched(name), toTheCode(name) else { return false }
+        let one = thing(text("ip_paste"), in: icon, .button)
+        guard one.waitForExistence(timeout: 10) else {
+            lost("\(name)-button", in: icon)
+            XCTFail("no «\(text("ip_paste"))»")
+            return false
         }
-        see("login_code_h", in: safari, 30)
-        pause(3)
+        pause(3)   // «the code is in Telegram» comes after a second, and the cursor goes into the boxes
+        place = one.frame
+        note("\(name): «\(text("ip_paste"))» is at \(place)")
+        return true
     }
 
-    private func tap(_ name: String, at place: CGFloat? = nil) {
-        shot("\(name)-before", after: 0)
-        if let place { finger(place) } else { press(page("ip_paste")) }
-        shot("\(name)-tapped", after: 1.2)
-        let bubble = any(bubbles, in: safari)
-        let asks = bubble.exists
-        if asks { touch(bubble, in: safari) }
-        let said = first(of: ["ip_paste_none", "ip_paste_no", "login_done", "tab_progress"], in: safari, 11)
-        note("paste \(name): iOS asks: \(asks), then: \(said ?? "nothing")")
-        shot("\(name)-after", after: 0)
-        if said == nil { XCTFail("«Paste the code» says nothing (\(name))") }
+    /// Does the page still hear a finger? Left of the button there is nothing that could happen.
+    private func lives() -> Bool {
+        let from = Date()
+        finger(place.minX / 2, place.midY)
+        return hear(["pointerdown", "touchstart"], since: from, 6) != nil
     }
 
-    /// A finger on the page, so many points below its top. With the keyboard open the phone still describes the buttons at
-    /// their old places, so a tap on «the button» would go past it, and a real finger wouldn't.
-    private func finger(_ below: CGFloat) {
-        let screen = safari.frame.size
-        let top: CGFloat = screen.height < 700 ? 20 : screen.height < 900 ? 48 : 62   // SE, 11 and XR, Pro Max: the clock's line
-        note("the finger goes to \(Int(screen.width / 2)), \(Int(top + below)); the phone says the button is at \(page("ip_paste").frame)")
-        safari.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.width / 2, dy: top + below)).tap()
+    /// One try: what iOS did, what the clipboard answered and how long after the first tap, what the app says then, and whether the page
+    /// lives. `meanwhile`: the bubble is there, and somebody does something else than tapping on it.
+    @discardableResult
+    private func attempt(_ name: String, after seconds: Double, pictures: Bool, meanwhile: (() -> Void)? = nil) -> Bool {
+        mark(name)
+        let from = Date()
+        var how = ""
+        if let meanwhile {
+            let before = dots(in: bubble(over: place))
+            finger(place.midX, place.midY)
+            pause(seconds)
+            how = differ(before, dots(in: bubble(over: place))) ? "iOS asked" : "iOS didn't ask"
+            shot("\(name)-asks", after: 0)
+            meanwhile()
+        } else {
+            how = paste(on: place, name, after: seconds, pictures: pictures)
+        }
+        let answer = hear(["clipboard: ", "clipboard refused"], since: from, 12)
+        pause(0.5)
+        let lines = heard(since: from)
+        let asked = lines.contains(where: { (line: Line) -> Bool in line.text.contains("clipboard asked") })
+        let still = lines.last(where: { (line: Line) -> Bool in line.text.contains("stood still") })
+        let says = now("log-in says"), alive = lives()
+        var told = "\(name): \(how). "
+        if let answer {
+            let took = String(format: "%.1f s", answer.at.timeIntervalSince(from))
+            told += "The clipboard answered \(took) after the first tap: \(answer.text)"
+        } else {
+            told += asked ? "THE CLIPBOARD NEVER ANSWERED" : "the page never asked for the clipboard"
+        }
+        let stood = still?.text ?? "never stood still", end = alive ? "lives" : "IS DEAD"
+        note("\(told). The page: \(stood). The app says: \(says). The page \(end)")
+        if pictures || answer == nil || !alive { shot("\(name)-after", after: 0) }
+        if !alive {
+            dead += 1
+            XCTFail("\(name): the page doesn't hear a finger any more")
+        }
+        return alive
     }
 
-    override func setUp() { super.setUp(); continueAfterFailure = true }
-
-    /// Sophie's code is there, the page has put the cursor into the field by itself.
-    func test1_CodeIsThere() { codeScreen("wait=1"); hand("paste?hallo"); tap("paste-1"); tap("paste-1b") }
-
-    /// The code isn't there yet: nobody has touched the field.
-    func test2_CodeIsNotThereYet() { codeScreen("wait=600"); hand("paste?hallo"); tap("paste-2"); tap("paste-2b") }
-
-    /// Somebody has tapped on the page before, so the keyboard is gone already.
-    func test3_AfterAnotherTap() {
-        codeScreen("wait=1"); hand("paste?hallo")
-        press(thing(text("login_code_h"), in: safari)); pause(2)
-        tap("paste-3")
+    /// Several tries on the same page. A dead one is closed and opened again, as a student would, and the next try goes on there.
+    private func several(_ times: Int, _ name: String, after seconds: Double) {
+        guard codeScreen(name) else { return }
+        for number in 1...times {
+            if attempt("\(name)-\(number)", after: seconds, pictures: number == 1 || number == times || seconds > 9) { continue }
+            guard openWatched("\(name)-again"), toTheCode("\(name)-again") else { break }
+            pause(3)
+        }
+        note("\(name): \(dead) of \(times) dead")
     }
 
-    /// Back from another app, as from Telegram.
-    func test4_BackFromAnotherApp() {
-        codeScreen("wait=1")
-        XCUIDevice.shared.press(.home); hand("paste?hallo"); pause(1)
-        safari.activate(); pause(2)
-        tap("paste-4")
+    /// Ten times as most people do it: two seconds to read, then «Paste».
+    func test1_TwoSecondsLater() { several(10, "paste-1", after: 2) }
+
+    /// As late as the walks until now, whose finger came after 45 seconds.
+    func test2_FortyFiveSecondsLater() { several(3, "paste-2", after: 45) }
+
+    /// A finger next to the bubble, on the heading: that is a no.
+    func test3_NextToTheBubble() {
+        guard codeScreen("paste-3") else { return }
+        for number in 1...2 {
+            attempt("paste-3-\(number)", after: 2, pictures: true) { self.finger(self.place.midX, self.place.minY - 190) }
+        }
     }
 
-    /// The keyboard is open. The first thing a tap on the button does is to take the focus away from the field, and the page gets
-    /// its full height back: the button must still take the tap. 181 points: `#view.login-view.keys` in app.css puts it there.
-    func test5_WithTheKeyboard() {
-        codeScreen("wait=1"); hand("paste?hallo")
-        press(safari.webViews.textFields.firstMatch)
-        note("keyboard: \(safari.keyboards.firstMatch.waitForExistence(timeout: 6))"); pause(2)
-        tap("paste-5-keyboard", at: 181)
+    /// The app is put away while iOS asks, and opened again by its icon: after three seconds, then after twenty. And the way with the
+    /// keyboard, on the same page.
+    func test4_PutAwayWhileIOSAsks() {
+        guard codeScreen("paste-4") else { return }
+        for number in 1...2 {
+            attempt("paste-4-\(number)", after: 2, pictures: true) {
+                XCUIDevice.shared.press(.home)
+                self.pause(number == 1 ? 3 : 20)
+                _ = self.tapThePicture()
+                self.pause(2.5)
+                self.shot("paste-4-\(number)-back", after: 0)
+            }
+        }
+        typeTheCode("paste-4-typed")
     }
 
-    /// The real code: it logs in.
-    func test6_TheCode() { codeScreen("wait=1"); hand("paste?123456"); tap("paste-6") }
+    /// The real code, two seconds later: it logs in.
+    func test5_TheCode() {
+        guard codeScreen("paste-5", "123456") else { return }
+        let from = Date()
+        mark("paste-5")
+        let how = paste(on: place, "paste-5", after: 2)
+        if let home = hear([" screen: home"], since: from, 15) {
+            let took = String(format: "%.1f s", home.at.timeIntervalSince(from))
+            note("paste-5: \(how). Home \(took) after the first tap")
+            shot("paste-5-home", after: 1)
+            return
+        }
+        note("paste-5: \(how). NOT IN")
+        shot("paste-5-not-in", after: 0)
+        XCTFail("the pasted code didn't lead home")
+        guard openWatched("paste-5-again"), toTheCode("paste-5-again") else { return }
+        typeTheCode("paste-5-again")
+    }
 }
