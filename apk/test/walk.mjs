@@ -2,7 +2,8 @@
 
      node apk/test/walk.mjs --apk deus-test.apk --certs <folder> --name 14 --shots <folder> [--part today] [--only start,mic]
 
-   Two parts, each on an emulator of its own: the app, and (`today`) the evening reminder with the widget.
+   Four parts, each on an emulator of its own: the app; the evening reminder (`today`), also while the phone sleeps (`asleep`);
+   today's fire on the home screen (`widget`).
 
    Needs a running emulator (emulator.sh) and the test build with the certificates of certs.sh. The computer plays
    deus-school.com and the bot (world.mjs, bot.mjs), so nothing here reaches the real bot or a student.
@@ -617,12 +618,21 @@ step("shortcuts", "Long press on the icon: three sections in the phone's languag
   await phone.press(spot.x, spot.y - 10, 1100);
   await sleep(1200);
   await phone.shot("30-shortcuts");
-  const words = (await phone.ui()).map((node) => node.text || node.desc).filter(Boolean);
-  const verbs = (await phone.ui()).find((node) => /^(Verbs|Verben|Глаголы|Fe'llar)$/.test(node.text || node.desc));
+  const theVerbs = (all) => all.find((node) => /^(Verbs|Verben|Глаголы|Fe'llar)$/.test(node.text || node.desc));
+  let nodes = await phone.ui();
+  const fold = !theVerbs(nodes) && nodes.find((node) => /^(Shortcuts|Tezkor tugmalar)$/.test(node.text));
+  if (fold) {   // Android 17 folds them up since «Widgets» is in this menu too: one tap more, on the arrow beside the word
+    const arrow = nodes.filter((node) => Math.abs(node.y - fold.y) < 40 && node.left >= fold.right - 5).sort((a, b) => a.left - b.left)[0];
+    await phone.tap((arrow || fold).x, fold.y);
+    await sleep(1200);
+    await phone.shot("31-shortcuts-unfolded");
+    nodes = await phone.ui();
+  }
+  const words = nodes.map((node) => node.text || node.desc).filter(Boolean), verbs = theVerbs(nodes);
   check(verbs, `after a long press: ${words.join(" | ").slice(0, 200)}`);
   await phone.tap(verbs.x, verbs.y);
   await until("the verbs", async () => (await phone.front()).app === APP && /Verb|Глаголы|Fe'llar|Уровень/.test(await page.title()), { timeout: 15000 });
-  return words.filter((word) => /^(Wortkiste|Verbs|Verben|Глаголы|Fe'llar|Progress|Fortschritt|Прогресс|Natijalar)$/.test(word)).join(", ");
+  return words.filter((word) => /^(Wortkiste|Verbs|Verben|Глаголы|Fe'llar|Progress|Fortschritt|Прогресс|Natijalar)$/.test(word)).join(", ") + (fold ? `; folded up under «${fold.text}»` : "");
 });
 
 step("update", "A new version: a line and one quiet hint, a full page only when the old one no longer works", async () => {
@@ -891,7 +901,7 @@ step("old", "A WebView that is too old: a page that says what to do", async () =
   return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}`;
 });
 
-// ------------------------------------------------------------------ the evening reminder and the widget (--part today)
+// ------------------------------------------------------------------ the evening reminder and the widget (--part today, asleep, widget)
 part = "today";
 const DAY = 24 * 60 * 60;
 /** The app's language, on purpose another one than the phone's on Android 10: the widget and the reminder go by the app. */
@@ -924,6 +934,8 @@ async function openAgain() {
 }
 async function logOut() {
   await toSettings();
+  phone.moved();        // measured anew: right after a restart of Android the bars at the top and the bottom come later than the page
+  await sleep(1000);
   await page.tap('[data-act="logout"]');
   await sleep(1200);
   const yes = button(await phone.ui(), "button1");   // the page's confirm(), shown by Android
@@ -1036,9 +1048,43 @@ step("remind-done", "No reminder after an exercise, whatever the bot says; set a
   return "shown, gone with the exercise, silent the rest of the day; back after the restart; after the log-out no alarm and no question";
 });
 
-step("remind-asleep", "The reminder with the battery saver on and the phone in deep sleep", async () => {
-  if (phone.sdk < 34) return "only tried from Android 14 on";
+part = "asleep";
+/** The battery saver on, the screen off, and Android's deepest sleep at once instead of after an hour. */
+async function fallAsleep() {
+  await phone.shell(`dumpsys battery unplug; settings put global low_power 1; input keyevent 223; sleep 2; dumpsys deviceidle enable all; dumpsys deviceidle force-idle deep`);
+  const state = await phone.shell("dumpsys deviceidle get deep; settings get global low_power; dumpsys power | grep -m1 mWakefulness=");
+  check(/IDLE\s+1/.test(state), `the phone doesn't sleep: ${state.replace(/\s+/g, " ")}`);
+}
+async function wakeUp() {
+  await phone.shell("dumpsys deviceidle unforce; dumpsys battery reset; settings put global low_power 0; input keyevent 224; input keyevent 82", { quiet: true });
+  await sleep(1500);
+}
+step("remind-elsewhere", "Practised in Telegram, the app closed, the phone in deep sleep with the battery saver on: it asks the bot and stays silent", async () => {
   await mayShow();
+  bot.language = SPOKEN;
+  await nextDay();
+  bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: [] };
+  await openAgain();
+  bot.remind.plan = list(seconds() + 75);
+  await atHome();
+  await alarms("the reminder's alarms", REMIND);
+  const { at } = bot.remind.plan[0], before = bot.todays.length;
+  await phone.close();
+  Object.assign(bot.remind, { done: new Date(seconds() * 1000).toISOString().slice(0, 10), streak: 6, plan: list(at + DAY) });   // this phone hears nothing of it
+  try {
+    await fallAsleep();
+    const asked = await until("the phone to ask the bot", () => bot.todays[before], { timeout: 300000, every: 1000 });
+    await sleep(7000);
+    check(!(await phone.notes()).length, "a reminder although an exercise was done in Telegram");
+    return `asked ${Math.floor(asked.at) - at} s after the reminder's time, and no reminder`;
+  } finally {
+    await wakeUp();
+  }
+});
+
+step("remind-asleep", "The reminder with the battery saver on and the phone in deep sleep", async () => {
+  await mayShow();
+  bot.language = SPOKEN;
   await nextDay();
   bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: [] };
   await openAgain();
@@ -1048,20 +1094,19 @@ step("remind-asleep", "The reminder with the battery saver on and the phone in d
   const { at } = bot.remind.plan[0], before = bot.todays.length;
   await phone.close();
   try {
-    await phone.shell(`dumpsys battery unplug; settings put global low_power 1; input keyevent 223; sleep 2; dumpsys deviceidle enable all; dumpsys deviceidle force-idle deep`);
-    const state = await phone.shell("dumpsys deviceidle get deep; settings get global low_power; dumpsys power | grep -m1 mWakefulness=");
-    check(/IDLE\s+1/.test(state), `the phone doesn't sleep: ${state.replace(/\s+/g, " ")}`);
+    await fallAsleep();
     const note = await shown({ timeout: 300000, every: 3000 }), late = seconds() - at;
     check(note.text === bot.remind.plan[0].text && late >= 0, `it says «${note.text}», ${late} s after its time`);
+    check(bot.todays.length > before, "it came without asking the bot");
     return `${late} s after its time; the bot was asked ${bot.todays.length - before} times`;
   } finally {
-    await phone.shell("dumpsys deviceidle unforce; dumpsys battery reset; settings put global low_power 0; input keyevent 224; input keyevent 82", { quiet: true });
-    await sleep(1500);
+    await wakeUp();
   }
 });
 
-/** The widget on the home screen; on which of its pages it is, the launcher decides. */
-const fire = async () => (await phone.ui()).find((node) => node.pkg !== APP && /^DEUS Lernen\. /.test(node.desc));
+part = "widget";
+/** The widget on the home screen; on which of its pages it is, the launcher decides. (Android calls it a part of our app, also there.) */
+const fire = async () => (await phone.ui()).find((node) => /^DEUS Lernen\. /.test(node.desc));
 async function atWidget() {
   await phone.home();
   await sleep(1200);
@@ -1075,6 +1120,17 @@ async function atWidget() {
 }
 const says = (words, options) => until(`the widget to say «${words}»`, async () => { const node = await fire(); return node && node.desc.endsWith(words) ? node : null; }, { timeout: 20000, every: 1000, ...options })
   .catch(async (error) => { throw new Error(`${error.message}; it says: ${((await fire()) || {}).desc}`); });
+/** Pulled wider as a finger does it: held until the launcher shows its handles, then the right one pulled two fields on. */
+async function pullWider(words) {
+  const spot = await atWidget(), field = (spot.right - spot.left) / 2, [width] = await phone.size();
+  await phone.swipe(spot.x, spot.y, spot.x, spot.y, 1300);
+  await sleep(1500);
+  await phone.shot("62-widget-pulled");
+  await phone.swipe(spot.right - 4, spot.y, Math.min(Math.round(spot.right + 2 * field), width - 12), spot.y, 1500);
+  await sleep(1500);
+  await phone.home();
+  return until("the words next to the fire", async () => { const all = await phone.ui(); return all.some((node) => node.text === words) && all.find((node) => /^DEUS Lernen\. /.test(node.desc)); }, { timeout: 12000, every: 1000 });
+}
 /** The home screen with the widget, light and dark. */
 async function widgetShots(label) {
   for (const dark of [false, true]) {
@@ -1100,8 +1156,10 @@ step("widget", "Today's fire on the home screen: from the settings, in every sta
   await phone.shot("54-settings-widget");
   await page.tap('[data-act="widget"]');
   const add = await until("the launcher's question", async () => {
-    const buttons = (await phone.ui()).filter((node) => node.pkg !== APP && node.pkg !== "com.android.systemui" && /Button$/.test(node.cls) && node.text);
-    return buttons.sort((a, b) => b.right - a.right)[0];
+    const words = (await phone.ui()).filter((node) => node.pkg !== APP && node.pkg !== "com.android.systemui" && node.text), buttons = words.filter((node) => /Button$/.test(node.cls));
+    // Android 17 doesn't call its buttons buttons: there they are the two words next to each other at the very bottom
+    const low = Math.max(...words.map((node) => node.y)), last = words.filter((node) => node.y > low - 25);
+    return (buttons.length ? buttons : last.length > 1 && low > (await phone.size())[1] * 0.85 ? last : []).sort((a, b) => b.right - a.right)[0];
   }, { timeout: 20000 });
   await sleep(600);
   await phone.shot("55-widget-question");
@@ -1148,13 +1206,16 @@ step("widget", "Today's fire on the home screen: from the settings, in every sta
   await atWidget();
   await phone.tap(spot.x, spot.y);
   await atWortkiste();
+  const wide = await pullWider(WIDGET.done).catch((error) => { phone.errors.push(`the launcher didn't make the widget wider: ${error.message}`); return null; });
+  if (wide) await widgetShots("63-widget-wide");
+  await phone.open();
   await atHome({ fresh: false });
   await logOut();
   await atWidget();
   await says(WIDGET.out);
   await widgetShots("61-widget-out");
   await alarms("no alarm for a widget of nobody", "");
-  return `${spot.right - spot.left} x ${spot.bottom - spot.top} pixels; after midnight (UTC) «not yet» within ${after} s, without internet and with the app closed`;
+  return `${spot.right - spot.left} x ${spot.bottom - spot.top} pixels${wide ? `, pulled wider ${wide.right - wide.left}, with words` : ", NOT pulled wider"}; after midnight (UTC) «not yet» within ${after} s, without internet and with the app closed`;
 });
 
 step("sheets", "The widget in every state and size, light and dark", async () => {

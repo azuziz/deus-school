@@ -82,10 +82,15 @@ jobs:
           - { name: "17", image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }   # the newest
           - { name: "10", image: "system-images;android-29;google_apis;x86_64", language: de-DE }     # the oldest whose WebView can run the app
           - { name: "8", image: "system-images;android-26;google_apis;x86_64", language: ru-RU }      # its WebView is too old: what does it say?
-          # the evening reminder and the widget, each on an emulator of its own: they set the clock ahead and start Android anew
+          # the evening reminder and the widget, on emulators of their own: they set the clock ahead and start Android anew
           - { name: "14-today", part: today, image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
+          - { name: "14-asleep", part: asleep, image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
+          - { name: "14-widget", part: widget, image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
           - { name: "17-today", part: today, image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }
+          - { name: "17-asleep", part: asleep, image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }
+          - { name: "17-widget", part: widget, image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }
           - { name: "10-today", part: today, image: "system-images;android-29;google_apis;x86_64", language: de-DE }
+          - { name: "10-widget", part: widget, image: "system-images;android-29;google_apis;x86_64", language: de-DE }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

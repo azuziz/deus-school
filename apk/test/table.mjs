@@ -4,7 +4,7 @@ import path from "node:path";
 
 const folder = process.argv[2] || "shots";
 const runs = fs.readdirSync(folder).filter((file) => file.endsWith(".json")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(folder, file), "utf8")))
-  .reduce((all, run) => {   // both parts of the walk (walk.mjs --part) in one column
+  .reduce((all, run) => {   // all parts of the walk (walk.mjs --part) in one column
     const same = all.find((one) => one.about.sdk === run.about.sdk);
     if (!same) return [...all, run];
     same.results.push(...run.results);

@@ -111,6 +111,7 @@ public class TodaySheet extends Activity {
             column.setBackgroundColor(night == Configuration.UI_MODE_NIGHT_NO ? 0xFF9DB2C2 : 0xFF2F3A44);
             column.setPadding(px(8), px(8), px(8), px(8));
             for (Object[] row : ROWS) column.addView(row(createConfigurationContext(own), lang, row));
+            column.addView(previews(createConfigurationContext(own)));
             sheet.addView(column);
         }
         int any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
@@ -147,6 +148,18 @@ public class TodaySheet extends Activity {
             both.addView(place, size);
         }
         return both;
+    }
+
+    /** The picture in the phone's list of widgets: up to Android 11, from Android 12 on, and what is there before the first drawing. */
+    private View previews(Context light) {
+        LinearLayout all = new LinearLayout(this);
+        android.widget.ImageView old = new android.widget.ImageView(light);
+        old.setImageDrawable(light.getDrawable(R.drawable.today_preview));
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(px(150), px(150));
+        size.setMargins(px(6), px(6), px(6), px(6));
+        all.addView(old, size);
+        for (int layout : new int[] { R.layout.today_small, R.layout.today_start }) all.addView(android.view.LayoutInflater.from(light).inflate(layout, all, false), size);
+        return all;
     }
 
     private int px(int dp) {
