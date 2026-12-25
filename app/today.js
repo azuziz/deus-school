@@ -17,7 +17,7 @@
   let app = null;       // what app.js gives: state, api, ask, where, t, esc, toast, haptic, waits
   let now = null;       // the bot's last word
   let acct = "";        // whose: results of somebody else may still wait on this phone
-  let renewing = false;
+  let renewing = false, taps = 0;   // taps: the number of the newest choice. Apple may take 15 seconds, and something else may be chosen meanwhile
   let turn = 0, sure = 0, before = Promise.resolve();   // which question to the bot is the newest; the newest one when a choice or an exercise was stored
 
   const DAY = 86400;
@@ -51,6 +51,7 @@
   function heard(remind) {
     now = { ...remind, push: remind.push || (now && now.push) };   // (the light question's answer comes without the key)
     if (app.state.me) app.state.me.remind = remind;
+    for (const one of document.querySelectorAll(".segment.remind button")) one.classList.toggle("on", one.dataset.code === remind.place);   // the settings are open while it changes by itself
     if (app.waits(today(), acct)) exercise(); else pass();   // done here and not sent yet: the bot can't know
     look();
   }
@@ -79,28 +80,31 @@
       if (now && now.ticket === mine) answered("today", answer, asked);
     } catch (e) { /* no internet: the next start brings it */ }
   }
-  /** The phone was chosen: can it still? Notifications switched off in the phone's settings: Sophie writes again. */
+  /** The phone was chosen: can it still? Notifications switched off in the phone's settings, or Apple gives it no address any more
+   *  (platform.js, subscribe): Sophie writes again. */
   async function look() {
     if (renewing || now.place !== "phone") return;
     renewing = true;
+    const { push, lost } = now, newest = taps;
     try {
-      if (!(await way.fine())) await set({ place: "telegram" });
-      else if (way.subscribe) {
-        const sub = await way.subscribe(now.push, now.lost);
-        if (sub.made || now.lost) await set({ place: "phone", sub: sub.sub });
-      }
+      const got = !(await way.fine()) ? null : way.subscribe ? await way.subscribe(push, lost) : {};
+      const news = !got ? { place: "telegram" } : got.made || lost ? { place: "phone", sub: got.sub } : null;
+      if (news && newest === taps) await set(news);
+      if (!got && newest === taps && document.querySelector(".segment.remind")) app.toast(app.t("rem_no_done"));
     } catch (e) { /* the next start looks again */ }
     renewing = false;
   }
 
   // ---- the choice
-  /** From a tap only: the phone's own question may follow. Resolves with where it comes from now; null: nothing was changed. */
+  /** From a tap only: the phone's own question may follow. Resolves with where the reminder comes from now. That is Telegram too when the phone
+   *  or Apple says no, or Apple doesn't answer. null: nothing was changed. */
   async function choose(place) {
     const allowed = place === "phone" ? way.ask() : null;   // (before anything is waited for: an iPhone asks only right after the tap)
+    const mine = taps += 1;
     try {
-      const to = place === "phone" && !(await allowed) ? "telegram" : place;
-      const more = to === "phone" && way.subscribe ? { sub: (await way.subscribe(now.push)).sub } : {};
-      return (await set({ place: to, ...more })).remind.place;
+      const got = !(place === "phone" && await allowed) ? null : way.subscribe ? await way.subscribe(now.push).catch(() => null) : {};
+      if (mine !== taps) return null;
+      return (await set({ place: got || place !== "phone" ? place : "telegram", ...(got && got.sub ? { sub: got.sub } : {}) })).remind.place;
     } catch (e) {
       app.toast(app.t("err_save"));
       return null;
@@ -138,13 +142,14 @@
       <p class="fine">${esc(remind.place === "off" ? t("nudge_off_note") : t("rem_when", { time: clock(remind.time) }))}</p>`;
   }
   async function chosen(place) {
-    if (await choose(place) === "telegram" && place === "phone") app.toast(app.t("rem_no_done"));   // the phone didn't allow it
+    if (await choose(place) === "telegram" && place === "phone") app.toast(app.t("rem_no_done"));   // the phone didn't allow it, or Apple has no address for it
   }
 
   /** Nobody is logged in here any more: no reminder, nothing of theirs on the phone. */
   async function clear() {
     now = null;
     acct = "";
+    taps += 1;
     if (way) await Promise.race([way.clear().catch(() => {}), new Promise((resolve) => { setTimeout(resolve, 2000); })]);   // (the ticket is dead anyway)
   }
 
@@ -155,7 +160,8 @@
       .rem-ask b { font-size: 18px; line-height: 1.3; text-wrap: balance; }
       .rem-ask p { max-width: 34ch; line-height: 1.45; text-wrap: pretty; }
       .rem-ask .stack { width: 100%; }
-      .rem-ask p[role] { color: var(--ink); }`;
+      .rem-ask p[role] { color: var(--ink); }
+      .segment.remind button:disabled { opacity: .55; }`;
     document.head.appendChild(style);
   }
   window.DEUS_TODAY = { begin: (given) => { app = given; }, asking, answered, exercise, rewarded, choice, chosen, clear };

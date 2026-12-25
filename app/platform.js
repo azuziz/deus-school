@@ -88,7 +88,8 @@
    *    ask()        the phone's own question, from a tap: may we?            fine()  may we still?
    *    plan(data)   how things stand: the next days, and whether today is done
    *    clear()      nobody is logged in here any more
-   *    subscribe(key, anew)   only an iPhone: {sub: what the bot needs for a push, made: it is a new one} */
+   *    subscribe(key, anew)   only an iPhone: {sub: what the bot needs for a push, made: it is a new one}; null when Apple gives no
+   *                           address: it said no, or nothing for APPLE ms. Without the app's worker it rejects. */
   const remind = (() => {
     const native = nativeApp && window.Capacitor;
     if (native && ((native.Plugins && native.Plugins.DeusToday) || (native.PluginHeaders || []).some((plugin) => plugin.name === "DeusToday"))) {
@@ -110,6 +111,7 @@
     }
     if (!(iphone && standalone && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return null;
     const home = new URL("./", location.href), kept = `deus-files|${home.pathname}|today`;   // sw.js reads it (TODAY)
+    const APPLE = 15000;   // its push service may stay silent for good, and somebody is looking at the button they have tapped
     const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((resolve, reject) => { setTimeout(() => reject(new Error("no worker")), 8000); })]);
     const close = async (registration) => { for (const shown of await registration.getNotifications({ tag: "deus-today" })) shown.close(); };
     const bytes = (word) => Uint8Array.from(atob(word.replace(/-/g, "+").replace(/_/g, "/")), (letter) => letter.charCodeAt(0));
@@ -118,12 +120,18 @@
       ask: () => Promise.resolve(Notification.requestPermission()).then((answer) => answer === "granted"),
       fine: async () => Notification.permission === "granted",
       async subscribe(key, anew) {
+        let over = false;   // from then on nothing new is begun. An address that comes all the same lies there unused, the next «yes» finds it
+        const end = new Promise((resolve) => { setTimeout(() => { over = true; resolve(null); }, APPLE); });
         const { pushManager } = await worker();
-        let sub = await pushManager.getSubscription();
-        if (sub && (anew || !same(sub, key))) { await sub.unsubscribe(); sub = null; }
-        const made = !sub;
-        sub = sub || await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
-        return { sub: sub.toJSON(), made };
+        const address = async () => {
+          let sub = await pushManager.getSubscription();
+          if (sub && !over && (anew || !same(sub, key))) { await sub.unsubscribe(); sub = null; }
+          if (over) return null;
+          const made = !sub;
+          sub = sub || await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+          return { sub: sub.toJSON(), made };
+        };
+        return Promise.race([end, address().catch(() => null)]);
       },
       async plan({ api, day, said }) {
         try {
