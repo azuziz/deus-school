@@ -142,7 +142,7 @@ public class TodaySheet extends Activity {
         today.lang = lang;
         for (boolean wide : new boolean[] { false, true }) {
             FrameLayout place = new FrameLayout(this);
-            place.addView(TodayWidget.picture(light, today, wide, now).apply(light, place));
+            place.addView(TodayWidget.picture(light, today, wide, (int) row[3], now).apply(light, place));
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(px((int) row[wide ? 4 : 2]), px((int) row[3]));
             size.setMargins(px(6), px(6), px(6), px(6));
             both.addView(place, size);

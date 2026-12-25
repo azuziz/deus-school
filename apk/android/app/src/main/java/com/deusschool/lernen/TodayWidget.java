@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -18,8 +19,9 @@ public class TodayWidget extends AppWidgetProvider {
 
     /** From this width on (dp) there is room for words next to the fire. */
     private static final int WIDE = 220;
-    /** Words grow with the phone's font size like the app's own, up to 130 %. */
-    private static final float MAX_FONT = MainActivity.MAX_TEXT_ZOOM / 100f;
+    /** Words grow with the phone's font size like the app's own, up to 130 %, but only as far as the widget is high (dp): two lines and
+     *  the button's word are WORDS high at 100 %, and AROUND them there is always the same (today_wide.xml: edges, gap, the button's own). */
+    private static final float MAX_FONT = MainActivity.MAX_TEXT_ZOOM / 100f, WORDS = 65, AROUND = 44;
 
     /** A new widget, a restart of the phone, an update of the app: drawn at once, then the bot is asked if it is time for that. */
     @Override
@@ -52,12 +54,15 @@ public class TodayWidget extends AppWidgetProvider {
     static void draw(Context context, Today today) {
         for (int id : ids(context)) {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
-            boolean wide = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) >= WIDE;
-            manager.updateAppWidget(id, picture(context, today, wide, TodayReminder.now()));
+            Bundle size = manager.getAppWidgetOptions(id);
+            boolean upright = context.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE;   // «max» is the height on a phone held upright
+            int high = size.getInt(upright ? AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+            manager.updateAppWidget(id, picture(context, today, size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) >= WIDE, high, TodayReminder.now()));
         }
     }
 
-    static RemoteViews picture(Context context, Today today, boolean wide, long now) {
+    /** `high`: the widget's height in dp, 0 when the launcher didn't say. */
+    static RemoteViews picture(Context context, Today today, boolean wide, int high, long now) {
         Today.Fire fire = today.fire(now);
         boolean out = fire == Today.Fire.OUT, done = fire == Today.Fire.DONE, lives = done || fire == Today.Fire.YET;
         Context words = TodayReminder.speaking(context, today.lang);
@@ -67,7 +72,8 @@ public class TodayWidget extends AppWidgetProvider {
         views.setViewVisibility(R.id.today_number, lives ? View.VISIBLE : View.GONE);
         views.setTextViewText(R.id.today_number, String.valueOf(today.streak()));
         if (wide) {
-            float font = Math.max(1, Math.min(MAX_FONT, context.getResources().getConfiguration().fontScale));
+            float font = Math.min(MAX_FONT, context.getResources().getConfiguration().fontScale);
+            font = Math.max(1, high > 0 ? Math.min(font, (high - AROUND) / WORDS) : font);
             views.setTextViewText(R.id.today_title, title);
             views.setTextViewTextSize(R.id.today_title, TypedValue.COMPLEX_UNIT_DIP, 18 * font);
             views.setTextViewText(R.id.today_next, today.next);
@@ -94,7 +100,7 @@ public class TodayWidget extends AppWidgetProvider {
     static boolean pin(Context context) {
         if (!canPin(context) || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
         Bundle look = new Bundle();
-        look.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, picture(context, TodayReminder.today(context), false, TodayReminder.now()));
+        look.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, picture(context, TodayReminder.today(context), false, 0, TodayReminder.now()));
         return AppWidgetManager.getInstance(context).requestPinAppWidget(new ComponentName(context, TodayWidget.class), look, null);
     }
 }
