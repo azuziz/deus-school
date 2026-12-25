@@ -97,12 +97,12 @@ results() {
 }
 
 walk() {   # name of the log, then test classes (or class/test): the pictures of each group go online before the next one starts
-  local log="$OUT/test-$1.log" only="" name one; shift
-  for name in "$@"; do   # «HomeScreen1» in WALKS: its test1 alone
+  local log="$OUT/test-$1.log" only="" name one some; shift
+  for name in "$@"; do   # «HomeScreen1» in WALKS: its test1 alone, «Metro4 Metro5»: these two
     case $name in */*) only="$only -only-testing:Shots/$name"; continue;; esac
-    one=$(printf '%s\n' ${WALKS:-} | sed -nE "s/^$name([0-9]+)$/\1/p" | head -1)
-    [ -n "$one" ] && one="/$(grep -oE "test${one}_[A-Za-z0-9_]+" "tools/ios/Shots/$name.swift" | head -1)"
-    only="$only -only-testing:Shots/$name$one"
+    some=$(printf '%s\n' ${WALKS:-} | sed -nE "s/^$name([0-9]+)$/\1/p")
+    [ -n "$some" ] || only="$only -only-testing:Shots/$name"
+    for one in $some; do only="$only -only-testing:Shots/$name/$(grep -oE "test${one}_[A-Za-z0-9_]+" "tools/ios/Shots/$name.swift" | head -1)"; done
   done
   step "$PHONE: $*"
   curl -s "http://localhost:8793/mock/reset" > /dev/null
@@ -156,10 +156,15 @@ one_iphone() {   # size language
     wanted "$name" && others="$others $name"
   done
   [ -n "$others" ] && walk web $others
-  # only when asked for by name: without internet (Metro.swift), iOS's own «Paste» at the log-in (Paste.swift), the evening reminder
-  # (Bell.swift), and the iPhone that comes back after a minute, ten times with the service worker and ten times without, a quarter of an
-  # hour each (ComeBack.swift)
-  for name in Metro Paste Bell ComeBack ComeBackPlain; do [ -n "${WALKS:-}" ] && wanted "$name" && walk "$name" "$name"; done
+  # only when asked for by name: without internet (Metro.swift), a new version and the off switch (Release.swift), iOS's own «Paste» at the
+  # log-in (Paste.swift), the evening reminder (Bell.swift), and the iPhone that comes back after a minute, ten times with the service
+  # worker and ten times without, a quarter of an hour each (ComeBack.swift)
+  for name in Metro Release Paste Bell ComeBack ComeBackPlain; do [ -n "${WALKS:-}" ] && wanted "$name" && walk "$name" "$name"; done
+  if [ -n "${WALKS:-}" ] && wanted Restart; then   # an exercise waits on the phone, which is switched off and on: is it still there?
+    walk Restart1 Restart/test1_AnExerciseWaits
+    xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -1; status_bar
+    walk Restart2 Restart/test2_ItIsStillThere
+  fi
   native_app
   if [ "$NATIVE" = yes ]; then
     xcrun simctl install "$ID" "$BUILT/native/App.app"

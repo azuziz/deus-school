@@ -45,6 +45,7 @@ const usual = () => ({
   hold: Number(option("hold", 0)),           // seconds a page itself takes to come, as on a slow line
   work: option("work", "off"),               // "on": the page finishes an exercise by itself whenever it is looked at again (WORK below)
   offline: option("offline", "on"),          // "off": the app's off switch for its offline part (app/offline-switch.js) is on
+  release: option("release", "1"),           // "2" and so on: a new version of the app is out, the same files under other ?v= numbers (released below)
   remind: option("remind", "none"),          // the evening reminder on the phone: "none" (this bot doesn't know it), "ask" (the question comes under
 });                                          // the next result), "on" (it was put on another day; the choice in the settings is there)
 let mode = usual();
@@ -325,6 +326,15 @@ function hear(request, response) {
   });
 }
 
+/** release=2: a new version of the app. The same files, but every ?v= number is another, as tools/publish_app_next.sh makes them:
+ *  that is all a phone sees of a release that changes nothing else. */
+function released(file, data) {
+  if (mode.release === "1" || !/\.(html|js|css)$/.test(file)) return data;
+  const text = data.toString("utf8"), other = `.r${mode.release}`;
+  const now = text.replace(/\?v=([0-9]+)/g, (all) => all + other).replace(/\?v=\$\{[A-Za-z_]+\}/g, (all) => all + other);
+  return now === text ? data : Buffer.from(now);
+}
+
 /** What the pages must not do here: count visitors, or reach the real bot from an address other than localhost. */
 function adapt(file, data) {
   if (file.endsWith(".html")) {
@@ -384,7 +394,7 @@ function page(request, response, url) {
     info = fs.statSync(file, { throwIfNoEntry: false });
   }
   if (!info || !info.isFile()) { response.writeHead(404, { "Content-Type": TYPES.txt }); response.end("not found"); return; }
-  const data = adapt(file, fs.readFileSync(file));
+  const data = released(file, adapt(file, fs.readFileSync(file)));
   const headers = { "Content-Type": TYPES[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream",
     "Cache-Control": "no-cache", ETag: `"${crypto.createHash("sha1").update(data).digest("base64url")}"`, "Accept-Ranges": "bytes" };
   if (request.headers["if-none-match"] === headers.ETag) { response.writeHead(304, headers); response.end(); return; }
@@ -424,6 +434,7 @@ function control(response, url) {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
     for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
     for (const key of ["for", "login", "page", "watch", "work", "offline", "remind"]) if (ask.get(key)) mode[key] = ask.get(key);
+    if (/^\w{1,20}$/.test(ask.get("release") || "")) mode.release = ask.get("release");
   } else { response.writeHead(404); response.end("not found"); return; }
   if (mode.answer !== "silent") for (const one of hanging) one.destroy();
   say(`[mock] ${JSON.stringify(mode)}`);

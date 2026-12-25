@@ -33,6 +33,7 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=silent                        no answer ever comes (the app gives up after 25 s)
     /mock/set?answer=down                          the connection breaks: no internet for the app's questions
     /mock/set?answer=down&for=all                  ... and for the pages too: only what is stored on the phone opens
+    /mock/set?answer=silent&for=all                a line that hangs, for the pages too; it breaks off when the line is back
     /mock/set?answer=error&for=wk_result           only this question (or several, with commas)
     /mock/set?login=closed                         the code login isn't open for this person yet
     /mock/set?answer=ok                            all is well again
@@ -41,6 +42,10 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
                                                    ... and for the evening reminder: what `requestPermission`, `getSubscription`
                                                    and `subscribe` answered and after how many seconds (of an address only whose
                                                    it is), how the choice and the question look, and the message at the bottom
+                                                   ... and for the part without internet: which screen the student sees, the mark
+                                                   «offline», the words under an exercise, what waits to be sent (with its `rid`),
+                                                   the days in a row, which app.js runs, whether a worker is there, and what lies
+                                                   on the phone. «opened …» says when the page began
     /mock/set?remind=ask                           this bot knows the evening reminder on the phone: the question comes under the
                                                    next exercise, and the settings have «Phone / Telegram / Off». It answers a phone
                                                    that can show it: Android's app, or an iPhone's icon after a login
@@ -49,6 +54,9 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?work=on                              the page finishes an exercise by itself whenever it is looked at again, at once
                                                    and five seconds later; /mock/work says when each arrived, in milliseconds
     /mock/set?offline=off                          the off switch of the app's offline part (app/offline-switch.js) is on
+    /mock/set?release=2                            a new version of the app is out: the same files under other ?v= numbers, as
+                                                   tools/publish_app_next.sh makes them. release=1: the first one again
+    /mock/out                                      every login has run out, except those given from now on
     (always: «[file] …» says who fetches the icon, the manifest and the launch pictures, and when; «[tls] …» is a
      connection that broke off before the first request, for example because the phone doesn't trust the certificate)
     /mock/set?hold=3                               a page itself comes three seconds later, as on a slow line
@@ -56,7 +64,10 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
                                                    saving a picture, microphone, service worker, screenshots off, links out;
                                                    plus what app/platform.js thinks it is running in). page=app: the app again
     /mock/reset                                    everything as at the start (progress is gone, nobody is logged out)
-    /mock/log                                      what the app asked for, as JSON (a finished exercise has its `rid`)
+    /mock/note?text=...                            a line of whoever is testing, «[walk] …» between the others
+    /mock/log                                      what the app asked for, as JSON (a finished exercise has its `rid`), what a
+                                                   watched page has told («heard») and its last word about each thing («last»).
+                                                   /mock/log?since=2026-12-25T07:00:00.000Z: only what is new since then
                                                    A choice for the reminder (`remind_set`) stands there with what was chosen, and
                                                    of the phone's address only the name of its push service
 

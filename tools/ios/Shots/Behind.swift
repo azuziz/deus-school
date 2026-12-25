@@ -182,27 +182,86 @@ class Behind: Look {
         return false
     }
 
-    /// Verb cards, every one known at once, up to the result. `mistakes`: the two of the student's own mistakes, else the cards of level 1.
-    /// Says when the last card was tapped; nil when the exercise has no end.
-    func exercise(mistakes: Bool) -> Date? {
+    /// Verb cards, every one known at once, up to the result. `mistakes`: the two of the student's own mistakes, else the six cards of level 1.
+    /// `afterTheFirst`: what happens when the first card is done. Says when the last card was tapped; nil when the exercise has no end.
+    func exercise(mistakes: Bool, afterTheFirst: (() -> Void)? = nil) -> Date? {
         guard toTheFirstScreen(), tap("verbs", exact: false) else { return nil }
-        if mistakes { guard tap("mistakes", exact: false) else { return nil } }
-        else { guard tap("level", words: "\(text("level")) 1", exact: false), tap("mode_cards", exact: false) else { return nil } }
+        if mistakes {
+            guard tap("mistakes", exact: false) else { return nil }
+        } else {   // (the app remembers the level one has been to, and opens the verbs there the next time)
+            let level = "\(text("level")) 1", cards = button(text("mode_cards"), exact: false), first = button(level, exact: false)
+            for _ in 0..<24 where !(first.exists || cards.exists) { pause(0.5) }
+            if !cards.exists { guard tap("level", words: level, exact: false) else { return nil } }
+            guard tap("mode_cards", exact: false) else { return nil }
+        }
         let show = button(text("show")), known = button(text("rate_good"))
         var last: Date?
-        for _ in 0..<12 {
+        for number in 0..<12 {
             for _ in 0..<20 where !show.exists { if now("screen") == "a result" { return last }; pause(0.2) }
             guard show.exists else { break }
             press(show)
             guard known.waitForExistence(timeout: 8) else { break }
             last = Date()
             press(known)
+            if number == 0, let afterTheFirst { afterTheFirst() }
             pause(0.3)
             if now("screen") == "a result" { return last }
         }
         lost("exercise", in: icon)
         XCTFail("the exercise has no end")
         return nil
+    }
+
+    // ---- without internet: the stand-in plays the line, the iPhone itself still believes that it has internet, as in a tunnel with one bar
+
+    var down: String { "answer=down&for=all" }
+    var up: String { "answer=ok&for=api" }
+
+    /// Seconds between two moments, for a note.
+    func seconds(_ from: Date, _ to: Date) -> String { String(format: "%.1f s", to.timeIntervalSince(from)) }
+
+    /// Everything that is fetched ahead lies on the phone (the exam phrases come last).
+    func everythingIsThere(_ name: String) {
+        let from = Date()
+        while !now("on the phone").contains("redemittel") && Date().timeIntervalSince(from) < 45 { pause(1) }
+        note("\(name): on the phone: \(now("on the phone"))")
+    }
+
+    /// No internet, an exercise, and the app is closed. The id of what waits on the phone now; nil when nothing does.
+    func somethingWaits(_ name: String) -> Set<String>? {
+        mark("\(name): no internet from here on")
+        mock(down)
+        let from = Date()
+        guard openApp("\(name)-metro") != nil, let last = exercise(mistakes: false) else { XCTFail("\(name): no exercise without internet"); return nil }
+        let said = hear([" result: \(text("off_kept").prefix(12))"], since: last, 14)
+        note("\(name): under the exercise: \(said == nil ? "NOT that it is kept" : "it is kept on the phone")")
+        close()
+        let ids = waited(since: from)
+        if ids.count != 1 { XCTFail("\(name): one exercise, and \(ids.count) wait") }
+        return ids.isEmpty ? nil : ids
+    }
+
+    /// Does the bot have each of these exactly once?
+    func once(_ ids: Set<String>, _ name: String, since: Date) {
+        let got = taken(since: since).map { $0.id }
+        for id in ids {
+            let times = got.filter { $0 == id }.count
+            XCTAssertEqual(times, 1, "\(name): \(id) has arrived \(times) times")
+        }
+        note("\(name): \(ids.count) waited, \(got.count) arrived; still waiting: \(now("waits here")); days in a row: \(now("days in a row"))")
+    }
+
+    /// Internet again, and the app is opened: what waited arrives, once, and not again at the next start.
+    func comesOnce(_ ids: Set<String>, _ name: String, since: Date) {
+        mock(up)
+        let again = Date(), opened = openApp("\(name)-internet"), tapped = opened?.tapped ?? again
+        if let took = arrived(ids, from: tapped, within: 45) {
+            note("\(name): the bot had it \(String(format: "%.1f s", took)) after the tap on the icon")
+        } else { XCTFail("\(name): it didn't arrive") }
+        pause(2)
+        openApp("\(name)-once-more")
+        pause(4)
+        once(ids, name, since: since)
     }
 
     // ---- results

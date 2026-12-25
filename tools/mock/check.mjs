@@ -32,6 +32,32 @@ try {
   check("a watched page", watched.includes("/mock/heard") && watched.includes('"requestPermission"') && watched.includes('"getSubscription"'));
   check("what it says arrives", (await fetch(`${base}/mock/heard`, { method: "POST", body: "1.00 click button[paste]" })).status === 204
     && (await (await get("/mock/log")).json()).heard.some((entry) => entry.line === "1.00 click button[paste]"));
+  // ... and its last word about each thing, only the news, a word of the walk in between
+  const says = (body) => fetch(`${base}/mock/heard`, { method: "POST", body });
+  await says("0.10 screen: home");
+  await says("0.20 waits here: deck_done abc-1");
+  await says("9.00 screen: a result");
+  const words1 = await (await get("/mock/log")).json(), later = new Date(Date.now() + 5000).toISOString();
+  check("the last word about each thing", words1.last.screen === "a result" && words1.last["waits here"] === "deck_done abc-1");
+  const news = await (await get(`/mock/log?since=${later}`)).json();
+  check("only what is new since then, but still the last words", !news.heard.length && !news.calls.length && news.last.screen === "a result");
+  await new Promise((resolve) => setTimeout(resolve, 950));
+  await says("0.01 opened /app/, focus: true");
+  check("a new page has said nothing yet", !Object.keys((await (await get("/mock/log")).json()).last).length);
+  check("a line of the walk", (await (await get("/mock/note?text=here")).json()).ok);
+  check("which screen, what waits, what is on the phone", ["offline mark", "waits here", "on the phone: ", "runs: "].every((words) => watched.includes(words)));
+
+  // a new version of the app: other numbers, nothing else
+  const numbers = (text) => [...text.matchAll(/\?v=([\w.${}]+)/g)].map((found) => found[1]);
+  const code = await (await get("/app/app.js")).text();
+  await get("/mock/set?watch=off&release=2");
+  const html2 = await (await get("/app/")).text(), code2 = await (await get("/app/app.js")).text(), worker2 = await (await get("/app/sw.js")).text();
+  check("release 2 has other numbers", numbers(html).length > 2 && numbers(html2).length === numbers(html).length && numbers(html2).every((number) => number.endsWith(".r2")));
+  check("... also in the files' own addresses", code2.includes("?v=${version}.r2") && !code.includes(".r2"));
+  check("... and is the same app", html2.replaceAll(".r2", "") === html && code2.replaceAll(".r2", "") === code && worker2 === (await (await get("/app-next/sw.js")).text()) && worker2.includes("deus-files|"));
+  await get("/mock/set?release=1");
+  check("and the first one again", (await (await get("/app/")).text()) === html);
+
   await get("/mock/set?watch=off&work=on&offline=off");
   check("a page that finishes exercises by itself", (await (await get("/app/")).text()).includes("saveResult(\"deck_done\""));
   check("the off switch of the offline part", /DEUS_OFFLINE_OFF = true/.test(await (await get("/app/offline-switch.js")).text()));
@@ -117,6 +143,9 @@ try {
   check("remind=on: the question was put on another day", (await ask("start", { session: old, app: "iphone" }))[1].remind.asked === true);
   await get("/mock/set?remind=none");
   check("and away again", !("remind" in (await ask("start", { session: old, app: "iphone" }))[1]));
+  await get("/mock/out");
+  const since = (await ask("login_code", { nonce: nonce(), code: "123456", device: "test-device-0005" }))[1].token;
+  check("every login has run out, but not the new one", (await ask("start", { session: old }))[0] === 401 && (await ask("start", { session: since }))[0] === 200);
   await ask("logout", { session: "mock.student.never-seen-here" });
   await ask("logout", { session });
   check("logged out", (await ask("start", { session }))[0] === 401);
@@ -124,8 +153,16 @@ try {
   // the weather
   await get("/mock/set?answer=error&for=start");
   check("a server error, only where asked", (await ask("start"))[0] === 500 && (await ask("content"))[0] === 200);
+  const gone = (promise) => promise.then(() => false, () => true);
+  await get("/mock/set?answer=down&for=start");
+  check("the bot is away for one question", (await get("/api/")).status === 405 && await gone(ask("start")));
   await get("/mock/set?answer=down&for=all");
-  check("no internet", await get("/app/").then(() => false, () => true) && await ask("start").then(() => false, () => true));
+  check("no internet", await gone(get("/app/")) && await gone(ask("start")) && await gone(get("/api/")) && await gone(get("/app/app.js")));
+  await get("/mock/set?answer=silent&for=all");
+  const patient = { signal: AbortSignal.timeout(20000) }, hangs = [get("/app/"), fetch(`${base}/api/start`, { method: "POST", body: "{}", ...patient })];
+  check("a line that hangs", await Promise.race([...hangs.map((one) => one.then(() => false, () => false)), new Promise((resolve) => setTimeout(() => resolve(true), 700))]));
+  await get("/mock/set?answer=ok&for=api");
+  check("... breaks off when the line is back", await gone(hangs[0]) && await gone(hangs[1]) && (await get("/app/")).status === 200 && (await ask("start"))[0] === 200);
   check("on to a page", (await get("/mock/set?answer=ok&then=/app/")).headers.get("location") === "/app/" && !(await get("/mock/set?then=//example.com/")).headers.get("location"));
   check("the log", (await (await get("/mock/log")).json()).calls.filter((call) => call.rid === "check-0001").length === 2);
   console.log(`The stand-in is fine: ${checks} checks.`);
