@@ -5,7 +5,12 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -29,14 +34,15 @@ import org.json.JSONObject;
  *
  * There is one alarm time for the next reminder and one for the widget, never more. An alarm, a restart of the phone, an update
  * of the app, a changed clock, a new widget: all go the same way (look): ask the bot if it is time for that, show a reminder that
- * is due, draw the widget, set the next alarms. No service and no exact alarm: Android may come some minutes later.
+ * is due, draw the widget, set the next alarms. No exact alarm, so Android may come some minutes later, and no service but the
+ * few seconds of Question.
  */
 public class TodayReminder extends BroadcastReceiver {
 
     private static final String KEPT = "deus.today";       // what Today knows, on the phone
     private static final String CHANNEL = "today";
     private static final int NOTE = 1;                     // one notification: a new one takes the place of the old one
-    private static final int ANSWER_MS = 5000, AGAIN_MS = 700;
+    private static final int ANSWER_MS = 5000, CONNECT_MS = 2000, AGAIN_MS = 700;
     private static final long WINDOW_MS = 10 * 60 * 1000;
     /** The app is open at the reminder's time: it looks again so much later (seconds). Perhaps it isn't needed by then. */
     private static final long LATER = 15 * 60;
@@ -45,6 +51,10 @@ public class TodayReminder extends BroadcastReceiver {
     private static final String REMIND = "com.deusschool.lernen.REMIND", REMIND_ASLEEP = "com.deusschool.lernen.REMIND_ASLEEP";
     /** For the widget: midnight, or the six hours are over. It doesn't wake the phone. */
     private static final String LOOK = "com.deusschool.lernen.LOOK";
+    /** The question was handed over to a job (handedOver) and nothing came of it for ten minutes: then without the job. */
+    private static final String ALONE = "com.deusschool.lernen.ALONE";
+    private static final long ALONE_AFTER = 10 * 60;
+    private static final int JOB = 1;
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -55,7 +65,50 @@ public class TodayReminder extends BroadcastReceiver {
                 keep(context, today);
             }
         }
-        look(context, false, goAsync());
+        if (ALONE.equals(intent.getAction()) || !handedOver(context.getApplicationContext())) look(context, false, goAsync());
+    }
+
+    /** Android 12 and newer wake the app for an alarm, but give it no internet while the phone sleeps or saves its battery. A short
+     *  job of the kind «expedited» has it. So the job asks the bot, and does everything else that follows from the answer. */
+    private static boolean handedOver(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
+        synchronized (TodayReminder.class) {
+            Today today = today(context);
+            if (!today.asks(now(), TodayWidget.there(context))) return false;
+            try {
+                JobScheduler jobs = context.getSystemService(JobScheduler.class);
+                JobInfo job = new JobInfo.Builder(JOB, new ComponentName(context, Question.class)).setExpedited(true).build();
+                if (jobs.getPendingJob(JOB) == null && jobs.schedule(job) != JobScheduler.RESULT_SUCCESS) return false;
+            } catch (RuntimeException e) {
+                Log.w("DEUS", "today", e);
+                return false;   // then the alarm asks by itself, as on an older Android
+            }
+            TodayWidget.draw(context, today);   // midnight doesn't wait for an answer
+            alarm(context, ALONE, now() + ALONE_AFTER);
+            return true;
+        }
+    }
+
+    public static class Question extends JobService {
+        @Override
+        public boolean onStartJob(JobParameters job) {
+            Context app = getApplicationContext();
+            new Thread(() -> {
+                try {
+                    look(app, false);
+                } catch (RuntimeException e) {
+                    Log.w("DEUS", "today", e);
+                } finally {
+                    jobFinished(job, false);
+                }
+            }).start();
+            return true;
+        }
+
+        @Override
+        public boolean onStopJob(JobParameters job) {
+            return false;   // it ends by itself after five seconds
+        }
     }
 
     // ------------------------------------------------------------------ what the app says (DeusTodayPlugin)
@@ -132,13 +185,14 @@ public class TodayReminder extends BroadcastReceiver {
         alarm(context, REMIND, next);
         alarm(context, REMIND_ASLEEP, next);
         alarm(context, LOOK, !today.out() && TodayWidget.there(context) ? today.lookAt(now) : 0);
+        alarm(context, ALONE, 0);
     }
 
     private static void alarm(Context context, String action, long at) {
         AlarmManager alarms = context.getSystemService(AlarmManager.class);
         PendingIntent then = PendingIntent.getBroadcast(context, 0, new Intent(action, null, context, TodayReminder.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (at <= 0) alarms.cancel(then);
-        else if (action.equals(REMIND_ASLEEP)) alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at * 1000, then);
+        else if (action.equals(REMIND_ASLEEP) || action.equals(ALONE)) alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at * 1000, then);
         else alarms.setWindow(action.equals(LOOK) ? AlarmManager.RTC : AlarmManager.RTC_WAKEUP, at * 1000, WINDOW_MS, then);
     }
 
@@ -218,7 +272,7 @@ public class TodayReminder extends BroadcastReceiver {
     private static Answer post(String address, String question) throws Exception {
         HttpURLConnection line = (HttpURLConnection) new URL(address).openConnection();
         try {
-            line.setConnectTimeout(ANSWER_MS);
+            line.setConnectTimeout(CONNECT_MS);
             line.setReadTimeout(ANSWER_MS);
             line.setInstanceFollowRedirects(false);   // the ticket goes to this address only
             line.setUseCaches(false);

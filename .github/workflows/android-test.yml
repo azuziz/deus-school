@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: android-test-${{ github.ref }}
+  group: android-test-${{ github.ref }}-asleep
   cancel-in-progress: true
 
 permissions:

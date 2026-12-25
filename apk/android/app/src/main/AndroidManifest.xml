@@ -56,6 +56,9 @@
             </intent-filter>
         </receiver>
 
+        <!-- Its question to the bot, a few seconds long: while the phone sleeps, Android lets only a job like this into the internet. -->
+        <service android:name=".TodayReminder$Question" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Today's fire on the home screen. -->
         <receiver android:name=".TodayWidget" android:exported="false" android:label="@string/today_name">
             <intent-filter>
