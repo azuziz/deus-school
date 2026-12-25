@@ -1279,6 +1279,7 @@ about.language = await phone.shell("getprop persist.sys.locale; getprop ro.produ
 console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}; the app can reach ${phone.fenced ? "only this computer" : "the internet through this computer's proxy only"}`);
 
 await calm(60000);
+if (args.part !== "app") await telegram(true);   // every part logs in by itself
 for (const { id, title, run, part } of steps) {
   if (only.length ? !only.includes(id) : part !== args.part || (tooOld ? !["old", "no-webview"].includes(id) : id === "old")) continue;
   const began = Date.now();
