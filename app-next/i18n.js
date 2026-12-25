@@ -336,7 +336,7 @@ window.DEUS_I18N = {
   uf_profile: ["About me", "Über mich", "О себе", "Men haqimda"],
   uf_supertest: ["Supertest", "Supertest", "Супертест", "Supertest"],
   uf_typing: ["Verbs: writing", "Verben: schreiben", "Глаголы: письменно", "Fe'llar: yozma"],
-  uf_sophie: ["Sophie (AI chat)", "Sophie (KI-Chat)", "Sophie (ИИ-чат)", "Sophie (AI chat)"],
+  uf_sophie: ["Sophie (AI chat)", "Sophie (KI-Chat)", "Sophie (ИИ-чат)", "Sophie (AI suhbat)"],
   uf_homework: ["Homework help", "Hausaufgabenhilfe", "Помощь с домашкой", "Uy vazifasi yordami"],
   uf_verb_test: ["Verb tests", "Verbtests", "Тесты по глаголам", "Fe'l testlari"],
   uf_practice: ["Practice in the chat", "Üben im Chat", "Практика в чате", "Chatda mashq"],
@@ -1023,6 +1023,7 @@ window.DEUS_I18N = {
   kk_tip_2: ["First the cards, then the test – say every form out loud.", "Erst die Karten, dann der Test – sprich jede Form laut aus.", "Сначала карточки, потом тест — проговаривай каждую форму вслух.", "Avval kartochkalar, keyin test — har bir shaklni ovoz chiqarib ayting."],
   kk_tip_3: ["Every mistake comes back in the Fehlerjagd – that's how the right form sticks.", "Jeder Fehler kommt in der Fehlerjagd zurück – so sitzt am Ende die richtige Form.", "Каждая ошибка вернётся в Fehlerjagd — так правильная форма и запомнится.", "Har bir xato Fehlerjagdda qaytadi — shunday qilib to'g'ri shakl esda qoladi."],
   kk_learn: ["Learn the cards", "Karten lernen", "Учить карточки", "Kartochkalarni o'rganish"],
+  kk_typing_locked: ["Geh zuerst einmal alle Karten durch 🙂", "Geh zuerst einmal alle Karten durch 🙂", "Geh zuerst einmal alle Karten durch 🙂", "Geh zuerst einmal alle Karten durch 🙂"],   // German for everyone (the owner)
   kk_test: ["Test", "Test", "Тест", "Test"],
   kk_test_sub: ["{n} verbs · {s} seconds each · {pct} % to pass", "{n} Verben · je {s} Sekunden · ab {pct} %", "{n} глаголов · по {s} секунд · от {pct} %", "{n} ta fe'l · har biriga {s} soniya · {pct} % dan"],
   kk_fj_lead: ["The verbs that went wrong in the Kaskade and in your tests – hunt them down! You need {pct} % here.", "Die Verben, die in der Kaskade und in deinen Tests schiefgingen – jag sie! Hier brauchst du {pct} %.", "Глаголы, в которых были ошибки в Kaskade и тестах, — поймай их! Здесь нужно {pct} %.", "Kaskade va testlarda xato qilingan fe'llar — ularni tuting! Bu yerda {pct} % kerak."],

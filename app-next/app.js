@@ -5984,7 +5984,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 4], classes: ["classes/classes", 3], familie: ["familie/familie", 4] };
+  const COURSE_FILES = { farsi: ["../app/farsi/farsi", 5], lid: ["lid/lid", 6], kaskade: ["kaskade/kaskade", 5], classes: ["classes/classes", 3], familie: ["familie/familie", 4] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
@@ -6012,11 +6012,11 @@
     return Promise.all(Object.entries(COURSE_FILES).filter(([key]) => me[key]).map(([key, [file, version]]) => new Promise((resolve) => {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = `${file}.css?v=${version}.acf3c26`;
+      style.href = `${file}.css?v=${version}.f57fb2c`;
       document.head.appendChild(style);
       const script = document.createElement("script");
       script.async = false;   // loaded side by side, run in COURSE_FILES order
-      script.src = `${file}.js?v=${version}.acf3c26`;
+      script.src = `${file}.js?v=${version}.f57fb2c`;
       script.onload = resolve;
       script.onerror = () => { me[key] = null; resolve(); };   // without its file the course just isn't shown
       document.body.appendChild(script);
@@ -6026,8 +6026,8 @@
   /** A file of ours that only some need, with its styles where it has some (install.js, iphone.js). */
   function loadFiles(file, version, plain) {
     const load = (node) => new Promise((resolve, reject) => { node.onload = resolve; node.onerror = reject; document.head.appendChild(node); });
-    const style = plain ? null : load(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${file}.css?v=${version}.acf3c26` }));
-    return Promise.all([style, load(Object.assign(document.createElement("script"), { src: `${file}.js?v=${version}.acf3c26` }))]);
+    const style = plain ? null : load(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${file}.css?v=${version}.f57fb2c` }));
+    return Promise.all([style, load(Object.assign(document.createElement("script"), { src: `${file}.js?v=${version}.f57fb2c` }))]);
   }
   if (P.standalone && P.iphone) loadFiles("iphone", IPHONE_V, true).catch(() => {});   // the swipe back and such: nice to have, never in the way
 

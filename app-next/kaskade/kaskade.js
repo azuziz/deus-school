@@ -158,7 +158,7 @@
       passed ? { text: "✓", cls: "ok" } : { text: stepIcon(step), cls: "gold" });
   }
 
-  // ------------------------------------------------------------------ a step: what it is, the cards, the test
+  // ------------------------------------------------------------------ a step: what it is, the cards, writing (no clock), the test
   VIEWS.kkStep = ({ step }, entry) => {
     const info = kk();
     if (!info || !info.steps[step]) { backTo("kaskade"); return; }
@@ -171,12 +171,14 @@
     loading(entry, loadContent, (content) => {
       const verbs = part ? content.verbs.filter((verb) => verb.part === part) : [];
       const mistakes = state.me.verbs.mistakes.length;
+      const learned = state.me.verbs.learned.includes(part);   // the cards gone through once to the end: writing opens
       view.className = "";
       view.innerHTML = `
         ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
         ${item.state === "passed" ? `<p class="kk-passed">${esc(t("kk_step_passed", { pct: item.best }))}</p>` : ""}
         <div class="list">
-          ${part ? row("cards", {}, t("kk_learn"), t("mode_cards_sub"), state.me.verbs.learned.includes(part) ? `<span class="pill ok">✓</span>` : "", { text: "🃏" }) : ""}
+          ${part ? row("cards", {}, t("kk_learn"), t("mode_cards_sub"), learned ? `<span class="pill ok">✓</span>` : "", { text: "🃏" }) : ""}
+          ${part ? row(learned ? "typing" : "typing-locked", {}, t("mode_typing"), t("mode_typing_sub"), learned ? "" : `<span class="pill">🔒</span>`, { text: "✍️" }) : ""}
           ${step[0] === "F" && mistakes ? row("mistakes", {}, t("mistakes"), t("mistakes_sub"), `<span class="pill red">${mistakes}</span>`, { text: "🃏" }) : ""}
           ${item.state === "open" ? row("test", {}, part ? t("kk_test") : stepName(step),
             item.tries ? t("kk_tries", { n: item.tries, pct: item.best || 0 }) : t("kk_test_sub", { n: count, s: info.rules.seconds, pct }), "", { text: "⏱", cls: "gold" }) : ""}
@@ -185,6 +187,8 @@
           <div class="verbs">${verbs.map((verb) => `<div class="verb"><b>${esc(verb.inf)}</b><span>${esc(verb.praet)} · ${esc(verb.perf)}</span><small>${esc(state.lang === "ru" || state.lang === "uz" ? verb.ru : verb.en)}</small></div>`).join("")}</div>` : ""}`;
       C.on({
         cards: () => go("deck", { kind: "verbs", part }),
+        typing: () => go("typing", { part }),
+        "typing-locked": () => { haptic("tap"); toast(t("kk_typing_locked")); },
         mistakes: () => go("deck", { kind: "mistakes" }),
         test: () => go("kkTest", { step }),
       });

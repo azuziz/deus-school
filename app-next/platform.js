@@ -340,5 +340,5 @@
   }
 
   window.DEUS_PLATFORM = platform;
-  if (nativeApp) document.head.appendChild(Object.assign(document.createElement("script"), { src: "native.js?v=1.acf3c26" }));
+  if (nativeApp) document.head.appendChild(Object.assign(document.createElement("script"), { src: "native.js?v=1.f57fb2c" }));
 })();
