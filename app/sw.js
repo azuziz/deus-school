@@ -49,7 +49,7 @@ function hash(text) {
 }
 
 // ---- the worker's note: which version is in use. It lives in a cache too, because a worker is stopped and started at any time.
-// { now, before, next: names of versions; at: when `now` came; twice: its files were compared again; asked: when the site
+// { now, before, next, making: names of versions («making»: its files are coming in, or have been); at: when `now` came; twice: its files were compared again; asked: when the site
 //   last answered; tries: starts since the last one that drew a screen; bad: {id, at} of a version that never drew one }
 const NOTE_URL = `${PAGE}__note`;
 let noted = null;
@@ -107,7 +107,9 @@ async function pageFromSite(mode) {
 /** Everything a page needs into a cache of its own; the page itself last, so a cache with a page in it is complete.
  *  `mode` ("reload", "no-cache"): the site's files whatever is here; `changed` says if one of them was another. */
 async function store(html, mode) {
-  const id = hash(html), cache = await caches.open(VERSION + id);
+  const id = hash(html);
+  await write({ making: id });   // known before its first file is here, or drawn() would clear it away half-way
+  const cache = await caches.open(VERSION + id);
   let changed = false;
   if (!mode && await cache.match(PAGE)) return { id, changed };
   const get = async (url) => {
@@ -314,8 +316,8 @@ async function drawn(page, files) {
   await write({ tries: 0 });
   const others = (await self.clients.matchAll({ type: "window" })).filter((client) => client.id !== page);
   if (!others.length) {   // this window is the only one: nobody needs the version before any more
-    const stay = [state.now, state.next, state.bad && state.bad.id].filter(Boolean).map((id) => VERSION + id).concat(KEPT, NOTE, TODAY);
-    for (const name of await caches.keys()) if (name.startsWith(NAME) && !stay.includes(name)) await caches.delete(name);
+    const stay = () => [state.now, state.next, state.making, state.bad && state.bad.id].filter(Boolean).map((id) => VERSION + id).concat(KEPT, NOTE, TODAY);   // asked anew each time: a new version may begin to come in meanwhile
+    for (const name of await caches.keys()) if (name.startsWith(NAME) && !stay().includes(name)) await caches.delete(name);
     if (state.before) await write({ before: null });
   }
   for (const file of files) {

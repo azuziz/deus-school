@@ -317,9 +317,9 @@ function hear(request, response) {
   request.on("end", () => {
     line = line.replace(/[^\x20-\uffff]/g, " ").slice(0, 400);
     heard.push({ at: new Date().toISOString(), line });
-    const [, about, what] = /^[\d.]+ ([a-z -]+): (.*)$/.exec(line) || [];
+    const [, clock, about, what] = /^([\d.]+) ([a-z -]+): (.*)$/.exec(line) || [];
     if (/^[\d.]+ opened /.test(line)) { for (const key of Object.keys(last)) if (Date.now() - last[key].at > 900) delete last[key]; }   // a new page (its lines may overtake each other)
-    else if (about) last[about] = { what, at: Date.now() };
+    else if (about && !(last[about] && Date.now() - last[about].at < 900 && Number(clock) < last[about].clock)) last[about] = { what, at: Date.now(), clock: Number(clock) };   // (an older word that arrives a moment after the newer one)
     if (heard.length > 6000) heard.shift();
     say(`[page] ${line}`);
     response.writeHead(204); response.end();

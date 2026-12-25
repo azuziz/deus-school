@@ -84,12 +84,12 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   drawn.then(() => say({ deus: "drawn", files: loaded() }));   // this version of the app works
 
-  let placed = null;
+  let placed = null, givenUp = false;   // givenUp: the off switch was found at this start, so nothing is kept any more
   /** Somebody is in the app: the worker is put in place, or looks after itself. The start comes first, so a little later. */
   async function putInPlace() {
     const there = worker && worker.controller;
     await wait(there ? 1500 : 3000);
-    if (await switchedOff()) { storage.set(OFF_KEY, "1"); await files.drop(); await store.copies.clear(); return; }
+    if (await switchedOff()) { givenUp = true; storage.set(OFF_KEY, "1"); await files.drop(); await store.copies.clear(); return; }
     if (!worker) return;
     await worker.register("sw.js", { scope: "./", updateViaCache: "none" });
     if (there) return;
@@ -156,7 +156,7 @@
 
   /** Keep an answer. It is only written while the login that asked for it is still the one on this phone. */
   async function keepCopy(key, whose, answer, more) {
-    if (whose !== owner()) return false;
+    if (givenUp || whose !== owner()) return false;
     return store.copies.put({ key, owner: whose, at: now(), text: JSON.stringify(answer), ...more });
   }
   async function readCopy(key) {
@@ -718,7 +718,7 @@
   function ahead(wanted, told) {
     fetching = (fetching || Promise.resolve()).then(async () => {
       const line = navigator.connection || {};
-      if (!wanted && (emptied || line.saveData || /2g/.test(line.effectiveType || ""))) return 0;
+      if (givenUp || (!wanted && (emptied || line.saveData || /2g/.test(line.effectiveType || "")))) return 0;
       const all = wanted || await wishes();
       let done = 0;
       for (const [action, body] of all) {

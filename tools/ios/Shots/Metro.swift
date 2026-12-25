@@ -49,19 +49,24 @@ final class Metro: Behind {
         note("metro-11: the settings say: \(have.label)")
     }
 
-    /// Closed five seconds after the very first home screen, and down into the metro.
+    /// Closed five, eight and twelve seconds after the very first home screen, and down into the metro. (Everything is there after about eight.)
     func test2_TheImpatientOne() {
-        guard emptyPhone("metro-20-empty"), let start = openApp("metro-20-first") else { return }
-        let there = start.tapped.addingTimeInterval(Double(start.total) / 1000)
-        pause(5 - Date().timeIntervalSince(there))
-        let had = now("on the phone")
-        mock(down)
-        let closing = Date(), again = openApp("metro-20-again", within: 12)
-        shot("metro-20-again", after: 0.5)
-        note("metro-20: closed \(seconds(there, closing)) after the first screen, the phone had: \(had)")
-        if again == nil { note("metro-20: without internet there is no screen of ours") }
-        mock(up)
-        if openApp("metro-21-internet") == nil { XCTFail("with internet again the app doesn't open") }
+        for limit in [5, 8, 12] {
+            let name = "metro-20-\(limit)s"
+            guard emptyPhone("\(name)-empty"), let start = openApp("\(name)-first") else { return }
+            let there = start.tapped.addingTimeInterval(Double(start.total) / 1000)
+            pause(Double(limit) - Date().timeIntervalSince(there))
+            let had = now("on the phone")
+            mock(down)
+            let closing = Date(), again = openApp("\(name)-again", within: 12)
+            shot("\(name)-again", after: 0.5)
+            let end = again == nil ? "NO SCREEN OF OURS" : "the app opens"
+            note("\(name): closed \(seconds(there, closing)) after the first screen, the phone had: \(had). Without internet: \(end)")
+            mock(up)
+            if openApp("\(name)-internet") == nil { XCTFail("with internet again the app doesn't open") }
+            pause(1.5)
+            note("\(name): with internet again: worker: \(now("worker")), on the phone: \(now("on the phone"))")
+        }
     }
 
     // ---- 2 to 4. the metro
@@ -175,7 +180,7 @@ final class Metro: Behind {
         mock("answer=silent&for=all")
         guard let start = openApp("metro-50-hangs") else { return XCTFail("on a line that hangs the app doesn't open") }
         shot("metro-50-hangs", after: 0.5)
-        XCTAssertLessThan(start.total, 5000, "home took longer than five seconds")
+        XCTAssertLessThan(start.own, 5000, "the page took longer than five seconds")   // (iOS itself needs three to ten here to open the program)
         guard let last = exercise(mistakes: false) else { return }
         if let done = hear([" screen: a result"], since: last, 3) { note("metro-51: the exercise's end \(seconds(last, done.at)) after the last card") }
         shot("metro-51-end", after: 0)

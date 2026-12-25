@@ -190,7 +190,12 @@ class Behind: Look {
             guard tap("mistakes", exact: false) else { return nil }
         } else {   // (the app remembers the level one has been to, and opens the verbs there the next time)
             let level = "\(text("level")) 1", cards = button(text("mode_cards"), exact: false), first = button(level, exact: false)
-            for _ in 0..<24 where !(first.exists || cards.exists) { pause(0.5) }
+            for _ in 0..<8 where !(first.exists || cards.exists) { pause(0.5) }
+            if !first.exists && !cards.exists {   // a finger on a page that still glides only stops it: then once more, as anybody would
+                note("the first finger on «\(text("verbs"))» opened nothing (the page was still gliding)")
+                tap("verbs", exact: false)
+                for _ in 0..<16 where !(first.exists || cards.exists) { pause(0.5) }
+            }
             if !cards.exists { guard tap("level", words: level, exact: false) else { return nil } }
             guard tap("mode_cards", exact: false) else { return nil }
         }
