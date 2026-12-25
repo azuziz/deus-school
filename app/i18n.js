@@ -1319,4 +1319,7 @@ window.DEUS_I18N = {
   rem_phone: ["Phone", "Handy", "Телефон", "Telefon"],
   rem_off: ["Off", "Aus", "Выкл", "O'chiq"],
   rem_in_app: ["The app on your phone reminds you now – around {time}.", "Jetzt erinnert dich die App auf deinem Handy – gegen {time}.", "Сейчас напоминает приложение на телефоне — около {time}.", "Hozir telefoningizdagi ilova eslatadi — taxminan {time} da."],
+
+  // ---- lane J: today's fire on the home screen (the Android app), next to «Share the app» in the settings
+  j_widget: ["Widget for the home screen", "Widget auf den Startbildschirm", "Виджет на экран", "Ekranga vidjet"],
 };

@@ -103,6 +103,9 @@
         fine: () => call("state").then((answer) => !(answer && answer.notifications === false)),
         plan({ said, ...data }) { call("plan", data).catch(() => {}); },
         clear: () => call("clear"),
+        // today's fire on the home screen: can this phone put it there, and isn't it there yet?  pin(): Android asks where
+        wantsWidget: () => call("state").then((answer) => Boolean(answer && answer.pin && !answer.widget)),
+        pin: () => call("pin"),
       };
     }
     if (!(iphone && standalone && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) return null;

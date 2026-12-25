@@ -5446,6 +5446,7 @@
       <h3 class="section">${esc(t("set_app"))}</h3>
       <div class="list">
         ${P.inApp ? "" : row("home", {}, `📲 ${t("hs_row")}`, t("hs_row_sub"))}
+        ${window.DEUS_NATIVE && window.DEUS_NATIVE.offersWidget && window.DEUS_NATIVE.offersWidget() ? row("widget", {}, `🔥 ${t("j_widget")}`, "") : ""}
         ${row("share", {}, `📤 ${t("share_row")}`, "")}
       </div>
       <h3 class="section">${esc(t("set_support"))}</h3>
@@ -5492,6 +5493,7 @@
       },
       notify: () => go("notify"),
       shell: () => shell.open(),
+      widget: () => { haptic("tap"); window.DEUS_NATIVE.pinWidget(); },   // today's fire on the home screen (the Android app)
       home: () => { if (IN_TELEGRAM) go("homescreen"); else { haptic("tap"); location.href = "get/"; } },   // outside Telegram «Get the app» knows the way for this phone
       full: () => { setFullscreen(fullChoice === "on" ? "off" : "on"); haptic("tap"); show(); },
       fb: () => go("fb", { from: "settings" }),

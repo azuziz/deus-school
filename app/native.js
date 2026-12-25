@@ -9,7 +9,8 @@
       Older than `min`: a calm full page with one button, before anything else. Older than `latest`: a line in the
       settings (settingsRow) and one quiet hint, once per version. No file, no internet, a version the app can't
       name, the teacher's own build: nothing happens.
-   3. A WebView before Chrome 84 puts everything in a flex box edge to edge: there the distance is made of margins. */
+   3. A WebView before Chrome 84 puts everything in a flex box edge to edge: there the distance is made of margins.
+   4. The row «Widget for the home screen» in the settings: only while the phone can do it and there is none yet. */
 (() => {
   "use strict";
 
@@ -114,6 +115,20 @@
     hint(news.latest);
   }).catch(() => { /* no internet: another time */ });
 
+  // ---- 4. the widget: a row in the settings (app.js), as long as this phone can put one on the home screen and there is none
+  let widget = false;   // as the phone said last
+  function lookForWidget() {
+    if (!P.remind || !P.remind.pin) return;   // an app from before it (0.1.9), an iPhone
+    P.remind.wantsWidget().then((wants) => {
+      widget = wants;
+      const row = document.querySelector('[data-act="widget"]');
+      if (row && !wants) row.remove();
+    }).catch(() => {});
+  }
+  lookForWidget();
+  // back from Android's question or from the home screen; the phone needs a moment to put the widget there
+  for (const [target, name] of [[window, "focus"], [document, "visibilitychange"]]) target.addEventListener(name, () => { if (!document.hidden) { lookForWidget(); setTimeout(lookForWidget, 2000); } });
+
   // ---- 3. an old WebView: `gap` between the parts of a flex box (a grid knows it since Chrome 66, a flex box since 84)
   function addGaps() {
     const probe = document.createElement("div");
@@ -160,6 +175,9 @@
   }
 
   window.DEUS_NATIVE = {
+    /** «Widget for the home screen» in the settings: does it belong there now? A tap: Android asks. */
+    offersWidget: () => widget,
+    pinWidget() { P.remind.pin().then(() => setTimeout(lookForWidget, 2000)).catch(() => {}); },
     /** The line in the settings (app.js): null when this is the newest version, else what the row says and does. */
     settingsRow: () => (ready ? { title: `⬆️ ${t("nat_row")}`, sub: t("nat_row_sub"), open: () => P.openLink(ready.url) } : null),
   };
