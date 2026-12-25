@@ -153,6 +153,7 @@ one_iphone() {   # size language
   build_native_app
   local others="" name
   for name in $(grep -hoE "class [A-Za-z]+: Look" tools/ios/Shots/*.swift | sed "s/class //; s/: Look//" | grep -vxE "Shell|HomeScreen|Coming|Icon"); do
+    [ "$name" = Paste ] && [ -z "${WALKS:-}" ] && continue   # only by name: Apple's tool can't read the page while iOS asks «Paste», so each of its tests hangs for four minutes
     wanted "$name" && others="$others $name"
   done
   [ -n "$others" ] && walk web $others

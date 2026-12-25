@@ -34,7 +34,7 @@ app asked the stand-in, and when the phone fetched the icon and the launch pictu
 | `Shots/HomeScreen.swift` | Safari, Share, «Add to Home Screen», the icon (is it ours?), the login behind it, closed and opened again, dark, large text, the first seconds after a tap on the icon |
 | `Shots/Guide.swift` | the guide onto the Home Screen: its steps, the other ways, «Stay in the browser» |
 | `Shots/Icon.swift` | only on request (`large:en@macos-26/Icon`): why a letter and not our icon on the Home Screen? First the real, public preview (`Icon1`: only that), without the stand-in and without its certificate; the bot and the visitor counter are kept out. Then the stand-in's pages that differ in one line (`tools/mock/README.md`) |
-| `Shots/Paste.swift` | «Paste the code» in Safari, in the ways a student may come to it |
+| `Shots/Paste.swift` | only by name (`small:ru@macos-15/Paste`): «Paste the code» in Safari, in the ways a student may come to it. Apple's test tool can't read the page while iOS asks its own «Paste», so it hangs for four minutes each time. That pasting works is shown by `HomeScreen1` (it logs in with it) and `Guide` |
 | `Shots/SafariWalk.swift` | the guide, the login and home in Safari itself; `app/get/` |
 | `Shots/Shell.swift` | the native app: without internet, login, home, its own functions, the cover over a protected test |
 | `Shots/ComeBack.swift` | the app comes back after a minute on the Home Screen, ten times: how soon does a finished exercise arrive, with the service worker and without it? Only by name, after the icon is there: `small:ru@macos-15/HomeScreen1+ComeBack+ComeBackPlain`. The answer stands in the table as «back-worker-a: round 3, at once: 84 ms» |

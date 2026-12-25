@@ -2,6 +2,8 @@ import XCTest
 
 /// «Paste the code» in Safari itself: whoever taps the button must see something happen. The stand-in listens to the page
 /// (watch=on): which taps reach it and what the clipboard answers is in log/mock.log.
+/// Runs only when asked for by name: small:ru@macos-15/Paste. Apple's tool can't read the page while iOS asks its own «Paste» and
+/// hangs for four minutes. That pasting works is proven elsewhere: HomeScreen1 logs in with it, Guide does it in Safari.
 final class Paste: Look {
 
     private let bubbles = ["Paste", "Einsetzen", "Einfügen", "Вставить", "Allow Paste", "Einsetzen erlauben", "Разрешить вставку"]
