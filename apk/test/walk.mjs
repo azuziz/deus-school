@@ -1133,7 +1133,8 @@ async function atWidget() {
   }
   throw new Error(`no widget on the home screen: ${(await phone.ui()).map((node) => node.desc || node.text).filter(Boolean).join(" | ").slice(0, 300)}`);
 }
-const says = (words, options) => until(`the widget to say «${words}»`, async () => { const node = await fire(); return node && node.desc.endsWith(words) ? node : null; }, { timeout: 20000, every: 1000, ...options })
+// (closing the app or changing light and dark can take the launcher back to its first page: then the widget is looked for again)
+const says = (words, options) => until(`the widget to say «${words}»`, async () => { const node = await fire() || await atWidget().catch(() => null); return node && node.desc.endsWith(words) ? node : null; }, { timeout: 30000, every: 1000, ...options })
   .catch(async (error) => { throw new Error(`${error.message}; it says: ${((await fire()) || {}).desc}`); });
 /** Pulled wider as a finger does it: held until the launcher shows its handles, then the right one pulled two fields on. */
 async function pullWider(words) {
@@ -1143,7 +1144,7 @@ async function pullWider(words) {
   await phone.shot("62-widget-pulled");
   await phone.swipe(spot.right - 4, spot.y, Math.min(Math.round(spot.right + 2 * field), width - 12), spot.y, 1500);
   await sleep(1500);
-  await phone.home();
+  await atWidget();       // (the frame goes, and the launcher is at its first page again)
   return until("the words next to the fire", async () => { const all = await phone.ui(); return all.some((node) => node.text === words) && all.find((node) => /^DEUS Lernen\. /.test(node.desc)); }, { timeout: 12000, every: 1000 });
 }
 /** The home screen with the widget, light and dark. */
@@ -1151,6 +1152,7 @@ async function widgetShots(label) {
   for (const dark of [false, true]) {
     await phone.dark(dark);
     await sleep(2500);
+    if (!(await fire())) await atWidget();
     await phone.shot(`${label}${dark ? "-dark" : ""}`);
   }
   await phone.dark(false);
@@ -1198,7 +1200,8 @@ step("widget", "Today's fire on the home screen: from the settings, in every sta
   const now = () => Math.floor(Date.now() / 1000), midnight = noon + DAY / 2;
   await phone.clock(midnight - 45 - now());
   await sleep(2500);
-  check((await fire()).desc === done.desc, `before midnight it says: ${(await fire()).desc}`);
+  const before = await atWidget();
+  check(before.desc === done.desc, `before midnight it says: ${before.desc}`);
   await says(` 6. ${WIDGET.yet}`, { timeout: 200000, every: 2000 });
   const after = Number(await phone.shell("date +%s")) - midnight;
   await widgetShots("58-widget-after-midnight");
