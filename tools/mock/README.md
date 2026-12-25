@@ -38,6 +38,14 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
     /mock/set?answer=ok                            all is well again
     /mock/set?watch=on                             the page says which taps reach it, where the focus goes, what the clipboard
                                                    answers and how long it stood still: here as «[page] …», and in /mock/log
+                                                   ... and for the evening reminder: what `requestPermission`, `getSubscription`
+                                                   and `subscribe` answered and after how many seconds (of an address only whose
+                                                   it is), how the choice and the question look, and the message at the bottom
+    /mock/set?remind=ask                           this bot knows the evening reminder on the phone: the question comes under the
+                                                   next exercise, and the settings have «Phone / Telegram / Off». It answers a phone
+                                                   that can show it: Android's app, or an iPhone's icon after a login
+    /mock/set?remind=on                            the same, but the question was asked on another day: only the settings
+    /mock/set?remind=none                          the usual: this bot doesn't know the reminder, the app shows nothing of it
     /mock/set?work=on                              the page finishes an exercise by itself whenever it is looked at again, at once
                                                    and five seconds later; /mock/work says when each arrived, in milliseconds
     /mock/set?offline=off                          the off switch of the app's offline part (app/offline-switch.js) is on
@@ -49,11 +57,15 @@ By address, so that a test, `curl` or a finger can use them; `then` leads on to 
                                                    plus what app/platform.js thinks it is running in). page=app: the app again
     /mock/reset                                    everything as at the start (progress is gone, nobody is logged out)
     /mock/log                                      what the app asked for, as JSON (a finished exercise has its `rid`)
+                                                   A choice for the reminder (`remind_set`) stands there with what was chosen, and
+                                                   of the phone's address only the name of its push service
 
-The same as options at the start: `--answer slow --seconds 8 --for start --login closed`, and also `--port 8793`,
+The same as options at the start: `--answer slow --seconds 8 --for start --login closed --remind ask`, and also `--port 8793`,
 `--host 127.0.0.1`, `--who student|guest|new|teacher` (for the page without a login), `--lang ru|uz|de|en`,
 `--app DIR` (another copy of `app/`), `--hermetic` (leaves out fonts and scripts from other sites),
 `--cert FILE --key FILE` (https instead of http; with `--secure 443` next to it), `--quiet`.
+
+The stand-in never sends a reminder. The key for push is a new one at every start, and the choice is forgotten with the student.
 
 ## From an emulator or a simulator
 - iPhone simulator: it uses the Mac's network, `http://localhost:8793/...` just works.

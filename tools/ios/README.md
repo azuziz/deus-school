@@ -1,8 +1,8 @@
 # iPhones in the simulator
 
 Looks at the app with Apple's own Safari, Home Screen and web view on one of GitHub's Macs (`.github/workflows/ios-test.yml`),
-with made-up data from `tools/mock`. It is not a real iPhone: no Telegram app, no real network, no real speed, nothing about
-notifications.
+with made-up data from `tools/mock`. It is not a real iPhone: no Telegram app, no real network, no real speed. Of notifications only
+the way there can be seen (iOS's question, what Apple's push service answers, what the app says then: `Shots/Bell.swift`).
 
 **Start:** push to `lane/ios`, `lane/iphone`, `lane/checks`, `lane/next` or `app-next` (anything under `app/`, `apk/ios/`, `tools/mock/`, `tools/ios/`); every branch looks
 at its own app. `[skip ci]` in the commit message starts nothing. A line `iphones: large:de small:uz` in the message chooses the iPhones
@@ -38,6 +38,7 @@ app asked the stand-in, and when the phone fetched the icon and the launch pictu
 | `Shots/SafariWalk.swift` | the guide, the login and home in Safari itself; `app/get/` |
 | `Shots/Shell.swift` | the native app: without internet, login, home, its own functions, the cover over a protected test |
 | `Shots/ComeBack.swift` | the app comes back after a minute on the Home Screen, ten times: how soon does a finished exercise arrive, with the service worker and without it? Only by name, after the icon is there: `small:ru@macos-15/HomeScreen1+ComeBack+ComeBackPlain`. The answer stands in the table as «back-worker-a: round 3, at once: 84 ms» |
+| `Shots/Bell.swift` | the evening reminder: iOS's question answered with yes and with no, the choice in the settings, the question under an exercise, closed and opened again. Does the app say how it stands every time, whatever Apple answers? Only by name, after the icon is there: `small:ru@macos-15/HomeScreen1+Bell`. The English iPhone says no to iOS, the others yes; the one with iOS 18 is asked under an exercise first, the others in the settings |
 | `results.py`, `publish.sh` | pictures made smaller, the table, the branch `ios-shots` |
 
 **A new walk:** a method `test…` in one of the classes in `Shots/`, or a new file with a class `…: Look`; nothing else to register. `HomeScreen`
