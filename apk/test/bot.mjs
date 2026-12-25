@@ -49,8 +49,9 @@ function png(width, height, [r, g, b]) {
 }
 
 export function makeBot() {
-  const now = () => Math.floor(Date.now() / 1000);
+  const now = () => Math.floor(Date.now() / 1000) + bot.ahead;
   const bot = {
+    ahead: 0,                   // seconds: the bot's clock before this computer's (the steps about the reminder live some days on)
     name: "Nodira", teacher: false, language: "ru", code: "427913",
     talk: "none",               // DEUS Sprechen: "none", "prep" (the 15 minutes before) or "recording"
     talkStart: 0,
@@ -64,6 +65,11 @@ export function makeBot() {
     lose: new Set(),            // the next answer to these actions gets lost
     unknown: new Set(),
     asked: [],                  // every action, in order
+    // The evening reminder on this phone and the widget (`remind` in the bot's src/app_today.py). Null: the app hears nothing of
+    // it, as before there was one; so the question under a result doesn't come into the other steps.
+    //   { place, asked, streak, done: the date of the last exercise, plan: [{ at, kind, text, open, ask? }] }
+    remind: null,
+    todays: [],                 // the phone asked by itself: { at, can }
   };
 
   const steps = ["cards", "article", "test"];
@@ -94,6 +100,25 @@ export function makeBot() {
     wortkiste: { levels: [level()], pass: 80 },
     lid: null, familie: null, classes: null, kaskade: null, ladder: null,
   });
+
+  const date = (at) => new Date(at * 1000).toISOString().slice(0, 10);
+  const ticket = () => `ticket-${bot.devices.length}`;   // one for each log-in
+  /** How things stand, as the bot says it: the list for the next days, and the same as it will be after an exercise today. */
+  const remind = () => {
+    const mine = bot.remind, today = date(now()), done = mine.done === today;
+    const plan = mine.place === "phone" ? mine.plan : [], later = plan.filter((row) => date(row.at) !== today);
+    const day = { date: today, done, streak: mine.streak, sparks: 0, until: (Math.floor(now() / DAY) + 1) * DAY };
+    return {
+      place: mine.place, asked: mine.asked, ticket: ticket(), lang: bot.language, time: (mine.plan.find((row) => row.at > now()) || { at: now() + DAY }).at,
+      day, next: { open: "wk", text: "Wortkiste · Lektion 2" }, plan: done ? later : plan, ...(done ? {} : { then: { day: { ...day, done: true, streak: mine.streak + 1 }, plan: later } }),
+    };
+  };
+  const practised = (again) => {
+    const mine = bot.remind;
+    if (!mine) return {};
+    if (!again && mine.done !== date(now())) Object.assign(mine, { done: date(now()), streak: mine.streak + 1 });
+    return { remind: remind() };
+  };
 
   const reward = () => ({ xp: 20, today: bot.results.length, xp_week: 40 + 20 * bot.results.length, xp_total: 260 + 20 * bot.results.length, shields: 1, ahead: 55, streak: 5, goal_reached_now: bot.results.length === 1, shield_used: false, shield_won: false });
 
@@ -138,7 +163,17 @@ export function makeBot() {
     },
     logout: (body) => { bot.sessions.delete(body.session); return [200, {}]; },
 
-    start: () => [200, start()],
+    start: () => [200, { ...start(), ...(bot.remind ? { remind: remind() } : {}) }],
+    // the phone by itself, with its ticket alone: the log-in it belongs to is over -> 410
+    today: (body) => {
+      bot.todays.push({ at: now(), can: body.can !== false });
+      return bot.remind && bot.sessions.size && body.ticket === ticket() ? [200, { remind: remind() }] : [410, { error: "expired" }];
+    },
+    remind_set: (body) => {
+      if (body.place) bot.remind.place = body.place;
+      if (body.asked) bot.remind.asked = true;
+      return [200, { remind: remind() }];
+    },
     content: () => [200, { verbs: VERBS, articles: [{ noun: "Tisch", article: "der", en: "table" }], prepositions: [{ word: "mit", case: "Dativ", example: "mit dem Bus" }] }],
     usage: () => [200, {}],
     set_language: (body) => { bot.language = body.language; return [200, { grammar_topics: start().grammar.topics }]; },
@@ -148,7 +183,7 @@ export function makeBot() {
     deck_done: (body) => {
       const duplicate = store("deck_done", body);
       if (body.kind === "verbs" && !bot.learned.includes(body.part)) bot.learned.push(body.part);
-      return [200, { duplicate, progress: progress(), learned: bot.learned, reward: reward() }];
+      return [200, { duplicate, progress: progress(), learned: bot.learned, reward: reward(), ...practised(duplicate) }];
     },
     wk_lesson: () => [200, { words: WORDS }],
     wk_final: () => [200, { words: WORDS.slice(0, 8).map((word) => ({ ...word, lesson: 1 })) }],
@@ -171,7 +206,7 @@ export function makeBot() {
       return [200, talkState()];
     },
   };
-  const OPEN = ["login_wait", "login_code", "login_device"];   // before there is a session
+  const OPEN = ["login_wait", "login_code", "login_device", "today"];   // before there is a session, or without one
 
   /** [status, answer]; status 0: the bot did it, but the answer gets lost on the way. */
   bot.answer = async (action, body) => {

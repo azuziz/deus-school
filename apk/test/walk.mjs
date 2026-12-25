@@ -1,6 +1,8 @@
 /* The walk through the Android app in an emulator (.github/workflows/android-test.yml).
 
-     node apk/test/walk.mjs --apk deus-test.apk --certs <folder> --name 14 --shots <folder> [--only start,mic]
+     node apk/test/walk.mjs --apk deus-test.apk --certs <folder> --name 14 --shots <folder> [--part today] [--only start,mic]
+
+   Two parts, each on an emulator of its own: the app, and (`today`) the evening reminder with the widget.
 
    Needs a running emulator (emulator.sh) and the test build with the certificates of certs.sh. The computer plays
    deus-school.com and the bot (world.mjs, bot.mjs), so nothing here reaches the real bot or a student.
@@ -13,7 +15,7 @@ import { ACTIVITY, APP, makePhone, sleep, until } from "./phone.mjs";
 import { makeWorld } from "./world.mjs";
 
 const { values: args } = parseArgs({ options: {
-  apk: { type: "string" }, certs: { type: "string" }, name: { type: "string", default: "phone" }, shots: { type: "string", default: "shots" }, only: { type: "string", default: "" },
+  apk: { type: "string" }, certs: { type: "string" }, name: { type: "string", default: "phone" }, part: { type: "string", default: "app" }, shots: { type: "string", default: "shots" }, only: { type: "string", default: "" },
 } });
 const home = path.resolve(import.meta.dirname, "../..");
 const adb = process.env.ANDROID_HOME ? path.join(process.env.ANDROID_HOME, "platform-tools/adb") : "adb";
@@ -24,7 +26,8 @@ const bot = world.bot;
 // ------------------------------------------------------------------ the steps
 const steps = [];
 /** `id` names the pictures; `needs` "in" / "out": the app must be logged in / may start fresh. */
-const step = (id, title, run) => steps.push({ id, title, run });
+const step = (id, title, run) => steps.push({ id, title, run, part });
+let part = "app";
 let page = null;
 const check = (ok, message) => { if (!ok) throw new Error(message); };
 /** The app as after a fresh start, logged in, on the home screen. */
@@ -888,6 +891,283 @@ step("old", "A WebView that is too old: a page that says what to do", async () =
   return `«${said.slice(0, 90)}…», the button leads to ${(await phone.front()).app}`;
 });
 
+// ------------------------------------------------------------------ the evening reminder and the widget (--part today)
+part = "today";
+const DAY = 24 * 60 * 60;
+/** The app's language, on purpose another one than the phone's on Android 10: the widget and the reminder go by the app. */
+const SPOKEN = args.name.startsWith("17") ? "uz" : "ru";
+const REMINDERS = { ru: "🔥 5 дней подряд. Ещё одно упражнение, и огонь горит дальше!", uz: "🔥 Ketma-ket 5 kun. Yana bitta mashq, va olov yonaveradi!" };   // made up; the real ones come from the bot
+const CHANNEL = { ru: "Напоминания", uz: "Eslatmalar" }[SPOKEN];
+const WIDGET = {
+  ru: { done: "Сегодня есть!", yet: "Ещё одно упражнение", over: "Начни новую серию", out: "Открой DEUS Lernen" },
+  uz: { done: "Bugun bajarildi!", yet: "Yana bitta mashq", over: "Yangi seriyani boshlang", out: "DEUS Lernen'ni oching" },
+}[SPOKEN];
+const seconds = () => Math.floor(Date.now() / 1000) + bot.ahead;
+/** The bot's list from that moment on, one a day; from the fourth on only with the bot's yes. */
+const list = (first) => Array.from({ length: 7 }, (_, i) => ({ at: Math.floor(first) + i * DAY, kind: i ? "comeback" : "nudge", text: i ? `${REMINDERS[SPOKEN]} (${i + 1})` : REMINDERS[SPOKEN], open: "wk", ...(i > 2 ? { ask: true } : {}) }));
+/** The clocks of the phone and of the bot at noon (UTC) of the next day: nothing is done on it yet, and nothing was shown. */
+let noon = Math.floor(Date.now() / 1000 / DAY) * DAY + DAY / 2;
+async function nextDay() {
+  noon += DAY;
+  bot.ahead = noon - Math.floor(Date.now() / 1000);
+  await phone.clock(bot.ahead);
+}
+async function toSettings() {
+  await page.tap("#tabs [data-tab=school]");
+  await page.tap('[data-act="settings"]');
+  await page.waitFor('[data-act="logout"]');
+}
+/** The app opened again as it is: no force-stop, which would delete its alarms and its notifications. */
+async function openAgain() {
+  await phone.open();
+  await atHome({ fresh: false });
+}
+async function logOut() {
+  await toSettings();
+  await page.tap('[data-act="logout"]');
+  await sleep(1200);
+  const yes = button(await phone.ui(), "button1");   // the page's confirm(), shown by Android
+  if (yes) await phone.tap(yes.x, yes.y); else await page.send("Page.handleJavaScriptDialog", { accept: true });
+  await until("the log-in screen", () => page.eval(`document.body.classList.contains("login-open")`), { timeout: 30000 });
+}
+const REMIND = "REMIND REMIND_ASLEEP";
+const alarms = (what, wanted, options) => until(`${what} (now: ${wanted || "none"})`, async () => (await phone.alarms()) === wanted, { timeout: 25000, ...options })
+  .catch(async (error) => { throw new Error(`${error.message}; Android has: ${(await phone.alarms()) || "none"}`); });
+/** From Android 13 on a phone has to allow it; the first step does it with a tap. */
+const mayShow = async () => { if (phone.sdk >= 33) await phone.shell(`pm grant ${APP} android.permission.POST_NOTIFICATIONS`); };
+const shown = (options) => until("the reminder on the phone", async () => (await phone.notes())[0], { timeout: 20000, every: 1000, ...options });
+/** The page is at the Wortkiste, whether it was open or had to start. */
+async function atWortkiste() {
+  await until("the app in front", async () => (await phone.front()).app === APP, { timeout: 20000 });
+  page = await phone.page("deus-school.com");
+  await until("the Wortkiste", async () => /Wortkiste/.test(await page.title()), { timeout: 40000 });
+  return page.eval("location.search");
+}
+
+step("remind", "The evening reminder: Android asks only after the tap; with the app closed it comes at its time, and a tap leads to the exercise", async () => {
+  await telegram(true);
+  if (phone.sdk >= 33) await phone.shell(`pm revoke ${APP} android.permission.POST_NOTIFICATIONS; pm clear-permission-flags ${APP} android.permission.POST_NOTIFICATIONS user-set user-fixed`, { quiet: true });
+  bot.language = SPOKEN;
+  bot.remind = { place: "telegram", asked: true, streak: 5, done: "", plan: [] };
+  await nextDay();
+  await atHome();
+  check(!(await systemQuestion()).length, "Android asks before anybody has tapped on anything");
+  await alarms("no alarm while Sophie writes", "");
+  await toSettings();
+  await sleep(600);
+  await phone.shot("50-settings");
+  bot.remind.plan = list(seconds() + 80);
+  await page.tap('[data-act="remind"][data-code="phone"]');
+  if (phone.sdk >= 33) {
+    const yes = await until("Android's question", async () => button(await systemQuestion(), "permission_allow_button"), { timeout: 15000 });
+    await phone.shot("51-android-asks");
+    await phone.tap(yes.x, yes.y);
+  }
+  await until("the bot to hear it", () => bot.remind.place === "phone", { timeout: 15000 });
+  await alarms("the reminder's alarms", REMIND);
+  await phone.close();
+  await alarms("the alarms with the app closed", REMIND);
+  const { at, text } = bot.remind.plan[0], before = bot.todays.length;
+  check(seconds() < at, "too slow: the reminder's time came before the app was closed");
+  const note = await shown({ timeout: 240000, every: 2000 }), late = seconds() - at;
+  check(late >= 0, `it came ${-late} s too early`);
+  check(note.text === text && note.channel === CHANNEL, `it says «${note.text}», its channel is called «${note.channel}»`);
+  check(bot.todays.length === before + 1 && bot.todays[before].can, `the phone asked the bot ${bot.todays.length - before} times: ${JSON.stringify(bot.todays.slice(before))}`);
+  for (const dark of [false, true]) {
+    await phone.dark(dark);
+    await sleep(1500);
+    await phone.shell("cmd statusbar expand-notifications");
+    await sleep(1500);
+    await phone.shot(`52-reminder${dark ? "-dark" : ""}`);
+  }
+  await phone.dark(false);
+  await sleep(1500);
+  await phone.shell("cmd statusbar expand-notifications");
+  await sleep(1200);
+  const line = await until("the reminder in the list", async () => (await phone.ui()).find((node) => node.text.startsWith(text.slice(0, 16))), { timeout: 15000 });
+  await phone.tap(line.x, line.y);
+  const search = await atWortkiste();
+  await sleep(500);
+  await phone.shot("53-reminder-tapped");
+  check(/open=wk/.test(search) && /src=nudge/.test(search), `the app opened with «${search}»`);
+  check(!(await phone.notes()).length, "the reminder is still there after the tap");
+  await phone.home();
+  await phone.ring();
+  await sleep(1500);
+  check(!(await phone.notes()).length, "a second reminder on the same day");
+  return `«${note.text}» ${late} s after its time, in the channel «${note.channel}»; one question to the bot; no second one that day`;
+});
+
+step("remind-done", "No reminder after an exercise, whatever the bot says; set again after a restart; nothing left after the log-out", async () => {
+  await mayShow();
+  bot.language = SPOKEN;
+  bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: [] };
+  await nextDay();
+  await openAgain();
+  bot.remind.plan = list(seconds() + 45);
+  await atHome();
+  await alarms("the next reminder's alarms", REMIND);
+  await phone.close();
+  await until("its time", () => seconds() > bot.remind.plan[0].at, { timeout: 60000 });
+  await phone.ring();                                      // (Android may take a minute longer; the first step waits for it)
+  await shown();                                           // so the way works; and now an exercise
+  await openAgain();
+  check((await phone.notes()).length === 1, "it went away although nothing was done yet");
+  await verbCards(1);
+  await until("the reminder to go away after the exercise", async () => !(await phone.notes()).length);
+  bot.remind.done = "";                                    // the bot doesn't know of it, as when the result still waits on the phone
+  bot.remind.plan = list(seconds() - 60);
+  await phone.close();
+  await phone.ring();
+  await sleep(2000);
+  check(!(await phone.notes()).length, "a reminder although an exercise was done on this phone today");
+  await phone.restart();
+  await alarms("the alarms after Android's restart, the app wasn't opened", REMIND, { timeout: 90000 });
+  check(!(await phone.notes()).length, "a reminder after the restart although an exercise was done today");
+  await phone.internet(true);
+  await openAgain();
+  await logOut();
+  await alarms("no alarm after the log-out", "");
+  const before = bot.todays.length;
+  await nextDay();
+  await phone.ring();
+  await sleep(1500);
+  check(!(await phone.notes()).length && bot.todays.length === before, "after the log-out the phone still asks or reminds");
+  return "shown, gone with the exercise, silent the rest of the day; back after the restart; after the log-out no alarm and no question";
+});
+
+step("remind-asleep", "The reminder with the battery saver on and the phone in deep sleep", async () => {
+  if (phone.sdk < 34) return "only tried from Android 14 on";
+  await mayShow();
+  await nextDay();
+  bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: [] };
+  await openAgain();
+  bot.remind.plan = list(seconds() + 75);
+  await atHome();
+  await alarms("the reminder's alarms", REMIND);
+  const { at } = bot.remind.plan[0], before = bot.todays.length;
+  await phone.close();
+  try {
+    await phone.shell(`dumpsys battery unplug; settings put global low_power 1; input keyevent 223; sleep 2; dumpsys deviceidle enable all; dumpsys deviceidle force-idle deep`);
+    const state = await phone.shell("dumpsys deviceidle get deep; settings get global low_power; dumpsys power | grep -m1 mWakefulness=");
+    check(/IDLE\s+1/.test(state), `the phone doesn't sleep: ${state.replace(/\s+/g, " ")}`);
+    const note = await shown({ timeout: 300000, every: 3000 }), late = seconds() - at;
+    check(note.text === bot.remind.plan[0].text && late >= 0, `it says «${note.text}», ${late} s after its time`);
+    return `${late} s after its time; the bot was asked ${bot.todays.length - before} times`;
+  } finally {
+    await phone.shell("dumpsys deviceidle unforce; dumpsys battery reset; settings put global low_power 0; input keyevent 224; input keyevent 82", { quiet: true });
+    await sleep(1500);
+  }
+});
+
+/** The widget on the home screen; on which of its pages it is, the launcher decides. */
+const fire = async () => (await phone.ui()).find((node) => node.pkg !== APP && /^DEUS Lernen\. /.test(node.desc));
+async function atWidget() {
+  await phone.home();
+  await sleep(1200);
+  for (let i = 0; i < 4; i++) {
+    const node = await fire();
+    if (node) return node;
+    await phone.swipe(640, 700, 80, 700, 200);
+    await sleep(1000);
+  }
+  throw new Error(`no widget on the home screen: ${(await phone.ui()).map((node) => node.desc || node.text).filter(Boolean).join(" | ").slice(0, 300)}`);
+}
+const says = (words, options) => until(`the widget to say «${words}»`, async () => { const node = await fire(); return node && node.desc.endsWith(words) ? node : null; }, { timeout: 20000, every: 1000, ...options })
+  .catch(async (error) => { throw new Error(`${error.message}; it says: ${((await fire()) || {}).desc}`); });
+/** The home screen with the widget, light and dark. */
+async function widgetShots(label) {
+  for (const dark of [false, true]) {
+    await phone.dark(dark);
+    await sleep(2500);
+    await phone.shot(`${label}${dark ? "-dark" : ""}`);
+  }
+  await phone.dark(false);
+  await sleep(1500);
+}
+
+step("widget", "Today's fire on the home screen: from the settings, in every state, also without internet; a tap leads to the exercise", async () => {
+  await mayShow();
+  bot.language = SPOKEN;
+  await nextDay();
+  bot.remind = { place: "phone", asked: true, streak: 5, done: "", plan: list(seconds() + 5 * 3600) };
+  await openAgain();
+  await atHome();
+  await toSettings();
+  await page.waitFor('[data-act="widget"]');
+  await page.eval(`document.querySelector('[data-act="widget"]').scrollIntoView({ block: "center" })`);
+  await sleep(600);
+  await phone.shot("54-settings-widget");
+  await page.tap('[data-act="widget"]');
+  const add = await until("the launcher's question", async () => {
+    const buttons = (await phone.ui()).filter((node) => node.pkg !== APP && node.pkg !== "com.android.systemui" && /Button$/.test(node.cls) && node.text);
+    return buttons.sort((a, b) => b.right - a.right)[0];
+  }, { timeout: 20000 });
+  await sleep(600);
+  await phone.shot("55-widget-question");
+  await phone.tap(add.x, add.y);
+  await sleep(1500);
+  const first = await atWidget();
+  check(first.desc.endsWith(` 5. ${WIDGET.yet}`), `the widget says: ${first.desc}`);
+  await widgetShots("56-widget-yet");
+  await alarms("the widget's alarm beside the reminder's", `LOOK ${REMIND}`);
+  await phone.open();
+  await until("the row in the settings to go", () => page.eval(`!document.querySelector('[data-act="widget"]')`), { timeout: 15000 });
+  await atHome({ fresh: false });
+  await verbCards(1);
+  await sleep(500);
+  await atWidget();
+  const done = await says(` 6. ${WIDGET.done}`);
+  await widgetShots("57-widget-done");
+  // midnight comes by itself: the app is closed, and there is no internet
+  await phone.internet(false);
+  await phone.close();
+  const now = () => Math.floor(Date.now() / 1000), midnight = noon + DAY / 2;
+  await phone.clock(midnight - 45 - now());
+  await sleep(2500);
+  check((await fire()).desc === done.desc, `before midnight it says: ${(await fire()).desc}`);
+  await says(` 6. ${WIDGET.yet}`, { timeout: 200000, every: 2000 });
+  const after = Number(await phone.shell("date +%s")) - midnight;
+  await widgetShots("58-widget-after-midnight");
+  await phone.clock(midnight + DAY + 600 - now());       // a whole day without an exercise
+  await says(WIDGET.over);
+  await widgetShots("59-widget-over");
+  await phone.clock(bot.ahead);
+  await phone.internet(true);
+  await says(` 6. ${WIDGET.done}`);
+  // a tap while Android has the app closed
+  await phone.close();
+  const spot = await atWidget();
+  await phone.tap(spot.x, spot.y);
+  const search = await atWortkiste();
+  check(/src=widget/.test(search), `the app opened with «${search}»`);
+  await sleep(500);
+  await phone.shot("60-widget-tapped");
+  // and while the app is open somewhere else
+  await atHome({ fresh: false });
+  await atWidget();
+  await phone.tap(spot.x, spot.y);
+  await atWortkiste();
+  await atHome({ fresh: false });
+  await logOut();
+  await atWidget();
+  await says(WIDGET.out);
+  await widgetShots("61-widget-out");
+  await alarms("no alarm for a widget of nobody", "");
+  return `${spot.right - spot.left} x ${spot.bottom - spot.top} pixels; after midnight (UTC) «not yet» within ${after} s, without internet and with the app closed`;
+});
+
+step("sheets", "The widget in every state and size, light and dark", async () => {
+  const all = phone.sdk === 34 ? ["ru", "uz", "de", "en"] : [SPOKEN];
+  for (const lang of all) for (const font of phone.sdk === 34 ? ["1.0", "1.3"] : ["1.0"]) {
+    const file = `/data/data/${APP}/files/sheet-${lang}-${font}.png`;
+    await phone.shell(`am start -n ${APP}/.TodaySheet --es lang ${lang} --ef font ${font}`);
+    await until("the picture", async () => /^\d{4,}$/.test(await phone.shell(`stat -c %s ${file}.done`, { quiet: true })), { timeout: 20000 });
+    fs.writeFileSync(path.join(args.shots, `${args.name}-70-widget-${lang}${font === "1.0" ? "" : "-130"}.png`), await phone.run(["exec-out", `cat ${file}.done`]));
+  }
+  return `${all.join(", ")}${phone.sdk === 34 ? ", also with the phone's text at 130 %" : ""}`;
+});
+
 // ------------------------------------------------------------------ the run
 /** A phone that has just started is busy with itself; a student's isn't. */
 async function calm(limit) {
@@ -923,8 +1203,8 @@ about.language = await phone.shell("getprop persist.sys.locale; getprop ro.produ
 console.log(`Android ${about.android} (API ${about.sdk}), WebView ${about.webview}, ${about.language}${root ? "" : ", no root"}; the app can reach ${phone.fenced ? "only this computer" : "the internet through this computer's proxy only"}`);
 
 await calm(60000);
-for (const { id, title, run } of steps) {
-  if (only.length ? !only.includes(id) : tooOld ? !["old", "no-webview"].includes(id) : id === "old") continue;
+for (const { id, title, run, part } of steps) {
+  if (only.length ? !only.includes(id) : part !== args.part || (tooOld ? !["old", "no-webview"].includes(id) : id === "old")) continue;
   const began = Date.now();
   phone.errors.length = 0;
   const result = { id, title, ok: true, detail: "", errors: [], seconds: 0 };

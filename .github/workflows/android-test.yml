@@ -41,7 +41,15 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew :app:testDebugUnitTest assembleDebug --stacktrace   # first the rules of the reminder (src/test)
+          # Maven Central sometimes turns GitHub's computers away for a moment («429 Too Many Requests»): wait and ask again
+          mkdir -p ~/.gradle && printf 'systemProp.org.gradle.internal.repository.%s\n' max.tentatives=7 initial.backoff=1000 >> ~/.gradle/gradle.properties
+          cd android && chmod +x gradlew
+          for i in 1 2 3; do   # first the rules of the reminder (src/test), then the app
+            if ./gradlew :app:testDebugUnitTest assembleDebug --stacktrace >build.txt 2>&1; then tail -4 build.txt; break; fi
+            cat build.txt
+            if [ "$i" = 3 ] || ! grep -q "Too Many Requests" build.txt; then exit 1; fi
+            sleep 40
+          done
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/deus-test.apk"
       - name: The builds for the teacher and for students, looked into (built as in apk.yml, but without the release key; thrown away)
         working-directory: apk
@@ -74,6 +82,10 @@ jobs:
           - { name: "17", image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }   # the newest
           - { name: "10", image: "system-images;android-29;google_apis;x86_64", language: de-DE }     # the oldest whose WebView can run the app
           - { name: "8", image: "system-images;android-26;google_apis;x86_64", language: ru-RU }      # its WebView is too old: what does it say?
+          # the evening reminder and the widget, each on an emulator of its own: they set the clock ahead and start Android anew
+          - { name: "14-today", part: today, image: "system-images;android-34;google_apis;x86_64", language: ru-RU }
+          - { name: "17-today", part: today, image: "system-images;android-37.2;google_apis;x86_64", language: uz-UZ }
+          - { name: "10-today", part: today, image: "system-images;android-29;google_apis;x86_64", language: de-DE }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -92,7 +104,7 @@ jobs:
       - name: Start the emulator
         run: apk/test/emulator.sh start "${{ matrix.image }}" "${{ matrix.language }}"
       - name: Walk through the app
-        run: node apk/test/walk.mjs --apk "$RUNNER_TEMP/out/deus-test.apk" --certs "$RUNNER_TEMP/out/certs" --name "${{ matrix.name }}" --shots shots
+        run: node apk/test/walk.mjs --apk "$RUNNER_TEMP/out/deus-test.apk" --certs "$RUNNER_TEMP/out/certs" --name "${{ matrix.name }}" --part "${{ matrix.part || 'app' }}" --shots shots
       - uses: actions/upload-artifact@v5
         if: always()
         with:

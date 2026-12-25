@@ -3,8 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const folder = process.argv[2] || "shots";
-const runs = fs.readdirSync(folder).filter((file) => file.endsWith(".json")).map((file) => JSON.parse(fs.readFileSync(path.join(folder, file), "utf8")))
-  .sort((a, b) => a.about.sdk - b.about.sdk);
+const runs = fs.readdirSync(folder).filter((file) => file.endsWith(".json")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(folder, file), "utf8")))
+  .reduce((all, run) => {   // both parts of the walk (walk.mjs --part) in one column
+    const same = all.find((one) => one.about.sdk === run.about.sdk);
+    if (!same) return [...all, run];
+    same.results.push(...run.results);
+    same.about.unknown = [...new Set([...same.about.unknown, ...run.about.unknown])];
+    return all;
+  }, []).sort((a, b) => a.about.sdk - b.about.sdk);
 const env = process.env;
 const pictures = fs.readdirSync(folder).filter((file) => file.endsWith(".png")).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 const cell = (text) => String(text).replace(/\|/g, "/").replace(/\s+/g, " ").trim();

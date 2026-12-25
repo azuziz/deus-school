@@ -175,6 +175,13 @@ export function makePhone({ adb, shots, name }) {
   /** Is the on-screen keyboard there? (hw.keyboard=yes hides it until the setting below) */
   phone.keyboard = async () => /mInputShown=true|mDecorViewVisible=true/.test(await phone.shell("dumpsys input_method | grep -E 'mInputShown|mDecorViewVisible'", { quiet: true }));
   phone.kill = async () => { await phone.shell(`am force-stop ${APP}`); frame = null; };
+  /** As Android does it when it needs the memory: closed in the background. Its alarms stay («force-stop» would delete them too). */
+  phone.close = async () => {
+    await phone.home();
+    await sleep(1500);
+    await until("the app to be closed", async () => { const pid = await phone.pid(); if (pid) await phone.shell(`kill -9 ${pid}`, { quiet: true }); return !pid; }, { timeout: 15000 });
+    frame = null;
+  };
   phone.pid = async () => (await phone.shell(`pidof ${APP}`, { quiet: true })).split(" ")[0] || "";
   /** The app's page. `where`: a part of its address, when another one may still be leaving. */
   phone.page = (where = "", options) => until("the app's page", async () => {
@@ -311,6 +318,29 @@ export function makePhone({ adb, shots, name }) {
       return /none/i.test(text) !== on;
     }, { timeout: 45000, every: 700 });
     if (on) await sleep(1500);   // the first connections after switching on often fail
+  };
+
+  // ---- the evening reminder and the widget
+  /** What the app shows in the phone's list of notifications: [{ text, title, channel }]. */
+  phone.notes = async () => {
+    const dump = await phone.shell("dumpsys notification --noredact", { quiet: true });
+    const list = (/Notification List:\n([\s\S]*?)\n  \S/.exec(dump) || [])[1] || "";
+    const channel = (/mId='today', mName=([^,]+),/.exec(dump) || [])[1] || "";
+    return list.split(/(?=NotificationRecord\()/).filter((one) => /^NotificationRecord\([^)]*pkg=com\.deusschool\.lernen /.test(one))
+      .map((one) => ({ text: (/android\.text=\w+ \((.*)\)$/m.exec(one) || [])[1] || "", title: (/android\.title=\w+ \((.*)\)$/m.exec(one) || [])[1] || "", channel }));
+  };
+  /** The alarms Android keeps for the app: «REMIND» and «REMIND_ASLEEP» (the reminder), «LOOK» (the widget). */
+  phone.alarms = async () => [...new Set([...(await phone.shell("dumpsys alarm")).matchAll(/Alarm\{[^\n]*com\.deusschool\.lernen\}[^\n]*\n\s*tag=\*w?alarm\*:com\.deusschool\.lernen\.([A-Z_]+)/g)].map(([, name]) => name))].sort().join(" ");
+  /** An alarm goes off, now. Comes back when the app is done with it. */
+  phone.ring = (name = "REMIND") => phone.shell(`am broadcast -a ${APP}.${name} -n ${APP}/.TodayReminder`, { timeout: 30000 });
+  /** The phone's clock, so many seconds before this computer's. */
+  phone.clock = async (ahead) => { await phone.shell(`settings put global auto_time 0; date @${Math.floor(Date.now() / 1000) + ahead}`); await sleep(1000); };
+  /** Android starts anew (not the whole phone): what it only had in its memory is gone, like the alarms. */
+  phone.restart = async () => {
+    await phone.shell("stop; setprop sys.boot_completed 0; start");
+    await until("Android after its restart", async () => (await phone.prop("sys.boot_completed")) === "1" && /package:/.test(await phone.shell("pm path android", { quiet: true })), { timeout: 180000, every: 1500 });
+    await phone.key(82);
+    frame = null;
   };
   phone.log = async (filter = "", lines = 400) => (await phone.shell(`logcat -d -t ${lines}`, { quiet: true })).split("\n").filter((line) => !filter || new RegExp(filter, "i").test(line)).join("\n");
   return phone;

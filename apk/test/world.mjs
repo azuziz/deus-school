@@ -67,7 +67,7 @@ export async function makeWorld({ root, certs, proxyPort = 8888, bot = makeBot()
     response.on("finish", () => { seen.status = response.statusCode; });
     if (world.mode === "silent") return;                      // no answer, ever
     if (world.mode === "broken") return send(response, 503, "text/plain", "broken");
-    const cors = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
+    const cors = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store", Date: new Date(Date.now() + bot.ahead * 1000).toUTCString() };
     if (host === SITE) return site(request, response, url);
     if (local[host + url.pathname]) return send(response, 200, TYPES[path.extname(url.pathname)] || "text/plain", fs.readFileSync(local[host + url.pathname]));
     if (host === FILES.hostname) return send(response, 200, "image/png", bot.picture(), cors);
