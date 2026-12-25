@@ -40,3 +40,8 @@
 .kk-clock b { min-width: 2ch; text-align: right; font: 700 18px/1 Unbounded, Manrope, sans-serif; font-variant-numeric: tabular-nums; }
 .kk-late { color: var(--red); font-weight: 700; }
 .kk-ready p { max-width: 34ch; }
+
+/* Writing before the cards were gone through once: grey, a tap says what to do first */
+.row[data-act="typing-locked"] { color: var(--muted); }
+.row[data-act="typing-locked"] .mark, .row[data-act="typing-locked"] .chev { filter: grayscale(1); opacity: .5; }
+.row[data-act="typing-locked"] b { color: var(--muted); }
