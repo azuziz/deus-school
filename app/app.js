@@ -1562,6 +1562,74 @@
       ${[["🎯", "vb_why"], ["📚", "vb_what"], ["🚀", "vb_how"]].map(([icon, key]) => `<div class="intro-block"><span class="intro-icon">${icon}</span><div><b>${esc(t(`${key}_t`))}</b><p>${esc(t(key))}</p></div></div>`).join("")}
       <p class="intro-tag">${esc(t("vb_tag"))}</p>
     </div>`;
+  // Words for the talk being prepared (sprechen_phrases.words): while its clock runs, a tap on a Booster
+  // word picks it, and it stands next to the Redemittel. `sprPick` is this phone's list; it is saved
+  // whole, one request at a time, and what isn't saved yet wins over the server's older answer.
+  let sprPick = { talk: 0, until: 0, max: 12, items: [], busy: false, dirty: false };
+  const sprPicking = () => stack.some((entry) => entry.view === "spr") && Date.now() < sprPick.until;
+  const sprPicked = (word) => sprPick.items.some((item) => item.head === word.head);
+  const sprFull = () => sprPick.items.length >= sprPick.max;
+  function sprPickSync(session, until) {
+    if (sprPick.talk !== session.started) sprPick = { talk: session.started, until: 0, max: 12, items: [], busy: false, dirty: false };
+    if (!sprPick.busy && !sprPick.dirty) sprPick.items = session.words || [];
+    sprPick.max = session.max_words || 12;
+    sprPick.until = until;
+    if (sprPick.dirty && !sprPick.busy) sprPickSave();   // the last try didn't get through
+  }
+  async function sprPickSave() {
+    const pick = sprPick;
+    pick.dirty = true;
+    if (pick.busy) return;
+    pick.busy = true;
+    try {
+      while (pick.dirty) {
+        pick.dirty = false;
+        await api("spr_words_save", { talk: pick.talk, words: pick.items });
+      }
+    } catch (error) {
+      pick.dirty = error.status !== 409;   // 409: that talk is over
+      toast(t("err_save"));
+    }
+    pick.busy = false;
+  }
+  function sprPickToggle(word) {
+    if (!sprPicking()) { toast(t("spr_prep_over")); return; }
+    if (sprPicked(word)) sprPick.items = sprPick.items.filter((item) => item.head !== word.head);
+    else if (sprFull()) { haptic("warning"); toast(t("spr_words_full", { n: sprPick.max })); return; }
+    else {
+      sprPick.items = [...sprPick.items, { head: word.head, example: word.example, kind: word.kind }];
+      if (sprFull()) toast(t("spr_words_full", { n: sprPick.max }));
+    }
+    haptic("tap");
+    sprPickSave();
+  }
+  const sprPickHint = () => (sprPicking() ? `<div class="hint down" role="note">${esc(t("spr_words_hint", { n: sprPick.max }))}</div>` : "");
+  const sprPickDone = () => (sprPicking() ? `<button class="btn" data-act="picked"><span>${esc(t("spr_words_done"))} · <span class="pick-n">${sprPick.items.length}</span>/${sprPick.max}</span></button>` : "");
+  /** A Booster word: ☆ keeps it for good; while a talk is being prepared a tap on the card picks it. */
+  const wordCard = (word, i, starAct, star) => `<div class="word k-${esc(word.kind)} ${sprPicking() ? "pickable" : ""}" ${sprPicking() ? `data-act="pick" data-i="${i}" role="button" tabindex="0"` : ""}>
+      ${starAct ? `<button type="button" class="star ${star === "★" ? "on" : ""}" data-act="${starAct}" data-i="${i}" aria-label="${star}">${star}</button>` : ""}
+      <span class="tag">${esc(KIND[word.kind] || "")}</span>
+      <b>${esc(word.head)}</b>
+      <p>${esc(word.example)}</p>
+    </div>`;
+  /** The cards and the count as they are now, without drawing the list (and its scroll place) anew. */
+  function sprPickMark(words) {
+    view.querySelectorAll(".word.pickable").forEach((node) => {
+      const on = sprPicked(words[Number(node.dataset.i)]);
+      node.classList.toggle("on", on);
+      node.setAttribute("aria-pressed", String(on));
+    });
+    const box = view.querySelector(".words");
+    if (box) box.classList.toggle("full", sprPicking() && sprFull());
+    const more = view.querySelector('[data-act="more"]');
+    if (more) more.disabled = sprPicking() && sprFull();   // enough picked: no new ones to look at
+    const count = view.querySelector(".pick-n");
+    if (count) count.textContent = sprPick.items.length;
+  }
+  const sprPickHandlers = (words) => ({
+    pick: (d) => { sprPickToggle(words[Number(d.i)]); sprPickMark(words); },
+    picked: () => backTo("spr"),
+  });
   const fold = (text) => text.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
 
   VIEWS.vocab = (params, entry) => {
@@ -1574,15 +1642,16 @@
     }
     const last = vocab.topics.find((topic) => topic.id === place.topic && topic.pos < topic.total);
     view.innerHTML = `
-      ${vocabIntro()}
-      ${state.me.booster === "course" ? `<p class="fine">✨ ${esc(t("vocab_in_course"))}</p>`
+      ${sprPicking() ? sprPickHint() : vocabIntro()}
+      ${sprPicking() ? "" : state.me.booster === "course" ? `<p class="fine">✨ ${esc(t("vocab_in_course"))}</p>`
         : !state.me.student && state.me.booster_until ? `<p class="fine">🎁 ${esc(t("vocab_free_week", { date: sxDate(state.me.booster_until) }))}</p>` : ""}
       <div class="list">
         ${last ? row("topic", { id: last.id }, last.name, t("vocab_continue"), `<span class="count">${last.pos}/${last.total}</span>`, { text: "▶", cls: "gold" }) : ""}
         ${sprNew() ? row("stars", {}, t("stars"), t("stars_sub"), "", { text: "⭐" }) : ""}
       </div>
       <form class="search" data-form><input type="search" placeholder="${esc(t("vocab_search"))}" value="${esc(entry.query || "")}" autocapitalize="off" autocorrect="off" enterkeyhint="search"></form>
-      <div class="list" id="topics"></div>`;
+      <div class="list" id="topics"></div>
+      ${sprPicking() ? `<div class="sticky">${sprPickDone()}</div>` : ""}`;
     const input = view.querySelector("input");
     const list = $("topics");
     const draw = (ids) => {
@@ -1610,7 +1679,7 @@
       if (!list.querySelector(".row")) timer = setTimeout(search, 450);
     });
     view.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); input.blur(); search(); });
-    handlers = { topic: (data) => go("words", { id: data.id }), stars: () => go("stars") };
+    handlers = { topic: (data) => go("words", { id: data.id }), stars: () => go("stars"), picked: () => backTo("spr") };
     draw();
     if (entry.query && !list.querySelector(".row")) search();
   };
@@ -1632,20 +1701,18 @@
       const finished = result.pos >= result.total;
       view.innerHTML = `
         <div class="session-top">${bar(result.pos, result.total)}<em>${result.pos}/${result.total}</em></div>
+        ${sprPickHint()}
         <div class="words">
-          ${result.entries.map((word, i) => `<div class="word k-${esc(word.kind)}">
-            ${sprNew() ? `<button type="button" class="star" data-act="star" data-i="${i}" aria-label="☆">☆</button>` : ""}
-            <span class="tag">${esc(KIND[word.kind] || "")}</span>
-            <b>${esc(word.head)}</b>
-            <p>${esc(word.example)}</p>
-          </div>`).join("")}
+          ${result.entries.map((word, i) => wordCard(word, i, sprNew() ? "star" : "", "☆")).join("")}
         </div>
         ${finished ? `<p class="note center-text">${esc(t("vocab_done", { n: result.total }))}</p>` : ""}
-        <div class="sticky"><button class="btn" data-act="more">${esc(t(finished ? "vocab_again" : "vocab_more", { n: state.me.vocab.set }))}</button></div>`;
+        <div class="sticky ${sprPicking() ? "actions two" : ""}"><button class="btn ${sprPicking() ? "ghost" : ""}" data-act="more">${esc(t(finished ? "vocab_again" : "vocab_more", { n: state.me.vocab.set }))}</button>${sprPickDone()}</div>`;
       handlers = {
         more: () => { haptic("tap"); show(); },
         star: (d, node) => toggleStar(result.entries[Number(d.i)], node),
+        ...sprPickHandlers(result.entries),
       };
+      sprPickMark(result.entries);
       if (sprNew()) loadStars().then((stars) => {   // the stars already given
         if (current() !== entry) return;
         view.querySelectorAll('[data-act="star"]').forEach((node) => {
@@ -3160,28 +3227,60 @@
     loading(entry, () => api("spr_chat"), (data) => sprChatDraw(entry, data));
   };
 
-  /** Typing at the bottom of a screen: the phone's keyboard may lie over the page instead of making it
-   * shorter (iPhone, newer Android). Then `bar` moves up by the keyboard's height and `space` under it
-   * makes the page longer, so what is being typed and the last messages stay in sight. */
+  /** Typing at the bottom of a screen: the phone's keyboard may lie over the page. Phones tell about it in
+   * different ways - the page gets shorter, the visual viewport does, Telegram says so - and some not at
+   * all. So the moment `input` gets the focus, `bar` goes to the middle of the screen, above any keyboard;
+   * once one of those signs gives the real height, it sits right on the keyboard. `space` under the
+   * text makes room, so the last lines can be scrolled above the bar. A laptop keeps the bar in place. */
+  let kbHeight = 0;   // the keyboard's height on this phone, once a sign gave it
   function aboveKeyboard(input, bar, space) {
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
     const vv = window.visualViewport;
-    let last = 0;
+    const tgHeight = () => (IN_TELEGRAM && Number(tg.viewportHeight)) || 0;
+    const full = { width: window.innerWidth, page: 0, tg: 0 };   // the heights without a keyboard
+    let since = 0, placed = "";
+    const rest = () => {
+      if (full.width !== window.innerWidth) Object.assign(full, { width: window.innerWidth, page: 0, tg: 0 });   // turned
+      full.page = Math.max(full.page, window.innerHeight);
+      full.tg = Math.max(full.tg, tgHeight());
+    };
     const fit = () => {
       if (!bar.isConnected) {   // another screen, or drawn anew
         if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); }
+        window.removeEventListener("resize", fit);
+        if (IN_TELEGRAM && tg.offEvent) tg.offEvent("viewportChanged", fit);
         return;
       }
-      const open = document.activeElement === input && vv;
-      const kb = open ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
-      bar.style.bottom = kb ? `${kb + 8}px` : "";
-      space.style.height = `${open ? Math.max(0, Math.round(window.innerHeight - vv.height)) : 0}px`;
-      const height = open ? vv.height : 0;
-      if (open && height !== last) window.scrollTo(0, document.documentElement.scrollHeight);
-      last = height;
+      rest();
+      const typing = document.activeElement === input;
+      const signs = [full.page - window.innerHeight, vv ? full.page - vv.height : 0, full.tg ? full.tg - tgHeight() : 0];
+      const seen = Math.round(Math.max(...signs));
+      const told = seen > 100;
+      if (typing && told) kbHeight = seen;
+      // No sign: before the keyboard is up, or on a phone that never gives one. Where signs do come, none
+      // a second later means that the keyboard was closed.
+      const height = !typing ? 0 : told ? seen : kbHeight ? (Date.now() - since < 1000 ? kbHeight : 0) : Math.round(full.page * 0.5);
+      bar.classList.toggle("up", height > 0);
+      if (!height) {
+        bar.style.top = "";
+        space.style.height = "0px";
+        placed = "";
+        return;
+      }
+      const from = vv ? Math.max(0, vv.offsetTop) : 0;
+      const top = Math.round(Math.max(from + 8, from + full.page - height - bar.offsetHeight - 8));
+      bar.style.top = `${top}px`;
+      space.style.height = `${Math.max(0, window.innerHeight - (top - from) + 8)}px`;
+      const now = `${height} ${bar.offsetHeight}`;
+      if (now !== placed) { placed = now; window.scrollTo(0, document.documentElement.scrollHeight); }
     };
+    rest();
     if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
-    input.addEventListener("focus", () => { last = 0; [0, 300, 600].forEach((ms) => setTimeout(fit, ms)); });
+    window.addEventListener("resize", fit);
+    if (IN_TELEGRAM && tg.onEvent) tg.onEvent("viewportChanged", fit);
+    input.addEventListener("focus", () => { since = Date.now(); fit(); [300, 600, 1100].forEach((ms) => setTimeout(fit, ms)); });
     input.addEventListener("blur", () => setTimeout(fit, 100));
+    input.addEventListener("input", fit);   // the field grows with the text
     // A tap on the send button keeps the keyboard, so the button doesn't move away under the finger.
     bar.addEventListener("mousedown", (event) => { if (event.target !== input) event.preventDefault(); });
   }
@@ -3926,6 +4025,7 @@
     const topic = session.topic;
     const first = !data.history.length;   // the first talk: the bubbles explain each step
     const card = sprCard(topic, session.info);
+    sprPickSync(session, session.stage === "prep" ? Date.now() + (session.prep_end - now()) * 1000 : 0);
     const cancel = () => confirmThen(t("spr_cancel_q"), () => call("spr_cancel"));
     const toChat = () => openChat();
 
@@ -3953,10 +4053,7 @@
           <span class="meter"><i id="sprMeter" style="width:${Math.max(0, (100 * (session.prep_end - now())) / data.prep)}%"></i></span></div>
         ${sprHint(first, "spr_hint_prep")}
         ${sprNew() ? `${sprMine(session.phrases, true)}
-        ${state.me.student || state.me.booster ? `<div class="actions two">
-          <button class="btn ghost" data-act="booster">🧠 ${esc(t("spr_words"))}</button>
-          <button class="btn ghost" data-act="stars">⭐ ${esc(t("stars"))}</button>
-        </div>` : ""}
+        ${state.me.student || state.me.booster ? sprWords(true) : ""}
         <button class="link-btn" type="button" data-act="rm">📝 ${esc(t("spr_all_phrases"))}</button>` : `<div class="actions two">
           <button class="btn ghost" data-act="rm">📝 ${esc(t("rm"))}</button>
           <button class="btn ghost" data-act="booster">🧠 Booster</button>
@@ -3970,6 +4067,7 @@
         rm: () => go("rmList", { level: session.level, exam: "goethe", skill: "sprechen", only: SPR_PHRASES[session.level] }),
         booster: () => go("vocab"),
         stars: () => go("stars"),
+        wordOff: (d) => { const word = sprPick.items[Number(d.i)]; if (word) { sprPickToggle(word); clearInterval(entry.timer); sprDraw(entry, data); } },
         ready: (d, node) => ready(node),
         cancel,
       };
@@ -4016,6 +4114,8 @@
     view.innerHTML = `${card}
       <div class="spr-clock rec"><small>🎙 ${esc(t("spr_rec_title"))}</small><b id="sprClock">${mmss(session.deadline - now())}</b></div>
       <p class="lead center-text">${esc(t("spr_rec_text"))}</p>
+      ${sprMine(session.phrases, false)}
+      ${sprWords(false)}
       ${sprHint(first, "spr_hint_record")}
       <button class="btn" data-act="chat">${esc(t("spr_open_chat"))}</button>
       <button class="link-btn" type="button" data-act="cancel">${esc(t("spr_cancel"))}</button>`;
@@ -4050,6 +4150,21 @@
       </details>`;
   }
 
+  /** The Booster words picked for this talk, under the Redemittel. `edit`: with the ways to more and ✕. */
+  function sprWords(edit) {
+    const list = sprPick.items;
+    if (!list.length && !edit) return "";
+    const ways = edit ? `<div class="actions two">
+          <button class="btn ghost" data-act="booster">🧠 ${esc(t("spr_words"))}</button>
+          <button class="btn ghost" data-act="stars">⭐ ${esc(t("stars"))}</button>
+        </div>` : "";
+    if (!list.length) return `<section class="spr-mine empty-mine"><p>${esc(t("spr_words_none", { n: sprPick.max }))}</p>${ways}</section>`;
+    return `<details class="spr-mine" open><summary><b>🧠 ${esc(t("spr_words_title"))}</b><span class="count">${list.length}/${sprPick.max}</span></summary>
+        <ul class="${edit ? "edit" : ""}">${list.map((word, i) => `<li><span>${esc(word.head)}</span>${edit ? `<button type="button" class="word-off" data-act="wordOff" data-i="${i}" aria-label="✕ ${esc(word.head)}">✕</button>` : ""}</li>`).join("")}</ul>
+        ${ways}
+      </details>`;
+  }
+
   // The talk recorded in the app. The clock counts up in big digits, the allowed time under it; past
   // it the clock turns pale red - a reminder, nothing more - and from the STRICT_FROM-th talk on the
   // recording stops right there and goes to Sophie, as in the exam. The recorder lives on the screen's
@@ -4080,6 +4195,7 @@
           : on ? `<button class="btn bad" data-act="stop">■ ${esc(t("spr_rec_stop"))}</button>`
           : `<button class="btn" data-act="go">● ${esc(t("spr_rec_start"))}</button>`}
         ${sprMine(session.phrases, false)}
+        ${sprWords(false)}
         ${card}
         ${sprReminder(data.reminder, true)}
         ${on || sending || take || entry.recError ? "" : `<button class="link-btn" type="button" data-act="chat">${esc(t("spr_rec_in_chat"))}</button>`}
@@ -4297,17 +4413,16 @@
       starred = new Map(result.stars.map((item) => [item.head, item]));
       view.innerHTML = result.stars.length
         ? `<p class="lead">${esc(t("stars_intro"))}</p>
-          <div class="words">${result.stars.map((word, i) => `<div class="word k-${esc(word.kind)}">
-              <button type="button" class="star on" data-act="unstar" data-i="${i}" aria-label="★">★</button>
-              <span class="tag">${esc(KIND[word.kind] || "")}</span>
-              <b>${esc(word.head)}</b>
-              <p>${esc(word.example)}</p>
-            </div>`).join("")}</div>`
+          ${sprPickHint()}
+          <div class="words">${result.stars.map((word, i) => wordCard(word, i, "unstar", "★")).join("")}</div>
+          ${sprPicking() ? `<div class="sticky">${sprPickDone()}</div>` : ""}`
         : `<div class="empty"><p>${esc(t("stars_none"))}</p></div><button class="btn" data-act="booster">🧠 ${esc(t("spr_words"))}</button>`;
       handlers = {
         unstar: (d, node) => toggleStar(result.stars[Number(d.i)], node),
         booster: () => go("vocab"),
+        ...sprPickHandlers(result.stars),
       };
+      sprPickMark(result.stars);
     });
   };
 

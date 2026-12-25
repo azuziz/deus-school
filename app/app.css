@@ -463,6 +463,18 @@ form.typing { gap: 10px; }
 .word .star { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--muted); background: transparent; }
 .word .star.on { color: var(--gold); }
 .word .tag { margin-right: 40px; }
+/* While a talk is being prepared: a tap on the card picks the word for it. */
+.word.pickable { cursor: pointer; }
+.word.pickable.on { background: var(--green-soft); border-color: var(--green); }
+.word.pickable.on b::before { content: "✓ "; color: var(--green); }
+.words.full .word.pickable:not(.on) { opacity: .45; }
+.sticky.actions { align-items: stretch; }
+.sticky .btn.ghost { background: var(--card); }
+.sticky .btn:disabled { opacity: 1; color: var(--muted); }
+.spr-mine ul.edit { padding-left: 0; list-style: none; }
+.spr-mine ul.edit li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.spr-mine .actions { margin-top: 10px; }
+.word-off { flex: none; width: 36px; height: 32px; color: var(--muted); font-size: 14px; }
 .link-btn { align-self: center; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: underline; }
 .spr-history { display: grid; gap: 8px; }
 .chat { display: grid; gap: 10px; }
@@ -472,6 +484,7 @@ form.typing { gap: 10px; }
 .chat-msg.me { justify-self: end; background: var(--gold-soft); border-bottom-right-radius: 6px; }
 .chat-msg.typing p { color: var(--muted); font-weight: 800; letter-spacing: 2px; }
 .chat-ask { position: sticky; bottom: 8px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+.chat-ask.up { position: fixed; left: 12px; right: 12px; bottom: auto; z-index: 20; box-shadow: 0 6px 22px rgba(22, 24, 29, .18); }   /* the keyboard is open: aboveKeyboard sets the top */
 .chat-ask textarea { flex: 1; min-width: 0; min-height: 46px; max-height: 140px; resize: none; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; line-height: 1.45; }   /* 16px: below that the iPhone zooms in */
 .chat-ask .btn { flex: none; width: 46px; min-height: 46px; padding: 0; border-radius: 50%; }
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
