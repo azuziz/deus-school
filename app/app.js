@@ -4482,7 +4482,7 @@
   // Deutschland (lid/) is in every start answer; the class schedule (classes/) for the teacher and the
   // DEUS students (a «Скоро» card until they are in a class); DEUS Familie (familie/) for the teacher
   // only until it is built; the Kaskade (kaskade/) for the students the teacher gave it to.
-  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 2], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
+  const COURSE_FILES = { farsi: ["farsi/farsi", 5], lid: ["lid/lid", 4], kaskade: ["kaskade/kaskade", 3], classes: ["classes/classes", 3], familie: ["familie/familie", 3] };
   const COURSES = [];
   window.DEUS = {
     course(spec) {
