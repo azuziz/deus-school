@@ -274,6 +274,7 @@ input::placeholder { color: var(--muted); opacity: .7; }
 .lock .btn { background: var(--card); color: var(--ink); border: 1.5px solid rgba(128, 128, 128, .35); }
 .tile { position: relative; }
 .tile-lock { position: absolute; top: 12px; right: 12px; font-size: 14px; }
+.tile-new { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; background: var(--gold); color: #16181d; font-size: 12px; font-weight: 800; line-height: 1.4; }
 .badge { padding: 12px 14px; border-radius: 14px; background: var(--gold-soft); font-weight: 700; text-align: center; }
 
 /* ---- Wortkiste */
@@ -471,8 +472,8 @@ form.typing { gap: 10px; }
 .chat-msg.me { justify-self: end; background: var(--gold-soft); border-bottom-right-radius: 6px; }
 .chat-msg.typing p { color: var(--muted); font-weight: 800; letter-spacing: 2px; }
 .chat-ask { position: sticky; bottom: 8px; display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
-.chat-ask textarea { flex: 1; min-height: 44px; max-height: 140px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; font-size: 15px; }
-.chat-ask .btn { padding: 10px 16px; }
+.chat-ask textarea { flex: 1; min-width: 0; min-height: 46px; max-height: 140px; resize: none; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; line-height: 1.45; }   /* 16px: below that the iPhone zooms in */
+.chat-ask .btn { flex: none; width: 46px; min-height: 46px; padding: 0; border-radius: 50%; }
 .spr-attempt { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .spr-attempt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .spr-attempt-top em { font-style: normal; font-weight: 800; color: var(--gold); }

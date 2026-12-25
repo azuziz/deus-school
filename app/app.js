@@ -747,8 +747,9 @@
   // ------------------------------------------------------------------ views
   const VIEWS = {};
 
-  const tile = (act, icon, name, sub, done, total, locked, lockIcon) => `<button class="tile ${locked ? "locked" : ""}" type="button" data-act="${act}">
+  const tile = (act, icon, name, sub, done, total, locked, lockIcon, badge) => `<button class="tile ${locked ? "locked" : ""}" type="button" data-act="${act}">
       ${locked ? `<span class="tile-lock" aria-hidden="true">${lockIcon || "🔒"}</span>` : ""}
+      ${badge ? `<span class="tile-new">${esc(badge)}</span>` : ""}
       <span class="tile-icon">${icon}</span>
       <b>${esc(name)}</b>
       <small>${esc(sub)}</small>
@@ -772,9 +773,11 @@
       const total = lad.levels.reduce((sum, level) => sum + level.rounds.length, 0);
       return tile(act, LADDER[game].icon, LADDER[game].name(), `${lad.current.level.toUpperCase()} · ${sub}`, done, total);
     };
-    // Students: the teacher's order, two by two - Wortkiste and Wörterbuch, Verbs and the Booster,
-    // PrüfungsPhrasen and Digital Courses, DEUS Sprechen and DEUS Bonus. Guests: their own exercises first, then the
+    // Students: the teacher's order, two by two - Wortkiste and Wörterbuch, Verbs and DEUS Sprechen, the Booster,
+    // PrüfungsPhrasen and Digital Courses, then DEUS Bonus. DEUS Sprechen is the right one in the second row
+    // for everyone, with «New» instead of a lock until they have it (the teacher, 2026-12-25). Guests: their own exercises first, then the
     // students' sections, which they see with a lock - in an order that follows what they use (tileUsed).
+    const sprTile = () => tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, false, "", me.sprechen ? "" : t("tile_new"));
     const guestTile = {
       verbs: () => tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length),
       grammar: () => tile("grammar", "📘", t("grammar"), t("grammar_sub"), grammarDone, me.grammar.topics.length),
@@ -783,7 +786,7 @@
       prepositions: () => ladderTile("prepositions", "praep", "Akkusativ · Dativ · Genitiv"),
       sophie: () => tile("sophie", "💬", t("sophie"), t("sophie_sub")),
       rm: () => tile("rm", "🗣", "Redemittel", t("rm_sub")),
-      spr: () => tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen),
+      spr: sprTile,
       courses: () => tile("courses", "🎓", t("dc_name"), t("dc_sub")),
       vocab: () => tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, 0, !me.booster),
       wk: () => tile("wk", "📦", "Wortkiste", t("wk_sub"), 0, 0, true),
@@ -802,11 +805,11 @@
         ${tile("wk", "📦", "Wortkiste", t("wk_sub"), wkPassed, wkLessons)}
         ${tile("wb", "📖", "DEUS Wörterbuch", t("wb_sub"))}
         ${tile("verbs", "🔤", t("verbs"), t("verbs_sub"), me.verbs.learned.length, me.verbs.parts.length)}
+        ${sprTile()}
         ${tile("vocab", "🧠", t("vocab"), t("vocab_sub"), vocabStarted, me.vocab.topics.length)}
         ${tile("rm", "📝", t("rm"), t("rm_sub"))}
         ${tile("courses", "🎓", t("dc_name"), t("dc_sub"))}
-        ${tile("spr", "🎙", "DEUS Sprechen", t("spr_sub"), 0, 0, !me.sprechen)}
-        ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : tileOrder(GUEST_TILES).map((id) => guestTile[id]()).join("")}
+        ${tile("bonus", "🎁", "DEUS Bonus", t("bonus_sub"))}` : withSpr(tileOrder(GUEST_TILES)).map((id) => guestTile[id]()).join("")}
         ${COURSES.map((course) => course.tile(me, tile)).join("")}
       </section>
       <button class="fb-link" type="button" data-act="fb">💬 ${esc(t("fb_home"))}</button>`;
@@ -835,7 +838,9 @@
   // follows what the guest really uses: a tile opened 3 times in a row moves up to the 3rd place, 10
   // times in a row to the 1st (and stays there until another one climbs past it). Kept on the phone
   // and in Telegram's cloud storage, like the place. The students' order is the teacher's and fixed.
-  const GUEST_TILES = ["verbs", "grammar", "wb", "articles", "prepositions", "sophie", "rm", "spr", "courses", "vocab", "wk", "rmTease"];
+  const GUEST_TILES = ["verbs", "grammar", "wb", "articles", "prepositions", "sophie", "rm", "courses", "vocab", "wk", "rmTease"];
+  // DEUS Sprechen doesn't move with the others: always the right tile in the second row.
+  const withSpr = (order) => [...order.slice(0, 3), "spr", ...order.slice(3)];
   const TILE_KEY = "deus.tiles";
   let tiles = { order: [], last: null, run: 0 };
   let tilesTimer = 0;
@@ -2641,7 +2646,7 @@
       }
       haptic("success");
       toast(t("about_saved"));
-      if (params.first) { stack.length = 0; stack.push({ view: "home", params: {} }); show(); } else back();
+      if (params.first) { stack.length = 0; stack.push({ view: "home", params: {} }, ...(params.then || [])); show(); } else back();
     };
   };
 
@@ -2944,7 +2949,7 @@
 
   // The first talk explains itself: a bubble on each step says what to tap and what comes next. They
   // are gone once the first feedback is in - from then on the student knows the way.
-  const sprHint = (on, key, way) => (on ? `<div class="hint ${way || "down"}" role="note">${esc(t(key))}</div>` : "");
+  const sprHint = (on, key, way, vars) => (on ? `<div class="hint ${way || "down"}" role="note">${esc(t(key, vars))}</div>` : "");
 
   // This week of the course: how many talks are done, the month's focus, the topics to tap.
   function sprWeek(data, hint) {
@@ -2966,7 +2971,7 @@
 
   // Locked (access.has_sprechen) - the old screen, before the new DEUS Sprechen: what it gives in three lines, the price, the way in.
   const writeToTeacher = () => writeTeacher(t("spr_msg"));
-  const premium = () => state.me.premium || { eur: 25, stars: 0, som: 0, card: false, offer: null };
+  const premium = () => state.me.premium || { eur: 30, stars: 0, som: 0, card: false, offer: null };
   // The launch offer (payments.offer): the regular price crossed out, and the places left (a true number).
   const offerLine = (p) => (p.offer ? `<p class="offer">${esc(t("premium_offer", { places: p.offer.places, left: p.offer.left }))}</p>` : "");
   const priceLine = (p) => (p.offer ? `<p class="premium-price"><s>${esc(String(p.offer.was))} €</s> ${esc(t("premium_offer_line", { eur: p.eur, was: p.offer.was }))}</p>`
@@ -3059,16 +3064,17 @@
     view.innerHTML = `${top}<p class="lead">${esc(t("premium_how"))}</p>
       <div class="list">
         ${deal.stars ? row("stars", {}, `⭐ ${t("premium_stars")}`, t("premium_stars_sub", { n: deal.stars })) : ""}
-        ${p.card ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(deal.som)} ${t("premium_som")}*`) : ""}
+        ${deal.som ? row("card", {}, `💳 ${t("premium_card")}`, `${somText(deal.som)} ${t("premium_som")}*${p.card ? "" : ` · ${t("premium_card_ask")}`}`) : ""}
         ${row("write", {}, `✉️ ${t("premium_write")}`, t("premium_write_sub"))}
       </div>
-      ${p.card ? `<p class="fine">* ${esc(t("premium_som_note"))}</p>` : ""}`;
+      ${deal.som ? `<p class="fine">* ${esc(t("premium_som_note"))}</p>` : ""}`;
     if (deal.student && !entry.cheered) { entry.cheered = true; haptic("success"); }
     // Paid, or open already: DEUS Sprechen in place of these screens and the offer before them.
     const toCourse = () => {
       const at = stack.map((item) => item.view).lastIndexOf("premiumPay");
       stack.splice(at >= 0 ? at : stack.indexOf(entry));
-      swap("spr");
+      if (stack.length && current().view === "spr") stack.pop();
+      go("spr");
     };
     // After paying in Stars, the bot opens it as soon as Telegram tells it (payments.on_successful_payment).
     const waitForIt = async (tries) => {
@@ -3081,7 +3087,7 @@
     handlers = {
       write: writeToTeacher,
       check: () => writeTeacher(t("pay_check_msg")),
-      card: () => go("premiumCard"),
+      card: () => (p.card ? go("premiumCard") : writeTeacher(t("premium_card_msg"))),   // without /premium card: we send the details
       stars: async (d, node) => {
         node.disabled = true;
         try {
@@ -3154,6 +3160,32 @@
     loading(entry, () => api("spr_chat"), (data) => sprChatDraw(entry, data));
   };
 
+  /** Typing at the bottom of a screen: the phone's keyboard may lie over the page instead of making it
+   * shorter (iPhone, newer Android). Then `bar` moves up by the keyboard's height and `space` under it
+   * makes the page longer, so what is being typed and the last messages stay in sight. */
+  function aboveKeyboard(input, bar, space) {
+    const vv = window.visualViewport;
+    let last = 0;
+    const fit = () => {
+      if (!bar.isConnected) {   // another screen, or drawn anew
+        if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); }
+        return;
+      }
+      const open = document.activeElement === input && vv;
+      const kb = open ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+      bar.style.bottom = kb ? `${kb + 8}px` : "";
+      space.style.height = `${open ? Math.max(0, Math.round(window.innerHeight - vv.height)) : 0}px`;
+      const height = open ? vv.height : 0;
+      if (open && height !== last) window.scrollTo(0, document.documentElement.scrollHeight);
+      last = height;
+    };
+    if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+    input.addEventListener("focus", () => { last = 0; [0, 300, 600].forEach((ms) => setTimeout(fit, ms)); });
+    input.addEventListener("blur", () => setTimeout(fit, 100));
+    // A tap on the send button keeps the keyboard, so the button doesn't move away under the finger.
+    bar.addEventListener("mousedown", (event) => { if (event.target !== input) event.preventDefault(); });
+  }
+
   function sprChatDraw(entry, data) {
     if (current() !== entry) return;
     if (!data.feedback) {
@@ -3170,16 +3202,21 @@
         ${data.msgs.map((m) => bubble(m.who, m.text)).join("")}
         ${entry.asking ? bubble("me", entry.asking) : ""}${typing}
       </div>
-      ${data.left ? `<div class="chat-ask">
-          <textarea id="sprAsk" rows="2" maxlength="800" placeholder="${esc(t("spr_chat_ph"))}" ${entry.asking ? "disabled" : ""}>${esc(entry.draft || "")}</textarea>
-          <button class="btn" data-act="ask" ${entry.asking ? "disabled" : ""}>➤</button>
+      ${data.left ? `<p class="fine center-text">${esc(t("spr_chat_left", { n: data.left }))}</p>
+        <div class="chat-ask" id="sprAskBar">
+          <textarea id="sprAsk" rows="1" maxlength="800" placeholder="${esc(t("spr_chat_ph"))}" ${entry.asking ? "disabled" : ""}>${esc(entry.draft || "")}</textarea>
+          <button class="btn" type="button" data-act="ask" aria-label="➤" ${entry.asking ? "disabled" : ""}>➤</button>
         </div>
-        <p class="fine center-text">${esc(t("spr_chat_left", { n: data.left }))}</p>`
+        <div id="sprKb" aria-hidden="true"></div>`
       : `<p class="fine center-text">${esc(t("spr_chat_used"))}</p>`}`;
     const box = $("sprAsk");
-    if (box) box.addEventListener("input", () => { entry.draft = box.value; });
-    const end = view.querySelector(".chat-msg:last-child");
-    if (end) end.scrollIntoView({ block: "end" });
+    const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(140, box.scrollHeight + 2)}px`; };
+    if (box) {
+      box.addEventListener("input", () => { entry.draft = box.value; grow(); });
+      grow();
+      aboveKeyboard(box, $("sprAskBar"), $("sprKb"));
+    }
+    window.scrollTo(0, document.documentElement.scrollHeight);
     handlers = {
       ask: async () => {
         const text = (box && box.value || "").trim();
@@ -3317,7 +3354,7 @@
   // Level 1's two ways through (sprechen_levels.passed_one): one talk with 85 % overall, or three talks
   // with 80 % overall. The numbers come from the bot; these are the teacher's of 2026-12-13.
   const sprOne = (lv) => lv.one || { total: 85, good: 80, talks: 3, strong: 0 };
-  // The levels' names, Apple-style (2026-12-13): «Core» (everyday topics) and «Campus» (university level).
+  // The levels' names, Apple-style (2026-12-13): «Kern» (everyday topics) and «Campus» (university level).
   const sprLevelName = (n) => `${t(`sl_name_${n}`)} · ${t(`sl_desc_${n}`)}`;
 
   // The certificate's picture and what it says (sprechen_levels.image), fetched once per app start;
@@ -3390,6 +3427,7 @@
         ${level.n === 1 && lv.can_up && lv.stay ? `<button class="link-btn" type="button" data-act="up">${esc(t("sl_up_quiet"))}</button>` : ""}
       </section>
       ${level.open ? `<h3 class="section">${esc(t("sl_next"))}</h3>
+        ${sprHint(!data.history.length, "spr_hint_topic")}
         <div class="list">${level.next.map((id) => topicRow(byId[id])).join("")}</div>
         <details class="sl-all"><summary>${esc(t("sl_all", { n: level.topics.length }))}</summary>
           <div class="list">${level.topics.map(topicRow).join("")}</div></details>` : ""}
@@ -3410,7 +3448,9 @@
       progress: () => { entry.progressSeen = false; haptic("tap"); sprDraw(entry, data); window.scrollTo(0, 0); },
       topic: (d, node) => {
         if (!data.left) { toast(t("spr_none_left")); return; }
-        call("spr_start", { topic: d.id }, node).then((ok) => { if (ok) haptic("success"); });
+        if (lv.week.full && !state.me.teacher) { toast(t("spr_week_full", { date: sxDate(lv.week.ends) })); return; }
+        haptic("tap");
+        go("sprTask", { id: d.id, first: !data.history.length });
       },
       talk: () => go("sprChat"),
       cert: () => go("sprCert"),
@@ -3419,6 +3459,41 @@
       intro: () => go("sprIntro"),
     };
   }
+
+  /** The task of a talk: the exam's part, the topic, its points. */
+  const sprCard = (topic, info) => `<section class="spr-card">
+      <p class="kicker">${esc(info.exam)} · ${esc(info.part)}</p>
+      <h2>${esc(topic.title)}</h2>
+      <ol class="spr-points">${topic.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ol>
+      <p class="fine">${esc(t("spr_minutes_talk", { n: info.minutes }))}</p>
+    </section>`;
+
+  // A topic opened: its task to read in peace. The clock starts only with the button (the teacher,
+  // 2026-12-25); going back uses no attempt. Then the screen below shows the preparation.
+  VIEWS.sprTask = ({ id, first }, entry) => {
+    title("DEUS Sprechen");
+    loading(entry, () => api("spr_task", { topic: id }), (data) => {
+      const n = Math.round(data.prep / 60);
+      view.innerHTML = `${sprCard(data.topic, data.info)}
+        ${sprHint(first, "spr_hint_task", "down", { n })}
+        <button class="btn" type="button" data-act="prep">⏳ ${esc(t("spr_prep_start", { n }))}</button>`;
+      handlers = {
+        prep: async (d, node) => {
+          node.disabled = true;
+          try {
+            await api("spr_start", { topic: id });
+          } catch (error) {
+            node.disabled = false;
+            const full = error.data && error.data.error === "week";
+            toast(full ? t("spr_week_full", { date: sxDate(error.data.ends) }) : t(error.status === 429 ? "spr_none_left" : "err_net"));
+            return;
+          }
+          haptic("success");
+          if (current() === entry) back();
+        },
+      };
+    });
+  };
 
   // The certificate: how it will look, with the name as the student writes it (made once, after a
   // yes), or the one they have - the real picture, bigger on a tap, to download (Telegram's
@@ -3429,7 +3504,7 @@
     const mock = (grade, shown) => `<section class="sc-mock" aria-hidden="true">
           <small>DEUS Digital School</small>
           <h3>Sprechen-Zertifikat</h3>
-          <p>DEUS Sprechen · Core und Campus</p>
+          <p>DEUS Sprechen · Kern und Campus</p>
           <b id="scMockName">${esc(shown || "…")}</b>
           <p>hat beide Stufen von DEUS Sprechen gemeistert – Präsentation und Vortrag auf Deutsch, mit ${grade}&nbsp;% im Schnitt der letzten drei Vorträge.</p>
           <span class="sc-stamp">${grade}%</span>
@@ -3561,11 +3636,11 @@
       slide(4, `${head(t("sx_k5"), t("sx_h5"), t("sx_b5"))}
         <div class="sx-memo sx-in" style="--d:3"><small>🎯 ${esc(t("spr_focus_title"))}</small><b>Im Nebensatz steht das Verb am Ende.</b><small>${esc(t("sx_memo_seen"))}</small></div>
         ${rise}<p class="sx-example">${esc(t("sx_example"))}</p>`),
-      slide(5, `${head(t("sx_k6"), t("sx_h6"), t("sx_b6", { a: one, g: good, b: two }))}
+      slide(5, `${head(t("sx_k6"), t("sx_h6"), t("sx_b6"))}
         <div class="sx-path">
-          <div class="sx-step sx-in" style="--d:3"><em>1</em><div><b>${esc(t("sl_name_1"))}</b><small>${esc(t("sl_desc_1"))} · ${one}&nbsp;% → ${esc(t("sl_name_2"))}</small></div></div>
+          <div class="sx-step sx-in" style="--d:3"><em>1</em><div><b>${esc(t("sl_name_1"))}</b><small>${esc(t("sl_desc_1"))} · ${esc(t("sx_step_one", { a: one, g: good }))}</small></div></div>
           <div class="sx-step sx-in" style="--d:4"><em>2</em><div><b>${esc(t("sl_name_2"))}</b><small>${esc(t("sl_desc_2"))} · ${esc(t("sx_step_avg", { b: two }))}</small></div></div>
-          <div class="sx-cert sx-in" style="--d:5"><span>86%</span><div><b>Sprechen-Zertifikat</b><small>DEUS Digital School</small></div></div>
+          <div class="sx-cert sx-in" style="--d:5"><span>86%</span><div><b>Sprechen-Zertifikat</b><small>${esc(t("sx_both"))}</small></div></div>
         </div>`),
       slide(6, `${head(t("sx_k7"), t("sx_h7", { n: prep }), "")}
         <ol class="sx-steps">${[["⏳", t("sx_st1", { n: prep })], ["🎙", t("sx_st2")], ["💬", t("sx_st3")], ["⚡", t("sx_st4")]]
@@ -3638,12 +3713,18 @@
     };
   }
 
+  /** What the bot says is open to them now: DEUS Sprechen and, for a guest, the Booster with it. */
+  function sprAccess(info) {
+    state.me.sprechen = info.access;
+    if ("booster" in info) Object.assign(state.me, { booster: info.booster, booster_until: info.booster_until });
+  }
+
   /** The offer was shown (spr_offer): the intro counts as seen, the free days begin. Once. */
   function sxSeen(entry) {
     if (!entry.offered) {
       entry.offered = api("spr_offer").then((fresh) => {
         entry.info = state.sprIntro = fresh;
-        state.me.sprechen = fresh.access;
+        sprAccess(fresh);
         return fresh;
       }).catch(() => { entry.offered = null; return null; });
     }
@@ -3690,12 +3771,19 @@
     const close = async (next) => {
       await sxSeen(entry);
       entry.closing = true;
-      if (next) swap(next); else back();
+      const inside = stack.length > 1 && stack[stack.length - 2].view === "spr";
+      if (next) swap(next);
+      else if (state.me.sprechen && !inside) swap("spr");   // opened as the way in (sprEnter)
+      else back();
     };
     // Leaving by Telegram's back button counts as seen too; the screen below then shows what is new.
     leaving = () => {
       document.body.classList.remove("deck-open");
-      sxSeen(entry).then(() => { const now = current(); if (!entry.closing && now && now.view === "spr") show(); });
+      const had = state.me.sprechen;
+      sxSeen(entry).then(() => {
+        const now = current();
+        if (!entry.closing && now && (now.view === "spr" || (now.view === "home" && state.me.sprechen !== had))) show();
+      });
     };
     (state.sprIntro ? Promise.resolve(state.sprIntro) : api("spr_intro")).then((info) => {
       entry.info = entry.info || info;
@@ -3711,7 +3799,7 @@
     };
   };
 
-  // Without DEUS Sprechen (after the intro): the offer on a card of its own.
+  // Without DEUS Sprechen but with its certificate from before: that and the offer on a card of its own.
   function sprOfferScreen(entry, info) {
     entry.info = entry.info || info;
     const draw = () => {
@@ -3741,7 +3829,8 @@
   }
 
   // The way in (sprNew): the intro the first time, then for whoever has DEUS Sprechen the progress
-  // and the levels, for whoever hasn't the offer.
+  // and the levels. Whoever hasn't got it always gets the presentation, with the price at its end - first
+  // inform, then sell (the teacher, 2026-12-25); only who has a certificate keeps the card that shows it.
   function sprEnter(entry) {
     const intro = () => {
       if (state.sprIntroShown) return false;
@@ -3752,9 +3841,9 @@
     if (!state.me.sprechen) {
       loading(entry, () => api("spr_intro"), (info) => {
         state.sprIntro = info;
-        if (info.access) { state.me.sprechen = true; show(); return; }
-        if (!info.seen && intro()) return;
-        sprOfferScreen(entry, info);
+        if (info.access) { sprAccess(info); show(); return; }
+        if (info.cert) sprOfferScreen(entry, info);
+        else swap("sprIntro");
       });
       return;
     }
@@ -3836,12 +3925,7 @@
 
     const topic = session.topic;
     const first = !data.history.length;   // the first talk: the bubbles explain each step
-    const card = `<section class="spr-card">
-        <p class="kicker">${esc(session.info.exam)} · ${esc(session.info.part)}</p>
-        <h2>${esc(topic.title)}</h2>
-        <ol class="spr-points">${topic.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ol>
-        <p class="fine">${esc(t("spr_minutes_talk", { n: session.info.minutes }))}</p>
-      </section>`;
+    const card = sprCard(topic, session.info);
     const cancel = () => confirmThen(t("spr_cancel_q"), () => call("spr_cancel"));
     const toChat = () => openChat();
 
@@ -3870,7 +3954,7 @@
         ${sprHint(first, "spr_hint_prep")}
         ${sprNew() ? `${sprMine(session.phrases, true)}
         ${state.me.student || state.me.booster ? `<div class="actions two">
-          <button class="btn ghost" data-act="booster">🧠 Booster</button>
+          <button class="btn ghost" data-act="booster">🧠 ${esc(t("spr_words"))}</button>
           <button class="btn ghost" data-act="stars">⭐ ${esc(t("stars"))}</button>
         </div>` : ""}
         <button class="link-btn" type="button" data-act="rm">📝 ${esc(t("spr_all_phrases"))}</button>` : `<div class="actions two">
@@ -3941,6 +4025,18 @@
 
   // The student's own phrases for the talk (sprechen_phrases.py): the same list every time, until
   // they change it. `edit` adds the way to the picker.
+  // What Sophie says about a list just saved (spr_phrases_check): shown under it while preparing.
+  let sprNote = { list: "", text: "" };
+  const sprNoteFor = (list) => (sprNote.text && sprNote.list === list.join("\n") ? `👩‍🏫 Sophie: ${sprNote.text}` : "");
+  function sprNoteAsk(level, list) {
+    if (!list.length) return;
+    api("spr_phrases_check", { level }).then((result) => {
+      if (!result.check) return;
+      sprNote = { list: list.join("\n"), text: result.check.note };
+      const box = $("sprNote");
+      if (box) box.textContent = sprNoteFor(list);
+    }).catch(() => {});
+  }
   function sprMine(phrases, edit) {
     const list = phrases || [];
     if (!list.length) {
@@ -3949,6 +4045,7 @@
     }
     return `<details class="spr-mine" open><summary><b>📝 ${esc(t("spr_mine_title"))}</b><span class="count">${list.length}</span></summary>
         <ul>${list.map((phrase) => `<li>${esc(phrase)}</li>`).join("")}</ul>
+        ${edit ? `<p class="fine" id="sprNote">${esc(sprNoteFor(list))}</p>` : ""}
         ${edit ? `<button class="link-btn" type="button" data-act="mine">✏️ ${esc(t("spr_mine_edit"))}</button>` : ""}
       </details>`;
   }
@@ -4101,7 +4198,14 @@
         const fresh = await api("spr_phrases_save", { level: data.level, ...body });
         entry.picked = null;
         haptic("success");
-        if (current() === entry) sprPhrasesDraw(entry, fresh);
+        if (current() !== entry) return;
+        if (body.phrases && stack.length > 1 && stack[stack.length - 2].view === "spr") {   // chosen: on with the preparation
+          toast(t("spr_mine_saved"));
+          if (!fresh.check) sprNoteAsk(fresh.level, fresh.chosen);
+          back();
+          return;
+        }
+        sprPhrasesDraw(entry, fresh);
       } catch (error) {
         if (node) node.disabled = false;
         toast(t("err_save"));
@@ -4199,7 +4303,7 @@
               <b>${esc(word.head)}</b>
               <p>${esc(word.example)}</p>
             </div>`).join("")}</div>`
-        : `<div class="empty"><p>${esc(t("stars_none"))}</p></div><button class="btn" data-act="booster">🧠 Booster</button>`;
+        : `<div class="empty"><p>${esc(t("stars_none"))}</p></div><button class="btn" data-act="booster">🧠 ${esc(t("spr_words"))}</button>`;
       handlers = {
         unstar: (d, node) => toggleStar(result.stars[Number(d.i)], node),
         booster: () => go("vocab"),
@@ -4461,8 +4565,9 @@
     // Where to open: t.me/<bot>?startapp=club, or a bot button's own address (…/app/?open=classes).
     const opened = (IN_TELEGRAM && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null) || new URLSearchParams(location.search).get("open");
     const course = COURSES.find((item) => item.id === opened && item.views[opened]);
-    if (state.me.about && !state.me.about.done && !state.me.teacher) stack.push({ view: "about", params: { first: true } });
-    else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
+    if (state.me.about && !state.me.about.done && !state.me.teacher) {
+      stack.push({ view: "about", params: { first: true, then: opened === "spr" || opened === "club" ? [{ view: opened, params: {} }] : [] } });
+    } else if (opened === "club") stack.push({ view: "home", params: {} }, { view: "club", params: {} });
     else if (opened === "lid" && course) stack.push({ view: "home", params: {} }, { view: "courses", params: {} }, { view: "lid", params: {} });
     else if (opened === "spr") stack.push({ view: "home", params: {} }, { view: "spr", params: {} });
     else if (course) stack.push({ view: "home", params: {} }, { view: course.id, params: {} });
