@@ -28,7 +28,8 @@ try {
   check("files in pieces (Safari's sound and video)", piece.status === 206 && (await piece.arrayBuffer()).byteLength === 100);
   check("no ear in the page unless asked", !html.includes("/mock/heard"));
   await get("/mock/set?watch=on");
-  check("a watched page", (await (await get("/app/")).text()).includes("/mock/heard"));
+  const watched = await (await get("/app/")).text();
+  check("a watched page", watched.includes("/mock/heard") && watched.includes('"requestPermission"') && watched.includes('"getSubscription"'));
   check("what it says arrives", (await fetch(`${base}/mock/heard`, { method: "POST", body: "1.00 click button[paste]" })).status === 204
     && (await (await get("/mock/log")).json()).heard.some((entry) => entry.line === "1.00 click button[paste]"));
   await get("/mock/set?watch=off&work=on&offline=off");
@@ -82,6 +83,41 @@ try {
     check(action, (await ask(action, { session, ...body }))[0] === 200);
   }
   check("an unknown question", (await ask("nonsense", { session }))[0] === 404);
+
+  // the evening reminder on the phone: only when a switch says so
+  check("no reminder unless asked", !("remind" in (await ask("start", { session, app: "iphone" }))[1]) && (await ask("remind_set", { session, app: "iphone", asked: true }))[0] === 404 && (await ask("today", { ticket: "x" }))[0] === 404);
+  await get("/mock/set?remind=ask");
+  const phone = (await ask("login_code", { nonce: nonce(), code: "123456", device: "test-device-0002" }))[1].token, set = (more) => ask("remind_set", { session: phone, app: "iphone", ...more });
+  let remind = (await ask("start", { session: phone, app: "iphone" }))[1].remind;
+  check("how the reminder stands", remind.place === "telegram" && remind.asked === false && /^[\w-]{43}\.[\w-]{43}$/.test(remind.ticket) && remind.lang === "uz" && remind.time > Date.now() / 1000
+    && remind.day.done === false && remind.day.date === new Date().toISOString().slice(0, 10) && remind.then.day.done === true && remind.then.day.streak === remind.day.streak + 1 && remind.next.open === "wk" && !remind.plan.length);
+  const lock = Buffer.from(remind.push, "base64url");
+  check("the key for an iPhone's address", lock.length === 65 && lock[0] === 4);
+  check("without a login there is none, as in Telegram", !("remind" in (await ask("start"))[1]));
+  check("a phone without an address can't", (await set({ place: "phone" }))[0] === 400 && (await set({ place: "moon" }))[0] === 400);
+  check("the question was seen", (await set({ asked: true }))[1].remind.asked === true && (await ask("start", { session: phone, app: "iphone" }))[1].remind.place === "telegram");
+  const sub = { endpoint: "https://web.push.apple.com/a-secret-place", expirationTime: null, keys: { p256dh: "x", auth: "y" } };
+  remind = (await set({ place: "phone", sub }))[1].remind;
+  check("the phone does it", remind.place === "phone" && !remind.plan.length && !remind.lost);
+  const done = (await ask("deck_done", { session: phone, kind: "articles", right: 5, total: 5, rid: "check-0002" }))[1].remind;
+  check("a finished exercise says it too", done.day.done === true && !done.then && done.place === "phone" && done.push === remind.push);
+  check("the light question, with the ticket", (await ask("today", { ticket: remind.ticket }))[1].remind.day.done === true && (await ask("today", { ticket: "made-up" }))[0] === 410);
+  check("off, and Telegram again", (await set({ place: "off" }))[1].remind.place === "off" && (await set({ place: "telegram" }))[1].remind.place === "telegram");
+  await set({ place: "phone", sub });
+  const android = (await ask("login_code", { nonce: nonce(), code: "123456", device: "test-device-0003" }))[1].token;
+  await ask("start", { session: android, app: "android" });
+  const days = (await ask("remind_set", { session: android, app: "android", place: "phone" }))[1].remind;
+  check("an Android phone gets a list, one a day", days.place === "phone" && days.plan.length === 4 && days.then.plan.length === 3 && !("push" in days) && new Set(days.plan.map((one) => new Date(one.at * 1000).getUTCDate())).size === 4);
+  const chosen = (await (await get("/mock/log")).text());
+  check("the log: what was chosen, and only whose address it was", JSON.parse(chosen).calls.some((call) => call.action === "remind_set" && call.remind.place === "phone" && call.remind.address === "web.push.apple.com") && !chosen.includes("a-secret-place"));
+  await ask("logout", { session: phone });
+  check("logged out: the ticket is dead", (await ask("today", { ticket: remind.ticket }))[0] === 410);
+  await get("/mock/set?remind=on");
+  const old = (await ask("login_code", { nonce: nonce(), code: "123456", device: "test-device-0004" }))[1].token;
+  check("remind=on: the question was put on another day", (await ask("start", { session: old, app: "iphone" }))[1].remind.asked === true);
+  await get("/mock/set?remind=none");
+  check("and away again", !("remind" in (await ask("start", { session: old, app: "iphone" }))[1]));
+  await ask("logout", { session: "mock.student.never-seen-here" });
   await ask("logout", { session });
   check("logged out", (await ask("start", { session }))[0] === 401);
 

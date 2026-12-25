@@ -13,7 +13,7 @@ import http from "node:http";
 import https from "node:https";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Student, WHO, answer, examplePicture, newId } from "./student.mjs";
+import { RESULTS, Student, WHO, answer, examplePicture, newId } from "./student.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -45,7 +45,8 @@ const usual = () => ({
   hold: Number(option("hold", 0)),           // seconds a page itself takes to come, as on a slow line
   work: option("work", "off"),               // "on": the page finishes an exercise by itself whenever it is looked at again (WORK below)
   offline: option("offline", "on"),          // "off": the app's off switch for its offline part (app/offline-switch.js) is on
-});
+  remind: option("remind", "none"),          // the evening reminder on the phone: "none" (this bot doesn't know it), "ask" (the question comes under
+});                                          // the next result), "on" (it was put on another day; the choice in the settings is there)
 let mode = usual();
 let students = new Map();     // device (or "" for a page opened without a login) -> Student
 let loggedOut = new Set();
@@ -112,14 +113,31 @@ const LOGIN = {
     tickets.delete(body.ticket);
     return [200, waiting.allow ? { token: waiting.token } : { status: "no" }];
   },
-  logout(body) { if (body.session) loggedOut.add(body.session); return [200, { ok: true }]; },
+  logout(body) {
+    const [, who, device] = TOKEN.exec(String(body.session || "")) || [], student = students.get(`${who}:${device}`);
+    if (student) student.hush();
+    if (body.session) loggedOut.add(body.session);
+    return [200, { ok: true }];
+  },
 };
+const TOKEN = /^mock\.([a-z]+)\.([A-Za-z0-9_-]{8,64})$/;
+
+// ---- the evening reminder on the phone (app/today.js), only with /mock/set?remind=ask or on, and like the bot only for somebody who has logged in
+const PUSH = crypto.generateKeyPairSync("ec", { namedCurve: "prime256v1" });   // for the addresses of iPhones: a new pair at every start
+const PUSH_KEY = (() => { const { x, y } = PUSH.publicKey.export({ format: "jwk" }); return Buffer.concat([Buffer.from([4]), Buffer.from(x, "base64url"), Buffer.from(y, "base64url")]).toString("base64url"); })();
+const bell = (student) => student.remind({ app: student.app, push: PUSH_KEY, asked: mode.remind === "on" });
+const hostOf = (sub) => { try { return new URL(sub.endpoint).host; } catch (e) { return "no address"; } };
+/** A phone without anybody at it asks how things stand, with its ticket alone. */
+function today(body) {
+  const student = [...students.values()].find((one) => one.ticket === body.ticket);
+  return student ? [200, { remind: bell(student) }] : [410, { error: "expired" }];
+}
 
 /** Whose question is it? The student behind the session token; without one the page's own student. */
 function studentFor(body, request) {
   let key = "", who = option("who", "student");
   if (body.session) {
-    const parts = /^mock\.([a-z]+)\.([A-Za-z0-9_-]{8,64})$/.exec(String(body.session));
+    const parts = TOKEN.exec(String(body.session));
     if (!parts || !WHO.includes(parts[1]) || loggedOut.has(body.session)) return null;
     [, who, key] = parts;
   }
@@ -130,10 +148,18 @@ function studentFor(body, request) {
 
 function api(action, body, request) {
   if (Object.hasOwn(LOGIN, action)) return LOGIN[action](body);
+  if (action === "today" && mode.remind !== "none") return today(body);
   const student = studentFor(body, request);
   if (!student) return [401, { error: "log in" }];
-  return answer(student, action, body);
+  if (mode.remind === "none" || !body.session) return answer(student, action, body);
+  if (body.app) student.app = body.app;   // «start» and the choice say which phone it is, a result doesn't
+  if (action === "remind_set") return student.setBell(body, body.app) ? [200, { remind: bell(student) }] : [400, { error: "bad request" }];
+  const [status, data] = answer(student, action, body);
+  return [status, status === 200 && (action === "start" || RESULTS.includes(action)) ? { ...data, remind: bell(student) } : data];
 }
+
+/** What a `remind_set` said, for the log: of an address only whose it is. */
+const chosen = (body) => ({ ...(body && body.place ? { place: String(body.place) } : {}), ...(body && body.asked ? { asked: true } : {}), ...(body && body.sub ? { address: hostOf(body.sub) } : {}) });
 
 // ---- the pages
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json; charset=utf-8",
@@ -156,8 +182,9 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 self.addEventListener("fetch", (event) => { if (event.request.url.endsWith("/phone-worker-answer")) event.respondWith(new Response("a service worker answered")); });
 `;
 
-/** watch=on: the page tells which taps reach it, where the focus goes, what the clipboard answers and how long it stood still.
- *  For the moment when a tap does nothing on a phone and nobody can see why. */
+/** watch=on: the page tells which taps reach it, where the focus goes, what the clipboard answers, what the phone and its push service
+ *  say to the evening reminder and after how long, and how long it stood still. For the moment when a tap does nothing on a phone
+ *  and nobody can see why. */
 const EAR = `<script>(() => {
   const name = (node) => !node || !node.tagName ? String((node && node.nodeName) || "window")
     : node.tagName.toLowerCase() + (node.id ? "#" + node.id : "") + (node.dataset && node.dataset.act ? "[" + node.dataset.act + "]" : "");
@@ -180,6 +207,32 @@ const EAR = `<script>(() => {
     answer.then((text) => tell("clipboard: " + text.length + " characters"), (error) => tell("clipboard refused: " + error));
     return answer;
   };
+  // the evening reminder: may we (the phone's own question), is there an address already, and a new one from the push service
+  const timed = (owner, what, name) => {
+    const real = owner && owner[what];
+    if (!real) { tell(name + ": this phone can't"); return; }
+    owner[what] = function (...given) {
+      const from = performance.now(), after = () => " after " + ((performance.now() - from) / 1000).toFixed(1) + " s";
+      const word = (value) => (value && value.endpoint ? "an address at " + new URL(value.endpoint).host : value === null ? "none" : String(value));
+      tell(name + " asked" + (navigator.userActivation ? ", a tap: " + navigator.userActivation.isActive : ""));
+      const answer = real.apply(this, given);
+      Promise.resolve(answer).then((value) => tell(name + ": " + word(value) + after()), (error) => tell(name + " refused: " + error + after()));
+      return answer;
+    };
+  };
+  timed(window.Notification, "requestPermission", "permission");
+  timed(window.PushManager && PushManager.prototype, "getSubscription", "kept address");
+  timed(window.PushManager && PushManager.prototype, "subscribe", "new address");
+  // how it looks to the student: the choice in the settings, the question under a result, and the short message at the bottom
+  let reminder = "settings: closed, question: none", message = "";
+  setInterval(() => {
+    const word = (one) => (one.dataset.rem || one.dataset.code) + (one.classList.contains("on") ? " chosen" : "") + (one.disabled ? " grey" : "");
+    const all = (place) => [...document.querySelectorAll(place + " button")].map(word).join(" | "), card = document.querySelector(".rem-ask");
+    const looks = "settings: " + (all(".segment.remind") || "closed") + ", question: " + (card ? all(".rem-ask") || "answered with «" + card.innerText.trim() + "»" : "none");
+    if (looks !== reminder) { reminder = looks; tell("reminder, " + looks); }
+    const toast = document.getElementById("toast"), says = toast && !toast.hidden ? toast.textContent : "";
+    if (says !== message) { message = says; if (says) tell("message: " + says); }
+  }, 150);
   // the first ten seconds: how high is the page, and where is the logo of the app's start screen?
   let shape = "", looks = 0;
   const looking = setInterval(() => {
@@ -326,7 +379,7 @@ function control(response, url) {
   } else if (url.pathname === "/mock/set") {
     if (MODES.includes(ask.get("answer"))) mode.answer = ask.get("answer");
     for (const key of ["seconds", "wait", "hold"]) if (ask.has(key) && Number(ask.get(key)) >= 0) mode[key] = Number(ask.get(key));
-    for (const key of ["for", "login", "page", "watch", "work", "offline"]) if (ask.get(key)) mode[key] = ask.get(key);
+    for (const key of ["for", "login", "page", "watch", "work", "offline", "remind"]) if (ask.get(key)) mode[key] = ask.get(key);
   } else { response.writeHead(404); response.end("not found"); return; }
   say(`[mock] ${JSON.stringify(mode)}`);
   const then = ask.get("then");
@@ -371,10 +424,10 @@ function handle(request, response) {
         try { [status, data] = api(action, body, request); }
         catch (error) { console.error(error); [status, data] = [500, { error: String(error.message) }]; }
       }
-      calls.push({ at: new Date().toISOString(), action, status, ...(body && body.rid ? { rid: body.rid } : {}), ...(body && body.step ? { step: body.step } : {}) });
+      calls.push({ at: new Date().toISOString(), action, status, ...(body && body.rid ? { rid: body.rid } : {}), ...(body && body.step ? { step: body.step } : {}), ...(action === "remind_set" ? { remind: chosen(body) } : {}) });
       if (calls.length > 2000) calls.shift();
       if (body && body.work && status === 200) arrived(body);
-      if (action !== "usage") say(`${status} ${action}${status >= 400 ? ` ${JSON.stringify(data)}` : ""}`);
+      if (action !== "usage") say(`${status} ${action}${action === "remind_set" ? ` ${JSON.stringify(chosen(body))}` : ""}${status >= 400 ? ` ${JSON.stringify(data)}` : ""}`);
       response.writeHead(status, { "Content-Type": TYPES.json, "Cache-Control": "no-store", ...cors });
       response.end(JSON.stringify(data));
     });

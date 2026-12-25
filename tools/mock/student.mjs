@@ -17,6 +17,9 @@ const LEVELS = [["a1_1", "A1.1"], ["a1_2", "A1.2"], ["a2_1", "A2.1"], ["a2_2", "
 const HERE = "a2_1";        // the level Dilnoza is in; the ones before it are done
 const LESSONS = 6;
 
+const BELL = ["Маяк ещё не горит. (Это пример.)", "Mayoq hali yonmadi. (Bu misol.)", "The lighthouse is still dark. (This is an example.)", "Der Leuchtturm ist noch dunkel. (Das ist ein Beispiel.)"];
+const newTicket = () => `${crypto.randomBytes(32).toString("base64url")}.${crypto.randomBytes(32).toString("base64url")}`;
+
 export const WHO = ["student", "guest", "new", "teacher"];
 
 export class Student {
@@ -31,6 +34,8 @@ export class Student {
     this.bestStreak = fresh ? 0 : 14;
     this.sparks = fresh ? 0 : 2;
     this.today = 0;            // exercises done today
+    this.bell = { asked: false, phone: false, sub: null };   // the evening reminder: was the question put, does this phone do it, an iPhone's address
+    this.ticket = newTicket();
     this.xpWeek = fresh ? 0 : 60;
     this.xpTotal = fresh ? 0 : 480;
     this.decks = fresh ? 0 : 12;
@@ -108,6 +113,35 @@ export class Student {
       medal_count: { gold: 1, silver: 2, bronze: 1 }, crowns: 1, minutes: 42 + 3 * this.today,
     };
   }
+
+  // ---- the evening reminder on the phone (app/today.js; the shape is described there and in app/platform.js, every number and word here is made up)
+  /** `app`: "iphone", "android" or "web"; `push`: the key for an iPhone's address; `asked`: act as if the question was put on another day. */
+  remind({ app, push, asked }) {
+    const midnight = Math.floor(now() / DAY) * DAY, at = midnight + 14 * 3600, done = this.today > 0, { phone, sub } = this.bell;   // 14:00 UTC: 19:00 in Tashkent
+    const place = !this.nudge ? "off" : phone ? "phone" : "telegram";
+    const day = { date: isoDay(), done, streak: this.streak, sparks: this.sparks, until: midnight + DAY };
+    // Android reminds by itself from a list, one a day; an iPhone gets a push at that moment, so its list is empty
+    const list = (from) => (place === "phone" && app === "android" ? [0, 1, 2, 3].slice(from).map((ahead) => ({ at: at + ahead * DAY, kind: "nudge", text: this.text(BELL), open: "wk" })) : []);
+    return {
+      place, asked: Boolean(asked) || this.bell.asked, ticket: this.ticket, lang: this.language, time: done || at < now() ? at + DAY : at, day,
+      next: this.isStudent ? { open: "wk", text: "Wortkiste · Lektion 4" } : { open: "", text: "" }, plan: list(done ? 1 : 0),
+      ...(done ? {} : { then: { day: { ...day, done: true, streak: this.streak + 1 }, plan: list(1) } }),
+      ...(app === "iphone" ? { push, ...(place === "phone" && !sub ? { lost: true } : {}) } : {}),
+    };
+  }
+  /** The choice, or «the question was seen» ({asked: true}). null: this phone can't, or that isn't a choice. */
+  setBell({ place, asked, sub }, app) {
+    if (!["telegram", "phone", "off"].includes(place) && asked !== true) return null;
+    if (place === "phone" && (app === "iphone" ? !(sub && /^https:\/\//.test(sub.endpoint) && sub.keys) : app !== "android")) return null;
+    this.bell.asked = true;
+    if (place) {
+      this.nudge = place !== "off";
+      Object.assign(this.bell, { phone: place === "phone", sub: place === "phone" && sub ? sub : null });
+    }
+    return true;
+  }
+  /** Logged out: the phone's ticket is good for nothing any more, and its address is forgotten. */
+  hush() { this.ticket = newTicket(); Object.assign(this.bell, { phone: false, sub: null }); }
 
   // ---- Wortkiste
   levels() {
@@ -402,7 +436,7 @@ export const ACTIONS = {
 };
 
 /** Finished exercises: the same one sent twice (its rid) counts once, like on the bot. */
-const RESULTS = ["deck_done", "grammar_result", "wk_result", "wk_final_result", "wk_mix_result", "ladder_result"];
+export const RESULTS = ["deck_done", "grammar_result", "wk_result", "wk_final_result", "wk_mix_result", "ladder_result"];
 
 export function answer(student, action, body) {
   const handler = Object.hasOwn(ACTIONS, action) ? ACTIONS[action] : null;
