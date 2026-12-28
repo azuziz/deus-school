@@ -43,10 +43,10 @@ Object.assign(window.T, {
     de: "Wie finde ich mein Niveau heraus, bevor ich einen Kurs wähle?",
   },
   "faq.level.a": {
-    en: "Take the short level check with Sophie in Telegram. Then book the free trial lesson: the teacher confirms your level and your goal (exam, studies or work) and suggests a course.",
-    ru: "Пройди короткий тест на уровень с Sophie в Telegram. Затем запишись на бесплатный пробный урок: преподаватель уточнит твой уровень и цель (экзамен, учёба или работа) и подскажет курс.",
-    uz: "Telegramda Sophie bilan qisqa daraja testidan o'ting. So'ng bepul sinov darsiga yoziling: o'qituvchi darajangiz va maqsadingizni (imtihon, o'qish yoki ish) aniqlab, mos kursni tavsiya qiladi.",
-    de: "Mach den kurzen Einstufungstest mit Sophie in Telegram. Dann buch die kostenlose Probestunde: Die Lehrkraft bestätigt dein Niveau und dein Ziel (Prüfung, Studium oder Arbeit) und schlägt dir einen Kurs vor.",
+    en: "Take the short level check with Sophie in Telegram. Then book your first class: the teacher confirms your level and your goal (exam, studies or work) and suggests a course.",
+    ru: "Пройди короткий тест на уровень с Sophie в Telegram. Затем запишись на первый урок: преподаватель уточнит твой уровень и цель (экзамен, учёба или работа) и подскажет курс.",
+    uz: "Telegramda Sophie bilan qisqa daraja testidan o'ting. So'ng birinchi darsga yoziling: o'qituvchi darajangiz va maqsadingizni (imtihon, o'qish yoki ish) aniqlab, mos kursni tavsiya qiladi.",
+    de: "Mach den kurzen Einstufungstest mit Sophie in Telegram. Dann buch deine erste Stunde: Die Lehrkraft bestätigt dein Niveau und dein Ziel (Prüfung, Studium oder Arbeit) und schlägt dir einen Kurs vor.",
   },
 
   "faq.time.q": { en: "How long does it take to learn German from zero?", ru: "Сколько времени нужно, чтобы выучить немецкий с нуля?", uz: "Nemis tilini noldan o'rganish uchun qancha vaqt kerak?", de: "Wie lange dauert es, Deutsch von null zu lernen?" },

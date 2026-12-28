@@ -203,12 +203,6 @@ Object.assign(window.T, {
     uz: "Bular alohida talabalarning haqiqiy natijalari. O'rtacha talabalarimizga sertifikat bilan birga A1 dan B1 gacha 5–6 oy, A1 dan B2 gacha 6–8 oy kerak bo'ladi.",
     de: "Das sind echte Ergebnisse einzelner Lernender. Im Schnitt brauchen unsere Lernenden von A1 bis B1 5–6 Monate und von A1 bis B2 6–8 Monate, mit Zertifikat.",
   },
-  "story.cta.free": {
-    en: "your first class is a free trial",
-    ru: "первый урок — пробный и бесплатный",
-    uz: "birinchi dars — bepul sinov darsi",
-    de: "die erste ist eine kostenlose Probestunde",
-  },
   "story.pace.title": { en: "How long will it take you?", ru: "Сколько времени понадобится тебе?", uz: "Sizga qancha vaqt kerak bo'ladi?", de: "Wie lange brauchst du?" },
   "story.pace.lead": {
     en: "Choose the level you start at and the certificate you want.",
@@ -238,7 +232,7 @@ Object.assign(window.T, {
     de: "Gleiches Programm, gleiche App, gleiche Lehrkraft. Du wählst nur die Gruppengröße und kannst jederzeit wechseln.",
   },
   "story.incl.title": { en: "Included in every course", ru: "В каждый курс входит", uz: "Har bir kursga kiradi", de: "In jedem Kurs enthalten" },
-  "story.incl.1": { en: "A free trial lesson", ru: "Бесплатный пробный урок", uz: "Bepul sinov darsi", de: "Eine kostenlose Probestunde" },
+  "story.incl.1": { en: "Mock tests in the real exam format", ru: "Пробные тесты в формате экзамена", uz: "Imtihon formatidagi sinov testlari", de: "Modelltests im echten Prüfungsformat" },
   "story.incl.2": { en: "Books for your level", ru: "Учебники для твоего уровня", uz: "Darajangizga mos kitoblar", de: "Bücher für dein Niveau" },
   "story.incl.3": { en: "The DEUS Lernen app", ru: "Приложение DEUS Lernen", uz: "DEUS Lernen ilovasi", de: "Die App DEUS Lernen" },
   "story.incl.4": { en: "A free speaking club", ru: "Бесплатный разговорный клуб", uz: "Bepul suhbat klubi", de: "Ein kostenloser Sprachclub" },

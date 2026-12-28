@@ -5,7 +5,7 @@
 window.DEUS = {
   links: {
     bot: "https://t.me/attemptobot?start=site",
-    // the buttons of Sophie's message on the home page: the bot opens right there (handler.START_INTENTS)
+    // the bot opens right there (handler.START_INTENTS); app.js adds the page to every ?start= link
     botTrial: "https://t.me/attemptobot?start=trial",
     botPractice: "https://t.me/attemptobot?start=practice",
     botInfo: "https://t.me/attemptobot?start=info",
@@ -41,7 +41,9 @@ window.DEUS = {
   // next = a later exam/level, shown as "+ exam: level after n months" (months counted from the start);
   // from = the level they started at, shown as "From A1 to C1: n months" instead of "Preparation";
   // via = a level reached on the way, shown as "B2 after n months" (months counted from the start).
-  // Order: mixed, the highest levels towards the end; the first two are also on the home page.
+  // Order: mixed, the highest levels towards the end.
+  // home: 1, 2, 3 = also on the home page, in this order: the three strongest. Number 1 is the big number on its
+  // first screen as well (it needs from, months and quote).
   // featured: true = also on the Courses page, as a big number and a card (keep Nastya's two apart)
   // quote = a line from the student's own review (reviews below), shown with the big number
   results: [
@@ -87,6 +89,7 @@ window.DEUS = {
       name: "Dariya K.",
       exam: "Goethe-Zertifikat",
       level: "B2",
+      home: 3,
       from: "A2",
       months: 2.5,
       featured: true,
@@ -110,6 +113,7 @@ window.DEUS = {
       name: "Dinara A.",
       exam: "TestDaF",
       level: "C1",
+      home: 2,
       months: 6,
       scores: [["Lesen", 4, 5, "TDN 4"], ["Hören", 4, 5, "TDN 4"], ["Schreiben", 4, 5, "TDN 4"], ["Sprechen", 4, 5, "TDN 4"]],
     },
@@ -117,6 +121,7 @@ window.DEUS = {
       name: "Nastya K.",
       exam: "TestDaF",
       level: "C1",
+      home: 1,
       from: "A1",
       months: 8,
       featured: true,

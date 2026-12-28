@@ -18,10 +18,10 @@ Object.assign(window.T, {
   "sophie.kicker": { en: "AI teacher in Telegram", ru: "AI-преподаватель в Telegram", uz: "Telegramdagi AI-o'qituvchi", de: "KI-Lehrerin auf Telegram" },
   "sophie.h1": { en: "Meet Sophie — practise German any time of day", ru: "Знакомься, Sophie — практикуй немецкий в любое время", uz: "Sophie bilan tanishing — nemis tilini istalgan vaqtda mashq qiling", de: "Lerne Sophie kennen — übe Deutsch, wann immer du willst" },
   "sophie.lead": {
-    en: "Sophie is our AI teacher on Telegram. She keeps you practising between lessons, answers questions about the courses and books your free trial lesson. She speaks English, Russian, Uzbek and German.",
-    ru: "Sophie — наш AI-преподаватель в Telegram. Она помогает заниматься между уроками, отвечает на вопросы о курсах и записывает на бесплатный пробный урок. Говорит на английском, русском, узбекском и немецком.",
-    uz: "Sophie — Telegramdagi AI-o'qituvchimiz. U darslar oralig'ida mashq qilishga yordam beradi, kurslar haqidagi savollarga javob beradi va bepul sinov darsiga yozadi. Ingliz, rus, o'zbek va nemis tillarida gaplashadi.",
-    de: "Sophie ist unsere KI-Lehrerin auf Telegram. Sie hält dich zwischen den Stunden am Üben, beantwortet Fragen zu den Kursen und bucht deine kostenlose Probestunde. Sie spricht Englisch, Russisch, Usbekisch und Deutsch.",
+    en: "Sophie is our AI teacher on Telegram. She keeps you practising between lessons, answers questions about the courses and books your classes. She speaks English, Russian, Uzbek and German.",
+    ru: "Sophie — наш AI-преподаватель в Telegram. Она помогает заниматься между уроками, отвечает на вопросы о курсах и записывает на уроки. Говорит на английском, русском, узбекском и немецком.",
+    uz: "Sophie — Telegramdagi AI-o'qituvchimiz. U darslar oralig'ida mashq qilishga yordam beradi, kurslar haqidagi savollarga javob beradi va darslarga yozadi. Ingliz, rus, o'zbek va nemis tillarida gaplashadi.",
+    de: "Sophie ist unsere KI-Lehrerin auf Telegram. Sie hält dich zwischen den Stunden am Üben, beantwortet Fragen zu den Kursen und bucht deine Stunden. Sie spricht Englisch, Russisch, Usbekisch und Deutsch.",
   },
   "sophie.feat.title": { en: "What Sophie can do", ru: "Что умеет Sophie", uz: "Sophie nimalarni qila oladi", de: "Was Sophie kann" },
   "sophie.f1.t": { en: "Check your level", ru: "Проверить уровень", uz: "Darajani tekshirish", de: "Einstufungstest" },
@@ -38,7 +38,7 @@ Object.assign(window.T, {
   "sophie.f6.d": { en: "Your teacher can have your Goethe, telc or TestDaF tasks checked, with detailed feedback in German.", ru: "Преподаватель может отправить твои задания Goethe, telc или TestDaF на проверку — с подробным разбором на немецком.", uz: "O'qituvchi Goethe, telc yoki TestDaF topshiriqlaringizni tekshiruvga yuborishi mumkin — nemis tilida batafsil tahlil bilan.", de: "Deine Lehrkraft kann deine Goethe-, telc- oder TestDaF-Aufgaben prüfen lassen — mit ausführlichem Feedback auf Deutsch." },
   "sophie.f7.t": { en: "Your progress", ru: "Твой прогресс", uz: "Sizning yutuqlaringiz", de: "Dein Fortschritt" },
   "sophie.f7.d": { en: "Practice, level check and tests in one place, so you see how far you've come.", ru: "Практика, тест уровня и тесты в одном месте — видно, сколько уже пройдено.", uz: "Mashqlar, daraja testi va testlar bir joyda — qanchalik oldinga siljiganingiz ko'rinadi.", de: "Übungen, Einstufung und Tests an einem Ort — du siehst, wie weit du gekommen bist." },
-  "sophie.f8.t": { en: "Free trial booking", ru: "Запись на пробный урок", uz: "Sinov darsiga yozilish", de: "Probestunde buchen" },
+  "sophie.f8.t": { en: "Booking a class", ru: "Запись на урок", uz: "Darsga yozilish", de: "Stunde buchen" },
   "sophie.f8.d": { en: "Pick a time with a few taps; Sophie sends it to the teacher.", ru: "Выбери время в пару нажатий — Sophie передаст его преподавателю.", uz: "Bir necha bosish bilan vaqt tanlang — Sophie uni o'qituvchiga yetkazadi.", de: "Wähle mit ein paar Klicks einen Termin, Sophie gibt ihn an die Lehrkraft weiter." },
   "sophie.note": {
     en: "Sophie supports your teacher; she doesn't replace them. Lessons, corrections and exam strategy stay with a real person.",
@@ -46,6 +46,8 @@ Object.assign(window.T, {
     uz: "Sophie o'qituvchiga yordam beradi, lekin uning o'rnini bosmaydi. Darslar, ishlarni tekshirish va imtihon strategiyasi — haqiqiy inson zimmasida.",
     de: "Sophie unterstützt deine Lehrkraft, ersetzt sie aber nicht. Unterricht, Korrekturen und Prüfungsstrategie bleiben bei einem echten Menschen.",
   },
+  "sophie.final.title": { en: "Write her your first sentence in German.", ru: "Напиши ей первую фразу по-\u2060немецки.", uz: "Unga nemischa birinchi gapingizni yozing.", de: "Schreib ihr deinen ersten deutschen Satz." },
+  "sophie.final.text": { en: "Sophie answers at your level, any time of day.", ru: "Sophie ответит на твоём уровне, в любое время.", uz: "Sophie darajangizga mos javob beradi, istalgan vaqtda.", de: "Sophie antwortet auf deinem Niveau, zu jeder Tageszeit." },
 
   // ---------- /international/ ----------
   "intl.title": { en: "International students", ru: "Иностранным студентам", uz: "Xorijlik talabalar uchun", de: "Internationale Lernende" },
@@ -71,7 +73,7 @@ Object.assign(window.T, {
   // ---------- /speaking-club/ ----------
   "club.title": { en: "Speaking club", ru: "Разговорный клуб", uz: "Suhbat klubi", de: "Sprachclub" },
   "club.kicker": { en: "Sprachclub", ru: "Sprachclub", uz: "Sprachclub", de: "Sprachclub" },
-  "club.h1": { en: "Speak German with people who live in Germany", ru: "Говори по-немецки с теми, кто живёт в Германии", uz: "Germaniyada yashaydiganlar bilan nemischa gaplashing", de: "Sprich Deutsch mit Menschen, die in Deutschland leben" },
+  "club.h1": { en: "Speak German with people who live in Germany", ru: "Говори по-\u2060немецки с\u00a0теми, кто живёт в\u00a0Германии", uz: "Germaniyada yashaydiganlar bilan nemischa gaplashing", de: "Sprich Deutsch mit Menschen, die in Deutschland leben" },
   "club.lead": {
     en: "Our online speaking club runs in the DEUS Telegram channel. Each session has a guest who lives or has lived in Germany and shares real experience — and everyone practises speaking.",
     ru: "Наш онлайн-клуб проходит в Telegram-канале DEUS. На каждой встрече — гость, который живёт или жил в Германии и делится реальным опытом, а все участники практикуют речь.",
@@ -122,5 +124,7 @@ Object.assign(window.T, {
   "club.topic.aupair": { en: "Au pair in Germany", ru: "Au Pair в Германии", uz: "Germaniyada Au Pair", de: "Au-pair in Deutschland" },
   "club.topic.ferienjob": { en: "Ferienjob: summer work and travel", ru: "Ferienjob: подработка и путешествия", uz: "Ferienjob: ta'tilda ishlash va sayohat", de: "Ferienjob: Arbeiten und Reisen" },
   "club.topic.studentlife": { en: "Student life, work, scholarships and studies", ru: "Студенческая жизнь, работа, стипендии и учёба", uz: "Talabalik hayoti, ish, stipendiyalar va o'qish", de: "Studentenleben, Arbeit, Stipendium und Studium" },
+  "club.final.title": { en: "Come and speak German with us.", ru: "Приходи говорить по-\u2060немецки.", uz: "Keling, nemischa gaplashamiz.", de: "Komm und sprich Deutsch mit uns." },
+  "club.final.text": { en: "The topic and time of the next session are in the channel.", ru: "Тема и время следующей встречи — в\u00a0канале.", uz: "Keyingi uchrashuv mavzusi va vaqti — kanalda.", de: "Thema und Uhrzeit der nächsten Runde stehen im Kanal." },
   "club.cta": { en: "Join the channel", ru: "Перейти в канал", uz: "Kanalga o'tish", de: "Zum Kanal" },
 });

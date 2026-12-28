@@ -1,18 +1,14 @@
 window.T = window.T || {};
 Object.assign(window.T, {
-  "hero.kicker": { en: "Online German school", ru: "Онлайн-школа немецкого языка", uz: "Nemis tili onlayn maktabi", de: "Online-Deutschschule" },
-  "hero.title": {
-    en: "German online — from your first lesson to studying in Germany",
-    ru: "Немецкий онлайн — от первого урока до учёбы в Германии",
-    uz: "Nemis tili onlayn — birinchi darsdan Germaniyada o'qishgacha",
-    de: "Deutsch online — von der ersten Stunde bis zum Studium in Deutschland",
-  },
+  "hero.kicker": { en: "Online German school · A1–C1", ru: "Онлайн-школа немецкого · A1–C1", uz: "Nemis tili onlayn maktabi · A1–\u2060C1", de: "Online-Deutschschule · A1–C1" },
+  "hero.title": { en: "From zero to Germany.", ru: "С нуля до Германии.", uz: "Noldan Germaniyagacha.", de: "Von null bis Deutschland." },
   "hero.lead": {
-    en: "A1–C1 courses, exam preparation, documents for study and visa, maths in German for Studienkolleg.",
-    ru: "Курсы A1–C1, подготовка к экзаменам, документы для учёбы и визы, математика на немецком для Studienkolleg.",
-    uz: "A1–C1 kurslari, imtihonlarga tayyorgarlik, o'qish va viza uchun hujjatlar, Studienkolleg uchun nemis tilida matematika.",
-    de: "Kurse A1–C1, Prüfungsvorbereitung, Unterlagen für Studium und Visum, Mathe auf Deutsch fürs Studienkolleg.",
+    en: "German, the exam, your documents, the visa. We're by your side until you land.",
+    ru: "Немецкий, экзамен, документы, виза. Мы\u00a0рядом, пока ты не прилетишь.",
+    uz: "Nemis tili, imtihon, hujjatlar, viza. Yetib borguningizcha yoningizdamiz.",
+    de: "Deutsch, Prüfung, Unterlagen, Visum. Wir sind an deiner Seite, bis du landest.",
   },
+  "hero.results": { en: "Student results", ru: "Результаты студентов", uz: "Talabalar natijalari", de: "Ergebnisse unserer Lernenden" },
   "hero.exams": { en: "We prepare you for", ru: "Готовим к экзаменам", uz: "Imtihonlarga tayyorlaymiz", de: "Wir bereiten dich vor auf" },
   "chat.hello": {
     en: "👋 Hi, I'm Sophie - your personal AI assistant here at DEUS! I'll help you book classes, practice German, and answer any questions along the way.",

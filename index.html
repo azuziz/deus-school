@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEUS digital school — German online, A1 to C1</title>
-<meta name="description" content="Online German school: A1–C1 courses, Goethe, telc, TestDaF exam preparation, Studienkolleg, study and visa documents for Germany. Free trial lesson.">
+<meta name="description" content="Online German school: courses from A1 to C1, preparation for Goethe, telc and TestDaF, Studienkolleg, documents and visa for Germany.">
 <link rel="canonical" href="https://deus-school.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deus-school.com/">
 <meta property="og:title" content="DEUS digital school — German online, A1 to C1">
-<meta property="og:description" content="Online German school: A1–C1 courses, Goethe, telc, TestDaF exam preparation, Studienkolleg, study and visa documents for Germany. Free trial lesson.">
+<meta property="og:description" content="Online German school: courses from A1 to C1, preparation for Goethe, telc and TestDaF, Studienkolleg, documents and visa for Germany.">
 <meta property="og:image" content="https://deus-school.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,41 +18,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=2">
 </head>
 <body data-page="home">
 <main>
-  <section class="hero">
+  <section class="hero hero-home">
     <div class="glow" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap hero-in">
       <div>
         <p class="kicker" data-i18n="hero.kicker"></p>
         <h1 data-i18n="hero.title"></h1>
         <p class="lead" data-i18n="hero.lead"></p>
-        <div class="stats">
-          <div><b data-val="teachingYears"></b><span data-i18n="stat.teach"></span></div>
-          <div><b data-val="germanyYears"></b><span data-i18n="stat.de"></span></div>
-          <div><b class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.3 7.3h15.4M4.3 16.7h15.4"/></svg></b><span data-i18n="stat.world"></span></div>
-        </div>
         <div class="btns">
           <a class="btn primary" href="/kurse/"><span data-i18n="cta.courses"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
-        </div>
-        <div class="exams">
-          <span data-i18n="hero.exams"></span>
-          <ul><li>Goethe</li><li>telc</li><li>ÖSD</li><li>TestDaF</li><li>DTZ</li></ul>
+          <a class="link-buy" href="/results/"><span data-i18n="hero.results"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
       </div>
-      <div class="hero-art">
-        <div class="chat">
-          <div class="chat-head"><img class="ava" src="/assets/sophie.jpg" alt="Sophie" width="40" height="40"><div><b>Sophie</b><small>@attemptobot</small></div></div>
-          <div class="chat-body">
-            <p class="dots" aria-hidden="true"><i></i><i></i><i></i></p>
-            <p class="msg" data-i18n="chat.hello"></p>
-            <div class="kb"><a data-link="botTrial" target="_blank" rel="noopener" data-i18n="chat.btn.book"></a><a data-link="botPractice" target="_blank" rel="noopener" data-i18n="chat.btn.practice"></a><a data-link="botInfo" target="_blank" rel="noopener" data-i18n="chat.btn.info"></a></div>
-          </div>
-        </div>
-      </div>
+      <figure class="win" data-render="heroWin"></figure>
+    </div>
+    <div class="wrap facts">
+      <div><b data-val="teachingYears"></b><span data-i18n="stat.teach"></span></div>
+      <div><b data-val="germanyYears"></b><span data-i18n="stat.de"></span></div>
+      <div><b class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M4.3 7.3h15.4M4.3 16.7h15.4"/></svg></b><span data-i18n="stat.world"></span></div>
+      <div class="ex"><span data-i18n="hero.exams"></span><em>Goethe · telc · ÖSD · TestDaF · DTZ</em></div>
     </div>
   </section>
 
@@ -132,14 +120,14 @@
         <h2 data-i18n="final.title"></h2>
         <p data-i18n="final.text"></p>
       </div>
-      <a class="btn primary big" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
+      <div class="book"><a class="btn primary big" data-link="botTrial" target="_blank" rel="noopener" data-i18n="cta.book"></a><small data-i18n="final.free"></small></div>
     </div>
   </section>
 </main>
-<script src="/assets/content.js"></script>
-<script src="/assets/i18n/common.js"></script>
-<script src="/assets/i18n/home.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/content.js?v=2"></script>
+<script src="/assets/i18n/common.js?v=2"></script>
+<script src="/assets/i18n/home.js?v=2"></script>
+<script src="/assets/app.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5067515179d446bbaca45d76780aa2e7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

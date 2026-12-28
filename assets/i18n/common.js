@@ -16,9 +16,7 @@ Object.assign(window.T, {
   "nav.germany": { en: "Germany", ru: "Германия", uz: "Germaniya", de: "Deutschland" },
   "nav.more": { en: "More", ru: "Ещё", uz: "Yana", de: "Mehr" },
 
-  "cta.trial": { en: "Free trial lesson", ru: "Бесплатный пробный урок", uz: "Bepul sinov darsi", de: "Kostenlose Probestunde" },
   "cta.book": { en: "Book a class", ru: "Записаться на урок", uz: "Darsga yozilish", de: "Stunde buchen" },
-  "cta.trialShort": { en: "Free trial", ru: "Пробный урок", uz: "Sinov darsi", de: "Probestunde" },
   "cta.courses": { en: "See the courses", ru: "Смотреть курсы", uz: "Kurslarni ko'rish", de: "Kurse ansehen" },
   "cta.more": { en: "Learn more", ru: "Подробнее", uz: "Batafsil", de: "Mehr erfahren" },
   "cta.allResults": { en: "All results", ru: "Все результаты", uz: "Barcha natijalar", de: "Alle Ergebnisse" },
@@ -90,7 +88,7 @@ Object.assign(window.T, {
   },
 
   // results and reviews
-  "you.badge": { en: "Your certificate", ru: "Твой сертификат", uz: "Sizning sertifikatingiz", de: "Dein Zertifikat" },
+  "you.title": { en: "Your certificate", ru: "Твой сертификат", uz: "Sizning sertifikatingiz", de: "Dein Zertifikat" },
   "you.who": { en: "Your name · coming soon", ru: "Твоё имя · скоро", uz: "Sizning ismingiz · tez orada", de: "Dein Name · bald" },
   "you.text": {
     en: "The next certificate is yours. It all starts with your decision to learn German seriously.",
@@ -115,11 +113,13 @@ Object.assign(window.T, {
   "tg.channel.text": { en: "Materials, exam tips, speaking clubs and new student results.", ru: "Материалы, советы к экзаменам, разговорные клубы и новые результаты студентов.", uz: "Materiallar, imtihon maslahatlari, suhbat klublari va talabalarning yangi natijalari.", de: "Materialien, Prüfungstipps, Sprachclubs und neue Ergebnisse unserer Lernenden." },
   "tg.channel.btn": { en: "Subscribe", ru: "Подписаться", uz: "Obuna bo'lish", de: "Abonnieren" },
   "tg.bot.title": { en: "Sophie — your AI teacher", ru: "Sophie — твой AI-преподаватель", uz: "Sophie — sizning AI-o'qituvchingiz", de: "Sophie — deine KI-Lehrerin" },
-  "tg.bot.text": { en: "Trial booking, a level check, flashcards, practice chat and homework help — any time.", ru: "Запись на пробный урок, тест уровня, карточки, практика и помощь с домашкой — в любое время.", uz: "Sinov darsiga yozilish, daraja testi, kartochkalar, mashq va uy vazifasiga yordam — istalgan vaqtda.", de: "Probestunde buchen, Einstufungstest, Karteikarten, Übungschat und Hausaufgabenhilfe — jederzeit." },
+  "tg.bot.text": { en: "A level check, flashcards, practice chat and homework help — any time.", ru: "Тест уровня, карточки, практика и помощь с домашкой — в любое время.", uz: "Daraja testi, kartochkalar, mashq va uy vazifasiga yordam — istalgan vaqtda.", de: "Einstufungstest, Karteikarten, Übungschat und Hausaufgabenhilfe — jederzeit." },
   "tg.bot.btn": { en: "Open Sophie", ru: "Открыть Sophie", uz: "Sophie'ni ochish", de: "Sophie öffnen" },
 
-  "final.title": { en: "Start with a free lesson", ru: "Начни с бесплатного урока", uz: "Bepul darsdan boshlang", de: "Starte mit einer kostenlosen Stunde" },
-  "final.text": { en: "Find out your level and get a plan to the exam you need.", ru: "Узнай свой уровень и получи план до нужного экзамена.", uz: "Darajangizni bilib oling va kerakli imtihongacha reja oling.", de: "Finde dein Niveau heraus und bekomme einen Plan bis zu deiner Prüfung." },
+  // the end of a page: one booking button, and under it the only place that says the first lesson is free
+  "final.title": { en: "45 minutes, and you have a plan.", ru: "45 минут — и\u00a0у\u00a0тебя есть план.", uz: "45\u00a0daqiqa\u00a0— va\u00a0rejangiz tayyor.", de: "45 Minuten, und du hast einen Plan." },
+  "final.text": { en: "In your first class the teacher finds your level and maps the way to your exam.", ru: "На первом уроке преподаватель определит твой уровень и составит план до нужного экзамена.", uz: "Birinchi darsda o'qituvchi darajangizni aniqlaydi va kerakli imtihongacha reja tuzadi.", de: "In der ersten Stunde bestimmt die Lehrkraft dein Niveau und macht einen Plan bis zu deiner Prüfung." },
+  "final.free": { en: "The first class is free.", ru: "Первый урок бесплатный.", uz: "Birinchi dars bepul.", de: "Die erste Stunde ist kostenlos." },
 
   // footer
   "foot.tag": { en: "German from A1 to C1 — and everything that comes after: exams, documents, visa, arrival.", ru: "Немецкий от A1 до C1 — и всё, что дальше: экзамены, документы, виза, переезд.", uz: "A1 dan C1 gacha nemis tili — va undan keyingi hamma narsa: imtihonlar, hujjatlar, viza, ko'chib o'tish.", de: "Deutsch von A1 bis C1 — und alles, was danach kommt: Prüfungen, Unterlagen, Visum, Ankunft." },

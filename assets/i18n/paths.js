@@ -91,10 +91,10 @@ Object.assign(window.T, {
     de: "Dein Platz an einer deutschen Uni beginnt hier",
   },
   "paths.final.text": {
-    en: "Book a free trial lesson – we'll check your level and make a plan.",
-    ru: "Запишись на бесплатный пробный урок — проверим уровень и составим план.",
-    uz: "Bepul sinov darsiga yoziling — darajangizni tekshirib, reja tuzamiz.",
-    de: "Buch eine kostenlose Probestunde – wir prüfen dein Niveau und machen einen Plan.",
+    en: "In your first class we check your level and make a plan.",
+    ru: "На первом уроке проверим уровень и составим план.",
+    uz: "Birinchi darsda darajangizni tekshirib, reja tuzamiz.",
+    de: "In der ersten Stunde prüfen wir dein Niveau und machen einen Plan.",
   },
 
   // ---------- /ausbildung/ ----------
@@ -104,7 +104,7 @@ Object.assign(window.T, {
     en: "Your Ausbildung in Germany: German, interview and documents",
     ru: "Твой Ausbildung в Германии: немецкий, собеседование и документы",
     uz: "Germaniyadagi Ausbildungingiz: nemis tili, suhbat va hujjatlar",
-    de: "Deine Ausbildung in Deutschland: Deutsch, Vorstellungsgespräch und Unterlagen",
+    de: "Deine Ausbildung in Deutschland: Deutsch, Vorstellungs\u00adgespräch und Unterlagen",
   },
   "ab.lead": {
     en: "We help you with everything an Ausbildung needs: the German for it, preparation for the job interview and your application documents.",

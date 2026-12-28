@@ -125,24 +125,6 @@
     addEventListener("resize", () => { measure(); request(); });
   }
 
-  // ---------- the floating "Book a class" button (phones): not at the start, only once the app has
-  // been shown - from the teacher chapter on, until the pace picker with its own button ----------
-  const float = document.querySelector(".float-cta");
-  const floatFrom = document.querySelector(".story-band");
-  const floatUntil = document.getElementById("pace") || document.getElementById("prices");
-  if (float && floatFrom && floatUntil) {
-    let raf = 0;
-    const place = () => {
-      raf = 0;
-      const on = floatFrom.getBoundingClientRect().top < innerHeight * 0.5 && floatUntil.getBoundingClientRect().top > innerHeight;
-      float.classList.toggle("on", on);
-      float.setAttribute("aria-hidden", String(!on));
-      float.tabIndex = on ? 0 : -1;
-    };
-    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(place); }, { passive: true });
-    place();
-  }
-
   // ---------- 2. fade-ins ----------
   if (motion) {
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {

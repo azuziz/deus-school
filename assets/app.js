@@ -59,25 +59,31 @@
   })();
   const toEur = (s) => Math.round(s / D.eurRate / 5) * 5;
 
+  // A link into the bot says which page it was tapped on (?start=trial_home): the bot opens the same place
+  // and counts who came from where (calendar-bot, handler.py SITE_PAGES - a new page has to be added there).
+  const link = (key) => D.links[key] + (/[?&]start=\w+$/.test(D.links[key]) ? `_${PAGE}` : "");
+
   // ---------- shared header and footer ----------
+  // Booking is a quiet button up here (the teacher's rule, 2026-12-28): the one yellow booking button, with
+  // the free first lesson as a small line under it, stands at the end of a page.
   function shell() {
     const top = document.createElement("header");
     top.className = "top";
-    const link = ([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""} data-i18n="nav.${k}"></a>`;
+    const entry = ([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""} data-i18n="nav.${k}"></a>`;
     const group = (k, items) => `<div class="nav-group${items.some(([key]) => key === PAGE) ? " current" : ""}">
         <button class="nav-drop" type="button" aria-expanded="false"><span data-i18n="nav.${k}"></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="nav-menu">${items.map(link).join("")}</div>
+        <div class="nav-menu">${items.map(entry).join("")}</div>
       </div>`;
     top.innerHTML = `<div class="wrap top-in">
       <a class="logo" href="/"><span class="flag"><i></i><i></i><i></i></span><span>DEUS <small>digital school</small></span></a>
-      <nav class="nav" id="nav">${NAV.map(([k, v]) => (Array.isArray(v) ? group(k, v) : link([k, v]))).join("")}
-        <a class="btn primary nav-cta" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trial"></a>
+      <nav class="nav" id="nav">${NAV.map(([k, v]) => (Array.isArray(v) ? group(k, v) : entry([k, v]))).join("")}
+        <a class="btn ghost nav-cta" data-link="botTrial" target="_blank" rel="noopener" data-i18n="cta.book"></a>
       </nav>
       <div class="lang-pick">
         <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-now"></span></button>
         <div class="lang-menu" role="menu">${LANGS.map((l) => `<button type="button" role="menuitem" data-lang="${l}">${LANG_NAMES[l]}</button>`).join("")}</div>
       </div>
-      <a class="btn primary top-cta" data-link="bot" target="_blank" rel="noopener" data-i18n="cta.trialShort"></a>
+      <a class="btn ghost top-cta" data-link="botTrial" target="_blank" rel="noopener" data-i18n="course.book"></a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     </div>`;
     document.body.prepend(top);
@@ -146,7 +152,7 @@
         <p class="tier-price"><b>${esc(price)}</b> ${esc(t(c.id === "privat" ? "course.perMonth" : "course.perPersonMonth"))}</p>
         <div class="tier-acts">
           ${more ? `<a class="btn primary" href="/kurse/">${esc(t("course.more"))}</a>` : ""}
-          <a class="link-buy" href="${esc(D.links.bot)}" target="_blank" rel="noopener">${esc(t("course.book"))}${CHEVRON}</a>
+          <a class="link-buy" href="${esc(link("botTrial"))}" target="_blank" rel="noopener">${esc(t("course.book"))}${CHEVRON}</a>
         </div>
       </div>
     </article>`;
@@ -172,17 +178,27 @@
   }
 
   const isIntl = (r) => Boolean(r.country) && r.country !== "uz";   // shown on /international/ too
-  // The last card among the certificates: "the next one is yours" - a C1 with your name still to come.
+  // The last card on the results page: "the next one is yours". Its scores are still open, so it can't be
+  // taken for a real certificate.
   function yourCard() {
-    const rows = [["Lesen", 90], ["Hören", 95], ["Schreiben", 90], ["Sprechen", 95]]
-      .map(([label, pct]) => `<div class="row"><span>${esc(label)}</span><span class="bar"><i style="width:${pct}%"></i></span><b>${pct}/100</b></div>`).join("");
+    const rows = ["Lesen", "Hören", "Schreiben", "Sprechen"]
+      .map((label) => `<div class="row"><span>${esc(label)}</span><span class="bar"></span><b>?</b></div>`).join("");
     return `<article class="res res-you">
-      <div class="res-top"><span class="lvl">C1</span><div><div class="exam">Goethe-Zertifikat C1</div><div class="who">${esc(t("you.who"))}</div></div><span class="grade">${esc(t("you.badge"))}</span></div>
+      <div class="res-top"><span class="lvl">C1</span><div><div class="exam">${esc(t("you.title"))}</div><div class="who">${esc(t("you.who"))}</div></div></div>
       <div class="scores">${rows}</div>
-      <span class="months">${esc(t("results.months", { n: dec(9) }))}</span>
       <p class="you-text">${esc(t("you.text"))}</p>
-      <a class="btn primary" href="${esc(D.links.bot)}" target="_blank" rel="noopener">${esc(t("cta.trial"))}</a>
     </article>`;
+  }
+
+  // The home page: the strongest certificates (home: 1, 2, 3 in content.js), and on its first screen number 1,
+  // told in one number.
+  const homeResults = D.results.filter((r) => r.home).sort((a, b) => a.home - b.home);
+  function heroWin() {
+    const r = homeResults[0];
+    return `<div class="win-head"><span>${esc(r.exam)}</span><span>${esc(r.from)} → ${esc(r.level)}</span></div>
+      <b class="win-n">${esc(dec(r.months))}</b><span class="win-u">${esc(monthsWord(r.months))}</span>
+      <blockquote><q>${esc(r.quote[lang] || r.quote.en)}</q></blockquote>
+      <figcaption>${esc(r.name)}</figcaption>`;
   }
 
   const LONG_REVIEW = 700; // characters; longer reviews start folded with a "Read more" button
@@ -345,14 +361,15 @@
     pace: paceView,
     courses: (el) => D.courses.map((c, i) => courseCard(c, i, el.hasAttribute("data-more"))).join(""),
     results: () => D.results.map(resultCard).join("") + yourCard(),
-    resultsTeaser: () => D.results.slice(0, 2).map(resultCard).join("") + yourCard(),
+    resultsTeaser: () => homeResults.map(resultCard).join(""),
+    heroWin,
     intlResults: () => D.intlResults.map(resultCard).join(""),
     reviews: () => D.reviews.map(reviewCard).join(""),
     intlReviews: () => D.reviews.filter(isIntl).map(reviewCard).join(""),
     visaPackages: () => D.visa.packages.map(visaCard).join(""),
     visaExtras,
     clubSessions: () => D.clubSessions.map(clubSession).join(""),
-    clubUpcoming: () => D.clubUpcoming.map(clubUpcoming).join(""),
+    clubUpcoming: () => upcoming.map(clubUpcoming).join(""),
     countries: () => D.countries.map((c) => `<li>${esc(t("country." + c))}</li>`).join(""),
     clubCloud,
   };
@@ -376,7 +393,7 @@
     const ideas = clubCloudData.ideas || [];
     if (!ideas.length) return `<p class="sec-lead">${esc(t("club.ideas.empty"))}</p>`;
     const max = Math.max(1, ...ideas.map((idea) => idea.votes));
-    return ideas.map((idea) => `<span class="word" style="font-size:${16 + Math.round((26 * idea.votes) / max)}px">${esc(idea.text)}${idea.votes ? `<sup>${idea.votes}</sup>` : ""}</span>`).join("");
+    return ideas.map((idea) => `<span class="word" style="--s:${16 + Math.round((26 * idea.votes) / max)}">${esc(idea.text)}${idea.votes ? `<sup>${idea.votes}</sup>` : ""}</span>`).join("");
   }
   if (document.querySelector('[data-render="clubCloud"]')) {
     fetch(D.links.clubCloud, { method: "POST", headers: { "Content-Type": "text/plain" }, body: "{}" })
@@ -387,7 +404,9 @@
         document.querySelectorAll('[data-render="clubCloud"]').forEach((el) => (el.innerHTML = clubCloud()));
       });
   }
-  const SIZE = { intlReviews: D.reviews.filter(isIntl).length, results: D.results.length, resultsTeaser: D.results.length, intlResults: D.intlResults.length, reviews: D.reviews.length, clubUpcoming: D.clubUpcoming.length };
+  // A meeting leaves the club page three hours after it starts, so an old date never stands there as the next one.
+  const upcoming = D.clubUpcoming.filter((s) => !s.when || Date.now() < new Date(s.when).getTime() + 3 * 3600 * 1000);
+  const SIZE = { intlReviews: D.reviews.filter(isIntl).length, results: D.results.length, resultsTeaser: homeResults.length, intlResults: D.intlResults.length, reviews: D.reviews.length, clubUpcoming: upcoming.length };
 
   // ---------- render everything for one language ----------
   function render(l) {
@@ -396,7 +415,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n, { rate: num(D.eurRate), seats: D.visa.seats })));
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
     document.querySelectorAll(".lang-now").forEach((el) => (el.textContent = l.toUpperCase()));
-    document.querySelectorAll("[data-link]").forEach((a) => (a.href = D.links[a.dataset.link]));
+    document.querySelectorAll("[data-link]").forEach((a) => (a.href = link(a.dataset.link)));
     document.querySelectorAll("[data-val]").forEach((el) => (el.textContent = D.experience[el.dataset.val]));
     document.querySelectorAll("[data-render]").forEach((el) => {
       const k = el.dataset.render;
