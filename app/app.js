@@ -548,6 +548,14 @@
   const eased = (done, total) => (total ? 100 * (1 - Math.pow(1 - Math.min(Math.max(done, 0), total) / total, 2)) : 0);
   const bar = (done, total, linear) => `<span class="meter"><i style="width:${total ? (linear ? Math.round((100 * done) / total) : eased(done, total).toFixed(1)) : 0}%"></i></span>`;
 
+  /** Telegram's own question whether the bot may write to this person: true once it may. */
+  function askToWrite() {
+    if (!IN_TELEGRAM || !tg.requestWriteAccess || !tg.isVersionAtLeast || !tg.isVersionAtLeast("6.9")) return Promise.resolve(false);
+    return new Promise((done) => {
+      try { tg.requestWriteAccess((allowed) => done(Boolean(allowed))); } catch (error) { done(false); }
+    });
+  }
+
   function openChat(start) {
     const link = `https://t.me/${CFG.bot}${start ? `?start=${start}` : ""}`;
     if (IN_TELEGRAM) {
@@ -3571,7 +3579,14 @@
   // 2026-12-25); going back uses no attempt. Then the screen below shows the preparation.
   VIEWS.sprTask = ({ id, first }, entry) => {
     title("DEUS Sprechen");
-    loading(entry, () => api("spr_task", { topic: id }), (data) => {
+    // Access over since the topics were drawn: back to them, which shows the way in again.
+    const over = (error) => {
+      if (error.status !== 403 || current() !== entry) return false;
+      state.me.sprechen = false;
+      back();
+      return true;
+    };
+    loading(entry, () => api("spr_task", { topic: id }).catch((error) => { over(error); throw error; }), (data) => {
       const n = Math.round(data.prep / 60);
       view.innerHTML = `${sprCard(data.topic, data.info)}
         ${sprHint(first, "spr_hint_task", "down", { n })}
@@ -3580,9 +3595,15 @@
         prep: async (d, node) => {
           node.disabled = true;
           try {
-            await api("spr_start", { topic: id });
+            // The talk and the feedback go through the chat with the bot: whoever came by a link may not have allowed it yet.
+            await api("spr_start", { topic: id }).catch(async (error) => {
+              if (!(error.data && error.data.error === "no_chat") || !(await askToWrite())) throw error;
+              return api("spr_start", { topic: id });
+            });
           } catch (error) {
             node.disabled = false;
+            if (error.data && error.data.error === "no_chat") { confirmThen(t("spr_no_chat"), () => openChat("app")); return; }
+            if (over(error)) return;
             const full = error.data && error.data.error === "week";
             toast(full ? t("spr_week_full", { date: sxDate(error.data.ends) }) : t(error.status === 429 ? "spr_none_left" : "err_net"));
             return;
@@ -3630,7 +3651,8 @@
       };
     };
     if (params.cert) { have(params.cert); return; }   // from the offer screen, without DEUS Sprechen
-    loading(entry, () => api("spr_state"), (data) => {
+    // Earned, but the course is over (params.offer, from the offer screen): it can still be taken.
+    loading(entry, () => (params.offer ? Promise.resolve({ levels: params }) : api("spr_state")), (data) => {
       const { cert, offer, name } = data.levels;
       if (cert) { have(cert); return; }
       if (!offer) { back(); return; }
@@ -3646,7 +3668,8 @@
         get: (d, node) => confirmThen(t("sc_confirm", { name: input.value.trim().replace(/\s+/g, " "), n: offer.grade }), async () => {
           node.disabled = true;
           try {
-            await api("spr_cert", { name: input.value });
+            const made = await api("spr_cert", { name: input.value });
+            if (params.offer) entry.params = { cert: made.levels.cert };
             state.sprCertImg = null;
             haptic("success");
             toast(t("sc_done"));
@@ -3909,7 +3932,8 @@
           <div class="sx-stats"><div><b>4</b><span>${esc(t("sx_weeks"))}</span></div><div><b>16</b><span>${esc(t("sx_talks"))}</span></div><div><b>1</b><span>${esc(t("sx_cert_word"))}</span></div></div>
           <div class="sx-offer">${sxOffer(entry.info, entry.preview, true)}</div>
         </section>
-        ${entry.info.cert ? sprCertCard(null) : ""}
+        ${entry.info.cert ? sprCertCard(null) : entry.info.offer ? `<section class="sc-offer"><p class="kicker">🏅 DEUS Sprechen</p><h3>${esc(t("sc_q", { n: entry.info.offer.grade }))}</h3>
+          <button class="btn" type="button" data-act="take">${esc(t("sc_yes"))}</button></section>` : ""}
         ${sprOfferMode(entry.info, entry.preview) === "buy" ? "" : `<button class="link-btn" type="button" data-act="intro">${esc(t("sl_intro"))}</button>`}`;
       if (entry.info.cert) sprCertFill();
     };
@@ -3923,13 +3947,14 @@
     handlers = {
       ...sxOfferHandlers(entry, () => { if (state.me.sprechen && !entry.preview) show(); else draw(); }, close),
       intro: () => go("sprIntro"),
+      take: () => go("sprCert", { offer: entry.info.offer, name: entry.info.name }),
       cert: () => sprCertData().then((answer) => go("sprCert", { cert: answer.cert })).catch(() => toast(t("err_net"))),
     };
   }
 
   // The way in (sprNew): the intro the first time, then for whoever has DEUS Sprechen the progress
   // and the levels. Whoever hasn't got it always gets the presentation, with the price at its end - first
-  // inform, then sell (the teacher, 2026-12-25); only who has a certificate keeps the card that shows it.
+  // inform, then sell (the teacher, 2026-12-25); only who has a certificate, or earned one and hasn't taken it, keeps the card that shows it.
   function sprEnter(entry) {
     const intro = () => {
       if (state.sprIntroShown) return false;
@@ -3941,7 +3966,7 @@
       loading(entry, () => api("spr_intro"), (info) => {
         state.sprIntro = info;
         if (info.access) { sprAccess(info); show(); return; }
-        if (info.cert) sprOfferScreen(entry, info);
+        if (info.cert || info.offer) sprOfferScreen(entry, info);
         else swap("sprIntro");
       });
       return;
@@ -3961,6 +3986,10 @@
 
   function sprDraw(entry, data) {
     clearInterval(entry.timer);
+    // The next step of the talk (preparing, recording, sent, over) starts at the top, with its clock in sight -
+    // also when the student had scrolled down to the button.
+    const step = data.session ? `${data.session.started} ${data.session.sent ? "sent" : data.session.stage} ${data.session.via}` : "";
+    if (entry.step !== step) { entry.step = step; window.scrollTo(0, 0); }
     const skew = data.now - Date.now() / 1000;
     const now = () => Date.now() / 1000 + skew;
     const redraw = (fresh) => { if (current() === entry) sprDraw(entry, fresh); };
@@ -4091,6 +4120,13 @@
         if (!stack.includes(entry)) return clearInterval(entry.timer);
         if (current() === entry) api("spr_state").then((fresh) => {
           if (fresh.session && fresh.session.sent) return;
+          if (current() !== entry) return;
+          if (!fresh.session && !(fresh.history[0] && fresh.history[0].at >= session.started)) {   // over without feedback: the grading failed
+            toast(t("spr_not_graded"));
+            entry.progressSeen = true;
+            redraw(fresh);
+            return;
+          }
           if (sprNew() && fresh.history[0] && current() === entry) { entry.progressSeen = false; sprDraw(entry, fresh); go("sprChat"); return; }
           redraw(fresh);
         }).catch(() => {});
