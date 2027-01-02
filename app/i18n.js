@@ -933,6 +933,23 @@ window.DEUS_I18N = {
   cl_gap_none_fit: ["None of the classes waiting for a new time fits into this free time.", "Keine der wartenden Stunden passt in diese freie Zeit.", "Ни один из ждущих уроков сюда не помещается.", "Yangi vaqt kutayotgan darslarning hech biri bu bo'sh vaqtga sig'maydi."],
   cl_gap_none: ["No class is waiting for a new time. To put a class here, open it in the schedule and choose «Move to another time».", "Keine Stunde wartet auf eine neue Zeit. Um eine Stunde hierhin zu legen, öffne sie im Plan und wähle «Auf eine andere Zeit legen».", "Нет уроков, которые ждут нового времени. Чтобы поставить урок сюда, открой его в расписании и выбери «Перенести на другое время».", "Yangi vaqt kutayotgan dars yo'q. Darsni shu yerga qo'yish uchun uni jadvalda oching va «Boshqa vaqtga ko'chirish»ni tanlang."],
 
+  // an extra class: one time, on any day
+  cl_extra: ["Extra class", "Zusatzstunde", "Дополнительный урок", "Qo'shimcha dars"],
+  cl_extra_tag: ["extra", "zusätzlich", "дополнительный", "qo'shimcha"],
+  cl_extra_who: ["One time, on any day – the weekly classes stay as they are. Who is it for?", "Einmalig, an jedem Tag – die wöchentlichen Stunden bleiben, wie sie sind. Für wen?", "Один раз, в любой день — обычное расписание не меняется. Для кого?", "Bir marta, istalgan kuni — haftalik darslar o'zgarmaydi. Kim uchun?"],
+  cl_extra_other: ["Another student", "Jemand anderes", "Другой ученик", "Boshqa o'quvchi"],
+  cl_extra_other_sub: ["Private class, also for someone from a group", "Einzelstunde, auch für jemanden aus einer Gruppe", "Индивидуальный урок, можно и с учеником из группы", "Individual dars, guruhdagi o'quvchi bilan ham mumkin"],
+  cl_extra_length: ["Length", "Dauer", "Длительность", "Davomiyligi"],
+  cl_extra_full: ["No free time of this length on this day. Choose another day or type a time below.", "An diesem Tag ist nichts so Langes frei. Wähle einen anderen Tag oder tippe unten eine Uhrzeit.", "В этот день столько свободного времени нет. Выбери другой день или введи время ниже.", "Bu kuni buncha bo'sh vaqt yo'q. Boshqa kunni tanlang yoki pastda vaqtni yozing."],
+  cl_extra_here: ["Add the class", "Stunde eintragen", "Добавить урок", "Darsni qo'shish"],
+  cl_extra_q: ["Extra class: {name}, {when}. Add it? The students get a message.", "Zusatzstunde: {name}, {when}. Eintragen? Die Lernenden bekommen eine Nachricht.", "Дополнительный урок: {name}, {when}. Добавить? Ученики получат сообщение.", "Qo'shimcha dars: {name}, {when}. Qo'shilsinmi? O'quvchilarga xabar boradi."],
+  cl_extra_q_past: ["This time is already over: {name}, {when}. Add the class anyway? It counts in your hours, and nobody gets a message.", "Diese Zeit ist schon vorbei: {name}, {when}. Trotzdem eintragen? Die Stunde zählt bei deinen Stunden mit, und niemand bekommt eine Nachricht.", "Это время уже прошло: {name}, {when}. Всё равно добавить? Урок войдёт в твои часы, сообщения никому не будет.", "Bu vaqt allaqachon o'tib ketgan: {name}, {when}. Baribir qo'shilsinmi? Dars soatlaringizga kiradi, hech kimga xabar bormaydi."],
+  cl_extra_del: ["Delete the class", "Stunde löschen", "Удалить урок", "Darsni o'chirish"],
+  cl_extra_del_q: ["Delete this class from the schedule, with its attendance? Nobody gets a message.", "Diese Stunde mit der Anwesenheit aus dem Plan löschen? Niemand bekommt eine Nachricht.", "Удалить этот урок из расписания вместе с посещаемостью? Сообщения никому не будет.", "Bu dars davomati bilan birga jadvaldan o'chirilsinmi? Hech kimga xabar bormaydi."],
+  cl_extra_restore: ["Back to the original time", "Zurück zur ursprünglichen Zeit", "Вернуть на прежнее время", "Avvalgi vaqtga qaytarish"],
+  cl_extra_only: ["Only extra classes", "Nur Zusatzstunden", "Только дополнительные уроки", "Faqat qo'shimcha darslar"],
+  cl_err_extra_window: ["Choose a date from {first} to {last}.", "Wähle ein Datum: {first} bis {last}.", "Выбери дату: с {first} по {last}.", "Sanani tanlang: {first} – {last}."],
+
   cl_new: ["＋ Add a student or group", "＋ Einzelstunde oder Gruppe anlegen", "＋ Добавить ученика или группу", "＋ O'quvchi yoki guruh qo'shish"],
   cl_no_classes: ["No classes yet. Add the first student or group.", "Noch keine Stunden. Leg die erste Einzelstunde oder Gruppe an.", "Пока пусто. Добавь первого ученика или группу.", "Hozircha bo'sh. Birinchi o'quvchi yoki guruhni qo'shing."],
   cl_ended: ["Ended", "Beendet", "Завершены", "Yakunlangan"],

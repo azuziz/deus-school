@@ -115,15 +115,23 @@
 .cl-slot small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .cl-other { padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .cl-other summary { font-weight: 700; cursor: pointer; }
-.cl-other[open] { display: grid; gap: 10px; }
+.cl-other-row, .cl-other .btn { margin-top: 10px; }   /* not a grid with a gap: newer browsers wrap what is inside an opened <details> */
 .cl-other-row { display: flex; gap: 8px; }
 
+/* an extra class: for whom and how long, then the days and times as above; just added, it is lit up for a moment */
+.cl-extra-head { display: flex; align-items: center; gap: 12px; }
+.cl-extra-head .row-text { flex: 1; min-width: 0; }
+.cl-extra-head .row-text b { font: 700 18px/1.25 Unbounded, Manrope, sans-serif; }
+.cl-extra-head select { flex: none; }
+.cl-row.fresh, .cl-tl-item.fresh { animation: cl-fresh 2.4s ease-out; }
+@keyframes cl-fresh { 0%, 55% { box-shadow: inset 0 0 0 2px var(--gold); background-color: var(--gold-soft); } }
+
 /* inputs */
-.cl-other-row input, .cl-field input, .cl-search, .cl-slot-row select, .cl-slot-row input, .cl-hours-pair input {
+.cl-extra-head select, .cl-other-row input, .cl-field input, .cl-search, .cl-slot-row select, .cl-slot-row input, .cl-hours-pair input {
   min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; outline: none;
 }
 .cl-other-row input { flex: 1; }
-.cl-other-row input:focus, .cl-field input:focus, .cl-search:focus, .cl-slot-row select:focus, .cl-slot-row input:focus, .cl-hours-pair input:focus { border-color: var(--ink); }
+.cl-extra-head select:focus, .cl-other-row input:focus, .cl-field input:focus, .cl-search:focus, .cl-slot-row select:focus, .cl-slot-row input:focus, .cl-hours-pair input:focus { border-color: var(--ink); }
 .cl-field { display: grid; gap: 6px; }
 .cl-field span { font: 700 12px/1.2 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cl-search { width: 100%; }

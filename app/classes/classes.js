@@ -5,11 +5,12 @@
 
    The teacher, in German time: the week with who is when and the free time between the classes, a
    day as a timeline, this month and the next; the postpone requests and the postponed classes that
-   wait for a new time; moving, postponing and cancelling a class, attendance; the classes themselves
-   and the working hours. A student: their own classes in their own time (asked once: Uzbekistan or
-   Germany), the week or this month and the next; a tap on a class shows it, and a private class can
-   be asked to be postponed, with a reason (at least 24 hours before, once a month). Holidays (one day or
-   several, set by the teacher) take the classes off those days on both sides. Times are typed (02:20). */
+   wait for a new time; moving, postponing and cancelling a class, attendance; an extra class, one time,
+   on any day; the classes themselves and the working hours. A student: their own classes in their own
+   time (asked once: Uzbekistan or Germany), the week or this month and the next; a tap on a class shows
+   it, and a private class can be asked to be postponed, with a reason (at least 24 hours before, once a
+   month). Holidays (one day or several, set by the teacher) take the classes off those days on both
+   sides. Times are typed (02:20). */
 (() => {
   "use strict";
 
@@ -44,6 +45,7 @@
   const uz = () => state.lang === "uz";
   const uzDay = (s) => `${Number(s.slice(8, 10))}-${UZ.months[Number(s.slice(5, 7)) - 1]}`;   // "4-dekabr"
   const dayShort = (s) => (uz() ? `${UZ.short[weekdayOf(s)]}, ${uzDay(s)}` : fmt(s, { weekday: "short", day: "numeric", month: "short" }));
+  const dayDate = (s) => (uz() ? uzDay(s) : fmt(s, { day: "numeric", month: "long" }));   // "4 декабря"
   const dayLong = (s) => (uz() ? `${cap(UZ.days[weekdayOf(s)])}, ${uzDay(s)}` : cap(fmt(s, { weekday: "long", day: "numeric", month: "long" })));
   const monthTitle = (s) => `${cap(uz() ? UZ.months[Number(s.slice(5, 7)) - 1] : fmt(s, { month: "long" }))} ${s.slice(0, 4)}`;
   function wdName(wd, style) {   // Monday 0; style narrow / short / long
@@ -58,6 +60,7 @@
   const CACHE_MS = 60 * 1000;
   let last = null;           // the teacher's last answer: classes, people, hours, requests, waiting
   let shown = {};            // the items on screen, by "id|ghost", for the screen a tap opens
+  let fresh = null;          // the extra class just added ({id, day}): the schedule opens on its day and lights it up
 
   async function fetchRange(from, to) {
     const key = `${from}|${to}`, hit = cache.get(key);
@@ -76,10 +79,12 @@
   const forget = () => { cache.clear(); };
   async function teacherData() { return last || fetchRange(mondayOf(deviceToday()), addDays(mondayOf(deviceToday()), 6)); }
 
+  const windowText = (first, last) => t("cl_err_extra_window", { first: dayDate(first), last: dayDate(last) });
   function errorText(error) {
     const data = error.data || {};
     const key = `cl_err_${data.error}`;
     if (data.error === "clash") return t(key, { name: data.name, when: `${wdName(data.wd)} ${data.at}` });
+    if (data.error === "extra_window") return windowText(data.first, data.last);
     if (window.DEUS_I18N[key]) return t(key, data);
     return error.status === 409 ? t("cl_err_state") : t("err_net");
   }
@@ -105,7 +110,11 @@
   const remember = (items) => { for (const item of items) shown[keyOf(item)] = item; };
   const nameOf = (id) => ((last && last.people && last.people[id]) || {}).name || id;
   const placeOf = (id) => ((last && last.people && last.people[id]) || {}).place || null;
-  const kindText = (item) => (item.kind === "group" ? t("cl_group", { name: item.name }) : t("cl_private"));
+  const dots = (...parts) => parts.filter(Boolean).join(" · ");
+  // An extra class says so: a private one by its name, a group's with a word more.
+  const extraTag = (item) => (item.extra ? t("cl_extra_tag") : "");
+  const privateText = (item) => t(item.extra ? "cl_extra" : "cl_private");
+  const kindText = (item) => (item.kind === "group" ? dots(t("cl_group", { name: item.name }), extraTag(item)) : privateText(item));
   const ZONES = { uz: "Asia/Tashkent", de: "Europe/Berlin" };
 
   /** Minutes a time zone is ahead of UTC at a moment. */
@@ -115,24 +124,29 @@
     return (Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute) - ms) / 60000;
   }
 
+  /** A German time on a day as a moment (ms). */
+  function germanMoment(day, at) {
+    const guess = Date.parse(`${day}T${at}:00Z`);
+    return guess - zoneShift(guess, ZONES.de) * 60000;
+  }
+
   /** A German time on a day as a student in Uzbekistan has it ("" for everyone else). */
   function uzTime(day, at, place) {
     if (place !== "uz") return "";
     try {
-      const guess = Date.parse(`${day}T${at}:00Z`);
-      return new Date(guess - zoneShift(guess, "Europe/Berlin") * 60000).toLocaleTimeString("en-GB", { timeZone: ZONES.uz, hour: "2-digit", minute: "2-digit" });
+      return new Date(germanMoment(day, at)).toLocaleTimeString("en-GB", { timeZone: ZONES.uz, hour: "2-digit", minute: "2-digit" });
     } catch (e) { return ""; }
   }
 
   /** The teacher's line under a class: a group's size; a private student's flag and their own time. */
   function teacherKind(item) {
     const cls = ((last && last.classes) || []).find((one) => one.id === item.cls);
-    if (item.kind === "group") return t("cl_group_n", { n: cls ? cls.students.length : 0 });
+    if (item.kind === "group") return dots(t("cl_group_n", { n: cls ? cls.students.length : 0 }), extraTag(item));
     const place = cls && cls.students[0] ? placeOf(cls.students[0]) : null;
-    if (place !== "uz") return [t("cl_private"), place ? FLAG[place] : ""].filter(Boolean).join(" · ");
+    if (place !== "uz") return dots(privateText(item), place ? FLAG[place] : "");
     let theirs = "";
     try { theirs = new Date(item.t * 1000).toLocaleTimeString("en-GB", { timeZone: ZONES.uz, hour: "2-digit", minute: "2-digit" }); } catch (e) { /* old phones */ }
-    return [t("cl_private"), `${FLAG.uz} ${theirs}`.trim()].join(" · ");
+    return dots(privateText(item), `${FLAG.uz} ${theirs}`.trim());
   }
   const faded = (item) => item.ghost || item.st === "off" || item.st === "post";
   const over = (item) => (item.t + item.min * 60) * 1000 < Date.now();   // it took place (or would have)
@@ -441,6 +455,7 @@
     title(t("cl_admin"));
     entry.mode = entry.mode || "week";
     entry.anchor = entry.anchor || deviceToday();
+    if (fresh) { entry.anchor = fresh.day; if (entry.mode === "month") entry.mode = "day"; }   // a month only counts the classes
     const [from, to] = teacherRange(entry);
     loading(entry, () => fetchRange(from, to), (data) => drawTeacher(entry, data));
   }
@@ -521,6 +536,7 @@
           <span class="row-text"><b>${esc(item.name)}</b><small>${esc(t("cl_pick_time"))}</small></span></button>`).join("")}</div>` : ""}
       ${segment(["day", "week", "month"], entry.mode)}
       ${nav(label, true, true, !inRange)}
+      <button class="btn ghost cl-extra" type="button" data-act="extra">＋ ${esc(t("cl_extra"))}</button>
       ${body}
       <div class="list">
         ${row("classes", {}, `👥 ${t("cl_classes")}`, t("cl_classes_sub", { n: data.classes.filter((cls) => cls.active).length }))}
@@ -542,10 +558,17 @@
       item: (d) => { if (shown[d.key]) go("clItem", { key: d.key }); },
       place: (d) => { if (shown[d.key]) go("clMove", { id: shown[d.key].id }); },
       gap: (d) => go("clGap", { day: d.day, from: d.from, to: d.to }),
+      // For the day on screen; in a week or a month with today in it, the first day with room.
+      extra: () => go("clExtra", { day: entry.mode === "day" ? entry.anchor : inRange ? "" : entry.mode === "week" ? mondayOf(entry.anchor) : monthStart(entry.anchor) }),
       classes: () => go("clClasses"),
       hours: () => go("clHours"),
       holidays: () => go("clHolidays"),
     });
+    if (fresh) {
+      const node = [...view.querySelectorAll('[data-act="item"]')].find((one) => one.dataset.key === `${fresh.id}|0`);
+      fresh = null;
+      if (node) { node.classList.add("fresh"); node.scrollIntoView({ block: "center" }); }
+    }
   }
 
   function teacherItem(entry, item) {
@@ -574,7 +597,8 @@
     if (item.st === "post" || (!isOver && item.st !== "req")) buttons.push(["move", "", "cl_move"]);
     if (!isOver && !["req", "post"].includes(item.st)) buttons.push(["postpone", "ghost", "cl_postpone"]);
     if (item.st === "post" || (!isOver && !["req", "off"].includes(item.st))) buttons.push(["cancel", "ghost", "cl_cancel"]);
-    if (["post", "moved", "off"].includes(item.st) && ahead) buttons.push(["restore", "ghost", "cl_restore"]);
+    else if (item.extra && isOver && !item.ghost) buttons.push(["remove", "ghost", "cl_extra_del"]);
+    if (["post", "moved", "off"].includes(item.st) && ahead) buttons.push(["restore", "ghost", item.extra ? "cl_extra_restore" : "cl_restore"]);
     view.innerHTML = `${card(item)}${request}${marks}
       <div class="stack">${buttons.map(([act, cls, key]) => `<button class="btn ${cls}" type="button" data-act="${act}">${esc(t(key))}</button>`).join("")}</div>`;
     const done = () => backTo("classes");
@@ -599,6 +623,7 @@
       decline: (d, node) => confirmThen(t("cl_confirm_decline"), () => change("cl_decide", { occ: item.id, ok: false }, node, done)),
       postpone: (d, node) => confirmThen(t("cl_confirm_postpone"), () => change("cl_postpone", { occ: item.id }, node, done)),
       cancel: (d, node) => confirmThen(t("cl_confirm_cancel"), () => change("cl_cancel", { occ: item.id }, node, done)),
+      remove: (d, node) => confirmThen(t("cl_extra_del_q"), () => change("cl_cancel", { occ: item.id }, node, done)),
       restore: (d, node) => change("cl_restore", { occ: item.id }, node, done),
     });
   }
@@ -613,6 +638,34 @@
     if (!item) { back(); return; }
     if (teacher()) teacherItem(entry, item); else studentItem(entry, item);
   };
+
+  /** The start times, every half hour, at which a class of `min` minutes fits into the free times. */
+  const startsIn = (gaps, min) => gaps.flatMap(([from, to]) => {
+    const list = [];
+    for (let m = Math.ceil(toMin(from) / 30) * 30; m + min <= toMin(to); m += 30) list.push(hhmm(m));
+    return list;
+  });
+
+  /** «Another time»: a date and a typed time, for where the times on offer don't reach. */
+  const otherTime = (entry, { min, max, day, button, open }) => `<details class="cl-other" ${entry.other || open ? "open" : ""}><summary>${esc(t("cl_other_time"))}</summary>
+        <div class="cl-other-row"><input type="date" id="clDate" min="${esc(min)}" max="${esc(max)}" value="${esc(entry.date || day || "")}">${timeBox(entry.typed, 'id="clTime"')}</div>
+        <button class="btn" type="button" data-act="other">${esc(button)}</button>
+      </details>`;
+  function wireOther(entry) {
+    const box = view.querySelector(".cl-other");
+    let open = box.open;   // one drawn open tells so, too: only a tap counts
+    box.addEventListener("toggle", () => { if (box.open !== open) { open = box.open; entry.other = open; } });
+    $("clDate").addEventListener("change", (event) => { entry.date = event.target.value; });
+    wireTime($("clTime"), (value) => { entry.typed = value; });
+  }
+  /** The date and the time typed there; null, and what is missing, when they aren't complete. */
+  function readOther() {
+    const day = $("clDate").value, typed = $("clTime").value, at = readTime(typed);
+    if (day && at) return { day, at };
+    toast(t(day && typed ? "cl_err_time" : "cl_err_when"));
+    return null;
+  }
+  const showDay = () => { const on = view.querySelector(".cl-days .chip.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" }); };
 
   // Where a class can go: the free start times of the next weeks (in the working hours, where it fits),
   // with the student's own time for a private class; or any other time typed in. A row of days, and the
@@ -635,37 +688,23 @@
           <div class="chips wide">${slots.map((offer) => `<button class="chip cl-slot" type="button" data-act="pick" data-day="${offer.day}" data-at="${offer.at}">
             ${offer.at}${offer.their && offer.their !== offer.at ? `<small>${flag} ${offer.their}</small>` : ""}</button>`).join("")}</div></section>`
         : `<p class="fine">${esc(t("cl_no_offers"))}</p>`}
-      <details class="cl-other" ${entry.other ? "open" : ""}><summary>${esc(t("cl_other_time"))}</summary>
-        <div class="cl-other-row"><input type="date" id="clDate" min="${esc(data.window[0])}" max="${esc(addDays(data.window[1], -1))}">${timeBox("", 'id="clTime"')}</div>
-        <button class="btn" type="button" data-act="other">${esc(t("cl_move_here"))}</button>
-      </details>`;
-    const on = view.querySelector(".cl-days .chip.on");
-    if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
-    view.querySelector(".cl-other").addEventListener("toggle", (event) => { entry.other = event.target.open; });
-    wireTime($("clTime"), () => {});
+      ${otherTime(entry, { min: data.window[0], max: addDays(data.window[1], -1), button: t("cl_move_here") })}`;
+    showDay();
+    wireOther(entry);
     const moveTo = (day, at, node) => confirmThen(t("cl_confirm_move", { when: `${dayShort(day)} ${at}` }),
       () => change("cl_move", { occ: id, to: `${day}T${at}` }, node, () => backTo("classes")));
     C.on({
       day: (d) => { haptic("tap"); entry.day = d.day; drawMove(entry, id, data); },
       pick: (d, node) => moveTo(d.day, d.at, node),
-      other: (d, node) => {
-        const day = $("clDate").value, typed = $("clTime").value, at = readTime(typed);
-        if (!day || !at) { toast(t(day && typed ? "cl_err_time" : "cl_err_when")); return; }
-        moveTo(day, at, node);
-      },
+      other: (d, node) => { const to = readOther(); if (to) moveTo(to.day, to.at, node); },
     });
   }
 
-  // A free time tapped: which waiting class goes there, and when exactly.
+  // A free time tapped: which waiting class goes there, and when exactly; or an extra class on that day.
   VIEWS.clGap = ({ day, from, to }) => {
     title(t("cl_free"));
     const waiting = (last && last.waiting) || [];
     const fits = waiting.filter((item) => toMin(to) - toMin(from) >= item.min);
-    const starts = (item) => {
-      const list = [];
-      for (let m = Math.ceil(toMin(from) / 30) * 30; m + item.min <= toMin(to); m += 30) list.push(hhmm(m));
-      return list;
-    };
     const placeOfClass = (item) => {   // a private student's place, for their own time under each start
       const cls = ((last && last.classes) || []).find((one) => one.id === item.cls);
       return cls && cls.kind === "private" && cls.students[0] ? placeOf(cls.students[0]) : null;
@@ -676,13 +715,110 @@
     };
     view.innerHTML = `<section class="cl-card"><p class="kicker">${esc(t("cl_free"))}</p><h2>${esc(dayLong(day))}</h2><p class="cl-card-time">${esc(from)}–${esc(to)}</p></section>
       ${fits.length ? `<p class="lead">${esc(t("cl_gap_pick"))}</p>${fits.map((item) => `<section class="cl-offer"><b>${esc(item.name)} · ${esc(t("cl_was", { when: `${dayShort(item.day)} ${item.at}` }))}</b>
-          <div class="chips wide">${starts(item).map((at) => chip(item, at, placeOfClass(item))).join("")}</div></section>`).join("")}`
-        : `<p class="fine">${esc(t(waiting.length ? "cl_gap_none_fit" : "cl_gap_none"))}</p>`}`;
+          <div class="chips wide">${startsIn([[from, to]], item.min).map((at) => chip(item, at, placeOfClass(item))).join("")}</div></section>`).join("")}` : ""}
+      <h3 class="section">${esc(t("cl_extra"))}</h3>
+      <p class="fine">${esc(t("cl_extra_who"))}</p>
+      ${whoList((last && last.classes) || [])}
+      ${fits.length ? "" : `<p class="fine">${esc(t(waiting.length ? "cl_gap_none_fit" : "cl_gap_none"))}</p>`}`;
     C.on({
+      ...whoActs({ day, from, to }),
       pick: (d, node) => confirmThen(t("cl_confirm_move", { when: `${dayShort(day)} ${d.at}` }),
         () => change("cl_move", { occ: d.id, to: `${day}T${d.at}` }, node, () => backTo("classes"))),
     });
   };
+
+  // ---- an extra class: one time, on any day, on top of the weekly ones. First who: a private student or a
+  // group, or any other DEUS student alone (also one from a group). Then when, like moving a class.
+  const onlyExtra = (cls) => !cls.active && !cls.from;   // no weekly times: it is there for its extra classes
+  const classRow = (act, cls, more) => row(act, { id: cls.id }, cls.label, dots(cls.kind === "group" ? t("cl_group_n", { n: cls.students.length }) : t("cl_private"), more), "",
+    { text: cls.kind === "group" ? "👥" : "👤" });
+  const choices = (classes) => [...classes.filter((cls) => cls.active), ...classes.filter(onlyExtra)];
+  const whoList = (classes) => `<div class="list">${choices(classes).map((cls) => classRow("extracls", cls)).join("")}
+    ${row("extrawho", {}, t("cl_extra_other"), t("cl_extra_other_sub"), "", { text: "＋" })}</div>`;
+  const whoActs = (at) => ({   // at: {day}, or the free time tapped {day, from, to}
+    extracls: (d) => go("clExtraTime", { cls: d.id, ...at }),
+    extrawho: () => go("clExtraWho", at),
+  });
+
+  VIEWS.clExtra = ({ day }, entry) => {
+    title(t("cl_extra"));
+    loading(entry, teacherData, (data) => {
+      view.innerHTML = `<p class="lead">${esc(t("cl_extra_who"))}</p>${whoList(data.classes)}`;
+      C.on(whoActs({ day }));
+    });
+  };
+
+  VIEWS.clExtraWho = (at, entry) => {
+    title(t("cl_extra_other"));
+    loading(entry, async () => {
+      const [data, people] = await Promise.all([teacherData(), entry.people || api("cl_people").then((answer) => answer.people)]);
+      entry.people = people;
+      return data;
+    }, (data) => {
+      const listed = new Set(choices(data.classes).filter((cls) => cls.kind === "private").flatMap((cls) => cls.students));   // on the screen before
+      const people = entry.people.filter((person) => !listed.has(person.id));
+      const query = (entry.q || "").toLowerCase();
+      const found = people.filter((person) => !query || person.name.toLowerCase().includes(query) || (person.username || "").toLowerCase().includes(query));
+      const groups = (id) => data.classes.filter((cls) => cls.active && cls.kind === "group" && cls.students.includes(id)).map((cls) => cls.label).join(", ");
+      view.innerHTML = `<p class="lead">${esc(t("cl_private"))}</p>
+        ${people.length > 8 ? `<input class="cl-search" id="clSearch" type="search" placeholder="${esc(t("cl_search"))}" value="${esc(entry.q || "")}">` : ""}
+        ${found.length ? `<div class="list">${found.map((person) => row("who", { id: person.id }, `${person.name} ${FLAG[person.place] || ""}`.trim(), groups(person.id) || (person.username ? `@${person.username}` : ""), "", { text: "👤" })).join("")}</div>`
+          : `<p class="fine">${esc(t("cl_no_people"))}</p>`}`;
+      const search = $("clSearch");
+      if (search) search.addEventListener("input", () => { entry.q = search.value; const caret = search.selectionStart; show(); requestAnimationFrame(() => { const again = $("clSearch"); if (again) { again.focus(); again.setSelectionRange(caret, caret); } }); });
+      C.on({ who: (d) => go("clExtraTime", { student: d.id, ...at }) });
+    });
+  };
+
+  VIEWS.clExtraTime = (params, entry) => {
+    title(t("cl_extra"));
+    loading(entry, () => api("cl_room", { cls: params.cls, student: params.student, day: params.day }), (data) => drawExtra(entry, params, data));
+  };
+
+  /** When: three weeks of days with their free start times (a day off too, with the usual hours) for the length
+   *  chosen; or any other time typed in - also one that is over: a class that was held and isn't in here yet.
+   *  Opened from a free time in the schedule, only the starts in it, until a day is tapped. */
+  function drawExtra(entry, params, data) {
+    const min = entry.min || (entry.min = data.min);
+    const starts = new Map(data.days.map((one) => [one.day, startsIn(one.free, min)]));
+    if (!entry.day) {
+      entry.day = starts.has(params.day) ? params.day : ([...starts].find(([, list]) => list.length) || [data.today])[0];
+      if (params.from && entry.day === params.day) entry.gap = [params.from, params.to];
+    }
+    const whole = starts.get(entry.day) || [];
+    const inGap = entry.gap ? whole.filter((at) => at >= entry.gap[0] && toMin(at) + min <= toMin(entry.gap[1])) : [];
+    const list = inGap.length ? inGap : whole;
+    const off = data.days.some((one) => one.day === entry.day && one.off);
+    const their = (day, at) => {   // a private student's own time (Uzbekistan as long as they haven't said, like in Sophie's message)
+      const time = data.kind === "private" ? uzTime(day, at, data.place || "uz") : "";
+      return time && time !== at ? `${FLAG.uz} ${time}` : "";
+    };
+    view.innerHTML = `<div class="cl-extra-head">
+        <span class="row-text"><b>${esc(data.name)}</b><small>${esc(data.kind === "group" ? t("cl_group_n", { n: data.n }) : t("cl_private"))}</small></span>
+        <select id="clLength" aria-label="${esc(t("cl_extra_length"))}">${DURATIONS.map((n) => `<option value="${n}" ${n === min ? "selected" : ""}>${esc(t("cl_min", { n }))}</option>`).join("")}</select>
+      </div>
+      ${data.days.length ? `<div class="chips cl-days">${data.days.map((one) => `<button class="chip ${one.day === entry.day ? "on" : ""}" type="button" data-act="day" data-day="${one.day}">${esc(dayShort(one.day))}</button>`).join("")}</div>
+        <section class="cl-offer"><b>${esc(dots(dayLong(entry.day), inGap.length ? entry.gap.join("–") : "", off ? t("cl_day_off") : ""))}</b>
+          ${list.length ? `<div class="chips wide">${list.map((at) => `<button class="chip cl-slot" type="button" data-act="pick" data-at="${at}">${at}${their(entry.day, at) ? `<small>${their(entry.day, at)}</small>` : ""}</button>`).join("")}</div>`
+            : `<p class="fine">${esc(t("cl_extra_full"))}</p>`}</section>` : ""}
+      ${otherTime(entry, { min: data.window[0], max: data.window[1], day: entry.day, button: t("cl_extra_here"), open: !list.length })}`;
+    showDay();
+    wireOther(entry);
+    const length = $("clLength");
+    length.addEventListener("change", () => { entry.min = Number(length.value); drawExtra(entry, params, data); });
+    const add = (day, at, node) => {
+      if (day < data.window[0] || day > data.window[1]) { toast(windowText(...data.window)); return; }
+      let gone = false;
+      try { gone = germanMoment(day, at) <= Date.now(); } catch (e) { /* old phones: the bot knows */ }
+      confirmThen(t(gone ? "cl_extra_q_past" : "cl_extra_q", { name: data.name, when: dots(`${dayShort(day)} ${at}`, their(day, at)) }),
+        () => change("cl_extra", { cls: params.cls, student: params.student, to: `${day}T${at}`, min }, node, (answer) => { fresh = { id: answer.id, day: answer.day }; backTo("classes"); }));
+    };
+    C.on({
+      day: (d) => { haptic("tap"); entry.day = d.day; entry.gap = entry.date = null; drawExtra(entry, params, data); },
+      pick: (d, node) => add(entry.day, d.at, node),
+      other: (d, node) => { const to = readOther(); if (to) add(to.day, to.at, node); },
+    });
+  }
 
   // ---- the classes: who, private or a group, and their weekly times
   function slotsText(slots) {
@@ -695,11 +831,12 @@
   VIEWS.clClasses = (params, entry) => {
     title(t("cl_classes"));
     loading(entry, teacherData, (data) => {
-      const open = data.classes.filter((cls) => cls.active), ended = data.classes.filter((cls) => !cls.active);
-      const line = (cls) => row("cls", { id: cls.id }, cls.label,
-        [cls.kind === "group" ? t("cl_group_n", { n: cls.students.length }) : t("cl_private"), slotsText(cls.slots)].filter(Boolean).join(" · "), "", { text: cls.kind === "group" ? "👥" : "👤" });
+      const open = data.classes.filter((cls) => cls.active);
+      const extra = data.classes.filter(onlyExtra), ended = data.classes.filter((cls) => !cls.active && cls.from);
+      const line = (cls) => classRow("cls", cls, slotsText(cls.slots));
       view.innerHTML = `<button class="btn" type="button" data-act="add">${esc(t("cl_new"))}</button>
         ${open.length ? `<div class="list">${open.map(line).join("")}</div>` : `<p class="fine center-text">${esc(t("cl_no_classes"))}</p>`}
+        ${extra.length ? `<h3 class="section">${esc(t("cl_extra_only"))}</h3><div class="list">${extra.map(line).join("")}</div>` : ""}
         ${ended.length ? `<h3 class="section">${esc(t("cl_ended"))}</h3><div class="list faded">${ended.map(line).join("")}</div>` : ""}`;
       C.on({ add: () => go("clClass", {}), cls: (d) => go("clClass", { id: d.id }) });
     });
@@ -749,10 +886,11 @@
       ${people.length ? `<div class="list cl-people">${people.map(person).join("")}</div>` : `<p class="fine">${esc(t("cl_no_people"))}</p>`}
       <h3 class="section">${esc(t("cl_times"))}</h3>
       <div class="cl-slots">${d.slots.map(slotRow).join("")}</div>
-      ${d.slots.length < 7 ? `<button class="chip cl-add" type="button" data-act="addslot">${esc(t("cl_add_day"))}</button>` : ""}
-      <label class="cl-field"><span>${esc(t("cl_from"))}</span><input type="date" id="clFrom" value="${esc(d.from)}"></label>
+      <div class="chips wide">${d.slots.length < 7 ? `<button class="chip cl-add" type="button" data-act="addslot">${esc(t("cl_add_day"))}</button>` : ""}
+        ${cls ? `<button class="chip cl-add" type="button" data-act="extra">＋ ${esc(t("cl_extra"))}</button>` : ""}</div>
+      ${d.slots.length ? `<label class="cl-field"><span>${esc(t("cl_from"))}</span><input type="date" id="clFrom" value="${esc(d.from)}"></label>
       <p class="fine">${esc(t("cl_from_note"))}</p>
-      <button class="btn" type="button" data-act="save">${esc(t("cl_save"))}</button>
+      <button class="btn" type="button" data-act="save">${esc(t("cl_save"))}</button>` : ""}
       ${cls && cls.active ? (entry.ending ? `<section class="cl-end">
           <label class="cl-field"><span>${esc(t("cl_end_q"))}</span><input type="date" id="clLast" value="${esc(today)}"></label>
           <button class="btn bad" type="button" data-act="endok">${esc(t("cl_end"))}</button></section>`
@@ -763,7 +901,7 @@
     for (const node of view.querySelectorAll("[data-t]")) wireTime(node, (value) => { d.slots[Number(node.dataset.i)].at = value; });
     const nameBox = $("clName"), fromBox = $("clFrom"), search = $("clSearch");
     if (nameBox) nameBox.addEventListener("input", () => { d.name = nameBox.value; });
-    fromBox.addEventListener("change", () => { d.from = fromBox.value || today; });
+    if (fromBox) fromBox.addEventListener("change", () => { d.from = fromBox.value || today; });
     if (search) search.addEventListener("input", () => { entry.q = search.value; const at = search.selectionStart; show(); const again = $("clSearch"); if (again) { again.focus(); again.setSelectionRange(at, at); } });
     C.on({
       mode: (x) => { d.kind = x.m === "group_kind" ? "group" : "private"; if (d.kind === "private") d.students = d.students.slice(0, 1); haptic("tap"); show(); },
@@ -783,7 +921,8 @@
           show();
         } catch (error) { toast(errorText(error)); }
       },
-      addslot: () => { const lastSlot = d.slots[d.slots.length - 1]; d.slots.push({ wd: (lastSlot.wd + 3) % 7, at: lastSlot.at, min: lastSlot.min }); show(); },
+      addslot: () => { const lastSlot = d.slots[d.slots.length - 1] || { wd: 4, at: "15:00", min: 60 }; d.slots.push({ wd: (lastSlot.wd + 3) % 7, at: lastSlot.at, min: lastSlot.min }); show(); },
+      extra: () => go("clExtraTime", { cls: params.id }),
       unslot: (x) => { d.slots.splice(Number(x.i), 1); show(); },
       save: (x, node) => {
         if (!d.students.length) { toast(t("cl_err_students")); return; }
