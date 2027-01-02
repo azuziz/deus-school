@@ -48,6 +48,13 @@ window.DEUS = {
   // quote = a line from the student's own review (reviews below), shown with the big number
   results: [
     {
+      name: "Nursulton A.",
+      exam: "telc Deutsch",
+      level: "B1",
+      grade: "Sehr gut",
+      scores: [["Schriftlich", 201, 225], ["Mündlich", 69, 75], ["Summe", 270, 300]],
+    },
+    {
       name: "Parisa M.",
       exam: "Goethe-Zertifikat",
       level: "B2",
